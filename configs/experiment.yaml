@@ -8,13 +8,14 @@ tracking:
 run_naming:
   m0: S1_M0_MeanBaseline_seed42_v001
   m1: S1_M1_MLP_30features_seed42_v001
+  features: S2_Features_30features_v002
 
 tags:
   project: CoEnergy
   sprint: S1
   dataset_version: v001
   split_version: split_42_v001
-  feature_version: features_30_v001
+  feature_version: features_30_v002
   seed: 42
   target_schema: HLC_HLCmit_HLCext_taub_taun_tauinf
   input_channels: T_int_U

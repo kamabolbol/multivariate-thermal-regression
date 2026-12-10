@@ -55,7 +55,12 @@ def test_dimensions_et_cibles_coherentes():
 def test_features_et_modele_alignes():
     config = load_project_config()
     features = config.features
-    assert features.feature_count == features.statistical.total + features.temporal.total
+    # Contrat Sprint 2 validé : A16 + B8 + C4 + D2 = 30.
+    assert features.feature_count == sum(family.total for family in features.families)
+    assert features.statistical.total == 16
+    assert features.temporal.total == 8
+    assert features.heating.total == 4
+    assert features.physical.total == 2
     assert features.feature_count == len(features.feature_names)
     assert config.model.input_dim == features.feature_count
 

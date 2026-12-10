@@ -1,6 +1,7 @@
-feature_version: features_30_v001
+feature_version: features_30_v002
 feature_count: 30
 
+# A — Statistiques : 8 features x 2 canaux (T_int, U) = 16
 statistical:
   channels: [T_int, U]
   per_channel:
@@ -12,24 +13,54 @@ statistical:
     - q25
     - q75
     - iqr
-    - skewness
-    - kurtosis
-  count_per_channel: 10
-  total: 20
+  count_per_channel: 8
+  total: 16
 
+# B — Temporelles : 4 features x 2 canaux (T_int, U) = 8
 temporal:
   channels: [T_int, U]
   per_channel:
-    - linear_slope
-    - diff_mean
-    - diff_std
-    - autocorr_lag1
-    - autocorr_lag10
-  count_per_channel: 5
-  total: 10
+    - final
+    - slope_per_hour
+    - diff_std_per_hour
+    - peak_position_hour
+  count_per_channel: 4
+  total: 8
+
+# C — Chauffage : 4 features sur le seul canal U
+heating:
+  channels: [U]
+  per_channel:
+    - activation_rate
+    - n_starts
+    - mean_on_duration
+    - max_off_duration_hour
+  count_per_channel: 4
+  total: 4
+
+# D — Physiques : 2 features transverses (canal logique "phys")
+physical:
+  channels: [phys]
+  per_channel:
+    - corr_TU
+    - temp_amp_per_kwh
+  count_per_channel: 2
+  total: 2
 
 conventions:
-  skewness: bias_corrected_false
-  kurtosis: fisher_true_bias_corrected_false
+  std_ddof: 0
   quantiles: linear_interpolation
+  slope_units: per_hour
+  diff_std_units: per_hour
   constant_series_policy: zero_variance_features_set_to_zero
+  undefined_correlation_policy: zero
+  removed_from_v001:
+    - variance            # = std², redondance exacte
+    - amplitude           # = max − min, redondance exacte
+    - skewness            # non définie sur 44,1 % des séries U constantes
+    - kurtosis            # non définie sur 44,1 % des séries U constantes
+    - diff_mean           # = (final − initial) / (T − 1), colinéaire
+    - autocorr_lag1       # indéfinie sur série constante, redondante
+    - autocorr_lag10      # indéfinie sur série constante, redondante
+    - initial             # T_int__initial constante (condition initiale unique)
+    - energy_kwh          # = U__mean × T × dt, colinéaire (r = 1,0000)

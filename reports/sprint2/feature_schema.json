@@ -1,0 +1,276 @@
+{
+  "feature_version": "features_30_v002",
+  "feature_count": 30,
+  "features": [
+    {
+      "name": "T_int__mean",
+      "family": "statistical",
+      "channel": "T_int",
+      "unit": "°C | W",
+      "formula": "mean(x) = (1/T) * Σ x_t",
+      "description": "Niveau moyen du signal sur la fenêtre.",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "T_int__std",
+      "family": "statistical",
+      "channel": "T_int",
+      "unit": "°C | W",
+      "formula": "std(x) = sqrt((1/T) * Σ (x_t - mean)²), ddof=0",
+      "description": "Dispersion autour de la moyenne ; capte l'amplitude dynamique.",
+      "edge_case": "série constante -> 0"
+    },
+    {
+      "name": "T_int__min",
+      "family": "statistical",
+      "channel": "T_int",
+      "unit": "°C | W",
+      "formula": "min_t x_t",
+      "description": "Borne basse observée (température plancher / puissance nulle).",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "T_int__max",
+      "family": "statistical",
+      "channel": "T_int",
+      "unit": "°C | W",
+      "formula": "max_t x_t",
+      "description": "Borne haute observée (pic de température / de puissance).",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "T_int__median",
+      "family": "statistical",
+      "channel": "T_int",
+      "unit": "°C | W",
+      "formula": "quantile(x, 0.5), interpolation linéaire",
+      "description": "Niveau central robuste aux excursions.",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "T_int__q25",
+      "family": "statistical",
+      "channel": "T_int",
+      "unit": "°C | W",
+      "formula": "quantile(x, 0.25), interpolation linéaire",
+      "description": "Premier quartile ; décrit le régime bas.",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "T_int__q75",
+      "family": "statistical",
+      "channel": "T_int",
+      "unit": "°C | W",
+      "formula": "quantile(x, 0.75), interpolation linéaire",
+      "description": "Troisième quartile ; décrit le régime haut.",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "T_int__iqr",
+      "family": "statistical",
+      "channel": "T_int",
+      "unit": "°C | W",
+      "formula": "q75 - q25",
+      "description": "Étendue interquartile ; dispersion robuste.",
+      "edge_case": "série constante -> 0"
+    },
+    {
+      "name": "U__mean",
+      "family": "statistical",
+      "channel": "U",
+      "unit": "°C | W",
+      "formula": "mean(x) = (1/T) * Σ x_t",
+      "description": "Niveau moyen du signal sur la fenêtre.",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "U__std",
+      "family": "statistical",
+      "channel": "U",
+      "unit": "°C | W",
+      "formula": "std(x) = sqrt((1/T) * Σ (x_t - mean)²), ddof=0",
+      "description": "Dispersion autour de la moyenne ; capte l'amplitude dynamique.",
+      "edge_case": "série constante -> 0"
+    },
+    {
+      "name": "U__min",
+      "family": "statistical",
+      "channel": "U",
+      "unit": "°C | W",
+      "formula": "min_t x_t",
+      "description": "Borne basse observée (température plancher / puissance nulle).",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "U__max",
+      "family": "statistical",
+      "channel": "U",
+      "unit": "°C | W",
+      "formula": "max_t x_t",
+      "description": "Borne haute observée (pic de température / de puissance).",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "U__median",
+      "family": "statistical",
+      "channel": "U",
+      "unit": "°C | W",
+      "formula": "quantile(x, 0.5), interpolation linéaire",
+      "description": "Niveau central robuste aux excursions.",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "U__q25",
+      "family": "statistical",
+      "channel": "U",
+      "unit": "°C | W",
+      "formula": "quantile(x, 0.25), interpolation linéaire",
+      "description": "Premier quartile ; décrit le régime bas.",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "U__q75",
+      "family": "statistical",
+      "channel": "U",
+      "unit": "°C | W",
+      "formula": "quantile(x, 0.75), interpolation linéaire",
+      "description": "Troisième quartile ; décrit le régime haut.",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "U__iqr",
+      "family": "statistical",
+      "channel": "U",
+      "unit": "°C | W",
+      "formula": "q75 - q25",
+      "description": "Étendue interquartile ; dispersion robuste.",
+      "edge_case": "série constante -> 0"
+    },
+    {
+      "name": "T_int__final",
+      "family": "temporal",
+      "channel": "T_int",
+      "unit": "°C | W",
+      "formula": "x_{T-1}",
+      "description": "État atteint en fin de fenêtre ; capte la dérive lente.",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "T_int__slope_per_hour",
+      "family": "temporal",
+      "channel": "T_int",
+      "unit": "°C/h | W/h",
+      "formula": "pente OLS de x_t vs t, multipliée par 3600/dt",
+      "description": "Tendance moyenne ; proxy de la vitesse de réponse thermique.",
+      "edge_case": "série constante -> 0"
+    },
+    {
+      "name": "T_int__diff_std_per_hour",
+      "family": "temporal",
+      "channel": "T_int",
+      "unit": "°C/h | W/h",
+      "formula": "std(x_{t+1} - x_t) * 3600/dt, ddof=0",
+      "description": "Variabilité pas-à-pas ; distingue signal lisse / bruité.",
+      "edge_case": "série constante -> 0 ; T<2 -> 0"
+    },
+    {
+      "name": "T_int__peak_position_hour",
+      "family": "temporal",
+      "channel": "T_int",
+      "unit": "h",
+      "formula": "argmax_t(x_t) * dt / 3600",
+      "description": "Instant du maximum ; situe le pic thermique ou de puissance.",
+      "edge_case": "série constante -> 0"
+    },
+    {
+      "name": "U__final",
+      "family": "temporal",
+      "channel": "U",
+      "unit": "°C | W",
+      "formula": "x_{T-1}",
+      "description": "État atteint en fin de fenêtre ; capte la dérive lente.",
+      "edge_case": "définie pour toute série"
+    },
+    {
+      "name": "U__slope_per_hour",
+      "family": "temporal",
+      "channel": "U",
+      "unit": "°C/h | W/h",
+      "formula": "pente OLS de x_t vs t, multipliée par 3600/dt",
+      "description": "Tendance moyenne ; proxy de la vitesse de réponse thermique.",
+      "edge_case": "série constante -> 0"
+    },
+    {
+      "name": "U__diff_std_per_hour",
+      "family": "temporal",
+      "channel": "U",
+      "unit": "°C/h | W/h",
+      "formula": "std(x_{t+1} - x_t) * 3600/dt, ddof=0",
+      "description": "Variabilité pas-à-pas ; distingue signal lisse / bruité.",
+      "edge_case": "série constante -> 0 ; T<2 -> 0"
+    },
+    {
+      "name": "U__peak_position_hour",
+      "family": "temporal",
+      "channel": "U",
+      "unit": "h",
+      "formula": "argmax_t(x_t) * dt / 3600",
+      "description": "Instant du maximum ; situe le pic thermique ou de puissance.",
+      "edge_case": "série constante -> 0"
+    },
+    {
+      "name": "U__activation_rate",
+      "family": "heating",
+      "channel": "U",
+      "unit": "-",
+      "formula": "frac(U_t > 0)",
+      "description": "Fraction du temps où le chauffage est actif.",
+      "edge_case": "aucune activation -> 0"
+    },
+    {
+      "name": "U__n_starts",
+      "family": "heating",
+      "channel": "U",
+      "unit": "nombre",
+      "formula": "card{t : U_t > 0 et U_{t-1} <= 0}, U_{-1} = 0",
+      "description": "Nombre de démarrages ; mesure le morcellement de la sollicitation.",
+      "edge_case": "aucune activation -> 0"
+    },
+    {
+      "name": "U__mean_on_duration",
+      "family": "heating",
+      "channel": "U",
+      "unit": "pas (x 2 min)",
+      "formula": "longueur moyenne des séquences ON consécutives",
+      "description": "Durée typique d'un cycle de chauffe.",
+      "edge_case": "aucune activation -> 0"
+    },
+    {
+      "name": "U__max_off_duration_hour",
+      "family": "heating",
+      "channel": "U",
+      "unit": "h",
+      "formula": "plus longue séquence consécutive avec U_t = 0, × dt / 3600",
+      "description": "Interruption maximale du chauffage ; révèle les phases de relâche.",
+      "edge_case": "aucune interruption -> 0"
+    },
+    {
+      "name": "phys__corr_TU",
+      "family": "physical",
+      "channel": "phys",
+      "unit": "-",
+      "formula": "Pearson(T_int, U)",
+      "description": "Couplage linéaire chauffage/température (corrélation, pas causalité).",
+      "edge_case": "std(T)=0 ou std(U)=0 -> 0,0"
+    },
+    {
+      "name": "phys__temp_amp_per_kwh",
+      "family": "physical",
+      "channel": "phys",
+      "unit": "°C/kWh",
+      "formula": "(max T - min T) / max(energy_kwh, eps)",
+      "description": "Amplitude thermique par kWh injecté ; proxy d'inertie/efficacité.",
+      "edge_case": "energy_kwh < eps -> 0,0"
+    }
+  ]
+}

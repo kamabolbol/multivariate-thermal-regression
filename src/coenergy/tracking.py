@@ -169,17 +169,48 @@ def start_model_run(
     setup_mlflow(experiment_key)
 
     tags: dict[str, Any] = {**get_model_tags(model_key), **get_env_tags()}
-    if extra_tags:
-        protected = set(tags).intersection(extra_tags)
-        if protected:
-            raise ValueError(f"Tags protégés : {sorted(protected)}")
-        reserved = {key for key in extra_tags if key.startswith("mlflow.")}
-        if reserved:
-            raise ValueError(f"Tags réservés MLflow : {sorted(reserved)}")
-        tags.update(extra_tags)
+    tags.update(_protected_and_reserved(extra_tags, set(tags)))
 
     model_name = tags["model_name"]
     with mlflow.start_run(run_name=run_name or model_name) as run:
+        mlflow.set_tags(tags)
+        yield run
+
+
+def _protected_and_reserved(extra_tags: dict | None, existing: set[str]) -> dict:
+    """Valide et retourne ``extra_tags`` (refus des tags protégés et réservés)."""
+
+    if not extra_tags:
+        return {}
+    protected = existing.intersection(extra_tags)
+    if protected:
+        raise ValueError(f"Tags protégés : {sorted(protected)}")
+    reserved = {key for key in extra_tags if key.startswith("mlflow.")}
+    if reserved:
+        raise ValueError(f"Tags réservés MLflow : {sorted(reserved)}")
+    return dict(extra_tags)
+
+
+@contextmanager
+def start_pipeline_run(
+    experiment_key: str,
+    run_name: str,
+    extra_tags: dict | None = None,
+):
+    """Context manager pour un run de pipeline (sans modèle du registre).
+
+    Utilisé par le Feature Engineering : mêmes garde-fous que
+    :func:`start_model_run` (tags d'environnement, tags protégés/réservés),
+    mais sans exiger une clé de modèle.
+    """
+
+    import mlflow
+
+    setup_mlflow(experiment_key)
+
+    tags: dict[str, Any] = get_env_tags()
+    tags.update(_protected_and_reserved(extra_tags, set(tags)))
+    with mlflow.start_run(run_name=run_name) as run:
         mlflow.set_tags(tags)
         yield run
 
@@ -310,4 +341,5 @@ __all__ = [
     "run_smoke_test",
     "setup_mlflow",
     "start_model_run",
+    "start_pipeline_run",
 ]

@@ -1,0 +1,37 @@
+[
+  {
+    "feature_a": "U__max",
+    "feature_b": "U__q75",
+    "pearson_r": 0.9999999999999998
+  },
+  {
+    "feature_a": "T_int__max",
+    "feature_b": "T_int__q75",
+    "pearson_r": 0.99369533919613
+  },
+  {
+    "feature_a": "T_int__mean",
+    "feature_b": "T_int__median",
+    "pearson_r": 0.9883526732593356
+  },
+  {
+    "feature_a": "T_int__median",
+    "feature_b": "T_int__q75",
+    "pearson_r": 0.9862881001560345
+  },
+  {
+    "feature_a": "T_int__mean",
+    "feature_b": "T_int__q75",
+    "pearson_r": 0.9783898027094432
+  },
+  {
+    "feature_a": "T_int__max",
+    "feature_b": "T_int__median",
+    "pearson_r": 0.9729553567238347
+  },
+  {
+    "feature_a": "T_int__mean",
+    "feature_b": "T_int__max",
+    "pearson_r": 0.9690340842395523
+  }
+]

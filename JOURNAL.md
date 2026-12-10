@@ -271,3 +271,71 @@ M0 baseline avec run MLflow complet (42 métriques).
 - `README.md` réécrit pour refléter l'état réel.
 - Suppression de `tracking.py.bak` et de `scripts/test_mlflow.py`.
 - Dépôt Git initialisé sur `main`.
+
+## 2026-12-10 — Sprint 2, feature engineering et dataset Parquet
+
+### Audit et migration de contrat
+
+- Les 30 features n'existaient que sous forme de listes YAML ; aucun code.
+- Contrat v001 (A20 + B10) sans familles chauffage (C) ni physique (D).
+- Mesures : 44,1 % des séries `U` constantes, skewness jusqu'à ±1,16e26,
+  8 337 corrélations indéfinies sur le batch 1.
+- Migration validée `features_30_v001 → features_30_v002` :
+  A16 + B8 + C4 + D2 = 30.
+- Retraits justifiés par mesure : variance, amplitude, skewness, kurtosis,
+  diff_mean, autocorr_lag1/lag10, `T_int__initial` (constante sur 1,7 M),
+  `energy_kwh` (r = 1,0000 avec `U__mean`).
+- Candidats C écartés après mesure : `mean_on_power` (r = 1 avec `U__max`),
+  `time_to_first_on_hour` (r = 1 avec `U__peak_position_hour`).
+- Famille C finale : activation_rate, n_starts, mean_on_duration,
+  max_off_duration_hour.
+
+### Implémentation
+
+- `features/schema.py` : contrat exécutable (formule, unité, cas limite).
+- `features/extraction.py` : calcul vectorisé torch, 30 features, garde-fous
+  zéro-variance, corrélation indéfinie → 0, pas de NaN/Inf.
+- `features/pipeline.py` : partition par batch, IDs déterministes, split,
+  cibles dans l'ordre `HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf`.
+- `features/quality.py` : accumulateur streaming (moyennes/variances/
+  corrélations exactes, quantiles sur échantillon déterministe).
+- `data/dataset.py` : Parquet snappy, écriture atomique `.tmp` → `os.replace`,
+  marqueurs `_SUCCESS`, SHA-256, reprise.
+- `data/splits.py`, `data/normalization.py`, `scripts/build_features.py`,
+  `scripts/finalize_dataset.py`.
+- `tracking.start_pipeline_run` : run pipeline sans clé de modèle, mêmes
+  garde-fous de tags que `start_model_run` (logique factorisée).
+
+### Exécution réelle
+
+- 34 batchs (1–34), **1 700 000 lignes**, 38,5 s, 0 échec.
+- Couche brute : 276 Mo ; couche normalisée : 276 Mo.
+- Scaler ajusté sur **1 400 000 lignes de train** (batchs 1–28), 0,7–1,0 s.
+- Anti-fuite : écart max moyenne 0,9718, écart-type 7,4347 vs fit train+val.
+- Hash Parquet déterministe (métadonnées sans horodatage) : deux `--force`
+  produisent le même hash brut et le même hash normalisé.
+- Reprise vérifiée : second passage, 34/34 ignorés, manifeste inchangé.
+- Tests : **100 passed** (55 → 100), Ruff OK, format OK.
+
+### Qualité mesurée (1,7 M lignes)
+
+- 0 NaN, 0 Inf, 0 feature constante.
+- 7 paires |r| ≥ 0,95, toutes statistiques (`U__max↔U__q75`, quantiles T_int),
+  conservées et documentées.
+- Dérive inter-batchs max |z| = 0,014.
+- Corrélations linéaires features/cibles faibles (|r| max 0,089) : constat
+  documenté, justifie un modèle non linéaire et un enrichissement physique.
+
+### MLflow
+
+- Nouvelle expérience `CoEnergy_Sprint2_Features` (id 370308173057247809).
+- Run features canonique `e38e49e982a24d15bcece4834026bfae` : 1,7 M lignes,
+  30 features, 13 artefacts.
+- Run normalisation canonique `d0e3ede2690c4ca49504f42a7b036162` : scaler
+  train-only, 34 partitions, 4 artefacts.
+- Un run FAILED (`96a8ed03e106…`) conservé comme trace du bug de clé corrigé.
+
+### Interdits respectés
+
+- Aucun `.pt` modifié ; aucun batch 35–40 lu ; aucun entraînement M0/M1 ;
+  aucune expérience MLflow supprimée.

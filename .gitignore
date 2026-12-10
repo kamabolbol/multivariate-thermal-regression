@@ -55,7 +55,6 @@ lightning_logs/
 *.log
 
 # ---------------------------------------------------------------------------
-# Rapports : le texte et les JSON sont versionnés, les exports lourds non
+# Rapports : tout est versionné sauf les exports binaires lourds
 # ---------------------------------------------------------------------------
-reports/**/*.csv
 reports/**/*.parquet

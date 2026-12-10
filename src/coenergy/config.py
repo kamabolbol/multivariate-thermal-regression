@@ -39,6 +39,8 @@ from coenergy.data.schema import (
     VAL_BATCHES,
     T,
 )
+from coenergy.features.schema import FEATURE_COUNT as _SCHEMA_FEATURE_COUNT
+from coenergy.features.schema import FEATURE_NAMES as _SCHEMA_FEATURE_NAMES
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_DIR = PROJECT_ROOT / "configs"
@@ -149,14 +151,20 @@ class FeaturesConfig:
     feature_count: int
     statistical: FeatureFamilyConfig
     temporal: FeatureFamilyConfig
+    heating: FeatureFamilyConfig
+    physical: FeatureFamilyConfig
     conventions: dict[str, Any]
+
+    @property
+    def families(self) -> tuple[FeatureFamilyConfig, ...]:
+        return (self.statistical, self.temporal, self.heating, self.physical)
 
     @property
     def feature_names(self) -> list[str]:
         """Noms canoniques : ``<canal>__<feature>`` dans l'ordre déclaré."""
 
         names: list[str] = []
-        for family in (self.statistical, self.temporal):
+        for family in self.families:
             for channel in family.channels:
                 for feature in family.per_channel:
                     names.append(f"{channel}__{feature}")
@@ -335,20 +343,26 @@ def _load_feature_family(raw: dict[str, Any], name: str, context: str) -> Featur
 def load_features_config(path: str | Path = FEATURES_CONFIG_PATH) -> FeaturesConfig:
     raw = load_yaml(path)
     context = str(path)
-    _require(raw, ("feature_version", "feature_count", "statistical", "temporal"), context)
+    _require(
+        raw,
+        ("feature_version", "feature_count", "statistical", "temporal", "heating", "physical"),
+        context,
+    )
     statistical = _load_feature_family(raw, "statistical", context)
     temporal = _load_feature_family(raw, "temporal", context)
+    heating = _load_feature_family(raw, "heating", context)
+    physical = _load_feature_family(raw, "physical", context)
     feature_count = int(raw["feature_count"])
-    if feature_count != statistical.total + temporal.total:
-        raise ConfigError(
-            f"{context}:feature_count={feature_count} ≠ "
-            f"{statistical.total} + {temporal.total} = {statistical.total + temporal.total}"
-        )
+    total = statistical.total + temporal.total + heating.total + physical.total
+    if feature_count != total:
+        raise ConfigError(f"{context}:feature_count={feature_count} ≠ somme des familles = {total}")
     return FeaturesConfig(
         feature_version=str(raw["feature_version"]),
         feature_count=feature_count,
         statistical=statistical,
         temporal=temporal,
+        heating=heating,
+        physical=physical,
         conventions=dict(raw.get("conventions", {})),
     )
 
@@ -515,17 +529,26 @@ def validate_consistency(
         problems.append("les splits train/validation/test ne sont pas disjoints")
 
     # --- Features ⇄ modèle --------------------------------------------------
-    if features.feature_count != features.statistical.total + features.temporal.total:
-        problems.append("feature_count incohérent avec statistical.total + temporal.total")
+    family_total = sum(family.total for family in features.families)
+    if features.feature_count != family_total:
+        problems.append(
+            f"feature_count={features.feature_count} ≠ somme des familles={family_total}"
+        )
+    if features.feature_count != _SCHEMA_FEATURE_COUNT:
+        problems.append(
+            f"features.yaml feature_count={features.feature_count} ≠ "
+            f"features.schema FEATURE_COUNT={_SCHEMA_FEATURE_COUNT}"
+        )
+    if features.feature_names != list(_SCHEMA_FEATURE_NAMES):
+        problems.append(
+            "features.yaml et features.schema déclarent des listes de features différentes"
+        )
     if model.input_dim != features.feature_count:
         problems.append(
             f"model.input_dim={model.input_dim} ≠ feature_count={features.feature_count}"
         )
     if model.output_order != TARGET_LABELS:
         problems.append(f"model.output_order={model.output_order} ≠ TARGET_LABELS")
-    expected_names = len(features.statistical.channels) * len(features.statistical.per_channel)
-    if expected_names != features.statistical.total:
-        problems.append("features.statistical.total incohérent avec channels × per_channel")
 
     # --- Entraînement ------------------------------------------------------
     if training.seed != DEFAULT_SEED:
