@@ -1,0 +1,43 @@
+project: CoEnergy
+
+# La configuration de tracking est centralisée dans configs/mlflow.yaml.
+# Ce fichier ne duplique ni l'URI ni les noms d'expériences.
+tracking:
+  source: configs/mlflow.yaml
+
+run_naming:
+  m0: S1_M0_MeanBaseline_seed42_v001
+  m1: S1_M1_MLP_30features_seed42_v001
+
+tags:
+  project: CoEnergy
+  sprint: S1
+  dataset_version: v001
+  split_version: split_42_v001
+  feature_version: features_30_v001
+  seed: 42
+  target_schema: HLC_HLCmit_HLCext_taub_taun_tauinf
+  input_channels: T_int_U
+
+paths:
+  mlruns: mlruns
+  reports: reports
+  metrics: reports/metrics
+  figures: reports/figures
+  audits: reports/audits
+  checkpoints: checkpoints
+  artifacts: artifacts
+
+mandatory_artifacts:
+  - config.yaml
+  - metrics.json
+  - normalization_stats.json
+  - split_manifest.json
+  - data_manifest.json
+  - feature_schema.json
+  - model_summary.txt
+  - training_history.csv
+  - training_curves.png
+  - validation_predictions.csv
+  - validation_residuals.csv
+  - best_model.pt

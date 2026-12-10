@@ -1,0 +1,41 @@
+# ============================================================
+# COENERGY - CENTRAL MODEL REGISTRY
+# ============================================================
+# Ajouter un nouveau modèle = ajouter une section [models.<key>]
+# Ne jamais réutiliser un ID existant.
+# ============================================================
+
+[models.mean_baseline]
+id = "M0"
+name = "M0_MeanBaseline"
+family = "baseline"
+version = "1.0"
+description = "Prédit la moyenne du train pour chaque cible"
+
+[models.mlp]
+id = "M1"
+name = "M1_MLP"
+family = "neural_network"
+version = "1.0"
+description = "MLP sur features statistiques et temporelles"
+
+[models.cnn1d]
+id = "M2"
+name = "M2_CNN1D"
+family = "convolutional"
+version = "1.0"
+description = "CNN 1D sur séries temporelles brutes"
+
+[models.gru]
+id = "M3"
+name = "M3_GRU"
+family = "recurrent"
+version = "1.0"
+description = "GRU sur séries temporelles brutes"
+
+[models.cnn_gru]
+id = "M4"
+name = "M4_CNNGru"
+family = "hybrid"
+version = "1.0"
+description = "CNN 1D + GRU (hybride)"

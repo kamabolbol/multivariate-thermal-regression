@@ -1,0 +1,3378 @@
+{
+  "manifest_version": "1.0",
+  "dataset_version": "v001",
+  "generated_at": "2026-12-10T10:52:16+00:00",
+  "project_root": "/home/stone/Bureau/DataCoEnergy",
+  "batch_dir": "Batchs",
+  "n_batches_listed": 40,
+  "n_batches_inspected": 34,
+  "n_simulations_inspected": 1700000,
+  "n_simulations_declared_per_batch": 50000,
+  "n_timesteps": 240,
+  "target_labels": [
+    "HLC",
+    "HLC_mit",
+    "HLC_ext",
+    "tau_b",
+    "tau_n",
+    "tau_inf"
+  ],
+  "hb_labels": [
+    "HLC_mit",
+    "HLC_ext"
+  ],
+  "cdt_labels": [
+    "tau_b",
+    "tau_n",
+    "tau_inf"
+  ],
+  "solicitation_fields": [
+    "max_power_wat",
+    "start_amplitude_wat",
+    "end_amplitude_wat",
+    "start_period_hours",
+    "end_period_hours",
+    "transition_speed",
+    "phase_shift",
+    "average_fluctuation_wat",
+    "prbs_min_duration_hours",
+    "prbs_max_duration_hours",
+    "prbs_probability_on",
+    "prbs_seed"
+  ],
+  "aggregate_sha256": "1a40d2e0ef7712f20db071b4b0314f0b7556f9ed532df2ecb927dc0f42518653",
+  "batches": [
+    {
+      "batch_id": 1,
+      "filename": "batch_1.pt",
+      "path": "Batchs/batch_1.pt",
+      "size_bytes": 99602632,
+      "format": "torch-pickle",
+      "sha256": "1668b4a1d144975dbd5940c1eb3cd2c887ae1e7011a2278a9b43cc88a62301c7",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:51:55+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 99.46737670898438,
+        "hlc_max": 365.8345031738281,
+        "hb_min": 38.44447708129883,
+        "cdt_min": 20.60858726501465,
+        "u_min": 0.0,
+        "u_max": 7999.9541015625,
+        "t_int_min": 0.8377085328102112,
+        "t_int_max": 14.100613594055176
+      }
+    },
+    {
+      "batch_id": 2,
+      "filename": "batch_2.pt",
+      "path": "Batchs/batch_2.pt",
+      "size_bytes": 99602632,
+      "format": "torch-pickle",
+      "sha256": "1a4e5f485b96147255fdbe93fc5a8b18454cb40f0e53d560300165267a132cac",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:51:56+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 95.25688934326172,
+        "hlc_max": 360.79461669921875,
+        "hb_min": 41.08631896972656,
+        "cdt_min": 20.187397003173828,
+        "u_min": 0.0,
+        "u_max": 7999.95166015625,
+        "t_int_min": 0.5513395667076111,
+        "t_int_max": 12.20341968536377
+      }
+    },
+    {
+      "batch_id": 3,
+      "filename": "batch_3.pt",
+      "path": "Batchs/batch_3.pt",
+      "size_bytes": 99602632,
+      "format": "torch-pickle",
+      "sha256": "bd1eb30d1a4ce9e02626fd3023c0a6d0728db8a9a8631d9d4c1a8702c363a973",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:51:56+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 97.71536254882812,
+        "hlc_max": 369.4248352050781,
+        "hb_min": 39.70323944091797,
+        "cdt_min": 18.72708511352539,
+        "u_min": 0.0,
+        "u_max": 7999.84375,
+        "t_int_min": 0.4655420184135437,
+        "t_int_max": 12.64963436126709
+      }
+    },
+    {
+      "batch_id": 4,
+      "filename": "batch_4.pt",
+      "path": "Batchs/batch_4.pt",
+      "size_bytes": 99602632,
+      "format": "torch-pickle",
+      "sha256": "187d6738bbe7244a7738af750e0ec03f015cde24814404d218ab28e26a8e5dc2",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:51:57+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 95.85106658935547,
+        "hlc_max": 364.0560607910156,
+        "hb_min": 40.25101089477539,
+        "cdt_min": 20.2721004486084,
+        "u_min": 0.0,
+        "u_max": 7999.94775390625,
+        "t_int_min": 1.1093053817749023,
+        "t_int_max": 12.163623809814453
+      }
+    },
+    {
+      "batch_id": 5,
+      "filename": "batch_5.pt",
+      "path": "Batchs/batch_5.pt",
+      "size_bytes": 99602632,
+      "format": "torch-pickle",
+      "sha256": "cc01b90505af65ae1b1d8c1a4dce67eae7aa40a284c7b7a1e73ff1c86ca9c4ea",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:51:57+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 102.0240478515625,
+        "hlc_max": 373.6539611816406,
+        "hb_min": 38.78103256225586,
+        "cdt_min": 20.796545028686523,
+        "u_min": 0.0,
+        "u_max": 7999.86865234375,
+        "t_int_min": 0.8716641664505005,
+        "t_int_max": 12.538986206054688
+      }
+    },
+    {
+      "batch_id": 6,
+      "filename": "batch_6.pt",
+      "path": "Batchs/batch_6.pt",
+      "size_bytes": 99602632,
+      "format": "torch-pickle",
+      "sha256": "87c00d8efe64077631e207ed6fbb0bd39f07bb9fdafcae57fce4541bd920e700",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:51:58+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 101.62670135498047,
+        "hlc_max": 369.0491943359375,
+        "hb_min": 37.48767852783203,
+        "cdt_min": 20.069677352905273,
+        "u_min": 0.0,
+        "u_max": 7999.91064453125,
+        "t_int_min": 0.4575056731700897,
+        "t_int_max": 12.560474395751953
+      }
+    },
+    {
+      "batch_id": 7,
+      "filename": "batch_7.pt",
+      "path": "Batchs/batch_7.pt",
+      "size_bytes": 99602632,
+      "format": "torch-pickle",
+      "sha256": "9fb9b9addbb24cdb7e83d8d08b681985b4ceaaeccebf158439714cf04d08a512",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:51:59+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 90.0393295288086,
+        "hlc_max": 360.58917236328125,
+        "hb_min": 39.588382720947266,
+        "cdt_min": 20.099742889404297,
+        "u_min": 0.0,
+        "u_max": 7999.9013671875,
+        "t_int_min": 1.0171923637390137,
+        "t_int_max": 12.540009498596191
+      }
+    },
+    {
+      "batch_id": 8,
+      "filename": "batch_8.pt",
+      "path": "Batchs/batch_8.pt",
+      "size_bytes": 99602632,
+      "format": "torch-pickle",
+      "sha256": "deee1bfb341c52bb71435ba457ac0b1e69e07bbd2ddc6d2c1066aaad1a80b0e3",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:51:59+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 93.60211944580078,
+        "hlc_max": 364.771728515625,
+        "hb_min": 38.623504638671875,
+        "cdt_min": 19.497421264648438,
+        "u_min": 0.0,
+        "u_max": 7999.93603515625,
+        "t_int_min": 1.0313749313354492,
+        "t_int_max": 11.919655799865723
+      }
+    },
+    {
+      "batch_id": 9,
+      "filename": "batch_9.pt",
+      "path": "Batchs/batch_9.pt",
+      "size_bytes": 99602632,
+      "format": "torch-pickle",
+      "sha256": "2991fa6e6125fa3f2fa94a22be18a1ae5c02ceeb9f45f157c9ca1cecf5593cc7",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:00+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 91.96524810791016,
+        "hlc_max": 364.1659851074219,
+        "hb_min": 38.69667053222656,
+        "cdt_min": 21.12017059326172,
+        "u_min": 0.0,
+        "u_max": 7999.92236328125,
+        "t_int_min": 0.8113929629325867,
+        "t_int_max": 12.399064064025879
+      }
+    },
+    {
+      "batch_id": 10,
+      "filename": "batch_10.pt",
+      "path": "Batchs/batch_10.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "2d2cb7ee2b2710b7489abaf89c4b949acc30227975cfd3869c12b91877b75a2b",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:00+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 93.48773193359375,
+        "hlc_max": 356.42938232421875,
+        "hb_min": 40.791255950927734,
+        "cdt_min": 20.78369140625,
+        "u_min": 0.0,
+        "u_max": 7999.9814453125,
+        "t_int_min": 0.9295583367347717,
+        "t_int_max": 12.153680801391602
+      }
+    },
+    {
+      "batch_id": 11,
+      "filename": "batch_11.pt",
+      "path": "Batchs/batch_11.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "62cfe483d8bfd0e9570ddaefd02da8e289f49b07065c490fa35348ef6bbc56de",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:01+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 97.57090759277344,
+        "hlc_max": 367.0256652832031,
+        "hb_min": 37.06391525268555,
+        "cdt_min": 20.064136505126953,
+        "u_min": 0.0,
+        "u_max": 7999.97265625,
+        "t_int_min": 1.061824917793274,
+        "t_int_max": 12.529595375061035
+      }
+    },
+    {
+      "batch_id": 12,
+      "filename": "batch_12.pt",
+      "path": "Batchs/batch_12.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "c686c45152409a415a88c670ca892a056786dda916b84e794cfd252b9c8a67dc",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:01+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 95.90682983398438,
+        "hlc_max": 369.0415954589844,
+        "hb_min": 39.45963668823242,
+        "cdt_min": 19.833654403686523,
+        "u_min": 0.0,
+        "u_max": 7999.9990234375,
+        "t_int_min": 0.9572802186012268,
+        "t_int_max": 12.835670471191406
+      }
+    },
+    {
+      "batch_id": 13,
+      "filename": "batch_13.pt",
+      "path": "Batchs/batch_13.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "44988627d50a6736dd7c75647a0029fa2d242055d13c958861fecbc3f56de07f",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:02+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 93.46582794189453,
+        "hlc_max": 364.0469970703125,
+        "hb_min": 39.74315643310547,
+        "cdt_min": 21.260469436645508,
+        "u_min": 0.0,
+        "u_max": 7999.9716796875,
+        "t_int_min": 1.1059209108352661,
+        "t_int_max": 12.231511116027832
+      }
+    },
+    {
+      "batch_id": 14,
+      "filename": "batch_14.pt",
+      "path": "Batchs/batch_14.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "5cf0d2d34b1b49b72319973ca935e298551b8ae7e807a2b8d156a649abd5e778",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:03+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 95.16907501220703,
+        "hlc_max": 356.0049743652344,
+        "hb_min": 40.36174774169922,
+        "cdt_min": 20.305570602416992,
+        "u_min": 0.0,
+        "u_max": 7999.94482421875,
+        "t_int_min": 0.5653172135353088,
+        "t_int_max": 12.611555099487305
+      }
+    },
+    {
+      "batch_id": 15,
+      "filename": "batch_15.pt",
+      "path": "Batchs/batch_15.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "8e391893d751b3418fc6c7e57b31b3c58fe924ecee778754dc48871d65cf90d0",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:03+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 98.56383514404297,
+        "hlc_max": 359.7920227050781,
+        "hb_min": 39.07044219970703,
+        "cdt_min": 20.74492645263672,
+        "u_min": 0.0,
+        "u_max": 7999.96484375,
+        "t_int_min": 0.783625066280365,
+        "t_int_max": 12.11825180053711
+      }
+    },
+    {
+      "batch_id": 16,
+      "filename": "batch_16.pt",
+      "path": "Batchs/batch_16.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "556930e387f33ba32fb401d44400aa7ec9aaffaeb3138d378e2696324a2e7e03",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:04+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 97.82332611083984,
+        "hlc_max": 363.0894775390625,
+        "hb_min": 39.13608932495117,
+        "cdt_min": 20.37815284729004,
+        "u_min": 0.0,
+        "u_max": 7999.921875,
+        "t_int_min": 1.0350737571716309,
+        "t_int_max": 12.795049667358398
+      }
+    },
+    {
+      "batch_id": 17,
+      "filename": "batch_17.pt",
+      "path": "Batchs/batch_17.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "d4a8bdef506058c383ac1dd39344ee8b2c2f0110b9dc5839cd7a315e2c006159",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:04+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 97.59689331054688,
+        "hlc_max": 364.24884033203125,
+        "hb_min": 37.5167350769043,
+        "cdt_min": 20.156587600708008,
+        "u_min": 0.0,
+        "u_max": 7999.9814453125,
+        "t_int_min": 1.0624895095825195,
+        "t_int_max": 12.583006858825684
+      }
+    },
+    {
+      "batch_id": 18,
+      "filename": "batch_18.pt",
+      "path": "Batchs/batch_18.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "c64917f4426486387cb4225f92b93bc6b821bd3357ac8f42be885f7ad85d2c64",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:05+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 102.75596618652344,
+        "hlc_max": 379.7183532714844,
+        "hb_min": 38.943756103515625,
+        "cdt_min": 19.03999900817871,
+        "u_min": 0.0,
+        "u_max": 7999.8623046875,
+        "t_int_min": 0.9386432766914368,
+        "t_int_max": 12.717039108276367
+      }
+    },
+    {
+      "batch_id": 19,
+      "filename": "batch_19.pt",
+      "path": "Batchs/batch_19.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "4ea7bdce47e581d52c5f356b7f2b3a235da83e2a8177ba5498a70f03117ec6fd",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:06+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 100.70237731933594,
+        "hlc_max": 362.69171142578125,
+        "hb_min": 37.21480941772461,
+        "cdt_min": 20.6265811920166,
+        "u_min": 0.0,
+        "u_max": 7999.9560546875,
+        "t_int_min": 0.6944996118545532,
+        "t_int_max": 12.920424461364746
+      }
+    },
+    {
+      "batch_id": 20,
+      "filename": "batch_20.pt",
+      "path": "Batchs/batch_20.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "9f06bc9bbe67d68f271bbfb812c38a7bf320b7f02ddcc6e3021757fb96228b99",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:06+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 103.23948669433594,
+        "hlc_max": 357.41748046875,
+        "hb_min": 39.3201789855957,
+        "cdt_min": 20.660358428955078,
+        "u_min": 0.0,
+        "u_max": 7999.7978515625,
+        "t_int_min": 0.6151622533798218,
+        "t_int_max": 12.395238876342773
+      }
+    },
+    {
+      "batch_id": 21,
+      "filename": "batch_21.pt",
+      "path": "Batchs/batch_21.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "5b45009752442382338328c653c86d0e3c44dec1fd37bc7401d3c531ddc7c26e",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:07+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 99.33899688720703,
+        "hlc_max": 365.0366516113281,
+        "hb_min": 40.5431022644043,
+        "cdt_min": 20.778968811035156,
+        "u_min": 0.0,
+        "u_max": 7999.99169921875,
+        "t_int_min": 0.8399331569671631,
+        "t_int_max": 12.846755027770996
+      }
+    },
+    {
+      "batch_id": 22,
+      "filename": "batch_22.pt",
+      "path": "Batchs/batch_22.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "2c85c5ad7e085f6c938b30b1d977ab2764f0bce8c9c496151115118f981dda2f",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:07+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 99.63298797607422,
+        "hlc_max": 354.16131591796875,
+        "hb_min": 38.76544189453125,
+        "cdt_min": 20.626222610473633,
+        "u_min": 0.0,
+        "u_max": 7999.939453125,
+        "t_int_min": 0.7075185179710388,
+        "t_int_max": 12.515054702758789
+      }
+    },
+    {
+      "batch_id": 23,
+      "filename": "batch_23.pt",
+      "path": "Batchs/batch_23.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "19fabc6cd36284c114174412a5bdc5c06fbe791fad88d1ccfa7d75222c8a69c0",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:08+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 104.6394271850586,
+        "hlc_max": 359.7825927734375,
+        "hb_min": 39.73991394042969,
+        "cdt_min": 20.9556884765625,
+        "u_min": 0.0,
+        "u_max": 7999.91162109375,
+        "t_int_min": 0.9262973666191101,
+        "t_int_max": 12.613763809204102
+      }
+    },
+    {
+      "batch_id": 24,
+      "filename": "batch_24.pt",
+      "path": "Batchs/batch_24.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "e57daf3d3ae34f0f2080c08b43b7b4568751d176b6a73f50521aff96cd30de08",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:09+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 98.21481323242188,
+        "hlc_max": 366.6951904296875,
+        "hb_min": 39.69593048095703,
+        "cdt_min": 19.101675033569336,
+        "u_min": 0.0,
+        "u_max": 7999.97216796875,
+        "t_int_min": 1.094580888748169,
+        "t_int_max": 12.362380027770996
+      }
+    },
+    {
+      "batch_id": 25,
+      "filename": "batch_25.pt",
+      "path": "Batchs/batch_25.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "7946508e098c38a1ea55b4f7b035959dcd550d2be70fc0ceefcac33df006b177",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:09+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 100.58938598632812,
+        "hlc_max": 362.5097351074219,
+        "hb_min": 37.72380447387695,
+        "cdt_min": 20.144201278686523,
+        "u_min": 0.0,
+        "u_max": 7999.98779296875,
+        "t_int_min": 0.9687585234642029,
+        "t_int_max": 12.730112075805664
+      }
+    },
+    {
+      "batch_id": 26,
+      "filename": "batch_26.pt",
+      "path": "Batchs/batch_26.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "ff8b21faf42e389649ed1750def16343d66238effc85f140374853411634dc44",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:10+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 99.59801483154297,
+        "hlc_max": 354.66619873046875,
+        "hb_min": 39.390377044677734,
+        "cdt_min": 21.226760864257812,
+        "u_min": 0.0,
+        "u_max": 7999.9365234375,
+        "t_int_min": 1.105363130569458,
+        "t_int_max": 12.441791534423828
+      }
+    },
+    {
+      "batch_id": 27,
+      "filename": "batch_27.pt",
+      "path": "Batchs/batch_27.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "c01c63d8f0bc529d38d4773054441ec59e45f0a4afdb672e1eb9e1ab48cd4e69",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:10+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 93.45986938476562,
+        "hlc_max": 359.0762023925781,
+        "hb_min": 40.4886589050293,
+        "cdt_min": 20.153871536254883,
+        "u_min": 0.0,
+        "u_max": 7999.82763671875,
+        "t_int_min": 0.7589975595474243,
+        "t_int_max": 12.267001152038574
+      }
+    },
+    {
+      "batch_id": 28,
+      "filename": "batch_28.pt",
+      "path": "Batchs/batch_28.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "95b75825ac515ad8f57627631e0851fae4365fa26cb0c3547b23af32606aa059",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:11+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 98.0311050415039,
+        "hlc_max": 359.53936767578125,
+        "hb_min": 39.85566711425781,
+        "cdt_min": 19.467819213867188,
+        "u_min": 0.0,
+        "u_max": 7999.96923828125,
+        "t_int_min": 0.7917360067367554,
+        "t_int_max": 12.844383239746094
+      }
+    },
+    {
+      "batch_id": 29,
+      "filename": "batch_29.pt",
+      "path": "Batchs/batch_29.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "619de1eb317fc6100cfe10afe63336d9045c7ca809634ef0f403f66fd755d921",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:11+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 95.52336120605469,
+        "hlc_max": 360.7244567871094,
+        "hb_min": 41.015541076660156,
+        "cdt_min": 19.870399475097656,
+        "u_min": 0.0,
+        "u_max": 7999.6923828125,
+        "t_int_min": 1.1582012176513672,
+        "t_int_max": 12.67888355255127
+      }
+    },
+    {
+      "batch_id": 30,
+      "filename": "batch_30.pt",
+      "path": "Batchs/batch_30.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "f855838ba5874d7682ef19b37cb489c6df383dc02f7a8f0e716d7e2e88e0c81d",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:12+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 103.35364532470703,
+        "hlc_max": 359.18450927734375,
+        "hb_min": 40.346431732177734,
+        "cdt_min": 19.718765258789062,
+        "u_min": 0.0,
+        "u_max": 7999.8115234375,
+        "t_int_min": 1.0053191184997559,
+        "t_int_max": 12.314619064331055
+      }
+    },
+    {
+      "batch_id": 31,
+      "filename": "batch_31.pt",
+      "path": "Batchs/batch_31.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "bee995b2ad3634da70bf2307485921aa20272d395d55f8c400b31fb7c96db0aa",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:13+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 97.03120422363281,
+        "hlc_max": 362.7359619140625,
+        "hb_min": 39.47714614868164,
+        "cdt_min": 20.059471130371094,
+        "u_min": 0.0,
+        "u_max": 7999.861328125,
+        "t_int_min": 1.0808594226837158,
+        "t_int_max": 12.685639381408691
+      }
+    },
+    {
+      "batch_id": 32,
+      "filename": "batch_32.pt",
+      "path": "Batchs/batch_32.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "2cda75eb31f754e5279d191de5e09905b4700a5dd127240e155b3bab3cdae713",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:13+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 95.56694030761719,
+        "hlc_max": 358.56878662109375,
+        "hb_min": 40.3643913269043,
+        "cdt_min": 19.947757720947266,
+        "u_min": 0.0,
+        "u_max": 7999.7978515625,
+        "t_int_min": 0.8375880122184753,
+        "t_int_max": 12.455276489257812
+      }
+    },
+    {
+      "batch_id": 33,
+      "filename": "batch_33.pt",
+      "path": "Batchs/batch_33.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "c9ab85dff8d0bb2c82967cb8ab60f8ff01e68896078f0d11181a5daac4c19293",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:14+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 100.10403442382812,
+        "hlc_max": 362.0492858886719,
+        "hb_min": 40.261356353759766,
+        "cdt_min": 20.964723587036133,
+        "u_min": 0.0,
+        "u_max": 7999.96044921875,
+        "t_int_min": 0.8988102674484253,
+        "t_int_max": 12.282979965209961
+      }
+    },
+    {
+      "batch_id": 34,
+      "filename": "batch_34.pt",
+      "path": "Batchs/batch_34.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "be5d9035c7079550d8eba776bbf2c34d1e7bc829969250b1103a57b228f5437b",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:14+00:00",
+      "inspected": true,
+      "n_simulations": 50000,
+      "n_timesteps": 240,
+      "tensor_shapes": {
+        "HLC": [
+          50000
+        ],
+        "Hb": [
+          50000,
+          2
+        ],
+        "CDT": [
+          50000,
+          3
+        ],
+        "indoor_temperature": [
+          50000,
+          240
+        ],
+        "indoor_U": [
+          50000,
+          240
+        ],
+        "solicitation": [
+          50000,
+          12
+        ]
+      },
+      "tensor_dtypes": {
+        "HLC": "torch.float32",
+        "Hb": "torch.float32",
+        "CDT": "torch.float32",
+        "indoor_temperature": "torch.float32",
+        "indoor_U": "torch.float32",
+        "solicitation": "torch.float32"
+      },
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "validated",
+      "validation_errors": [],
+      "solicitation_fields": [
+        "max_power_wat",
+        "start_amplitude_wat",
+        "end_amplitude_wat",
+        "start_period_hours",
+        "end_period_hours",
+        "transition_speed",
+        "phase_shift",
+        "average_fluctuation_wat",
+        "prbs_min_duration_hours",
+        "prbs_max_duration_hours",
+        "prbs_probability_on",
+        "prbs_seed"
+      ],
+      "validation": {
+        "constraint_max_abs_error": 3.0517578125e-05,
+        "nan_count": 0,
+        "inf_count": 0,
+        "hlc_min": 101.99752044677734,
+        "hlc_max": 372.52947998046875,
+        "hb_min": 39.90287399291992,
+        "cdt_min": 20.960851669311523,
+        "u_min": 0.0,
+        "u_max": 7999.8916015625,
+        "t_int_min": 1.0504096746444702,
+        "t_int_max": 12.674938201904297
+      }
+    },
+    {
+      "batch_id": 35,
+      "filename": "batch_35.pt",
+      "path": "Batchs/batch_35.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "f05ddb3d5c2008a521d7dee8b677fb0256ddb081b9e28814d96c248a0f69f796",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:15+00:00",
+      "inspected": false,
+      "n_simulations": null,
+      "n_timesteps": null,
+      "tensor_shapes": null,
+      "tensor_dtypes": null,
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "not_run_test_locked",
+      "validation_errors": []
+    },
+    {
+      "batch_id": 36,
+      "filename": "batch_36.pt",
+      "path": "Batchs/batch_36.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "2ee45fd24e18bfa423aed2db634d9ec78ab99d1f3ec7529cbfc10f009b78ee5c",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:15+00:00",
+      "inspected": false,
+      "n_simulations": null,
+      "n_timesteps": null,
+      "tensor_shapes": null,
+      "tensor_dtypes": null,
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "not_run_test_locked",
+      "validation_errors": []
+    },
+    {
+      "batch_id": 37,
+      "filename": "batch_37.pt",
+      "path": "Batchs/batch_37.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "75b902fe76fbbc0b735f5f1cf4acee1a1c06083925f138aa559416a6a7912e8c",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:15+00:00",
+      "inspected": false,
+      "n_simulations": null,
+      "n_timesteps": null,
+      "tensor_shapes": null,
+      "tensor_dtypes": null,
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "not_run_test_locked",
+      "validation_errors": []
+    },
+    {
+      "batch_id": 38,
+      "filename": "batch_38.pt",
+      "path": "Batchs/batch_38.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "a47b5ce5237b234ed6edc4733c773222e1002e780e1aefd455a5e0ad77a9cca0",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:15+00:00",
+      "inspected": false,
+      "n_simulations": null,
+      "n_timesteps": null,
+      "tensor_shapes": null,
+      "tensor_dtypes": null,
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "not_run_test_locked",
+      "validation_errors": []
+    },
+    {
+      "batch_id": 39,
+      "filename": "batch_39.pt",
+      "path": "Batchs/batch_39.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "66178b45d1a2e5891ed1ca97a6ecb5807a8414733f9951756b5f3684113155fe",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:16+00:00",
+      "inspected": false,
+      "n_simulations": null,
+      "n_timesteps": null,
+      "tensor_shapes": null,
+      "tensor_dtypes": null,
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "not_run_test_locked",
+      "validation_errors": []
+    },
+    {
+      "batch_id": 40,
+      "filename": "batch_40.pt",
+      "path": "Batchs/batch_40.pt",
+      "size_bytes": 99602962,
+      "format": "torch-pickle",
+      "sha256": "ac82e18f0380cb3428ff550b54c77d5e8015a9fb2dd6e107fcea6ff084110fc8",
+      "dataset_version": "v001",
+      "discovered_at": "2026-12-10T10:52:16+00:00",
+      "inspected": false,
+      "n_simulations": null,
+      "n_timesteps": null,
+      "tensor_shapes": null,
+      "tensor_dtypes": null,
+      "target_labels": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_labels": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "cdt_labels": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "validation_status": "not_run_test_locked",
+      "validation_errors": []
+    }
+  ]
+}

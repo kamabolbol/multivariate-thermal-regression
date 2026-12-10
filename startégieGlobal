@@ -1,0 +1,563 @@
+# Journal détaillé — 9 décembre 2026
+
+## Décisions MLOps, métriques et architecture
+
+---
+
+## 1. Contexte de la décision
+
+À ce stade du projet :
+- **Audit terminé** : 40 batchs, 2M simulations, N=50k, T=240, contrainte exacte, 4 paramètres PRBS actifs, tau_b ≈ tau_inf (r=0.996), HLC_mit/HLC_ext indépendants (r=-0.002).
+- **Stratégie définie** : split 28/6/6, normalisation train-only, progression M0→M1→M2→M3, Mission 2 sur 4 paramètres.
+- **Code** : pas encore commencé.
+
+La question qui se pose : **quels outils MLOps intégrer, et à quel niveau de priorité ?**
+
+Le PDF impose :
+- Notebook `.ipynb` (rapport exécutable)
+- Code Python modulaire (`.py` typés, documentés)
+- `uv` (`pyproject.toml` + `uv.lock`)
+- PyTorch exclusif
+
+Le PDF **ne demande pas** Airflow, CI/CD, DVC, Docker, Kubernetes. Ces outils sont un **plus**, pas une exigence.
+
+---
+
+## 2. Décision MLOps — analyse détaillée par outil
+
+### 2.1 uv — P0 (obligatoire)
+
+**Ce que c'est** : gestionnaire de dépendances moderne (remplace pip + venv + pip-tools).
+
+**Pourquoi P0** :
+- Le PDF cite **explicitement** : *« Packaging et environnement reproductible gérés via uv (pyproject.toml et uv.lock) »*.
+- Sans `uv.lock`, le jury ne peut pas reproduire l'environnement exact.
+- `uv sync` installe les versions **exactes** de toutes les dépendances (y compris transitives).
+
+**Ce que ça produit** :
+```
+pyproject.toml    # liste des dépendances directes
+uv.lock           # versions exactes de TOUTES les dépendances (transitives incluses)
+```
+
+**Coût** : 30 min (installation + `uv init` + `uv add`).
+
+**Sans uv** : perte de points sur le critère 5 (15 % du barème).
+
+### 2.2 pytest — P0 (obligatoire)
+
+**Ce que c'est** : framework de tests unitaires.
+
+**Pourquoi P0** :
+- Le PDF demande du **code modulaire et testé**.
+- 6 tests ciblés couvrent les risques réels :
+  1. `test_hb_labels_order` : ordre `[HLC_mit, HLC_ext]` (erreur critique)
+  2. `test_dimensions` : N=50k, T=240
+  3. `test_constraint` : `HLC = sum(Hb)` (écart < 1e-3)
+  4. `test_positivity` : `Hb >= 0`, `CDT >= 0`
+  5. `test_save_load` : checkpoint save + load → mêmes prédictions
+  6. `test_fit_small_batch` : la loss descend sur 2 batchs
+
+**Ce que ça apporte** :
+- Détection automatique des régressions (si tu changes le code, les tests échouent).
+- Preuve que la contrainte physique est respectée.
+- Preuve que le modèle est reproductible (save/load).
+
+**Coût** : 1 h (écriture + exécution).
+
+**Sans pytest** : le jury ne peut pas vérifier que ton code fonctionne. Perte de crédibilité.
+
+### 2.3 MLflow — P0 (fort impact)
+
+**Ce que c'est** : plateforme de tracking d'expériences.
+
+**Pourquoi P0** :
+- Le PDF demande de **comparer les architectures** (M0, M1, M2, M3).
+- Sans MLflow, tu compares **à la main** dans un tableur.
+- Avec MLflow, tu vois **toutes les courbes** côte à côte dans une UI web.
+
+**Ce que MLflow logge** :
+- **Paramètres** : `model`, `lr`, `batch_size`, `epochs`, `seed`, `channels`...
+- **Métriques** : `train_loss`, `val_loss`, `val_mae_HLC`, `val_r2_HLC`, `val_p95_HLC`...
+- **Artefacts** : checkpoints, figures, configs.
+- **Modèles** : `mlflow.pytorch.log_model(model, "model")`.
+
+**Ce que le jury voit** :
+- Une UI avec 5–10 runs comparables.
+- Des courbes train/val par epoch.
+- Des métriques par famille (pas un score global).
+- Des artefacts téléchargeables.
+
+**Coût** : 30 min (installation + intégration dans `trainer.py`).
+
+**Sans MLflow** : tu peux quand même comparer les modèles, mais tu perds la **preuve visuelle** de rigueur.
+
+### 2.4 README + model card — P0 (fort impact)
+
+**Ce que c'est** :
+- `README.md` : point d'entrée du dépôt (installation, usage, structure, résultats).
+- `model_card.md` : documentation standardisée d'un modèle (architecture, données, performance, limites, reproductibilité).
+
+**Pourquoi P0** :
+- Le jury lit le **README en premier**.
+- La **model card** montre ta maturité d'ingénieur (tu documentes les limites, pas seulement les performances).
+- Le PDF demande *« clarté de la rédaction, modularité du code, bonnes pratiques d'ingénierie »*.
+
+**Contenu du README** :
+```markdown
+# Assessment coEnergy
+
+## Installation
+uv sync
+
+## Structure
+src/coenergy/...
+
+## Résultats
+M2 CNN1D : R² HLC = 0.94, P95 = 18 W/K
+
+## Limites
+tau_b ≈ tau_inf (r=0.996) → non identifiables
+
+## Reproductibilité
+uv.lock, seeds fixés, configs YAML
+```
+
+**Contenu de la model card** :
+```markdown
+# Model Card — M2 CNN1D
+
+## Architecture
+CNN1D 3 blocs + têtes Hb/CDT + reconstruction HLC
+
+## Données
+Train : batchs 1–28, Val : 29–34, Test : 35–40
+
+## Performance
+| Cible | MAE | R² | P95 |
+|---|---|---|---|
+| HLC | 8.2 | 0.94 | 18 |
+
+## Limites
+tau_b et tau_inf non identifiables
+
+## Lineage
+Git commit : abc123, Seed : 42
+```
+
+**Coût** : 30 min.
+
+**Sans README/model card** : le jury ne comprend pas ton dépôt. Perte de points sur le critère 5.
+
+### 2.5 TensorBoard — P1 (utile pour toi)
+
+**Ce que c'est** : outil de visualisation d'entraînement (natif PyTorch).
+
+**Pourquoi P1** :
+- Utile pour **toi** (debug) : voir si la loss descend, si les gradients explosent, si les poids s'annulent.
+- MLflow fait déjà le tracking, mais TensorBoard est **plus rapide** pour le debug en temps réel.
+
+**Ce que TensorBoard montre** :
+- Loss train/val par epoch.
+- Norme des gradients.
+- Distribution des poids.
+- Count NaN.
+
+**Coût** : 20 min (intégration `SummaryWriter`).
+
+**Sans TensorBoard** : tu peux débugger avec des `print`, mais c'est moins efficace.
+
+### 2.6 GitHub Actions — P2 (marginal)
+
+**Ce que c'est** : CI/CD intégré à GitHub.
+
+**Pourquoi P2** :
+- Un **badge vert** sur le README est joli, mais **pas demandé** par le PDF.
+- Les tests tournent **déjà en local** (pytest).
+- Le CI ajoute de la **complexité** (YAML, gestion des secrets) pour un gain **marginal**.
+
+**Ce que ça apporte** :
+- Preuve visuelle que les tests passent (badge).
+- Détection automatique des régressions (si tu pushes du code cassé).
+
+**Coût** : 1 h (écriture du workflow + debug).
+
+**Décision** : à faire **seulement si temps** (P2). Pas critique.
+
+### 2.7 Ruff — P2 (marginal)
+
+**Ce que c'est** : linter + formateur Python.
+
+**Pourquoi P2** :
+- Le code propre est **attendu**, mais Ruff n'est pas **exigé**.
+- Si ton code est déjà propre (type hints, docstrings), Ruff ne change rien.
+
+**Coût** : 10 min (`uv add --dev ruff` + `ruff check`).
+
+**Décision** : à faire **si temps** (P2).
+
+### 2.8 Airflow — P3 (ne pas faire)
+
+**Ce que c'est** : orchestrateur de workflows (DAG de tâches).
+
+**Pourquoi P3** :
+- **1,1 Go de RAM** (webserver + scheduler) sur 7,5 Go → 15 % de la RAM rien que pour Airflow.
+- **2–3 h de setup** (DB, utilisateurs, DAG).
+- **Aucun critère du PDF** ne le demande.
+- Un **`Makefile`** fait la même chose en 15 lignes (ordre des tâches, sans le coût).
+
+**Ce que ça apporte** : rien de plus qu'un `Makefile` pour un pipeline séquentiel.
+
+**Décision** : **ne pas faire**. Mentionner en perspectives (1 ligne) : *« Airflow n'a pas été retenu car le pipeline est séquentiel et le dataset statique ; un Makefile suffit. »*
+
+### 2.9 DVC — P3 (ne pas faire)
+
+**Ce que c'est** : versionnement des données (pour les gros fichiers).
+
+**Pourquoi P3** :
+- Les batchs sont **déjà sur Drive** (47 Go).
+- Git + `.gitignore` suffisent pour versionner le **code**.
+- DVC ajoute de la **complexité** (remote storage, `dvc push/pull`) pour un gain **nul** ici.
+
+**Décision** : **ne pas faire**. Mentionner en perspectives.
+
+### 2.10 Docker / Kubernetes — P3 (ne pas faire)
+
+**Pourquoi P3** :
+- Pas de production.
+- Pas de déploiement.
+- Complexité énorme (2–3 j) pour un gain **nul**.
+
+**Décision** : **ne pas faire**. Mentionner en perspectives.
+
+---
+
+## 3. Bonnes pratiques AWS Well-Architected — détail
+
+### 3.1 Les 6 piliers — application coEnergy
+
+| Pilier | Définition AWS | Application coEnergy | Priorité |
+|---|---|---|---|
+| **Operational Excellence** | Run and monitor systems | Reproductibilité, tests, configs YAML, MLflow, lineage | P0 |
+| **Security** | Protect data, systems, assets | Pas d'enjeu (données simulées, pas de PII) | — |
+| **Reliability** | Recover from failures | Tests contrainte physique, checkpoints, reprise | P0 |
+| **Performance Efficiency** | Use resources efficiently | Comparaison M0→M3, tradeoff temps/précision | P0 |
+| **Cost Optimization** | Avoid unnecessary costs | Local EDA, Colab GPU (600 unités) | P0 |
+| **Sustainability** | Minimize environmental impact | Archiver checkpoints inutiles | P2 |
+
+**Pourquoi on ignore Security** : les données sont des **simulations thermiques** (pas de données personnelles, pas de secrets). Aucun enjeu RGPD, aucune donnée sensible.
+
+**Pourquoi on ignore Sustainability avancée** : pas de production, pas de serveurs qui tournent 24/7. Le seul impact est le GPU Colab (600 unités), déjà optimisé.
+
+### 3.2 Les 6 phases du cycle de vie — détail
+
+#### Phase 1 — Business Goal Identification
+
+**Question** : quel est le problème métier, et quelle est la valeur attendue ?
+
+**Application coEnergy** :
+- Problème : diagnostic thermique lent et coûteux (2 semaines, 2000–5000 €/bâtiment).
+- Solution : modèle ML qui prédit HLC, Hb, CDT en quelques secondes.
+- Valeur : scalabilité (10 000 bâtiments/jour), réduction de coût (÷10), protocole optimisé (Mission 2).
+
+**Livrable** : `docs/business_problem.md` (1 page).
+
+**Bonne pratique AWS** : MLOPS01-BP02 (niveau d'explicabilité) → SHAP + Captum.
+
+#### Phase 2 — ML Problem Framing
+
+**Question** : comment formuler le problème métier en problème ML ?
+
+**Application coEnergy** :
+- **Entrées** : T_int(t), U(t) — 2 séries temporelles de 240 pas.
+- **Sorties** : 6 valeurs (HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf).
+- **Contrainte** : `HLC = HLC_mit + HLC_ext` (exacte).
+- **Missions** : (1) identification, (2) identifiabilité.
+
+**Livrables** : `docs/research_questions.md` (5 QR) + `docs/strategy.md`.
+
+**Bonne pratique AWS** : MLOPS02-BP03 (stratégie d'amélioration) → progression M0→M1→M2→M3, gain > 0.02.
+
+#### Phase 3 — Data Processing
+
+**Question** : comment préparer les données pour l'entraînement ?
+
+**Application coEnergy** :
+- **Audit** : 40 batchs, 2M simulations, contrainte exacte, 4 paramètres PRBS actifs.
+- **Split** : 28/6/6 par batch (pas aléatoire).
+- **Normalisation** : StandardScaler train-only.
+- **Dataset** : lazy (1 batch en RAM, cache LRU).
+- **Features** : F1 (stats), F2 (temporelles), F4 (physiques).
+
+**Livrables** : `schema.py`, `validation.py`, `splits.json`, `normalization.json`, `dataset.py`.
+
+**Contrôles** :
+- Dimensions (N=50k, T=240) : exact
+- Contrainte `HLC = sum(Hb)` : < 1e-3
+- Positivité : > 0
+- 0 NaN / Inf
+- Split disjoint
+
+**Bonne pratique AWS** : MLOPS03-BP01 (profiler les données) → `explore_base.py`, `audit_all.py`.
+
+#### Phase 4 — Model Development
+
+**Question** : quel modèle, quel entraînement, quelle évaluation ?
+
+**Application coEnergy** :
+- **M0** : baseline moyenne (référence).
+- **M1** : MLP sur features (rapide, interprétable).
+- **M2** : CNN1D sur séries brutes (motifs locaux).
+- **M3** : CNN-GRU (dépendances longues).
+- **Contrainte physique** : reconstruction `HLC = sum(Hb)`, Softplus.
+- **Loss** : Smooth L1 pondérée par famille.
+- **Optimiseur** : AdamW + ReduceLROnPlateau + gradient clipping.
+
+**Livrables** : `models/`, `trainer.py`, `losses.py`, `metrics.py`, `configs/`, `train.py`.
+
+**Contrôles** :
+- M0 battu par M1 (ΔR² > 0.3)
+- M2 bat M1 (ΔR² > 0.02)
+- Contrainte testée (`test_physics.py`)
+- Checkpoints complets
+
+**Bonne pratique AWS** : MLOPS04-BP01 (MLOps et CI/CD) → `Makefile` + GitHub Actions (P2).
+
+#### Phase 5 — Deployment (adapté)
+
+**Question** : comment rendre le modèle utilisable ?
+
+**Application coEnergy** :
+- Pas de production.
+- `export_model.py` : modèle + config + normalization + model card.
+- `artifacts/models/` : dossier autosuffisant.
+
+**Livrable** : `scripts/export_model.py` + `docs/model_card_m2.md`.
+
+**Ce qu'on ignore** : canary, A/B testing, shadow deployment, endpoints (pas de production).
+
+**Bonne pratique AWS** : MLOPS05-BP01 (métriques d'environnement) → temps d'entraînement, RAM, VRAM, temps d'inférence.
+
+#### Phase 6 — Monitoring (adapté)
+
+**Question** : comment surveiller l'entraînement et détecter les problèmes ?
+
+**Application coEnergy** :
+- **MLflow** : tracking des runs.
+- **TensorBoard** : monitoring en temps réel (loss, gradients, poids).
+- **preflight.py** : validation avant chaque run.
+- **Lineage** : Git commit + config + seed dans checkpoints.
+
+**Livrables** : `preflight.py`, MLflow runs, TensorBoard logs.
+
+**Ce qu'on ignore** : drift detection, alerting, re-entraînement automatique (pas de production).
+
+**Bonne pratique AWS** : MLOPS06-BP02 (observabilité et tracking) → MLflow + TensorBoard.
+
+---
+
+## 4. Métriques — analyse détaillée
+
+### 4.1 Tableau de bord par cible (6 × 7)
+
+| Métrique | Formule | Interprétation | Utilité coEnergy |
+|---|---|---|---|
+| **MAE** | `mean(|y - ŷ|)` | Erreur absolue moyenne | Précision absolue (W/K, h) |
+| **RMSE** | `sqrt(mean((y - ŷ)²))` | Erreur quadratique moyenne | Sensibilité aux grandes erreurs |
+| **CV(RMSE)** | `100 × RMSE / mean(y)` | RMSE normalisée (%) | Précision relative (comparable entre cibles) |
+| **NMBE** | `100 × sum(y - ŷ) / sum(y)` | Biais normalisé (%) | Sous/sur-estimation systématique |
+| **R²** | `1 - SS_res / SS_tot` | Variance expliquée | Qualité globale |
+| **P95** | `percentile(|y - ŷ|, 95)` | 95e percentile des erreurs | Cas difficiles (5 % pires) |
+| **P99** | `percentile(|y - ŷ|, 99)` | 99e percentile des erreurs | Cas extrêmes (1 % pires) |
+
+**Exemple concret** :
+- HLC : MAE=8.2 W/K, CV(RMSE)=5.1 %, NMBE=+1.2 %, R²=0.94, P95=18 W/K.
+- tau_n : MAE=4.1 h, CV(RMSE)=9.7 %, NMBE=-2.3 %, R²=0.72, P95=11 h.
+
+**Interprétation** :
+- HLC est bien prédit (R²=0.94), avec un léger biais positif (+1.2 % → sous-estime légèrement).
+- tau_n est moins bien prédit (R²=0.72), avec un biais négatif (-2.3 % → surestime).
+
+### 4.2 Métriques multi-sorties supplémentaires
+
+| Métrique | Formule | Ce qu'elle apporte | Priorité |
+|---|---|---|---|
+| **aRRMSE** | `mean(RMSE_k / std(y_k))` | Score global normalisé (standard littérature) | P1 |
+| **aCC** | `mean(corr(y_k, ŷ_k))` | Corrélation moyenne prédit/réel | P1 |
+| **Corrélation des résidus** | `corr_matrix(residuals)` | Diagnostic : le modèle capture-t-il les dépendances entre cibles ? | P1 |
+| **Explained Variance** | `1 - Var(y - ŷ) / Var(y)` | Distingue biais et imprécision | P2 |
+| **D² Absolute Error** | `1 - Σ|y - ŷ| / Σ|y - median(y)|` | R² robuste (moins sensible aux extrêmes) | P2 |
+| **Pinball Loss (α=0.95)** | `mean(max(0.95(y-ŷ), -0.05(y-ŷ)))` | Qualité de l'estimation du P95 | P2 |
+
+**Pourquoi aRRMSE est important** :
+- Le R² moyen peut être trompé par les cibles à forte variance (HLC).
+- aRRMSE normalise par l'écart-type de chaque cible → poids équilibré.
+- C'est la métrique **standard** dans la littérature multi-sorties.
+
+**Pourquoi la corrélation des résidus est importante** :
+- Si les résidus sur HLC, HLC_mit, HLC_ext sont **corrélés** → le modèle capture la contrainte `HLC = sum(Hb)`.
+- Si les résidus sur tau_b et tau_inf sont **corrélés** (r≈1) → le modèle ne les distingue pas (limite intrinsèque).
+
+### 4.3 Règles de calcul
+
+| Règle | Pourquoi |
+|---|---|
+| **Après dénormalisation** | Les métriques doivent être en unités réelles (W/K, h), pas normalisées |
+| **Par cible** | Chaque cible a sa propre échelle, sa propre difficulté |
+| **Par modèle** | M0, M1, M2, M3 → comparaison objective |
+| **Batch par batch** | Un score global peut masquer un batch catastrophique |
+| **Jamais de score global unique** | Le PDF interdit : *« un score global peut masquer une mauvaise performance »* |
+
+### 4.4 Structure des tableaux dans le notebook
+
+**Tableau 1 — M0 (baseline)** : 6 lignes × 7 colonnes
+**Tableau 2 — M1 (MLP)** : 6 × 7
+**Tableau 3 — M2 (CNN1D)** : 6 × 7
+**Tableau 4 — M3 (CNN-GRU)** : 6 × 7
+**Tableau 5 — Synthèse** : 4 modèles × 5 métriques clés
+**Tableau 6 — Batch par batch** : 6 batchs × 5 métriques (champion)
+**Matrice de corrélation des résidus** : 6×6 (diagnostic)
+
+---
+
+## 5. Ce qui est hors scope (perspectives)
+
+| Élément | Pourquoi hors scope | Où le mentionner |
+|---|---|---|
+| **SageMaker, CloudWatch, Clarify** | Pas de cloud AWS | Perspectives |
+| **Airflow, DVC** | Infra non justifiée (dataset statique, pipeline séquentiel) | Perspectives |
+| **Docker, Kubernetes** | Pas de production | Perspectives |
+| **Data drift, concept drift** | Pas de production, pas de nouvelles données | Perspectives |
+| **Re-entraînement automatique** | Pas de nouvelles données | Perspectives |
+| **Canary, A/B testing, shadow** | Pas de production | Perspectives |
+| **Fairness, biais** | Pas de groupes sensibles (données simulées) | Perspectives |
+| **PINN, Neural ODE, Grey-box** | Équations du générateur non disponibles | Perspectives |
+| **XGBoost, LightGBM, CatBoost** | PyTorch exclusif (contrainte PDF) | Perspectives |
+
+---
+
+## 6. Actions concrètes (ordre détaillé)
+
+### Étape 1 — Infrastructure de base (30 min)
+
+```bash
+uv init --package
+uv add torch numpy pandas scipy matplotlib seaborn mlflow tensorboard pyyaml
+uv add --dev pytest ruff
+```
+
+**Livrables** : `pyproject.toml`, `uv.lock`, `src/coenergy/`.
+
+### Étape 2 — Schéma et validation (30 min)
+
+**Fichiers** :
+- `src/coenergy/data/schema.py` : constantes (N, T, HB_LABELS, split, 4 paramètres actifs)
+- `src/coenergy/data/validation.py` : `validate_batch()` (dimensions, contrainte, positivité, NaN)
+
+**Tests** : `tests/test_schema.py`, `tests/test_validation.py`.
+
+### Étape 3 — Splits et normalisation (30 min)
+
+**Scripts** :
+- `scripts/create_splits.py` → `splits.json`
+- `scripts/compute_normalization.py` → `normalization.json` (sur train only)
+
+**Livrables** : `data/processed/splits.json`, `data/processed/normalization.json`.
+
+### Étape 4 — Dataset lazy (1 h)
+
+**Fichier** : `src/coenergy/data/dataset.py`
+
+**Classe** : `ThermalSimulationDataset`
+- Charge 1 batch à la fois (cache LRU).
+- Applique la normalisation à la volée.
+- Retourne `(x, y_dict, solicitation)`.
+
+**Tests** : `tests/test_dataset.py`.
+
+### Étape 5 — MLflow (30 min)
+
+```bash
+pip install mlflow
+mlflow ui --port 5000
+```
+
+**Script** : `scripts/test_mlflow.py` (run factice).
+
+### Étape 6 — M0 baseline (30 min)
+
+**Script** : `scripts/train.py` (paramétré par config).
+
+**Config** : `configs/m0_baseline.yaml`.
+
+**Log MLflow** : `mlflow.log_metric("mae_HLC", ...)`.
+
+### Étape 7 — M1 MLP (1 h)
+
+**Fichiers** :
+- `src/coenergy/features/statistical.py` (F1)
+- `src/coenergy/features/temporal.py` (F2)
+- `src/coenergy/models/mlp.py` (MLP)
+- `src/coenergy/models/hybrid.py` (têtes + reconstruction)
+
+**Config** : `configs/m1_mlp.yaml`.
+
+### Étape 8 — M2 CNN1D (1 h 30)
+
+**Fichiers** :
+- `src/coenergy/models/cnn1d.py` (CNN1DEncoder)
+- `src/coenergy/training/losses.py` (thermal_loss)
+- `src/coenergy/training/trainer.py` (train loop)
+
+**Config** : `configs/m2_cnn1d.yaml`.
+
+### Étape 9 — Métriques multi-sorties (30 min)
+
+**Fichier** : `src/coenergy/training/metrics.py`
+
+**Fonctions** : `mae`, `rmse`, `cv_rmse`, `nmbe`, `r2_score`, `p95_abs_error`, `p99_abs_error`, `aRRMSE`, `aCC`, `residual_correlation`.
+
+### Étape 10 — Analyse batch par batch (30 min)
+
+**Script** : `scripts/evaluate.py`
+
+**Sortie** : `artifacts/figures/` (6 batchs × 5 métriques).
+
+### Étape 11 — Tests pytest (30 min)
+
+**Fichiers** :
+- `tests/test_physics.py` (contrainte, positivité)
+- `tests/test_models.py` (dimensions, save/load)
+- `tests/test_data.py` (normalisation train-only, split disjoint)
+
+**Commande** : `uv run pytest tests/ -v` → 6 tests passent.
+
+### Étape 12 — README + model card (30 min)
+
+**Fichiers** : `README.md`, `docs/model_card_m2.md`.
+
+### Étape 13 — Notebook final (2 h)
+
+**Fichier** : `notebooks/assessment_coenergy.ipynb` (14 sections).
+
+**Règle** : `Restart & Run All` doit fonctionner.
+
+---
+
+## 7. Phrase de synthèse pour le journal
+
+> *« La reproductibilité est assurée par `uv` (`pyproject.toml` + `uv.lock`), des seeds fixés, des configurations YAML et des checkpoints complets (modèle + optimiseur + config + normalisation + commit Git). Les expériences sont trackées dans MLflow. Six tests pytest vérifient la contrainte physique, les dimensions, la positivité et le save/load. L'évaluation utilise 7 métriques par cible (MAE, RMSE, CV(RMSE), NMBE, R², P95, P99), complétées par aRRMSE, aCC et la corrélation des résidus pour une lecture multi-sorties. Airflow, DVC et le déploiement ne sont pas retenus : le dataset est statique et le pipeline est séquentiel. Les bonnes pratiques AWS Well-Architected ML Lens sont appliquées pour les piliers Operational Excellence, Reliability, Performance Efficiency et Cost Optimization ; Security et Sustainability avancée sont hors scope (données simulées, pas de production). »*
+
+---
+
+**Fin du journal du 9 décembre 2026.**
+
+Ce document couvre :
+- Les 10 outils MLOps (ROI, coût, décision)
+- Les 6 piliers AWS (application, priorité)
+- Les 6 phases du cycle de vie (livrables, contrôles)
+- Les 7 métriques + 3 multi-sorties (formules, interprétation)
+- Les 9 éléments hors scope (justification)
+- Les 13 actions concrètes (ordre, temps, livrables)
+
+Il peut être copié tel quel dans `JOURNAL.md`.

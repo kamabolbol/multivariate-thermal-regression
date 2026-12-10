@@ -1,0 +1,50 @@
+project: CoEnergy
+sprint: S1
+dataset_version: v001
+split_version: split_42_v001
+
+data:
+  batch_dir: Batchs
+  n_per_batch: 50000
+  sequence_length: 240
+  input_channels: [T_int, U]
+  input_dim: 2
+  target_labels:
+    - HLC
+    - HLC_mit
+    - HLC_ext
+    - tau_b
+    - tau_n
+    - tau_inf
+  hb_labels:
+    - HLC_mit
+    - HLC_ext
+  cdt_labels:
+    - tau_b
+    - tau_n
+    - tau_inf
+  active_solicitation:
+    - max_power_wat
+    - prbs_min_duration_hours
+    - prbs_max_duration_hours
+    - prbs_probability_on
+  train_batch_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+  val_batch_ids: [29, 30, 31, 32, 33, 34]
+  test_batch_ids: [35, 36, 37, 38, 39, 40]
+  test_used_in_sprint_1: false
+
+normalization:
+  method: standard
+  ddof: 0
+  epsilon: 1.0e-8
+  fit_on: train_only
+  inputs:
+    T_int: {mean: null, std: null}
+    U: {mean: null, std: null}
+  targets:
+    HLC: {mean: null, std: null}
+    HLC_mit: {mean: null, std: null}
+    HLC_ext: {mean: null, std: null}
+    tau_b: {mean: null, std: null}
+    tau_n: {mean: null, std: null}
+    tau_inf: {mean: null, std: null}

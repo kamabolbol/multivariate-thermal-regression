@@ -1,0 +1,6 @@
+tracking_uri: "file:///home/stone/Bureau/DataCoEnergy/mlruns"
+experiments:
+  sprint1_baselines: "CoEnergy_Sprint1_Baselines"
+  sprint1_mlp: "CoEnergy_Sprint1_MLP"
+  sprint2_deeplearning: "CoEnergy_Sprint2_DeepLearning"
+  sprint3_final: "CoEnergy_Sprint3_FinalEvaluation"

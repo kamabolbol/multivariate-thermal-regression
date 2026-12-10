@@ -1,0 +1,32 @@
+seed: 42
+
+data:
+  batch_size: 64
+  num_workers: 0
+
+training:
+  optimizer: AdamW
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 100
+  patience: 10
+  grad_clip: 1.0
+  scheduler: ReduceLROnPlateau
+  scheduler_factor: 0.5
+  scheduler_patience: 5
+  device: auto
+  deterministic: true
+  max_train_samples: null
+
+loss:
+  name: smooth_l1
+  beta: 1.0
+  weights:
+    HLC: 1.0
+    Hb: 1.0
+    CDT: 2.0
+
+diagnostics:
+  log_every_n_batches: 100
+  save_validation_predictions: true
+  save_training_curves: true

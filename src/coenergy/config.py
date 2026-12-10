@@ -1,0 +1,610 @@
+"""Configuration centralisée et validée du projet CoEnergy.
+
+Ce module est l'unique point d'accès aux fichiers de configuration. Aucun
+module métier ne doit lire un YAML directement.
+
+Sources
+-------
+- ``configs/data.yaml``        : dimensions, splits, normalisation
+- ``configs/features.yaml``    : famille et décompte des features
+- ``configs/model.yaml``       : architecture M1
+- ``configs/training.yaml``    : optimisation, loss, diagnostics
+- ``configs/experiment.yaml``  : nommage des runs, artefacts obligatoires
+- ``configs/mlflow.yaml``      : URI de tracking et noms d'expériences
+- ``configs/model_registry.toml`` : identité des modèles (via ``tracking``)
+
+Le chargement est mis en cache (``lru_cache``) : un processus lit la
+configuration une fois. Utiliser :func:`reload_project_config` après une
+modification à chaud (tests, notebooks).
+"""
+
+from __future__ import annotations
+
+import functools
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from coenergy.data.schema import (
+    DEFAULT_SEED,
+    HB_LABELS,
+    N_INPUT_CHANNELS,
+    N_PER_BATCH,
+    TARGET_LABELS,
+    TEST_BATCHES,
+    TRAIN_BATCHES,
+    VAL_BATCHES,
+    T,
+)
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+CONFIG_DIR = PROJECT_ROOT / "configs"
+
+DATA_CONFIG_PATH = CONFIG_DIR / "data.yaml"
+FEATURES_CONFIG_PATH = CONFIG_DIR / "features.yaml"
+MODEL_CONFIG_PATH = CONFIG_DIR / "model.yaml"
+TRAINING_CONFIG_PATH = CONFIG_DIR / "training.yaml"
+EXPERIMENT_CONFIG_PATH = CONFIG_DIR / "experiment.yaml"
+MLFLOW_CONFIG_PATH = CONFIG_DIR / "mlflow.yaml"
+
+
+class ConfigError(ValueError):
+    """Configuration absente, invalide ou incohérente avec le contrat de données."""
+
+
+# ---------------------------------------------------------------------------
+# Lecture YAML
+# ---------------------------------------------------------------------------
+def load_yaml(path: str | Path) -> dict[str, Any]:
+    """Charge un YAML et vérifie que la racine est un mapping.
+
+    Raises:
+        ConfigError: fichier absent, YAML invalide ou racine non-mapping.
+    """
+
+    path = Path(path)
+    if not path.is_file():
+        raise ConfigError(f"Fichier de configuration introuvable : {path}")
+    try:
+        with path.open("r", encoding="utf-8") as handle:
+            content = yaml.safe_load(handle)
+    except yaml.YAMLError as exc:
+        raise ConfigError(f"YAML invalide dans {path} : {exc}") from exc
+    if not isinstance(content, dict):
+        raise ConfigError(f"{path} doit contenir un mapping YAML en racine.")
+    return content
+
+
+def _require(mapping: Any, keys: tuple[str, ...], context: str) -> dict[str, Any]:
+    if not isinstance(mapping, dict):
+        raise ConfigError(f"{context} doit être un mapping.")
+    missing = [key for key in keys if key not in mapping]
+    if missing:
+        raise ConfigError(f"Clés manquantes dans {context} : {missing}")
+    return mapping
+
+
+def _get(mapping: dict[str, Any], dotted: str, context: str) -> Any:
+    node: Any = mapping
+    for part in dotted.split("."):
+        if not isinstance(node, dict) or part not in node:
+            raise ConfigError(f"Clé absente : '{dotted}' dans {context}")
+        node = node[part]
+    return node
+
+
+# ---------------------------------------------------------------------------
+# Structures typées
+# ---------------------------------------------------------------------------
+@dataclass(frozen=True)
+class NormalizationConfig:
+    method: str
+    ddof: int
+    epsilon: float
+    fit_on: str
+    inputs: dict[str, Any]
+    targets: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class DataConfig:
+    project: str
+    sprint: str
+    dataset_version: str
+    split_version: str
+    batch_dir: Path
+    n_per_batch: int
+    sequence_length: int
+    input_channels: list[str]
+    input_dim: int
+    target_labels: list[str]
+    hb_labels: list[str]
+    cdt_labels: list[str]
+    active_solicitation: list[str]
+    train_batch_ids: list[int]
+    val_batch_ids: list[int]
+    test_batch_ids: list[int]
+    test_used_in_sprint_1: bool
+    normalization: NormalizationConfig
+
+    @property
+    def all_batch_ids(self) -> list[int]:
+        return sorted(self.train_batch_ids + self.val_batch_ids + self.test_batch_ids)
+
+
+@dataclass(frozen=True)
+class FeatureFamilyConfig:
+    channels: list[str]
+    per_channel: list[str]
+    count_per_channel: int
+    total: int
+
+
+@dataclass(frozen=True)
+class FeaturesConfig:
+    feature_version: str
+    feature_count: int
+    statistical: FeatureFamilyConfig
+    temporal: FeatureFamilyConfig
+    conventions: dict[str, Any]
+
+    @property
+    def feature_names(self) -> list[str]:
+        """Noms canoniques : ``<canal>__<feature>`` dans l'ordre déclaré."""
+
+        names: list[str] = []
+        for family in (self.statistical, self.temporal):
+            for channel in family.channels:
+                for feature in family.per_channel:
+                    names.append(f"{channel}__{feature}")
+        return names
+
+
+@dataclass(frozen=True)
+class ModelConfig:
+    name: str
+    family: str
+    version: str
+    input_dim: int
+    hidden_dim: int
+    embedding_dim: int
+    activation: str
+    heads: dict[str, Any]
+    output_order: list[str]
+
+
+@dataclass(frozen=True)
+class TrainingConfig:
+    seed: int
+    batch_size: int
+    num_workers: int
+    optimizer: str
+    lr: float
+    weight_decay: float
+    epochs: int
+    patience: int
+    grad_clip: float
+    scheduler: str
+    scheduler_factor: float
+    scheduler_patience: int
+    device: str
+    deterministic: bool
+    max_train_samples: int | None
+    loss_name: str
+    loss_beta: float
+    loss_weights: dict[str, float]
+    diagnostics: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class ExperimentConfig:
+    run_naming: dict[str, str]
+    tags: dict[str, Any]
+    paths: dict[str, str]
+    mandatory_artifacts: list[str]
+    tracking_source: str
+
+
+@dataclass(frozen=True)
+class TrackingConfig:
+    tracking_uri: str
+    experiments: dict[str, str]
+
+    def experiment_name(self, key: str) -> str:
+        """Traduit une clé courte (``sprint1_mlp``) en nom MLflow."""
+
+        try:
+            return self.experiments[key]
+        except KeyError as exc:
+            raise ConfigError(
+                f"Expérience inconnue : '{key}'. Disponibles : {sorted(self.experiments)}"
+            ) from exc
+
+    def key_for_name(self, name: str) -> str:
+        for key, value in self.experiments.items():
+            if value == name:
+                return key
+        raise ConfigError(f"Nom d'expérience inconnu : '{name}'")
+
+
+@dataclass(frozen=True)
+class ProjectConfig:
+    data: DataConfig
+    features: FeaturesConfig
+    model: ModelConfig
+    training: TrainingConfig
+    experiment: ExperimentConfig
+    tracking: TrackingConfig
+    loaded_at: str
+
+
+# ---------------------------------------------------------------------------
+# Constructeurs unitaires
+# ---------------------------------------------------------------------------
+def load_data_config(path: str | Path = DATA_CONFIG_PATH) -> DataConfig:
+    raw = load_yaml(path)
+    context = str(path)
+    _require(raw, ("project", "sprint", "dataset_version", "split_version", "data"), context)
+    data = _require(
+        raw["data"],
+        (
+            "batch_dir",
+            "n_per_batch",
+            "sequence_length",
+            "input_channels",
+            "input_dim",
+            "target_labels",
+            "hb_labels",
+            "cdt_labels",
+            "active_solicitation",
+            "train_batch_ids",
+            "val_batch_ids",
+            "test_batch_ids",
+            "test_used_in_sprint_1",
+        ),
+        f"{context}:data",
+    )
+    norm = _require(
+        raw.get("normalization", {}),
+        ("method", "ddof", "epsilon", "fit_on", "inputs", "targets"),
+        f"{context}:normalization",
+    )
+    batch_dir = Path(data["batch_dir"])
+    if not batch_dir.is_absolute():
+        batch_dir = PROJECT_ROOT / batch_dir
+    return DataConfig(
+        project=str(raw["project"]),
+        sprint=str(raw["sprint"]),
+        dataset_version=str(raw["dataset_version"]),
+        split_version=str(raw["split_version"]),
+        batch_dir=batch_dir,
+        n_per_batch=int(data["n_per_batch"]),
+        sequence_length=int(data["sequence_length"]),
+        input_channels=list(data["input_channels"]),
+        input_dim=int(data["input_dim"]),
+        target_labels=list(data["target_labels"]),
+        hb_labels=list(data["hb_labels"]),
+        cdt_labels=list(data["cdt_labels"]),
+        active_solicitation=list(data["active_solicitation"]),
+        train_batch_ids=[int(value) for value in data["train_batch_ids"]],
+        val_batch_ids=[int(value) for value in data["val_batch_ids"]],
+        test_batch_ids=[int(value) for value in data["test_batch_ids"]],
+        test_used_in_sprint_1=bool(data["test_used_in_sprint_1"]),
+        normalization=NormalizationConfig(
+            method=str(norm["method"]),
+            ddof=int(norm["ddof"]),
+            epsilon=float(norm["epsilon"]),
+            fit_on=str(norm["fit_on"]),
+            inputs=dict(norm["inputs"]),
+            targets=dict(norm["targets"]),
+        ),
+    )
+
+
+def _load_feature_family(raw: dict[str, Any], name: str, context: str) -> FeatureFamilyConfig:
+    family = _require(
+        raw.get(name, {}),
+        ("channels", "per_channel", "count_per_channel", "total"),
+        f"{context}:{name}",
+    )
+    channels = list(family["channels"])
+    per_channel = list(family["per_channel"])
+    count = int(family["count_per_channel"])
+    total = int(family["total"])
+    if count != len(per_channel):
+        raise ConfigError(
+            f"{context}:{name}.count_per_channel={count} incohérent avec "
+            f"per_channel ({len(per_channel)} entrées)"
+        )
+    if total != count * len(channels):
+        raise ConfigError(
+            f"{context}:{name}.total={total} incohérent avec "
+            f"{count} × {len(channels)} canaux = {count * len(channels)}"
+        )
+    return FeatureFamilyConfig(
+        channels=channels,
+        per_channel=per_channel,
+        count_per_channel=count,
+        total=total,
+    )
+
+
+def load_features_config(path: str | Path = FEATURES_CONFIG_PATH) -> FeaturesConfig:
+    raw = load_yaml(path)
+    context = str(path)
+    _require(raw, ("feature_version", "feature_count", "statistical", "temporal"), context)
+    statistical = _load_feature_family(raw, "statistical", context)
+    temporal = _load_feature_family(raw, "temporal", context)
+    feature_count = int(raw["feature_count"])
+    if feature_count != statistical.total + temporal.total:
+        raise ConfigError(
+            f"{context}:feature_count={feature_count} ≠ "
+            f"{statistical.total} + {temporal.total} = {statistical.total + temporal.total}"
+        )
+    return FeaturesConfig(
+        feature_version=str(raw["feature_version"]),
+        feature_count=feature_count,
+        statistical=statistical,
+        temporal=temporal,
+        conventions=dict(raw.get("conventions", {})),
+    )
+
+
+def load_model_config(path: str | Path = MODEL_CONFIG_PATH) -> ModelConfig:
+    raw = load_yaml(path)
+    context = str(path)
+    model = _require(
+        raw.get("model", {}),
+        (
+            "name",
+            "family",
+            "version",
+            "input_dim",
+            "hidden_dim",
+            "embedding_dim",
+            "activation",
+            "heads",
+            "output_order",
+        ),
+        f"{context}:model",
+    )
+    return ModelConfig(
+        name=str(model["name"]),
+        family=str(model["family"]),
+        version=str(model["version"]),
+        input_dim=int(model["input_dim"]),
+        hidden_dim=int(model["hidden_dim"]),
+        embedding_dim=int(model["embedding_dim"]),
+        activation=str(model["activation"]),
+        heads=dict(model["heads"]),
+        output_order=list(model["output_order"]),
+    )
+
+
+def load_training_config(path: str | Path = TRAINING_CONFIG_PATH) -> TrainingConfig:
+    raw = load_yaml(path)
+    context = str(path)
+    _require(raw, ("seed", "data", "training", "loss"), context)
+    data = _require(raw["data"], ("batch_size", "num_workers"), f"{context}:data")
+    training = _require(
+        raw["training"],
+        (
+            "optimizer",
+            "lr",
+            "weight_decay",
+            "epochs",
+            "patience",
+            "grad_clip",
+            "scheduler",
+            "scheduler_factor",
+            "scheduler_patience",
+            "device",
+            "deterministic",
+            "max_train_samples",
+        ),
+        f"{context}:training",
+    )
+    loss = _require(raw["loss"], ("name", "beta", "weights"), f"{context}:loss")
+    return TrainingConfig(
+        seed=int(raw["seed"]),
+        batch_size=int(data["batch_size"]),
+        num_workers=int(data["num_workers"]),
+        optimizer=str(training["optimizer"]),
+        lr=float(training["lr"]),
+        weight_decay=float(training["weight_decay"]),
+        epochs=int(training["epochs"]),
+        patience=int(training["patience"]),
+        grad_clip=float(training["grad_clip"]),
+        scheduler=str(training["scheduler"]),
+        scheduler_factor=float(training["scheduler_factor"]),
+        scheduler_patience=int(training["scheduler_patience"]),
+        device=str(training["device"]),
+        deterministic=bool(training["deterministic"]),
+        max_train_samples=training["max_train_samples"],
+        loss_name=str(loss["name"]),
+        loss_beta=float(loss["beta"]),
+        loss_weights={key: float(value) for key, value in loss["weights"].items()},
+        diagnostics=dict(raw.get("diagnostics", {})),
+    )
+
+
+def load_experiment_config(path: str | Path = EXPERIMENT_CONFIG_PATH) -> ExperimentConfig:
+    raw = load_yaml(path)
+    context = str(path)
+    _require(
+        raw,
+        ("run_naming", "tags", "paths", "mandatory_artifacts", "tracking"),
+        context,
+    )
+    tracking = _require(raw["tracking"], ("source",), f"{context}:tracking")
+    return ExperimentConfig(
+        run_naming=dict(raw["run_naming"]),
+        tags=dict(raw["tags"]),
+        paths=dict(raw["paths"]),
+        mandatory_artifacts=[str(item) for item in raw["mandatory_artifacts"]],
+        tracking_source=str(tracking["source"]),
+    )
+
+
+def load_tracking_config(path: str | Path = MLFLOW_CONFIG_PATH) -> TrackingConfig:
+    raw = load_yaml(path)
+    context = str(path)
+    _require(raw, ("tracking_uri", "experiments"), context)
+    uri = str(raw["tracking_uri"])
+    experiments = raw["experiments"]
+    if not isinstance(experiments, dict) or not experiments:
+        raise ConfigError(f"{context}:experiments doit être un mapping non vide.")
+    names = [str(value) for value in experiments.values()]
+    if len(names) != len(set(names)):
+        duplicates = sorted({name for name in names if names.count(name) > 1})
+        raise ConfigError(f"{context}: noms d'expériences dupliqués : {duplicates}")
+    if not uri.startswith("file:///") or not Path(uri.removeprefix("file://")).is_absolute():
+        raise ConfigError(
+            f"{context}:tracking_uri doit être un URI absolu 'file:///...', reçu {uri!r}"
+        )
+    return TrackingConfig(
+        tracking_uri=uri,
+        experiments={str(key): str(value) for key, value in experiments.items()},
+    )
+
+
+# ---------------------------------------------------------------------------
+# Validation de cohérence inter-fichiers
+# ---------------------------------------------------------------------------
+def validate_consistency(
+    data: DataConfig,
+    features: FeaturesConfig,
+    model: ModelConfig,
+    training: TrainingConfig,
+    experiment: ExperimentConfig,
+    tracking: TrackingConfig,
+) -> None:
+    """Vérifie que les six configurations racontent la même histoire.
+
+    Toute divergence est une ``ConfigError`` : mieux vaut échouer au
+    démarrage que produire un run silencieusement faux.
+    """
+
+    problems: list[str] = []
+
+    # --- Contrat de données -------------------------------------------------
+    if data.n_per_batch != N_PER_BATCH:
+        problems.append(f"n_per_batch={data.n_per_batch} ≠ schema N_PER_BATCH={N_PER_BATCH}")
+    if data.sequence_length != T:
+        problems.append(f"sequence_length={data.sequence_length} ≠ schema T={T}")
+    if data.input_dim != N_INPUT_CHANNELS:
+        problems.append(f"input_dim={data.input_dim} ≠ schema N_INPUT_CHANNELS={N_INPUT_CHANNELS}")
+    if data.target_labels != TARGET_LABELS:
+        problems.append(f"target_labels={data.target_labels} ≠ schema TARGET_LABELS")
+    if data.hb_labels != HB_LABELS:
+        problems.append(f"hb_labels={data.hb_labels} ≠ schema HB_LABELS={HB_LABELS}")
+    if data.train_batch_ids != TRAIN_BATCHES:
+        problems.append("train_batch_ids divergent de schema.TRAIN_BATCHES")
+    if data.val_batch_ids != VAL_BATCHES:
+        problems.append("val_batch_ids divergent de schema.VAL_BATCHES")
+    if data.test_batch_ids != TEST_BATCHES:
+        problems.append("test_batch_ids divergent de schema.TEST_BATCHES")
+    if data.test_used_in_sprint_1:
+        problems.append("test_used_in_sprint_1=true interdit pendant le Sprint 1")
+
+    splits = (set(data.train_batch_ids), set(data.val_batch_ids), set(data.test_batch_ids))
+    if splits[0] & splits[1] or splits[0] & splits[2] or splits[1] & splits[2]:
+        problems.append("les splits train/validation/test ne sont pas disjoints")
+
+    # --- Features ⇄ modèle --------------------------------------------------
+    if features.feature_count != features.statistical.total + features.temporal.total:
+        problems.append("feature_count incohérent avec statistical.total + temporal.total")
+    if model.input_dim != features.feature_count:
+        problems.append(
+            f"model.input_dim={model.input_dim} ≠ feature_count={features.feature_count}"
+        )
+    if model.output_order != TARGET_LABELS:
+        problems.append(f"model.output_order={model.output_order} ≠ TARGET_LABELS")
+    expected_names = len(features.statistical.channels) * len(features.statistical.per_channel)
+    if expected_names != features.statistical.total:
+        problems.append("features.statistical.total incohérent avec channels × per_channel")
+
+    # --- Entraînement ------------------------------------------------------
+    if training.seed != DEFAULT_SEED:
+        problems.append(f"training.seed={training.seed} ≠ schema DEFAULT_SEED={DEFAULT_SEED}")
+    unknown_loss_keys = set(training.loss_weights) - {"HLC", "Hb", "CDT"}
+    if unknown_loss_keys:
+        problems.append(f"loss.weights contient des clés inconnues : {sorted(unknown_loss_keys)}")
+
+    # --- Tracking ⇄ expériences --------------------------------------------
+    source = Path(experiment.tracking_source)
+    if not source.is_absolute():
+        source = PROJECT_ROOT / source
+    if not source.is_file():
+        problems.append(f"experiment.tracking.source introuvable : {source}")
+    elif source.resolve() != MLFLOW_CONFIG_PATH.resolve():
+        problems.append(
+            f"experiment.tracking.source doit pointer vers configs/mlflow.yaml (reçu {source})"
+        )
+    if not tracking.experiments:
+        problems.append("aucune expérience MLflow déclarée")
+
+    if problems:
+        details = "\n".join(f"  - {problem}" for problem in problems)
+        raise ConfigError(f"Incohérences de configuration :\n{details}")
+
+
+# ---------------------------------------------------------------------------
+# Agrégat
+# ---------------------------------------------------------------------------
+@functools.lru_cache(maxsize=1)
+def load_project_config() -> ProjectConfig:
+    """Charge, valide et met en cache l'ensemble de la configuration."""
+
+    data = load_data_config()
+    features = load_features_config()
+    model = load_model_config()
+    training = load_training_config()
+    experiment = load_experiment_config()
+    tracking = load_tracking_config()
+    validate_consistency(data, features, model, training, experiment, tracking)
+    return ProjectConfig(
+        data=data,
+        features=features,
+        model=model,
+        training=training,
+        experiment=experiment,
+        tracking=tracking,
+        loaded_at=datetime.now(UTC).isoformat(),
+    )
+
+
+def reload_project_config() -> ProjectConfig:
+    """Vide le cache et recharge la configuration (tests, notebooks)."""
+
+    load_project_config.cache_clear()
+    return load_project_config()
+
+
+__all__ = [
+    "CONFIG_DIR",
+    "PROJECT_ROOT",
+    "ConfigError",
+    "DataConfig",
+    "ExperimentConfig",
+    "FeatureFamilyConfig",
+    "FeaturesConfig",
+    "ModelConfig",
+    "NormalizationConfig",
+    "ProjectConfig",
+    "TrackingConfig",
+    "TrainingConfig",
+    "load_data_config",
+    "load_experiment_config",
+    "load_features_config",
+    "load_model_config",
+    "load_project_config",
+    "load_tracking_config",
+    "load_training_config",
+    "load_yaml",
+    "reload_project_config",
+    "validate_consistency",
+]

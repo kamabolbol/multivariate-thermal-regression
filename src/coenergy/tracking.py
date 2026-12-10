@@ -1,0 +1,313 @@
+"""Moteur central MLflow — registre dynamique des modèles.
+
+Toute la configuration de tracking provient de :mod:`coenergy.config`
+(``configs/mlflow.yaml``). Ce module ne lit jamais un YAML directement.
+"""
+
+from __future__ import annotations
+
+import inspect
+import logging
+import os
+import subprocess
+import sys
+import tempfile
+import tomllib
+import uuid
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Any
+
+# MLflow 3 bloque le backend filesystem par défaut.
+# Cette variable doit être posée AVANT toute création de store.
+os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
+
+from coenergy.config import CONFIG_DIR, load_project_config
+
+REGISTRY_PATH = CONFIG_DIR / "model_registry.toml"
+
+
+# ---------------------------------------------------------------------------
+# Registre des modèles
+# ---------------------------------------------------------------------------
+def load_model_registry() -> dict:
+    """Charge et valide le registre central des modèles.
+
+    Returns:
+        dict : {model_key: {id, name, family, version, description}}
+
+    Raises:
+        FileNotFoundError : si model_registry.toml manquant
+        ValueError : si registre vide, champ manquant, ID/nom dupliqué
+    """
+    if not REGISTRY_PATH.exists():
+        raise FileNotFoundError(f"Registre introuvable : {REGISTRY_PATH}")
+
+    with REGISTRY_PATH.open("rb") as f:
+        registry = tomllib.load(f)
+
+    models = registry.get("models", {})
+    if not models:
+        raise ValueError("Le registre est vide.")
+
+    used_ids, used_names = set(), set()
+    for key, model in models.items():
+        for field in ("id", "name", "family", "version"):
+            if not model.get(field):
+                raise ValueError(f"Champ '{field}' manquant pour '{key}'")
+        if model["id"] in used_ids:
+            raise ValueError(f"ID dupliqué : {model['id']}")
+        if model["name"] in used_names:
+            raise ValueError(f"Nom dupliqué : {model['name']}")
+        used_ids.add(model["id"])
+        used_names.add(model["name"])
+
+    return models
+
+
+def get_model_tags(model_key: str) -> dict:
+    """Retourne les tags MLflow d'un modèle depuis le registre."""
+    registry = load_model_registry()
+    if model_key not in registry:
+        raise ValueError(f"Modèle inconnu : '{model_key}'. Disponibles : {list(registry.keys())}")
+    model = registry[model_key]
+    return {
+        "project": "CoEnergy",
+        "model_id": model["id"],
+        "model_type": model_key,
+        "model_name": model["name"],
+        "model_family": model["family"],
+        "model_version": model["version"],
+    }
+
+
+# ---------------------------------------------------------------------------
+# Tags d'environnement
+# ---------------------------------------------------------------------------
+def get_env_tags() -> dict:
+    """Tags d'environnement (git, python, torch, cuda, gpu, mlflow)."""
+    try:
+        git_sha = (
+            subprocess.check_output(["git", "rev-parse", "HEAD"], stderr=subprocess.DEVNULL)
+            .decode()
+            .strip()
+        )
+        git_branch = (
+            subprocess.check_output(
+                ["git", "rev-parse", "--abbrev-ref", "HEAD"],
+                stderr=subprocess.DEVNULL,
+            )
+            .decode()
+            .strip()
+        )
+        git_dirty = (
+            subprocess.check_output(["git", "status", "--porcelain"], stderr=subprocess.DEVNULL)
+            .decode()
+            .strip()
+            != ""
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        git_sha = git_branch = "unversioned"
+        git_dirty = "unknown"
+
+    import mlflow
+    import torch
+
+    return {
+        "git_commit": git_sha,
+        "git_branch": git_branch,
+        "git_dirty": str(git_dirty),
+        "python_version": sys.version.split()[0],
+        "torch_version": torch.__version__,
+        "cuda_available": str(torch.cuda.is_available()),
+        "gpu_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
+        "mlflow_version": mlflow.__version__,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Configuration MLflow
+# ---------------------------------------------------------------------------
+def get_tracking_uri() -> str:
+    """Lit l'URI absolu depuis ``configs/mlflow.yaml`` via :mod:`coenergy.config`."""
+    return load_project_config().tracking.tracking_uri
+
+
+def setup_mlflow(experiment_key: str = "sprint1_baselines"):
+    """Configure MLflow : tracking URI + expérience.
+
+    Args:
+        experiment_key : clé courte déclarée dans ``configs/mlflow.yaml``.
+
+    Returns:
+        module mlflow configuré.
+    """
+    import mlflow
+
+    tracking = load_project_config().tracking
+    mlflow.set_tracking_uri(tracking.tracking_uri)
+    mlflow.set_experiment(tracking.experiment_name(experiment_key))
+    return mlflow
+
+
+@contextmanager
+def start_model_run(
+    model_key: str,
+    experiment_key: str = "sprint1_baselines",
+    run_name: str | None = None,
+    extra_tags: dict | None = None,
+):
+    """Context manager : démarre un run avec tags automatiques depuis le TOML.
+
+    Exemple :
+        with start_model_run("mlp") as run:
+            mlflow.log_param("lr", 1e-3)
+            mlflow.log_metric("val_mae_HLC", 8.2)
+    """
+    import mlflow
+
+    setup_mlflow(experiment_key)
+
+    tags: dict[str, Any] = {**get_model_tags(model_key), **get_env_tags()}
+    if extra_tags:
+        protected = set(tags).intersection(extra_tags)
+        if protected:
+            raise ValueError(f"Tags protégés : {sorted(protected)}")
+        reserved = {key for key in extra_tags if key.startswith("mlflow.")}
+        if reserved:
+            raise ValueError(f"Tags réservés MLflow : {sorted(reserved)}")
+        tags.update(extra_tags)
+
+    model_name = tags["model_name"]
+    with mlflow.start_run(run_name=run_name or model_name) as run:
+        mlflow.set_tags(tags)
+        yield run
+
+
+# ---------------------------------------------------------------------------
+# Sérialisation des modèles
+# ---------------------------------------------------------------------------
+def log_model_pickle(model, artifact_path: str = "model", input_example=None):
+    """Logge un modèle PyTorch avec pickle (accepte un batch de taille variable).
+
+    Args:
+        model : modèle PyTorch.
+        artifact_path : nom de l'artefact dans le run (``name`` en MLflow 3).
+        input_example : exemple d'entrée optionnel. Par défaut, tenseur
+            ``(1, 2, 240)`` adapté aux modèles sur séries brutes. Pour un MLP
+            sur features (M1), passer ``torch.randn(1, 30)``.
+    """
+    import mlflow
+    import torch
+
+    if input_example is None:
+        input_example = torch.randn(1, 2, 240)
+
+    parameters = inspect.signature(mlflow.pytorch.log_model).parameters
+    keyword = "name" if "name" in parameters else "artifact_path"
+    mlflow.pytorch.log_model(
+        model,
+        **{keyword: artifact_path},
+        serialization_format="pickle",
+        input_example=input_example,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Smoke test autonome (ne touche jamais le store du projet)
+# ---------------------------------------------------------------------------
+def run_smoke_test(
+    tracking_uri: str | None = None,
+    *,
+    keep_run: bool = False,
+) -> dict[str, Any]:
+    """Vérifie de bout en bout que MLflow enregistre ET restitue.
+
+    Le test est **indépendant de tout entraînement** et s'exécute par défaut
+    dans un répertoire temporaire : le store du projet n'est jamais modifié.
+
+    Args:
+        tracking_uri : URI cible. Par défaut, un FileStore temporaire.
+        keep_run : conserve le run créé (diagnostic manuel).
+
+    Returns:
+        dict avec ``run_id``, ``experiment_id``, ``checks`` et ``tracking_uri``.
+
+    Raises:
+        RuntimeError : si l'une des vérifications échoue.
+    """
+    import mlflow
+    from mlflow.tracking import MlflowClient
+
+    previous_uri = mlflow.get_tracking_uri()
+    temporary_dir: tempfile.TemporaryDirectory | None = None
+
+    if tracking_uri is None:
+        temporary_dir = tempfile.TemporaryDirectory(prefix="coenergy_mlflow_smoke_")
+        tracking_uri = Path(temporary_dir.name).as_uri()
+
+    experiment_name = f"smoke_{uuid.uuid4().hex[:12]}"
+    run_id: str | None = None
+    experiment_id: str | None = None
+    checks: dict[str, bool] = {}
+
+    try:
+        mlflow.set_tracking_uri(tracking_uri)
+        client = MlflowClient()
+        experiment_id = client.create_experiment(experiment_name)
+
+        with tempfile.TemporaryDirectory(prefix="coenergy_smoke_artifact_") as artifact_dir:
+            artifact = Path(artifact_dir) / "smoke_artifact.txt"
+            artifact.write_text("coenergy smoke test\n", encoding="utf-8")
+
+            with mlflow.start_run(experiment_id=experiment_id, run_name="smoke_run") as run:
+                mlflow.log_param("smoke_param", 42)
+                mlflow.log_metric("smoke_metric", 0.5)
+                mlflow.set_tag("smoke_tag", "ok")
+                mlflow.log_artifact(str(artifact))
+                run_id = run.info.run_id
+
+        stored = client.get_run(run_id)
+        artifacts = client.list_artifacts(run_id)
+        checks = {
+            "experiment_created": stored.info.experiment_id == experiment_id,
+            "param_retrieved": stored.data.params.get("smoke_param") == "42",
+            "metric_retrieved": abs(stored.data.metrics.get("smoke_metric", -1.0) - 0.5) < 1e-12,
+            "tag_retrieved": stored.data.tags.get("smoke_tag") == "ok",
+            "artifact_retrieved": any(item.path == "smoke_artifact.txt" for item in artifacts),
+        }
+        if not all(checks.values()):
+            failed = [name for name, passed in checks.items() if not passed]
+            raise RuntimeError(f"Smoke test MLflow échoué : {failed}")
+
+        return {
+            "tracking_uri": tracking_uri,
+            "experiment_id": experiment_id,
+            "experiment_name": experiment_name,
+            "run_id": run_id,
+            "checks": checks,
+        }
+    finally:
+        if not keep_run and experiment_id is not None:
+            try:
+                if run_id:
+                    client.delete_run(run_id)
+                client.delete_experiment(experiment_id)
+            except Exception as exc:  # noqa: BLE001 - nettoyage best effort
+                logging.getLogger(__name__).debug("Nettoyage smoke test ignoré : %s", exc)
+        mlflow.set_tracking_uri(previous_uri)
+        if temporary_dir is not None:
+            temporary_dir.cleanup()
+
+
+__all__ = [
+    "REGISTRY_PATH",
+    "get_env_tags",
+    "get_model_tags",
+    "get_tracking_uri",
+    "load_model_registry",
+    "log_model_pickle",
+    "run_smoke_test",
+    "setup_mlflow",
+    "start_model_run",
+]

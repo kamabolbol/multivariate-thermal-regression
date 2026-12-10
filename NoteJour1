@@ -1,0 +1,729 @@
+## 2026-12-09 — Audit des 40 batchs
+
+**Action** : Vérification complète des 40 batchs (dimensions, config, distributions, homogénéité)
+**Commande** : `python audit_all.py`
+**Résultat** :
+- 40 batchs × 50 000 = 2M simulations
+- N = 50 000, T = 240 (identique partout)
+- 4 paramètres actifs (PRBS only) : max_power_wat, prbs_min_duration_hours, prbs_max_duration_hours, prbs_probability_on
+- Contrainte `HLC = sum(Hb)` exacte partout (écart max 3.05e-05)
+- 0 NaN, 0 Inf
+- HLC moyen : 218.8 ± 0.35 W/K (variation 0.3%)
+- tau_b moyen : 143.5 ± 0.25 h
+- **Batchs HOMOGÈNES** (variation HLC 0.3%)
+
+**Interprétation** :
+1. Split par batch validé (28/6/6) → pas de fuite, pas de distribution shift
+2. Mission 2 sur 4 paramètres (pas 12)
+3. Population de bâtiments homogène → limite de généralisation à documenter
+4. tau_b ≈ tau_inf confirmé sur tout le dataset (r=0.996) → limite intrinsèque
+
+**Décision** :
+- Split : 28 train / 6 val / 6 test (par batch)
+- Mission 2 : analyser les 4 paramètres PRBS
+- Documenter la colinéarité tau_b/tau_inf
+- Documenter l'homogénéité comme limite
+
+**Prochaine étape** : Créer schema.py + ThermalSimulationDataset
+Ton plan est déjà très structuré. Il suit une bonne démarche expérimentale : **baseline → feature engineering → architectures → optimisation → évaluation → interprétation physique**.
+
+Je te propose une synthèse des stratégies essentielles, puis quelques alternatives supplémentaires qui pourraient améliorer la qualité scientifique de ton travail.
+
+# **1. Synthèse des stratégies principales**
+
+## **Architecture globale de l'expérimentation**
+
+1. **Préparation des données**
+   - Split chronologique par batch : 28/6/6.
+   - StandardScaler ajusté uniquement sur le train.
+   - Conservation des valeurs atypiques après vérification.
+   - Chargement lazy pour maîtriser la RAM.
+2. **Feature engineering**
+   - F1 : statistiques.
+   - F2 : variables temporelles.
+   - F4 : variables physiques.
+   - Savitzky-Golay avant le calcul des dérivées.
+   - Pearson puis RFE pour la sélection.
+3. **Comparaison des architectures**
+   - M0 : moyenne, baseline.
+   - M1 : MLP.
+   - M2 : CNN1D.
+   - M3 : CNN-GRU.
+   - PINN ou modèle hybride comme extension scientifique.
+4. **Entraînement**
+   - AdamW.
+   - ReduceLROnPlateau.
+   - Batch size 64.
+   - Dropout + weight decay.
+   - Early stopping.
+   - Gradient clipping.
+5. **Évaluation**
+   - MAE, RMSE, R², P95.
+   - Analyse des résidus et des déciles.
+   - Analyse par niveau de sollicitation.
+   - SHAP et Captum.
+6. **Identifiabilité et robustesse**
+   - Binning par quantiles.
+   - Heatmaps multivariées.
+   - Analyse de sensibilité.
+   - Comparaison des paramètres physiquement identifiables.
+7. **Reproductibilité**
+   - MLflow.
+   - TensorBoard.
+   - Optuna.
+   - DVC en extension.
+
+# **2. Autres stratégies intéressantes à ajouter**
+
+Voici les pistes que je trouve les plus intéressantes et qui ne sont pas suffisamment développées dans ton plan.
+
+## **A. Alternatives de modélisation**
+
+| Méthode              | Principe                                             | Intérêt pour Coenergy                      |
+| -------------------- | ---------------------------------------------------- | ------------------------------------------ |
+| XGBoost              | Gradient boosting d'arbres                           | Très bon benchmark tabulaire               |
+| LightGBM             | Gradient boosting optimisé                           | Alternative rapide à XGBoost               |
+| CatBoost             | Gradient boosting avec gestion native des catégories | Utile pour les variables catégorielles     |
+| Extra Trees          | Ensemble d'arbres très randomisés                    | Benchmark robuste                          |
+| HistGradientBoosting | Boosting histogramme de scikit-learn                 | Alternative sans dépendance supplémentaire |
+| TCN                  | Réseau convolutionnel temporel causal                | Dépendances temporelles longues            |
+| N-BEATS              | Réseau spécialisé en prévision de séries temporelles | Benchmark de forecasting                   |
+| Transformer Encoder  | Attention temporelle                                 | À tester si données suffisantes            |
+
+**Ma recommandation :** ajoute XGBoost, LightGBM et CatBoost comme benchmarks tabulaires avant de consacrer beaucoup de temps au Deep Learning.
+
+## **B. Alternatives pour l'identification physique**
+
+C'est une partie particulièrement importante de ton challenge.
+
+| Méthode                 | Objectif                                            |
+| ----------------------- | --------------------------------------------------- |
+| 1R1C / 2R2C             | Modélisation thermique par résistances et capacités |
+| Grey-box modeling       | Combiner modèle physique et données                 |
+| Nonlinear Least Squares | Estimer les paramètres physiques                    |
+| GEKKO                   | Identification et optimisation dynamique            |
+| Differential Evolution  | Optimisation globale des paramètres                 |
+| Bayesian Optimization   | Recherche de paramètres avec incertitude            |
+| MCMC                    | Estimation de distributions de paramètres           |
+| Extended Kalman Filter  | Estimation dynamique de paramètres ou d'états       |
+
+Une distinction importante : un réseau neuronal peut avoir une excellente précision prédictive sans que ses paramètres internes correspondent aux véritables propriétés physiques du bâtiment.
+
+Il faut donc évaluer séparément la qualité prédictive et l'identifiabilité physique.
+
+## **C. Alternatives pour les fonctions de perte**
+
+Ton plan mentionne Softplus et les contraintes physiques. Tu peux aller plus loin.
+
+| Loss                  | Utilité                                |
+| --------------------- | -------------------------------------- |
+| MSE                   | Pénalise fortement les grandes erreurs |
+| MAE                   | Plus robuste aux valeurs atypiques     |
+| Huber                 | Compromis entre MAE et MSE             |
+| Log-Cosh              | Fonction lisse et robuste              |
+| Quantile Loss         | Prédiction de quantiles                |
+| Gaussian NLL          | Prédiction avec incertitude            |
+| Physics-Informed Loss | Ajoute les contraintes physiques       |
+| Multi-task Loss       | Équilibre plusieurs sorties            |
+
+Pour tes paramètres thermiques, je testerais notamment une loss combinant erreur de prédiction, positivité et cohérence physique.
+
+Par exemple :
+
+\\[ \mathcal{L} = \mathcal{L}\_{data} +\lambda_1\mathcal{L}\_{physical} +\lambda_2\mathcal{L}\_{consistency} \\]
+
+Avec :
+
+\\[ \mathcal{L}\_{consistency} = \left(HLC-HLC\_{ext}-HLC\_{mit}\right)^2 \\]
+
+Attention : si tu reconstruis directement HLC à partir des deux autres sorties, cette pénalité devient inutile puisque la relation est satisfaite par construction.
+
+## **D. Alternatives pour l'évaluation scientifique**
+
+Je rajouterais quatre analyses :
+
+1. **Bootstrap confidence intervals** : mesurer la stabilité des métriques.
+2. **Residual autocorrelation** : détecter les dépendances temporelles non apprises.
+3. **Prediction intervals** : quantifier l'incertitude des prédictions.
+4. **Out-of-distribution testing** : vérifier le comportement sur des conditions thermiques différentes du train.
+
+Ces tests peuvent être plus intéressants scientifiquement qu'une simple amélioration de 0,01 du R².
+
+# **3. Les outils supplémentaires à connaître**
+
+[Releases · optuna/optuna · GitHub](https://images.openai.com/static-rsc-4/tgEVKLdGkDgVrXY9W7F1dvu3KznY6bRbX3qHLTEJUvyOV3NR4Y_Zq-fr9v8Q9or_clHHkoX2KxNZU-G0pjhMyy9I5U07uHvscZiN-MZZvMJQPGgVdqaXokBNK3U8zCyUDvJOdSwS8GYT9UZD20FbQlPteya7Y-SuF3uRtIkaRfg?purpose=inline)
+
+**Optuna**
+
+Optimisation automatique des hyperparamètres, pruning et recherche efficace.
+
+[GitHub](https://github.com/optuna/optuna?utm_source=chatgpt.com)
+
+[Introducing MLflow.js: A JavaScript Library for MLOps | by Yiqun Zheng | Medium](https://images.openai.com/static-rsc-4/AUknSIR4FkfBjuQJfmWa127vnMh_b0q5PElYdxSpZBiuVeDe7PNMSfdWJNOQUA7dIB7EGrxNca8BjbHOLWH5Zqy2zMYZymQ2hwqQTc8uU_TsNuhMtw2zIXfJAj0mUkr8tVoeJ9FEF0mieq1myeu5fR6pwRFyC6qQDq1olfXZe0M?purpose=inline)
+
+**MLflow**
+
+Comparaison des expériences, paramètres, métriques et modèles.
+
+[GitHub](https://github.com/mlflow/mlflow?utm_source=chatgpt.com)
+
+[An Introduction to SHAP Values and Machine Learning Interpretability | DataCamp](https://images.openai.com/static-rsc-4/SMMpW0wT-WB0NyCedtnbgu0drOpfZwCTE7qsgGSMynsKACd6Om_AWv7WNixZguFKMaW4B5STvkG04Rh-qAAlJeLTyRlJAlXjtviLNKDnA4dUfsX8hkL5xVe-jbBRYDI2G_CMl-_GMk6NVNQqPxDHEki81P9MXwKWSvdOv1BJlDw?purpose=inline)
+
+**SHAP**
+
+Comprendre les variables qui influencent les prédictions.
+
+[GitHub](https://github.com/shap/shap?utm_source=chatgpt.com)
+
+[Estimate Sobol’ indices for the Ishigami function by a sampling method: a quick start guide to sensitivity analysis — OpenTURNS 1.20 documentation](https://images.openai.com/static-rsc-4/RqkdRAo3mOSrvLGV72zOCbVTORoIJQauqG-7p4a-ZQApYe4OC256LVRdyGV73aW3Ues1a2PNOvWaZsr6U2_nZ3IX8b_lUiEXBJK1R4uef8sWS14EhMdrFjwceQHYGbjYxK2OuvUBAFY6OcP5i6VTDFUSuiGZ_hDa0HU7e_z9qz0?purpose=inline)
+
+**SALib**
+
+Sensibilité globale des paramètres avec les indices de Sobol et Morris.
+
+[GitHub](https://github.com/SALib/SALib?utm_source=chatgpt.com)
+
+[AI-Based Time-Series Ensemble Approach Coupled with a Hydrological Model for Reservoir Storage Prediction in Korea](https://images.openai.com/static-rsc-4/MniIVd0ubop8LLbum2lorDRVzUs_6XF9AIW7CrDYNCudZWY-rUcyhePsab0MnQAO2Bhx5MO2ZOrgRU_KIikizZdQWMXGvTHQsibTZiDOSXqi_3-yOMieHUKJ6rgeZFt3_vtSQH0i21kq7WOYhezm37Z1PMvvV7_JZL7eIGZRZp8?purpose=inline)
+
+**PyTorch Forecasting**
+
+Outils pour GRU, modèles temporels et Temporal Fusion Transformer.
+
+[GitHub](https://github.com/sktime/pytorch-forecasting?utm_source=chatgpt.com)
+
+# **4. Mon classement des expériences à réaliser**
+
+Je ne te recommande pas d'implémenter toutes les méthodes. Il faut construire une progression permettant de justifier chaque choix.
+
+## **Roadmap expérimentale proposée**
+
+Priorité P0
+
+**Établir une référence fiable**
+
+- M0 : Dummy Regressor.
+- M1 : Ridge / Random Forest.
+- M2 : XGBoost.
+- M3 : MLP.
+
+  Objectif : connaître le niveau de performance accessible.
+
+Priorité P1
+
+**Exploiter les informations temporelles**
+
+- CNN1D.
+- GRU.
+- TCN.
+- CNN-GRU.
+
+  Objectif : démontrer l'intérêt de la structure temporelle.
+
+Priorité P2
+
+**Améliorer la rigueur physique**
+
+- Modèles 1R1C / 2R2C.
+- Grey-box.
+- Identification inverse.
+- PINN.
+
+  Objectif : garantir la cohérence et l'interprétabilité physique.
+
+Priorité P3
+
+**Robustesse et incertitude**
+
+- Bootstrap.
+- Quantile Regression.
+- Bayesian Optimization.
+- Out-of-distribution testing.
+
+  Objectif : démontrer la fiabilité hors des conditions d'entraînement.
+
+# **5. Les points de ton plan que je corrigerais**
+
+Quelques décisions de ton tableau ne doivent pas être considérées comme universelles.
+
+| Décision actuelle                  | Correction scientifique                                                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 28/6/6 obligatoirement             | Vérifier que les batches représentent bien des périodes ou groupes indépendants et que le test couvre les cas pertinents. |
+| StandardScaler systématique        | Indispensable surtout pour MLP/GRU ; généralement inutile pour XGBoost.                                                   |
+| Savitzky-Golay (11,2)              | Vérifier la fréquence d'échantillonnage et tester plusieurs fenêtres.                                                     |
+| Pearson puis RFE                   | Faire la sélection uniquement sur le train ; RFE peut être coûteux et instable.                                           |
+| CNN-GRU systématiquement après CNN | Le tester seulement si le GRU apporte un gain reproductible.                                                              |
+| AMP fp16 = 2× plus rapide          | Le gain dépend du GPU, de la taille du modèle et du type de calcul.                                                       |
+| Transformer impossible avec 6 Go   | Pas nécessairement impossible ; un petit modèle peut fonctionner, mais sa pertinence reste à démontrer.                   |
+| R² comme critère principal         | Compléter avec les erreurs physiques et la stabilité entre batches.                                                       |
+
+Autre point important : ton seuil de gain de 0,02 ou 0,05 doit être justifié. Un gain de R² ne suffit pas à lui seul à décider si une méthode est scientifiquement meilleure.
+
+# **6. La question méthodologique la plus importante**
+
+Avant de lancer toute cette roadmap, je veux attirer ton attention sur un point : **est-ce que ton problème est réellement un problème de régression supervisée sur six paramètres physiques, ou un problème d'identification des paramètres à partir de simulations thermiques ?**
+
+Les deux peuvent utiliser les mêmes outils, mais leur validation n'est pas identique.
+
+Si les six cibles sont déjà calculées à partir des paramètres de simulation, tu peux faire de la régression supervisée. Si elles doivent être retrouvées à partir des réponses thermiques, il faut également étudier l'identifiabilité et l'inversion du modèle.
+
+
+
+
+## 2026-12-09 — Exploration de base
+
+**Action** : Exploration complète des données brutes (structure, distributions, corrélations)
+**Commande** : `python explore_base.py`
+**Résultat** :
+- N=50k, T=240, Hb=[HLC_mit, HLC_ext]
+- Contrainte HLC = sum(Hb) EXACTE
+- 0 NaN, toutes les valeurs positives
+- **HLC_mit et HLC_ext INDÉPENDANTS (r=-0.002)** ← bonne nouvelle
+- **tau_b ≈ tau_inf (r=0.996)** ← limite intrinsèque
+- HLC anti-corrélé aux CDT (-0.83 à -0.86)
+- T_int très froid (0.84–14.1 °C, mean 5.76)
+- U PRBS ON 82.7 % du temps
+- 4 paramètres actifs : max_power, prbs_min_duration, prbs_max_duration, prbs_probability_on
+- Distributions symétriques (skew 0–0.9)
+
+**Interprétation** :
+- Le modèle PEUT distinguer HLC_mit et HLC_ext (indépendants)
+- Le modèle NE PEUT PAS distinguer tau_b et tau_inf (colinéaires)
+- T_int est froid, mais c'est cohérent avec des simulations hivernales
+- U est majoritairement ON, mais avec des transitions OFF
+
+**Décision** :
+- StandardScaler par cible
+- Split 28/6/6 par batch
+- Documenter tau_b ≈ tau_inf comme limite
+- Documenter HLC_mit / HLC_ext indépendants comme opportunité
+
+**Prochaine étape** : Créer schema.py + ThermalSimulationDataset
+
+
+
+
+Voici les avantages concrets de chaque technologie pour ton assessment, avec les compromis à connaître avant de les installer.
+
+### 📊 MLflow : le socle de la traçabilité
+
+C'est la brique fondamentale pour comparer objectivement tes futurs modèles (M0, M1, M2...).
+
+*   **Traçabilité complète** : il enregistre pour chaque "run" (chaque essai d'entraînement) les **paramètres** (hyperparamètres, architecture), les **métriques** (MAE, R²) et les **artefacts** (le modèle sauvegardé, des graphiques). Tu pourras répondre à la question "quelle configuration a donné le meilleur R² sur HLC ?" en un clic.
+*   **Comparaison visuelle** : son interface graphique permet de comparer les courbes de performance de plusieurs runs côte à côte, ce qui est idéal pour justifier tes choix de modèle.
+*   **Registre de modèles** : il offre un emplacement centralisé pour versionner tes modèles, suivre leur cycle de vie (qui est en test, qui est en production) et retrouver leur historique.
+*   **Avantage pour ton assessment** : c'est la preuve tangible de ta rigueur expérimentale. Le jury verra que tu ne te contentes pas d'un seul chiffre, mais que tu as exploré et documenté une démarche.
+
+### ⚙️ Apache Airflow : l'orchestrateur de pipeline
+
+C'est l'outil qui transforme tes scripts en un **pipeline automatisé et fiable**.
+
+*   **Orchestration programmée** : tu définis les étapes de ton workflow (chargement des données → entraînement → évaluation → logging MLflow) sous forme de graphe (DAG). Airflow gère l'ordre d'exécution et les dépendances entre les tâches.
+*   **Robustesse et monitoring** : il gère les échecs (relance automatique), offre une interface de suivi de l'exécution en temps réel et un système d'alertes en cas de problème. Fini les scripts lancés à la main dont on ne sait plus où ils en sont.
+*   **Extensibilité** : il est "data agnostic", ce qui signifie qu'il peut orchestrer n'importe quel type de tâche, que ce soit du Python pur, des requêtes SQL ou des commandes shell.
+*   **Avantage pour ton assessment** : il montre que tu penses "système de production" et pas seulement "notebook". C'est un atout majeur pour le critère 5 (MLOps).
+
+### 💾 DVC (Data Version Control) : le versionnement des données
+
+C'est l'outil qui résout le problème des fichiers de données trop volumineux pour Git.
+
+*   **Versionnement des données et modèles** : DVC suit les versions de tes datasets et de tes modèles de la même manière que Git suit ton code. Il stocke les fichiers lourds en dehors du dépôt Git, et ne conserve que de petits fichiers de métadonnées (`.dvc`) dans Git.
+*   **Reproductibilité totale** : avec DVC, tu peux associer un commit Git à une version exacte de tes données et de ton modèle. Tu peux donc **recréer à l'identique** n'importe quelle expérience passée.
+*   **Pipelines de données** : il permet de définir des étapes de préparation de données et d'entraînement qui peuvent être reproduites avec `dvc repro`.
+*   **Avantage pour ton assessment** : il garantit une **reproductibilité sans faille**. Si le jury te demande "comment avez-vous obtenu ce résultat ?", tu peux le prouver avec un hash de commit et une version de données.
+
+### 🎯 Optuna : l'optimisation des hyperparamètres
+
+C'est l'outil qui automatisera la recherche des meilleurs réglages pour ton modèle (M1, M2...).
+
+*   **Recherche efficace** : Optuna utilise des algorithmes de pointe (comme l'estimateur TPE, une optimisation bayésienne) pour trouver les meilleurs hyperparamètres de manière beaucoup plus intelligente qu'une recherche par grille ou aléatoire.
+*   **Élagage (pruning)** : il peut arrêter automatiquement les essais (trials) qui semblent peu prometteurs, ce qui te fait gagner un temps de calcul considérable.
+*   **API flexible** : tu définis l'espace de recherche en Python pur, avec des conditions et des boucles, ce qui est très flexible.
+*   **Avantage pour ton assessment** : il te permettra d'explorer un grand nombre de configurations sans y passer des heures manuellement, et de trouver un modèle plus performant.
+
+### 📈 TensorBoard : la visualisation de l'entraînement
+
+C'est l'outil pour "voir" ce qui se passe à l'intérieur de ton réseau de neurones pendant l'entraînement.
+
+*   **Suivi des métriques** : visualise l'évolution de la perte (loss) et des métriques (précision) à chaque époque. Tu peux ainsi détecter un surapprentissage (overfitting) ou un sous-apprentissage (underfitting).
+*   **Visualisation du modèle** : affiche l'architecture de ton réseau de neurones sous forme de graphe.
+*   **Histogrammes et distributions** : examine comment les poids et les biais de ton modèle évoluent au fil du temps, ce qui peut aider à diagnostiquer des problèmes de convergence.
+*   **Avantage pour ton assessment** : c'est un outil de **diagnostic** essentiel. Il te permettra de comprendre *pourquoi* un modèle performe bien ou mal, au-delà des métriques finales.
+
+### 🛠️ Hydra : la gestion de configuration
+
+C'est l'outil qui rend tes expériences **flexibles et reproductibles** grâce à une gestion de configuration avancée.
+
+*   **Configuration hiérarchique** : Hydra permet de composer des configurations complexes à partir de fichiers YAML, en héritant et en surchargeant des paramètres. Tu peux ainsi gérer facilement des configurations pour le dataset, le modèle, l'optimiseur, etc..
+*   **Surcharge en ligne de commande** : tu peux modifier n'importe quel paramètre de ta configuration directement depuis la ligne de commande, sans toucher au code. Par exemple : `python train.py optimizer.learning_rate=0.01`.
+*   **Instanciation dynamique** : Hydra peut instancier directement des objets (modèles, optimiseurs) à partir des fichiers de configuration, ce qui découple complètement le code de la configuration.
+*   **Avantage pour ton assessment** : il rend tes expériences **beaucoup plus flexibles**. Tu peux tester différentes configurations sans dupliquer ton code, ce qui est un signe de grande maturité logicielle.
+
+### 💎 Récapitulatif et intégration
+
+Voici comment ces outils s'articulent, avec les compromis à connaître.
+
+| Technologie | Rôle principal | Avantage clé | Compromis |
+| :--- | :--- | :--- | :--- |
+| **MLflow** | Traçabilité | Comparaison d'expériences | **Faible** : installation et utilisation simples |
+| **Airflow** | Orchestration | Automatisation, fiabilité | **Élevé** : ~1 Go de RAM, configuration lourde |
+| **DVC** | Versionnement des données | Reproductibilité totale | **Moyen** : courbe d'apprentissage |
+| **Optuna** | Optimisation | Efficacité de la recherche | **Faible** : s'intègre bien avec PyTorch |
+| **TensorBoard** | Visualisation | Diagnostic de l'entraînement | **Très faible** : intégré à PyTorch |
+| **Hydra** | Gestion de configuration | Flexibilité des expériences | **Moyen** : nécessite une bonne structure de fichiers |
+
+**Stratégie recommandée** : commence par les outils à **faible coût** et **fort impact** (MLflow, TensorBoard, DVC), puis ajoute les plus lourds (Airflow) une fois que tu as un pipeline de base qui fonctionne.
+
+Veux-tu qu'on détaille le code d'installation et d'intégration pour l'un de ces outils en particulier ?
+
+
+# Le cycle de vie d'un modèle — approche engineering
+
+Voici comment un modèle se construit, s'entraîne et se valide **avec une rigueur d'ingénieur**. À chaque phase, je te donne : ce qui se passe, les pratiques d'ingénierie, et ce que tu dois produire pour ton assessment coEnergy.
+
+---
+
+## Phase 1 — AVANT l'entraînement
+
+C'est la phase la plus critique. **80 % des échecs de ML viennent d'ici**, pas du modèle.
+
+### 1.1 Ce qui se passe
+
+| Étape | Question à laquelle on répond |
+|---|---|
+| **Validation du schéma** | Les données ont-elles les bonnes dimensions, types, plages ? |
+| **Détection des fuites** | Une information du test a-t-elle fuité dans le train ? |
+| **Split** | Les ensembles train/val/test sont-ils indépendants ? |
+| **Normalisation** | Les stats sont-elles calculées uniquement sur le train ? |
+| **Configuration** | Tous les hyperparamètres sont-ils figés dans un fichier ? |
+| **Reproductibilité** | Les seeds sont-ils fixés ? |
+
+### 1.2 Les pratiques d'ingénierie
+
+**a) Contract-first (schéma de données)**
+Avant de coder le modèle, tu écris un `schema.py` qui définit **le contrat** :
+
+```python
+N_PER_BATCH = 50_000
+T = 240
+HB_LABELS = ["HLC_mit", "HLC_ext"]   # ordre exact, non négociable
+CDT_LABELS = ["tau_b", "tau_n", "tau_inf"]
+ACTIVE_SOLICITATION = ["max_power_wat", "prbs_min_duration_hours", ...]
+```
+
+**Pourquoi** : si un batch ne respecte pas le contrat, le pipeline **s'arrête immédiatement**, avant de corrompre l'entraînement.
+
+**b) Validation automatique (Pandera / assertions)**
+
+```python
+def validate_batch(b):
+    assert b.HLC.shape == (50_000,), f"Attendu 50k, reçu {b.HLC.shape}"
+    assert b.Hb_labels == HB_LABELS
+    assert (b.Hb >= 0).all(), "Hb négatif détecté"
+    assert torch.isnan(b.indoor_temperature).sum() == 0
+    ecart = (b.HLC - b.Hb.sum(dim=1)).abs().max()
+    assert ecart < 1e-3, f"Contrainte violée : {ecart}"
+```
+
+**Pourquoi** : un batch corrompu ou une contrainte violée doit être détecté **avant** l'entraînement. Sinon tu entraînes 3 h pour rien.
+
+**c) Split figé et sauvegardé**
+
+```json
+// data/processed/splits.json
+{"train": [1,2,...,28], "val": [29,...,34], "test": [35,...,40]}
+```
+
+**Pourquoi** : le split ne doit **jamais** changer entre deux runs. Sinon tes comparaisons sont invalides.
+
+**d) Normalisation train-only, sauvegardée**
+
+```json
+// data/processed/normalization.json
+{
+  "inputs": {"T_int": {"mean": 5.76, "std": 1.28}, "U": {"mean": 4958, "std": 2500}},
+  "targets": {
+    "HLC": {"mean": 218.8, "std": 42.9},
+    "tau_b": {"mean": 143.5, "std": 35.7},
+    ...
+  }
+}
+```
+
+**Pourquoi** : les stats doivent être **calculées une fois sur le train**, puis **réutilisées** pour val et test. C'est la seule façon d'éviter la fuite.
+
+**e) Configuration versionnée (YAML)**
+
+```yaml
+# configs/m2_cnn1d.yaml
+seed: 42
+model:
+  name: cnn1d
+  channels: [32, 64, 128]
+  kernel_sizes: [7, 5, 3]
+training:
+  batch_size: 256
+  lr: 1e-3
+  epochs: 100
+  patience: 10
+loss:
+  weights: {HLC: 1.0, Hb: 1.0, CDT: 2.0}
+```
+
+**Pourquoi** : chaque run doit être **entièrement décrit** par son fichier de config. Si tu changes un hyperparamètre, tu changes le fichier, pas le code.
+
+**f) Reproductibilité (seeds)**
+
+```python
+def set_seed(seed):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+```
+
+**Pourquoi** : deux runs avec la même config doivent donner **les mêmes résultats** (au moins sur CPU).
+
+### 1.3 Ce que tu dois produire
+
+| Livrable | Fichier |
+|---|---|
+| Schéma de données | `schema.py` |
+| Validation | `validation.py` |
+| Split | `splits.json` |
+| Normalisation | `normalization.json` |
+| Config | `configs/*.yaml` |
+| Seeds | `trainer.py` (set_seed) |
+
+---
+
+## Phase 2 — PENDANT l'entraînement
+
+C'est la phase de **contrôle et d'observabilité**. Le modèle apprend, mais tu dois **voir** ce qui se passe.
+
+### 2.1 Ce qui se passe
+
+| Étape | Question à laquelle on répond |
+|---|---|
+| **Forward pass** | Le modèle produit-il des sorties plausibles ? |
+| **Loss** | La loss descend-elle ? Sur toutes les cibles ? |
+| **Gradients** | Les gradients sont-ils stables (pas de NaN, pas d'explosion) ? |
+| **Validation** | Le modèle généralise-t-il (val loss < train loss) ? |
+| **Checkpoints** | Peut-on reprendre l'entraînement si ça plante ? |
+
+### 2.2 Les pratiques d'ingénierie
+
+**a) Logging structuré (MLflow)**
+
+À chaque epoch, tu logges :
+
+```python
+with mlflow.start_run(run_name="M2_cnn1d_seed42"):
+    mlflow.log_params(config)
+    
+    for epoch in range(epochs):
+        train_loss = train_epoch(model, train_loader)
+        val_loss, val_metrics = evaluate(model, val_loader)
+        
+        mlflow.log_metric("train_loss", train_loss, step=epoch)
+        mlflow.log_metric("val_loss", val_loss, step=epoch)
+        for target, mae in val_metrics.items():
+            mlflow.log_metric(f"val_mae_{target}", mae, step=epoch)
+```
+
+**Pourquoi** : tu peux **revoir** n'importe quel run, comparer les courbes, et identifier le meilleur.
+
+**b) Monitoring des gradients (TensorBoard)**
+
+```python
+writer.add_scalar("grad_norm", grad_norm, epoch)
+writer.add_histogram("weights/hb_head", model.hb_head.weight, epoch)
+writer.add_scalar("nan_count", torch.isnan(pred).sum(), epoch)
+```
+
+**Pourquoi** : un gradient qui explose ou qui devient nul est un **signal d'alarme**. Sans monitoring, tu ne le vois pas.
+
+**c) Checkpointing complet**
+
+```python
+checkpoint = {
+    "epoch": epoch,
+    "model_state_dict": model.state_dict(),
+    "optimizer_state_dict": optimizer.state_dict(),
+    "scheduler_state_dict": scheduler.state_dict(),
+    "config": config,
+    "normalization": normalization,
+    "best_val_loss": best_val_loss,
+}
+torch.save(checkpoint, f"artifacts/checkpoints/m2_epoch{epoch}.pt")
+```
+
+**Pourquoi** : un checkpoint **complet** permet de **reprendre** l'entraînement, de **refaire** l'inférence, et de **reproduire** les résultats. Un checkpoint qui ne contient que les poids est **inutilisable** en production.
+
+**d) Early stopping (patience)**
+
+```python
+if val_loss < best_val_loss:
+    best_val_loss = val_loss
+    patience_counter = 0
+    save_best_checkpoint()
+else:
+    patience_counter += 1
+    if patience_counter >= patience:
+        print(f"Early stopping à l'epoch {epoch}")
+        break
+```
+
+**Pourquoi** : arrêter quand le modèle ne progresse plus évite le **surapprentissage** et **économise du temps**.
+
+**e) Gradient clipping**
+
+```python
+torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+```
+
+**Pourquoi** : évite l'**explosion des gradients**, surtout avec un GRU ou un CNN profond.
+
+### 2.3 Ce que tu dois produire
+
+| Livrable | Fichier |
+|---|---|
+| Boucle d'entraînement | `trainer.py` |
+| Logging MLflow | `trainer.py` |
+| Monitoring TensorBoard | `trainer.py` |
+| Checkpoints | `artifacts/checkpoints/` |
+| Early stopping | `trainer.py` |
+
+---
+
+## Phase 3 — APRÈS l'entraînement
+
+C'est la phase de **validation et de documentation**. Le modèle est entraîné, mais est-il **fiable** ?
+
+### 3.1 Ce qui se passe
+
+| Étape | Question à laquelle on répond |
+|---|---|
+| **Évaluation finale** | Le modèle est-il bon sur le test set (jamais vu) ? |
+| **Analyse d'erreurs** | Où le modèle échoue-t-il ? Pourquoi ? |
+| **Identifiabilité** | Quels paramètres sont identifiables ? Lesquels ne le sont pas ? |
+| **Export** | Le modèle est-il prêt à être utilisé ? |
+| **Documentation** | Peut-on comprendre ce que le modèle fait ? |
+
+### 3.2 Les pratiques d'ingénierie
+
+**a) Évaluation sur le test set (une seule fois)**
+
+```python
+model.eval()
+with torch.no_grad():
+    for batch in test_loader:
+        pred = model(batch.x)
+        # calcul des métriques par cible
+```
+
+**Règle absolue** : le test set ne sert **qu'une fois**, à la fin. Si tu l'utilises pour choisir un hyperparamètre, tu **triches** et ton évaluation est **invalide**.
+
+**b) Analyse d'erreurs structurée**
+
+```python
+# Erreur par décile de la cible
+df_test["decile_HLC"] = pd.qcut(df_test["y_true_HLC"], q=10, labels=False)
+mae_by_decile = df_test.groupby("decile_HLC").apply(
+    lambda g: (g["y_true_HLC"] - g["y_pred_HLC"]).abs().mean()
+)
+```
+
+**Pourquoi** : un MAE global de 10 W/K peut cacher des erreurs de 50 W/K sur les déciles extrêmes. L'analyse par décile **révèle** ces problèmes.
+
+**c) Corrélation des erreurs (diagnostic d'identifiabilité)**
+
+```python
+corr = df_test[["abs_err_tau_b", "abs_err_tau_inf"]].corr().iloc[0, 1]
+```
+
+**Pourquoi** : si `corr ≈ +1`, le modèle ne distingue pas tau_b et tau_inf. C'est un **résultat scientifique**, pas un échec.
+
+**d) Export du modèle (état final)**
+
+```python
+# Modèle + normalization + config + métriques
+torch.save({
+    "model_state_dict": model.state_dict(),
+    "normalization": normalization,
+    "config": config,
+    "test_metrics": test_metrics,
+}, "artifacts/models/m2_final.pt")
+```
+
+**Pourquoi** : un modèle exporté doit être **autosuffisant**. Si tu dois retrouver le fichier de normalisation ailleurs, tu ne pourras pas l'utiliser.
+
+**e) Model card (documentation)**
+
+```markdown
+# Model Card — M2 CNN1D
+
+## Architecture
+- CNN1D : 3 blocs Conv1d → ReLU → MaxPool
+- Têtes : Hb (2), CDT (3), reconstruction HLC
+- Paramètres : 45 000
+
+## Données d'entraînement
+- Batchs 1–28 (1.4M simulations)
+- Split : 28/6/6 par batch
+
+## Performance (test set)
+| Cible | MAE | R² |
+|---|---|---|
+| HLC | 8.2 W/K | 0.94 |
+| HLC_mit | 12.1 W/K | 0.81 |
+| ... | ... | ... |
+
+## Limites connues
+- tau_b et tau_inf non identifiables (r=0.996)
+- Généralisation à d'autres typologies non testée
+
+## Reproductibilité
+- Commit : abc123
+- Config : configs/m2_cnn1d.yaml
+- Seed : 42
+```
+
+**Pourquoi** : une model card **résume** tout ce qu'un utilisateur doit savoir. C'est un livrable **professionnel**.
+
+### 3.3 Ce que tu dois produire
+
+| Livrable | Fichier |
+|---|---|
+| Évaluation test | `evaluate.py` |
+| Analyse d'erreurs | Notebook 05 |
+| Identifiabilité | Notebook 06 |
+| Modèle exporté | `artifacts/models/` |
+| Model card | `docs/model_card_m2.md` |
+
+---
+
+## Résumé en un tableau
+
+| Phase | Question | Pratique engineering | Livrable |
+|---|---|---|---|
+| **Avant** | Les données sont-elles fiables ? | Schéma, validation, split, normalisation, config, seeds | `schema.py`, `splits.json`, `configs/` |
+| **Pendant** | Le modèle apprend-il correctement ? | MLflow, TensorBoard, checkpoints, early stopping, clipping | `trainer.py`, `artifacts/checkpoints/` |
+| **Après** | Le modèle est-il fiable et utilisable ? | Évaluation test, analyse d'erreurs, model card, export | `evaluate.py`, `model_card.md` |
+
+---
+
+## La différence entre "notebook" et "engineering"
+
+| Notebook | Engineering |
+|---|---|
+| Code exécuté dans l'ordre, une fois | Code **reproductible**, seeds fixés |
+| Métriques affichées à l'écran | Métriques **loggées** dans MLflow |
+| Modèle sauvegardé à la va-vite | Checkpoint **complet** (model + optimizer + config + normalization) |
+| Pas de validation des données | **Assertions** sur les dimensions, les plages, la contrainte |
+| Hyperparamètres en dur dans le code | **Config YAML** versionnée |
+| Résultats non reproductibles | **Model card** avec commit, config, seed |
+
+---
+
+**Ce cadre est ce qui fera la différence dans ton assessment.** Le jury ne regarde pas seulement le R² — il regarde si tu sais **construire un modèle de manière fiable**, pas juste **obtenir un bon score**.

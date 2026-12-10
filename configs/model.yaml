@@ -1,0 +1,23 @@
+model:
+  name: mlp
+  family: mlp
+  version: v001
+  input_dim: 30
+  hidden_dim: 64
+  embedding_dim: 32
+  activation: relu
+  heads:
+    hb:
+      output_dim: 2
+      activation: softplus
+      reconstruction: HLC = HLC_mit + HLC_ext
+    cdt:
+      output_dim: 3
+      activation: softplus
+  output_order:
+    - HLC
+    - HLC_mit
+    - HLC_ext
+    - tau_b
+    - tau_n
+    - tau_inf

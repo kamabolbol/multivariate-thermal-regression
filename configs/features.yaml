@@ -1,0 +1,35 @@
+feature_version: features_30_v001
+feature_count: 30
+
+statistical:
+  channels: [T_int, U]
+  per_channel:
+    - mean
+    - std
+    - min
+    - max
+    - median
+    - q25
+    - q75
+    - iqr
+    - skewness
+    - kurtosis
+  count_per_channel: 10
+  total: 20
+
+temporal:
+  channels: [T_int, U]
+  per_channel:
+    - linear_slope
+    - diff_mean
+    - diff_std
+    - autocorr_lag1
+    - autocorr_lag10
+  count_per_channel: 5
+  total: 10
+
+conventions:
+  skewness: bias_corrected_false
+  kurtosis: fisher_true_bias_corrected_false
+  quantiles: linear_interpolation
+  constant_series_policy: zero_variance_features_set_to_zero
