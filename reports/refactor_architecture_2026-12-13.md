@@ -166,8 +166,8 @@ absent.
 ### D.4 Limites de la validation
 
 - Pas de coverage mesuré (pas de dépendance `coverage` ajoutée).
-- La CI n'a pas encore été exécutée sur GitHub ; elle a été validée localement
-  par les mêmes commandes.
+- La CI a été exécutée sur GitHub après le gel de la baseline :
+  `CI` (run `49168171896`) et `ML Validation` (run `49168171876`) sont verts.
 - Aucun test de charge sur les 2 000 000 de simulations.
 
 ---
@@ -290,7 +290,7 @@ accord.
 | M2–M4 non implémentés | Normale | déclarés, factory refuse explicitement |
 | `src/coenergy/analysis/`, `notebooks/` vides | Faible | hors périmètre |
 | Pas de coverage | Faible | non ajouté pour ne pas alourdir |
-| CI non exécutée sur GitHub | Faible | workflow prêt, validation locale |
+| CI sur GitHub | Résolue | `CI` et `ML Validation` vertes (runs `49168171896`, `49168171876`) |
 | `plannn`, `reports/cqaf_implementation_*.md` non suivis | Faible | fichiers utilisateur, non déplacés |
 | Pas de commit | Élevé (process) | arbre dirty ; commit interdit sans accord |
 | Tests de charge 2 M simulations absents | Moyenne | profiling fourni mais non exécuté à grande échelle |

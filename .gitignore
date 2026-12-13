@@ -67,6 +67,10 @@ reports/[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*/
 # ---------------------------------------------------------------------------
 reports/**/*.parquet
 reports/junit.xml
-reports/ci_*.md
-reports/ml_*.md
+reports/ci_configs.md
+reports/ci_imports.md
+reports/ci_integrity.md
+reports/ml_configs.md
+reports/ml_manifest.md
+reports/ml_integrity.md
 release/
