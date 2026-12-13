@@ -1,10 +1,12 @@
 """Tests du loader : tri numérique, fichiers absents, chargement réel."""
 
 import pytest
+from phase2_helpers import requires_dataset
 
 from coenergy.data.loader import batch_path, list_batch_ids, list_batches, load_batch
 
 
+@requires_dataset
 def test_batches_sorted_numeriquement():
     paths = list_batches()
     assert len(paths) == 40

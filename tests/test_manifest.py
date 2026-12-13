@@ -7,6 +7,7 @@ import json
 
 import pandas as pd
 import pytest
+from phase2_helpers import requires_dataset
 
 from coenergy.data.dataset import write_partition
 from coenergy.data.manifest import (
@@ -33,6 +34,7 @@ def test_sha256_deterministe(tmp_path):
     assert sha256_file(path) == sha256_file(path, chunk_size=7)
 
 
+@requires_dataset
 def test_batch_test_verrouille_non_inspecte():
     """Le manifeste ne doit pas inventer les dimensions d'un batch de test."""
 
@@ -45,6 +47,7 @@ def test_batch_test_verrouille_non_inspecte():
     assert entry["size_bytes"] > 0
 
 
+@requires_dataset
 def test_batch_train_inspecte_et_valide():
     entry = describe_batch(1, dataset_version="v001")
     assert entry["inspected"] is True
@@ -57,6 +60,7 @@ def test_batch_train_inspecte_et_valide():
     assert entry["validation"]["constraint_max_abs_error"] < 1e-3
 
 
+@requires_dataset
 def test_manifeste_aller_retour(tmp_path):
     manifest = build_dataset_manifest([1, 35], dataset_version="v001")
     assert manifest["n_batches_listed"] == 2
@@ -78,6 +82,7 @@ def test_aggregate_hash_independant_de_ordre():
     assert aggregate_sha256(entries) == aggregate_sha256(list(reversed(entries)))
 
 
+@requires_dataset
 def test_verification_detecte_taille_divergente(tmp_path):
     manifest = build_dataset_manifest([1], dataset_version="v001")
     manifest["batches"][0]["size_bytes"] += 1

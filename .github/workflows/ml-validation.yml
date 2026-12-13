@@ -1,0 +1,112 @@
+name: ML Validation
+
+on:
+  push:
+    branches: [main, baseline-reference]
+  pull_request:
+    branches: [main, baseline-reference]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ml-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reference-manifest:
+    name: manifeste de référence (sans MLflow)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Installer uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Synchroniser les dépendances (uv.lock)
+        run: uv sync --locked --no-install-package torch
+
+      - name: Installer torch CPU
+        run: uv pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Configuration canonique (batch 256)
+        run: uv run python scripts/ci_checks.py configs --report reports/ml_configs.md
+
+      - name: Manifeste M0/M1 versionné
+        run: uv run python scripts/ci_checks.py manifest --report reports/ml_manifest.md
+
+      - name: Intégrité expérimentale (test set verrouillé)
+        run: uv run python scripts/ci_checks.py integrity --report reports/ml_integrity.md
+
+      - name: Résumé
+        run: |
+          {
+            echo "### Validation du manifeste de référence"
+            echo
+            echo "Contrôles exécutés sans accès MLflow en écriture, sans dataset et sans GPU."
+            echo
+            cat reports/ml_configs.md reports/ml_manifest.md reports/ml_integrity.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publier le rapport de validation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ml-validation-report
+          path: reports/ml_*.md
+          if-no-files-found: warn
+          retention-days: 14
+
+  mlflow-availability:
+    name: disponibilité MLflow (lecture seule)
+    runs-on: ubuntu-latest
+    outputs:
+      available: ${{ steps.check.outputs.available }}
+    steps:
+      - name: Vérifier la configuration du secret
+        id: check
+        env:
+          URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+        run: |
+          if [ -n "$URI" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "MLflow en lecture seule configuré." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### MLflow en lecture seule : NON EXÉCUTÉ"
+              echo
+              echo "Le secret \`MLFLOW_TRACKING_URI\` n'est pas configuré."
+              echo "Aucune validation MLflow n'est déclarée réussie."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  mlflow-readonly:
+    name: cohérence MLflow (lecture seule)
+    needs: mlflow-availability
+    if: needs.mlflow-availability.outputs.available == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Installer uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Synchroniser les dépendances (uv.lock)
+        run: uv sync --locked --no-install-package torch
+
+      - name: Vérifier M0/M1 contre le manifeste
+        env:
+          MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+        run: uv run python scripts/verify_mlflow_reference.py

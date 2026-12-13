@@ -1,0 +1,100 @@
+name: CD
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run MLflow déjà entraîné et validé"
+        required: true
+        type: string
+      model:
+        description: "Modèle à publier"
+        required: true
+        type: choice
+        options: [M1, M2]
+        default: M1
+      environment:
+        description: "Environnement de publication"
+        required: true
+        type: choice
+        options: [development, staging, production]
+        default: staging
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-${{ inputs.model }}-${{ inputs.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: vérifier et empaqueter le run
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: ${{ inputs.environment }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Installer uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Synchroniser les dépendances (uv.lock)
+        run: uv sync --locked --no-install-package torch
+
+      # Aucun entraînement : le script vérifie un run existant et produit
+      # uniquement un bundle de release (métadonnées + checkpoint inchangé).
+      - name: Vérifier le run et produire le bundle
+        env:
+          MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+        run: |
+          if [ -z "$MLFLOW_TRACKING_URI" ]; then
+            echo "::error::Le secret MLFLOW_TRACKING_URI n'est pas configuré : publication impossible."
+            exit 2
+          fi
+          uv run python scripts/verify_release.py \
+            --run-id "${{ inputs.run_id }}" \
+            --model "${{ inputs.model }}" \
+            --output-dir release
+
+      - name: Publier le bundle comme artefact de workflow
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ inputs.model }}-${{ inputs.run_id }}
+          path: release/
+          retention-days: 30
+
+  publish:
+    name: publier la release (production)
+    needs: package
+    if: inputs.environment == 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # L'approbation manuelle est configurée sur l'environnement GitHub
+    # `production` (Settings → Environments → Required reviewers).
+    environment: production
+    permissions:
+      contents: write
+    steps:
+      - name: Télécharger le bundle vérifié
+        uses: actions/download-artifact@v4
+        with:
+          name: release-${{ inputs.model }}-${{ inputs.run_id }}
+          path: release
+
+      - name: Créer la GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODEL: ${{ inputs.model }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          short_id="${RUN_ID:0:8}"
+          tag="model-${MODEL}-${short_id}"
+          gh release create "$tag" \
+            --title "${MODEL} — run ${short_id}" \
+            --notes-file release/release_notes.md \
+            release/release.json release/model.pt

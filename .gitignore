@@ -66,3 +66,7 @@ reports/[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*/
 # Rapports : tout est versionné sauf les exports binaires lourds
 # ---------------------------------------------------------------------------
 reports/**/*.parquet
+reports/junit.xml
+reports/ci_*.md
+reports/ml_*.md
+release/

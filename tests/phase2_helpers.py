@@ -6,10 +6,18 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 import torch
 
 from coenergy.data.schema import N_PER_BATCH, SOLICITATION_FIELD_NAMES, TARGET_LABELS
 from coenergy.features.schema import FEATURE_NAMES
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DATASET_AVAILABLE = (PROJECT_ROOT / "Batchs" / "batch_1.pt").is_file()
+requires_dataset = pytest.mark.skipif(
+    not DATASET_AVAILABLE,
+    reason="jeu de données local absent (Batchs/batch_1.pt)",
+)
 
 TARGET_MEANS = {
     "HLC": 10.0,

@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, "refactor/**"]
+    branches: [main, baseline-reference]
   pull_request:
-    branches: [main]
+    branches: [main, baseline-reference]
 
 permissions:
   contents: read
@@ -15,9 +15,9 @@ concurrency:
 
 jobs:
   tests:
-    name: lint + tests (CPU)
+    name: lint + tests (CPU, sans dataset)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,8 +28,11 @@ jobs:
           python-version: "3.12"
           enable-cache: true
 
-      - name: Synchroniser les dépendances (hors torch CUDA)
-        run: uv sync --all-groups --no-install-package torch
+      # `--locked` impose le uv.lock versionné. Torch CUDA est exclu du pas
+      # de synchronisation ; la même version 2.6.0 est installée en variante
+      # CPU pour la CI, sans GPU ni pilote NVIDIA.
+      - name: Synchroniser les dépendances (uv.lock)
+        run: uv sync --locked --no-install-package torch
 
       - name: Installer torch CPU
         run: uv pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
@@ -40,5 +43,27 @@ jobs:
       - name: Vérification du format
         run: uv run ruff format --check src tests scripts
 
+      # Aucun outil de typage n'est déclaré dans le projet (pas de mypy/pyright).
+      # Cette étape est volontairement absente plutôt que factice.
+      - name: Validation des configurations YAML/TOML
+        run: uv run python scripts/ci_checks.py configs --report reports/ci_configs.md
+
+      - name: Imports critiques et frontières
+        run: uv run python scripts/ci_checks.py imports --report reports/ci_imports.md
+
+      - name: Règles d'intégrité expérimentale
+        run: uv run python scripts/ci_checks.py integrity --report reports/ci_integrity.md
+
       - name: Tests (sans dataset complet, sans GPU, sans test set)
-        run: uv run pytest -q
+        run: uv run pytest -q --junitxml=reports/junit.xml
+
+      - name: Publier le rapport de tests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-report
+          path: |
+            reports/junit.xml
+            reports/ci_*.md
+          if-no-files-found: warn
+          retention-days: 14

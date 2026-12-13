@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+from phase2_helpers import requires_dataset
 
 from coenergy.data.schema import N_PER_BATCH
 from coenergy.features.pipeline import (
@@ -31,6 +32,7 @@ def test_identifiants_deterministes():
     assert np.array_equal(simulation_ids(3, 10), simulation_ids(3, 10))
 
 
+@requires_dataset
 def test_batch_entier_construit_et_coherent():
     result = build_batch_frame(1, chunk_size=4096, validate=False)
 
@@ -50,6 +52,7 @@ def test_batch_entier_construit_et_coherent():
     assert residual.max() < 1e-3
 
 
+@requires_dataset
 def test_split_validation_respecte():
     result = build_batch_frame(29, chunk_size=8192, validate=False)
     assert (result.frame["split"] == "validation").all()
