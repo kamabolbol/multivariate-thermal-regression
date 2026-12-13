@@ -38,10 +38,18 @@ data/processed/
 # Artefacts d'exécution
 # ---------------------------------------------------------------------------
 mlruns/
+mlruns_backup_*/
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
 artifacts/
 checkpoints/
 runs/
 lightning_logs/
+plannn/
+# Répertoires de run MLflow (identifiants hexadécimaux de 32 caractères) :
+# les runs sont reproductibles, seuls les rapports rédigés sont versionnés.
+reports/[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*/
 
 # ---------------------------------------------------------------------------
 # Sauvegardes locales, secrets, divers

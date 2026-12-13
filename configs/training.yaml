@@ -1,8 +1,13 @@
 seed: 42
 
+# Le chargement Parquet est volontairement mono-processus : le dataset itère
+# par partitions et ne concatène jamais les simulations. Aucune option
+# `num_workers` n'est exposée tant qu'aucun préchargement parallèle n'est
+# réellement implémenté et mesuré.
 data:
-  batch_size: 64
-  num_workers: 0
+  # Batch canonique de la baseline gelée (référence baseline_v001).
+  # La variante 64 reste réservée aux expériences de comparaison post-M2.
+  batch_size: 256
 
 training:
   optimizer: AdamW
@@ -16,7 +21,6 @@ training:
   scheduler_patience: 5
   device: auto
   deterministic: true
-  max_train_samples: null
 
 loss:
   name: smooth_l1

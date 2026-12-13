@@ -12,57 +12,45 @@ import os
 import subprocess
 import sys
 import tempfile
-import tomllib
 import uuid
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
-# MLflow 3 bloque le backend filesystem par défaut.
-# Cette variable doit être posée AVANT toute création de store.
+from coenergy.config import load_project_config
+from coenergy.models.registry import REGISTRY_PATH
+from coenergy.models.registry import load_registry as _load_registry
+
+# MLflow 3 bloque le backend filesystem par défaut. Le contournement est
+# volontaire et documenté dans docs/reproducibility.md ; il doit être posé
+# AVANT toute création de store.
 os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
-
-from coenergy.config import CONFIG_DIR, load_project_config
-
-REGISTRY_PATH = CONFIG_DIR / "model_registry.toml"
 
 
 # ---------------------------------------------------------------------------
 # Registre des modèles
 # ---------------------------------------------------------------------------
 def load_model_registry() -> dict:
-    """Charge et valide le registre central des modèles.
+    """Retourne le registre sous forme de dictionnaires sérialisables.
 
-    Returns:
-        dict : {model_key: {id, name, family, version, description}}
-
-    Raises:
-        FileNotFoundError : si model_registry.toml manquant
-        ValueError : si registre vide, champ manquant, ID/nom dupliqué
+    La validation et le parsing vivent dans :mod:`coenergy.models.registry` :
+    une seule implémentation fait autorité.
     """
-    if not REGISTRY_PATH.exists():
-        raise FileNotFoundError(f"Registre introuvable : {REGISTRY_PATH}")
 
-    with REGISTRY_PATH.open("rb") as f:
-        registry = tomllib.load(f)
-
-    models = registry.get("models", {})
-    if not models:
-        raise ValueError("Le registre est vide.")
-
-    used_ids, used_names = set(), set()
-    for key, model in models.items():
-        for field in ("id", "name", "family", "version"):
-            if not model.get(field):
-                raise ValueError(f"Champ '{field}' manquant pour '{key}'")
-        if model["id"] in used_ids:
-            raise ValueError(f"ID dupliqué : {model['id']}")
-        if model["name"] in used_names:
-            raise ValueError(f"Nom dupliqué : {model['name']}")
-        used_ids.add(model["id"])
-        used_names.add(model["name"])
-
-    return models
+    return {
+        key: {
+            "id": record.model_id,
+            "name": record.name,
+            "family": record.family,
+            "version": record.version,
+            "description": record.description,
+            "architecture": record.architecture,
+            "module": record.module,
+            "class": record.class_name,
+            "default_config": record.default_config,
+        }
+        for key, record in _load_registry().items()
+    }
 
 
 def get_model_tags(model_key: str) -> dict:

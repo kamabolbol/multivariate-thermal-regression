@@ -32,7 +32,7 @@ paths:
 mandatory_artifacts:
   - config.yaml
   - metrics.json
-  - normalization_stats.json
+  - normalization.json
   - split_manifest.json
   - data_manifest.json
   - feature_schema.json

@@ -24,11 +24,11 @@ import numpy as np
 
 from coenergy.config import PROJECT_ROOT, load_project_config
 from coenergy.data.dataset import (
-    build_manifest,
     is_partition_valid,
     iter_partitions,
     write_partition,
 )
+from coenergy.data.manifest import build_partition_manifest
 from coenergy.data.normalization import (
     fit_standard_scaler,
     save_scaler,
@@ -159,7 +159,7 @@ def run(args: argparse.Namespace) -> int:
         normalized_written.append(batch_id)
     transform_duration = time.perf_counter() - started
 
-    normalized_manifest = build_manifest(
+    normalized_manifest = build_partition_manifest(
         root,
         batches,
         dataset_version=dataset_version,

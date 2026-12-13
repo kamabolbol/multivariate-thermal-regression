@@ -5,11 +5,14 @@ from __future__ import annotations
 import hashlib
 import json
 
+import pandas as pd
 import pytest
 
+from coenergy.data.dataset import write_partition
 from coenergy.data.manifest import (
     aggregate_sha256,
     build_dataset_manifest,
+    build_partition_manifest,
     describe_batch,
     load_manifest,
     sha256_file,
@@ -92,3 +95,37 @@ def test_manifeste_incomplet_refuse(tmp_path):
 def test_batchs_dupliques_refuses():
     with pytest.raises(ValueError, match="plusieurs fois"):
         build_dataset_manifest([1, 1], dataset_version="v001")
+
+
+def test_partition_manifest_hash_independant_de_ordre(tmp_path):
+    """R4 : l'ordre d'entrée ne doit jamais changer le hash agrégé."""
+
+    frame = pd.DataFrame({"value": [1.0, 2.0, 3.0]})
+    for batch_id in (1, 2, 3):
+        write_partition(
+            frame,
+            tmp_path,
+            batch_id,
+            dataset_version="v001",
+            feature_version="f_test",
+        )
+
+    forward = build_partition_manifest(
+        tmp_path, [1, 2, 3], dataset_version="v001", feature_version="f_test"
+    )
+    reversed_order = build_partition_manifest(
+        tmp_path, [3, 1, 2], dataset_version="v001", feature_version="f_test"
+    )
+
+    assert forward["aggregate_sha256"] == reversed_order["aggregate_sha256"]
+    assert forward["n_partitions"] == reversed_order["n_partitions"] == 3
+    assert forward["n_rows"] == reversed_order["n_rows"] == 9
+
+
+def test_dataset_ne_definit_plus_build_manifest():
+    """R4 : l'implémentation non triée a été supprimée de ``data.dataset``."""
+
+    from coenergy.data import dataset
+
+    assert not hasattr(dataset, "build_manifest")
+    assert hasattr(dataset, "build_partition_manifest")

@@ -6,7 +6,17 @@ logique de chargement : uniquement des constantes, des labels et des chemins.
 
 from __future__ import annotations
 
-from pathlib import Path
+from coenergy.data.paths import (
+    ARTIFACTS_DIR,
+    BATCH_DIR,
+    CHECKPOINTS_DIR,
+    DATA_DIR,
+    NORMALIZATION_PATH,
+    PROCESSED_DIR,
+    PROJECT_ROOT,
+    REPORTS_DIR,
+    SPLITS_PATH,
+)
 
 # ---------------------------------------------------------------------------
 # Dimensions
@@ -52,6 +62,18 @@ TARGET_UNITS = {
 HB_INDEX = {label: index for index, label in enumerate(HB_LABELS)}
 TARGET_INDEX = {label: index for index, label in enumerate(TARGET_LABELS)}
 
+#: Mapping canonique cible physique → (clé de sortie modèle, colonne éventuelle).
+#: HLC est reconstruit comme la somme des deux composantes ; Hb et CDT sont
+#: les têtes brutes du modèle.
+OUTPUT_SLICES: dict[str, tuple[str, int | None]] = {
+    "HLC": ("HLC", None),
+    "HLC_mit": ("Hb", 0),
+    "HLC_ext": ("Hb", 1),
+    "tau_b": ("CDT", 0),
+    "tau_n": ("CDT", 1),
+    "tau_inf": ("CDT", 2),
+}
+
 # ---------------------------------------------------------------------------
 # Sollicitation
 # ---------------------------------------------------------------------------
@@ -92,15 +114,8 @@ SPLIT_NAMES = ("train", "validation", "test")
 # ---------------------------------------------------------------------------
 # Chemins
 # ---------------------------------------------------------------------------
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-BATCH_DIR = PROJECT_ROOT / "Batchs"
-DATA_DIR = PROJECT_ROOT / "data"
-PROCESSED_DIR = DATA_DIR / "processed"
-SPLITS_PATH = PROCESSED_DIR / "splits.json"
-NORMALIZATION_PATH = PROCESSED_DIR / "normalization.json"
-ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
-CHECKPOINTS_DIR = PROJECT_ROOT / "checkpoints"
-REPORTS_DIR = PROJECT_ROOT / "reports"
+# Les chemins canoniques vivent dans ``coenergy.data.paths``. Ils sont
+# réexportés ici pour la compatibilité des imports historiques.
 
 # ---------------------------------------------------------------------------
 # Validation
@@ -128,6 +143,7 @@ __all__ = [
     "N_INPUT_CHANNELS",
     "N_PER_BATCH",
     "N_SIMULATIONS_TOTAL",
+    "OUTPUT_SLICES",
     "PROCESSED_DIR",
     "PROJECT_ROOT",
     "REPORTS_DIR",

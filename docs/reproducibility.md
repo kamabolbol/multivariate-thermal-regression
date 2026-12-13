@@ -1,0 +1,84 @@
+# Reproductibilité
+
+## 1. Environnement
+
+- Python **3.12** épinglé (`.python-version`), dépendances verrouillées par
+  `uv.lock`.
+- `uv sync --all-groups` installe l'environnement complet.
+- `torch==2.6.0` provient de l'index `pytorch-cu124` déclaré dans
+  `pyproject.toml`. En CI, le wheel CPU est installé explicitement.
+
+## 2. Graines et déterminisme
+
+`coenergy.training.seeding.seed_everything` fixe :
+
+- `PYTHONHASHSEED`, `random`, NumPy, PyTorch CPU/CUDA ;
+- `torch.backends.cudnn.deterministic = True` et `benchmark = False` ;
+- `torch.use_deterministic_algorithms(True, warn_only=True)` ;
+- `CUBLAS_WORKSPACE_CONFIG=:4096:8` avant la première opération cuBLAS.
+
+Le déterminisme strict n'est jamais garanti à 100 % sur GPU ; les runs
+documentent le périphérique utilisé.
+
+## 3. Données et normalisation
+
+- Splits verrouillés : train **1–28**, validation **29–34**, test **35–40**.
+- Le test n'est jamais chargé pendant l'entraînement ; `test_used_in_sprint_1`
+  vaut `False` et `_validate_splits` refuse tout batch de test.
+- La normalisation est ajustée sur le train uniquement et stockée dans
+  `data/processed/normalization.json` (artefact canonique).
+- Chaque run copie `normalization.json`, `split_manifest.json`,
+  `data_manifest.json` et `feature_schema.json`.
+
+## 4. Traçabilité d'un run
+
+Chaque run contient au minimum :
+
+| Artefact | Contenu |
+|---|---|
+| `config.yaml` | configuration complète et overrides |
+| `environment.json` | versions, matériel, RAM, tags Git |
+| `lineage.json` | commit, branche, propreté, SHA-256 du diff |
+| `git_diff.patch` | diff complet si l'arbre était sale |
+| `metrics.json` | 66 métriques de validation |
+| `training_history.csv` | une ligne par epoch |
+| `validation_predictions.csv` | vérité / prédiction par cible |
+| `validation_residuals.csv` | résidus signés par cible |
+| `best_model.pt` | checkpoint complet (modèle, optimiseur, config) |
+| `training_curves.png` | courbes train/val |
+
+Un artefact manquant fait échouer le run (`ArtifactError`) : un run incomplet
+n'est jamais marqué `SUCCESS`.
+
+## 5. MLflow
+
+- Store de référence : `mlruns/` à la racine du dépôt (non versionné).
+- `configs/mlflow.yaml` utilise un chemin **relatif** (`mlruns`), résolu contre
+  la racine du projet ; un URI `file:///…` absolu reste accepté.
+- MLflow 3 exige `MLFLOW_ALLOW_FILE_STORE=true` : la variable est posée dans
+  `coenergy.tracking` avant toute création de store.
+- `scripts/mlflow_smoke_test.py` vérifie l'enregistrement **et** la restitution
+  dans un store temporaire ; il ne touche jamais `mlruns/`.
+
+## 6. Sans dataset complet
+
+Les tests qui nécessitent `Batchs/` ou les partitions matérialisées sont
+explicitement ignorés si ces fichiers sont absents (`pytest.skip`). La CI ne
+télécharge ni dataset, ni GPU, et n'exécute jamais le jeu de test verrouillé.
+
+Commandes :
+
+```bash
+uv run ruff check src tests scripts
+uv run ruff format --check src tests scripts
+uv run pytest -q
+```
+
+## 7. Limites connues
+
+- Les seuils `max_p99_*` / `max_residual_std_*` de `configs/quality.yaml` sont
+  provisoires et non bloquants.
+- Deux backends MLflow ont coexisté historiquement (`mlruns/` et `mlflow.db`) ;
+  `mlflow.db*` est désormais ignoré et le store de référence est `mlruns/`.
+- Aucun modèle M2–M4 n'est implémenté ; leur implémentation exigera une
+  décision scientifique explicite.

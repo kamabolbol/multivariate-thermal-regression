@@ -24,16 +24,63 @@ from sklearn.preprocessing import StandardScaler
 
 from coenergy.config import PROJECT_ROOT
 from coenergy.data.dataset import iter_partitions
+from coenergy.data.paths import NORMALIZATION_PATH
+from coenergy.data.schema import TARGET_LABELS
+from coenergy.features.schema import FEATURE_NAMES
 
 SCALER_VERSION = "standard_v001"
 DEFAULT_SCALER_PATH = (
     PROJECT_ROOT / "data" / "processed" / "normalization" / f"{SCALER_VERSION}.json"
 )
+#: Fichier canonique unique consommé par l'entraînement et CQAF.
+DEFAULT_NORMALIZATION_PATH = NORMALIZATION_PATH
 FIT_CHUNK_ROWS = 100_000
+
+
+class NormalizationError(ValueError):
+    """Fichier de normalisation absent, incomplet ou non conforme au contrat."""
 
 
 def _utc_now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def load_normalization(
+    source: str | Path | dict[str, Any] = DEFAULT_NORMALIZATION_PATH,
+) -> dict[str, Any]:
+    """Charge et valide ``normalization.json`` (sections inputs/targets/features).
+
+    C'est l'unique chargeur de normalisation du projet : le dataset PyTorch et
+    les scripts d'entraînement l'utilisent, CQAF en vérifie la provenance.
+    """
+
+    if isinstance(source, dict):
+        payload = source
+    else:
+        path = Path(source)
+        if not path.is_file():
+            raise FileNotFoundError(f"Normalisation introuvable : {path}")
+        payload = json.loads(path.read_text(encoding="utf-8"))
+
+    for section in ("inputs", "targets", "features"):
+        if section not in payload:
+            raise NormalizationError(f"Section de normalisation manquante : {section}")
+
+    feature_columns = list(payload["features"].get("columns", []))
+    if feature_columns and feature_columns != list(FEATURE_NAMES):
+        raise NormalizationError("Les colonnes de normalisation ne suivent pas le contrat v002.")
+    if len(payload["features"].get("mean", [])) != len(FEATURE_NAMES):
+        raise NormalizationError("Statistiques de features incomplètes.")
+    if len(payload["features"].get("scale", [])) != len(FEATURE_NAMES):
+        raise NormalizationError("Échelles de features incomplètes.")
+    for name in TARGET_LABELS:
+        stats = payload["targets"].get(name)
+        if not isinstance(stats, dict) or "mean" not in stats:
+            raise NormalizationError(f"Statistiques de cible manquantes : {name}")
+        std = stats.get("std", stats.get("scale"))
+        if std is None:
+            raise NormalizationError(f"Écart-type de cible manquant : {name}")
+    return payload
 
 
 def fit_standard_scaler(
@@ -142,10 +189,13 @@ def transform_frame(
 
 
 __all__ = [
+    "DEFAULT_NORMALIZATION_PATH",
     "DEFAULT_SCALER_PATH",
     "FIT_CHUNK_ROWS",
     "SCALER_VERSION",
+    "NormalizationError",
     "fit_standard_scaler",
+    "load_normalization",
     "load_scaler",
     "save_scaler",
     "transform_frame",

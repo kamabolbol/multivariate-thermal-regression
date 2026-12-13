@@ -339,3 +339,190 @@ M0 baseline avec run MLflow complet (42 métriques).
 
 - Aucun `.pt` modifié ; aucun batch 35–40 lu ; aucun entraînement M0/M1 ;
   aucune expérience MLflow supprimée.
+
+## 2026-12-11 — Phase 2 : baseline M0 et MLP M1
+
+### Étape A — Split canonique
+
+- `scripts/create_splits.py` génère `data/processed/splits/split_42_v001.json`
+  (train 1–28, validation 29–34, test 35–40 verrouillé) et la copie de
+  compatibilité `data/processed/splits.json`.
+- Couverture 1–40, aucun doublon, aucune intersection train/validation.
+- `tests/test_splits.py` : 6 passed. Aucun `.pt` lu.
+
+### Étape B — Normalisation train-only
+
+- `scripts/compute_normalization.py` parcourt **un seul batch à la fois** avec
+  `iter_batches(TRAIN_BATCHES)` ; accumulation `float64` de `sum` et
+  `sum of squares` (`ddof=0`).
+- 28 batchs × 50 000 simulations × 240 pas = **336 000 000** observations
+  d'entrée et **1 400 000** observations de cible par variable.
+- Sortie : `data/processed/normalization.json`.
+- Statistiques principales :
+  - `T_int` : moyenne 5,7612 °C, écart-type 1,2773 °C.
+  - `U` : moyenne 4 957,40 W, écart-type 2 504,01 W.
+  - `HLC` : moyenne 218,6648 W/K, écart-type 42,9582 W/K.
+  - `HLC_mit` : 106,0333 ± 27,2687 W/K ; `HLC_ext` : 112,6315 ± 33,2087 W/K.
+  - `tau_b` : 143,6217 ± 35,6250 h ; `tau_n` : 42,3881 ± 9,5164 h ;
+    `tau_inf` : 130,1140 ± 32,8907 h.
+- Contrôles : aucune colonne constante, toutes les valeurs finies,
+  `mean(HLC) = mean(HLC_mit) + mean(HLC_ext)` à moins de 1e-3.
+- Les statistiques des 30 features ne sont **pas** recalculées : référence et
+  hash SHA-256 de `standard_v001.json` (`b48262c…`) dans la section
+  `features`. Le fichier `standard_v001.json` est inchangé.
+- Hash dataset de référence : `1a40d2e0…` ; hash du manifeste normalisé :
+  `4718c3a4…`.
+
+### Étape C — Dataset PyTorch lazy et métriques
+
+- `src/coenergy/data/torch_dataset.py` :
+  - source `parquet` (features `features_30_v002` précalculées) et source `pt`
+    (calcul à la volée, séries brutes `(2, 240)` et sollicitation).
+  - cache LRU de taille 1 : un seul batch en mémoire, pas de concaténation.
+  - cibles exposées en normalisé (`targets`) et en physique
+    (`targets_physical`) ; dénormalisation avec les statistiques train-only.
+  - `noise_std` optionnel, générateur seedé, cibles jamais bruitées.
+  - **verrou de test** : `PermissionError` levée avant tout accès disque pour
+    tout batch 35–40.
+- `src/coenergy/training/metrics.py` : 8 métriques physiques × 6 cibles =
+  **48 métriques** (`mae`, `rmse`, `r2`, `cv_rmse`, `nmbe`, `p90_abs_error`,
+  `p95_abs_error`, `max_abs_error`). Les cas indéfinis retournent `NaN`, jamais
+  une valeur masquée.
+- Tests dédiés : dataset, métriques, absence de fuite de test. Le dataset
+  réel a été chargé (batch 1) pour vérifier formes, dtypes et cohérence
+  `HLC = HLC_mit + HLC_ext`.
+
+### Étape D — M0 Mean Baseline
+
+- `scripts/train_baseline.py`, run MLflow **`M0_MeanBaseline`**
+  (`ceea1b75f7ce4581a685dd4b1851a98f`, expérience `sprint1_baselines`).
+- Prédiction : moyenne train de chaque cible ; `HLC` prédit par
+  `mean(HLC_mit) + mean(HLC_ext)`.
+- Validation : 300 000 lignes (batchs 29–34), 48 métriques, aucun NaN.
+- Artefacts : `config.yaml`, `metrics.json`, `evaluation_summary.json`,
+  `environment.json`, `normalization.json` (copie).
+- Résultats : R² ≈ 0 pour toutes les cibles, cohérent avec un prédicteur
+  constant. Le NMBE est quasi nul (< 0,06 %), ce qui valide la reconstruction
+  de `HLC`.
+
+### Étape E — M1 MLP
+
+- `src/coenergy/models/mlp.py` : `30 → 64 (ReLU) → 32 (ReLU)`, têtes
+  `Hb(2)` et `CDT(3)` en Softplus, `HLC = HLC_mit + HLC_ext`. Biais initiaux
+  calés sur les moyennes train, en utilisant un `inverse_softplus` stable.
+- `src/coenergy/training/loop.py` : perte Smooth L1 (`beta=1`) dans l'espace
+  normalisé, poids `HLC=1`, `Hb=1`, `CDT=2`. `HLC` est reconstruit en physique
+  puis restandardisé avec ses propres statistiques, jamais par somme de
+  composantes normalisées d'échelles différentes.
+- Entraînement : seed 42 (Python, NumPy, PyTorch CPU/CUDA), batch 256
+  (divergence documentée avec `configs/training.yaml` qui indique 64),
+  AdamW (`lr=1e-3`, `weight_decay=1e-4`), `ReduceLROnPlateau`
+  (`factor=0.5`, `patience=5`), gradient clipping 1.0, 100 epochs maximum,
+  patience 10. `CUBLAS_WORKSPACE_CONFIG=:4096:8` pour le déterminisme CUDA.
+- Run MLflow **`M1_MLP`** (`ac2d5593d7b344c6a21a2081424ad625`, expérience
+  `sprint1_mlp`) : **FINISHED**, 57 métriques MLflow, 31 paramètres,
+  `test_used=false`.
+- Meilleure epoch : **99**, `val_loss = 1,17321` (Smooth L1 normalisé).
+  Durée : 2 956,5 s (~49 min) sur RTX 3050 6 Go.
+- Checkpoint complet :
+  `checkpoints/M1_MLP_seed42/ac2d5593d7b344c6a21a2081424ad625/best_model.pt`
+  (modèle, optimiseur, scheduler, config, normalisation, normalisation des
+  features, seed, Git SHA, `best_val_loss`) ; copie `last_model.pt`.
+- Artefacts du run : `config.yaml`, `metrics.json`,
+  `evaluation_summary.json`, `normalization.json`, `model_summary.txt`,
+  `training_history.csv`, `training_curves.png`, prédictions et résidus de
+  validation, manifestes split/données/schéma, `environment.json`,
+  `best_model.pt`, et le modèle MLflow sérialisé (LoggedModel
+  `m-cc97a322982246e7b7ed718eeb0ea6a3`, statut READY, rechargé et testé).
+- Deux runs intermédiaires ont été arrêtés et marqués **KILLED** (non
+  supprimés) : `6f890625…` (variable de déterminisme cuBLAS manquante) et
+  `d00d9291…` (redémarrage pour allonger le timeout d'orchestration). Aucun
+  artefact scientifique n'en provient.
+
+### Étape F — Validation finale
+
+- `uv run pytest -q` : **261 passed** (dont 31 tests dataset/métriques/fuite,
+  20 tests modèle/boucle, 6 tests split).
+- Ruff et format : **OK sur les 16 fichiers Phase 2**. Les 25 erreurs Ruff
+  restantes sont préexistantes dans les scripts racine historiques
+  (`audit_all.py`, `util_assessement.py`, `explore.py`, `explore_base.py`) et
+  hors périmètre Phase 2.
+- Aucun `.pt` modifié (aucun mtime postérieur au début de la session) ;
+  aucun batch 35–40 chargé ; `audit_results.json` (mtime 9 déc.) jamais lu.
+- `git_dirty=true` au moment du run : le code Phase 2 et le sous-système CQAF
+  ne sont pas encore commités. Le checkpoint enregistre donc
+  `git_commit=6734a17` **et** l'état dirty. Le `config.yaml` du run et la
+  normalisation copiée suffisent à rejouer l'expérience, mais un commit
+  ultérieur est recommandé pour figer le SHA exact du code.
+
+### Tableau M0 — validation (300 000 lignes)
+
+| Cible | MAE | RMSE | R² | CV(RMSE) % | NMBE % | P90 | P95 | Max |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| HLC | 35,1686 | 43,0050 | -0,0000 | 19,6656 | 0,0074 | 70,6252 | 81,4610 | 153,8647 |
+| HLC_mit | 22,4259 | 27,2827 | -0,0000 | 25,7402 | -0,0384 | 43,6613 | 50,9156 | 93,7333 |
+| HLC_ext | 28,5984 | 33,2237 | -0,0000 | 29,4828 | 0,0504 | 51,6438 | 55,9037 | 74,1822 |
+| tau_b | 27,9739 | 35,6456 | -0,0000 | 24,8281 | -0,0366 | 55,0335 | 68,3887 | 226,1971 |
+| tau_n | 7,5195 | 9,5325 | -0,0000 | 22,4841 | 0,0202 | 14,7035 | 18,2729 | 66,9198 |
+| tau_inf | 25,8072 | 32,9141 | -0,0000 | 25,3033 | -0,0275 | 50,8549 | 63,0691 | 209,3478 |
+
+### Tableau M1 — validation (300 000 lignes, meilleure epoch 99)
+
+| Cible | MAE | RMSE | R² | CV(RMSE) % | NMBE % | P90 | P95 | Max |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| HLC | 28,8067 | 35,8656 | 0,3045 | 16,4009 | 0,8926 | 58,9492 | 69,8346 | 149,5967 |
+| HLC_mit | 21,4221 | 26,3308 | 0,0686 | 24,8421 | 1,4867 | 42,5606 | 50,1733 | 100,8137 |
+| HLC_ext | 17,6130 | 22,8164 | 0,5284 | 20,2473 | 0,3338 | 38,9018 | 47,0136 | 164,4513 |
+| tau_b | 21,3565 | 27,8613 | 0,3891 | 19,4062 | 0,7806 | 43,7546 | 54,4972 | 193,1082 |
+| tau_n | 5,8032 | 7,5867 | 0,3666 | 17,8945 | 0,6240 | 11,9519 | 14,9503 | 54,5902 |
+| tau_inf | 19,6703 | 25,6622 | 0,3921 | 19,7283 | 0,7762 | 40,2873 | 50,2022 | 172,9637 |
+
+### Intégrité du jeu de test 35–40
+
+| Contrôle | Résultat |
+|---|---|
+| Batchs utilisés par le dataset | 1–34 uniquement (`ALLOWED_BATCHES`) |
+| Accès 35–40 | `PermissionError` avant tout accès disque |
+| Test d'absence de fuite | 7 tests dédiés, dont refus avant appel du loader |
+| Manifeste dataset | 35–40 : `inspected=false`, `not_run_test_locked`, `n_simulations=null` |
+| `.pt` modifiés | aucun |
+| `audit_results.json` | jamais lu (mtime 9 déc.) |
+| Runs M0/M1 | `test_used=false` dans les tags et configs |
+
+### Limites connues
+
+- `HLC_mit` reste difficile à identifier (R² = 0,069) : la décomposition
+  `HLC = HLC_mit + HLC_ext` est identifiable en somme, moins en répartition.
+- Le NMBE de M1 est positif (sous-estimation moyenne) sur toutes les cibles,
+  entre 0,33 % et 1,49 % ; la perte Smooth L1 ne pénalise pas explicitement le
+  biais.
+- Le run M1 n'a pas déclenché l'early stopping avant l'epoch 99 ; la val loss
+  continuait de décroître lentement. Une recherche d'hyperparamètres
+  (poids de perte, scheduler, features) reste à faire.
+- Le dépôt est dirty ; le SHA enregistré ne couvre pas les fichiers non
+  commités.
+
+## 2026-12-13 — Gel de la baseline M0/M1 et CI/CD
+
+### Référence `baseline_v001`
+
+- M0 : run `1975f37cf7d9436094384bb64c8a1010` (`S1_M0_MeanBaseline_seed42_v001`),
+  66 métriques, baseline sans paramètres (pas de checkpoint : non applicable).
+- M1 : run `5d0dcf596daa48939b758095a3f1da72` (`S1_M1_MLP_30features_seed42_v001`),
+  66 métriques, `batch_size=256`, checkpoint `72537609564e…` (SHA-256).
+- M1 historique : run `ac2d5593d7b344c6a21a2081424ad625`, 48 métriques.
+- Non-régression : 48 métriques communes, écart absolu maximal **0,0** (bit à bit).
+- Tags posés : `reference=baseline_v001`, `frozen_at`, `n_metrics=66`,
+  `regression_check=passed`, `batch_size=256` (M1 uniquement).
+- Script idempotent : `scripts/freeze_reference.py` (seconde exécution →
+  « tags modifiés : aucun »).
+- Manifeste machine : `configs/baseline_reference.json`.
+- Rapport d'intégrité : `reports/baseline_reference_2026-12-13.md`.
+
+### Décision — batch canonique
+
+- `configs/training.yaml` passe de `batch_size: 64` à `batch_size: 256`.
+- 256 est la valeur réellement utilisée par la référence M1 gelée.
+- **Batch 64 conservé comme variante expérimentale pour les expériences
+  post-M2.** Aucun autre hyperparamètre n'est modifié.
+- Aucun run n'a été relancé, aucun `.pt` modifié, aucun batch 35–40 accédé.

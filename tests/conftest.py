@@ -2,20 +2,28 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 import torch
 
 from coenergy.data.loader import ToSaveSimul, load_batch
 from coenergy.data.schema import SOLICITATION_FIELD_NAMES
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
 
 @pytest.fixture(scope="session")
 def batch_1() -> ToSaveSimul:
     """Charge le batch 1 une seule fois pour toute la session de tests.
 
-    Aucun batch de test (35–40) n'est chargé.
+    Aucun batch de test (35–40) n'est chargé. En l'absence du jeu de données
+    (CI légère), les tests dépendants sont explicitement ignorés : ils ne sont
+    ni supprimés ni faussement verts.
     """
 
+    if not (PROJECT_ROOT / "Batchs" / "batch_1.pt").is_file():
+        pytest.skip("jeu de données local absent (Batchs/batch_1.pt)")
     return load_batch(1)
 
 

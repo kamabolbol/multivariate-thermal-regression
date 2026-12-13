@@ -19,8 +19,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import pyarrow.parquet as pq
+
 from coenergy.config import PROJECT_ROOT
 from coenergy.data.loader import batch_path, load_batch
+from coenergy.data.paths import partition_path
 from coenergy.data.schema import (
     BATCH_DIR,
     CDT_LABELS,
@@ -221,6 +224,50 @@ def build_dataset_manifest(
     }
 
 
+def build_partition_manifest(
+    root: str | Path,
+    batch_ids: list[int],
+    *,
+    dataset_version: str,
+    feature_version: str,
+    layer: str = "raw",
+) -> dict[str, Any]:
+    """Manifeste d'une couche Parquet (partitions + hash agrégé canonique).
+
+    Le hash agrégé est calculé par :func:`aggregate_sha256`, qui trie les
+    entrées par ``batch_id`` : deux ordres d'entrée produisent le même hash.
+    """
+
+    # ``partition_path`` provient de ``coenergy.data.paths`` (module feuille) :
+    # aucun cycle avec ``coenergy.data.dataset``.
+
+    entries: list[dict[str, Any]] = []
+    for batch_id in batch_ids:
+        path = partition_path(root, batch_id, layer=layer)
+        if not path.is_file():
+            continue
+        entries.append(
+            {
+                "batch_id": int(batch_id),
+                "path": _relative(path),
+                "rows": int(pq.ParquetFile(path).metadata.num_rows),
+                "size_bytes": path.stat().st_size,
+                "sha256": sha256_file(path),
+            }
+        )
+    return {
+        "manifest_version": MANIFEST_VERSION,
+        "layer": layer,
+        "dataset_version": dataset_version,
+        "feature_version": feature_version,
+        "generated_at": _utc_now(),
+        "n_partitions": len(entries),
+        "n_rows": sum(entry["rows"] for entry in entries),
+        "aggregate_sha256": aggregate_sha256(entries),
+        "partitions": entries,
+    }
+
+
 def write_manifest(manifest: dict[str, Any], path: str | Path = DEFAULT_MANIFEST_PATH) -> Path:
     """Écrit le manifeste en JSON UTF-8 (crée les parents)."""
 
@@ -279,6 +326,7 @@ __all__ = [
     "MANIFEST_VERSION",
     "aggregate_sha256",
     "build_dataset_manifest",
+    "build_partition_manifest",
     "describe_batch",
     "load_manifest",
     "sha256_file",

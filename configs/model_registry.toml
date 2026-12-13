@@ -3,6 +3,10 @@
 # ============================================================
 # Ajouter un nouveau modèle = ajouter une section [models.<key>]
 # Ne jamais réutiliser un ID existant.
+#
+# `module` + `class` désignent l'implémentation exécutable. Un modèle déclaré
+# sans ces deux champs est visible dans les métadonnées mais la ModelFactory
+# lève ModelNotImplementedError : aucune implémentation n'est inventée.
 # ============================================================
 
 [models.mean_baseline]
@@ -10,20 +14,29 @@ id = "M0"
 name = "M0_MeanBaseline"
 family = "baseline"
 version = "1.0"
+architecture = "constant_mean"
+module = "coenergy.models.baseline"
+class = "MeanBaseline"
 description = "Prédit la moyenne du train pour chaque cible"
+default_config = {}
 
 [models.mlp]
 id = "M1"
 name = "M1_MLP"
 family = "neural_network"
 version = "1.0"
+architecture = "mlp"
+module = "coenergy.models.mlp"
+class = "ThermalModel"
 description = "MLP sur features statistiques et temporelles"
+default_config = { input_dim = 30, hidden_dims = [64, 32] }
 
 [models.cnn1d]
 id = "M2"
 name = "M2_CNN1D"
 family = "convolutional"
 version = "1.0"
+architecture = "cnn1d"
 description = "CNN 1D sur séries temporelles brutes"
 
 [models.gru]
@@ -31,6 +44,7 @@ id = "M3"
 name = "M3_GRU"
 family = "recurrent"
 version = "1.0"
+architecture = "gru"
 description = "GRU sur séries temporelles brutes"
 
 [models.cnn_gru]
@@ -38,4 +52,5 @@ id = "M4"
 name = "M4_CNNGru"
 family = "hybrid"
 version = "1.0"
+architecture = "cnn_gru"
 description = "CNN 1D + GRU (hybride)"

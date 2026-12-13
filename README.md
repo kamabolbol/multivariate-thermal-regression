@@ -35,11 +35,17 @@ uv run python -c "import torch; print(torch.cuda.is_available())"
 
 ```bash
 make check                 # lint + tests
+make ci                    # identique à la CI GitHub
 make features              # 30 features, batchs 1–34 (~40 s)
+make normalize             # scaler train-only
 make finalize              # split + scaler train-only + couche normalisée
 make dataset               # features + finalize
 make manifest              # data/manifests/dataset_manifest.json
 make manifest-verify       # vérifie le manifeste contre le disque
+make train-m0              # baseline M0 (moyennes train)
+make train-m1              # MLP M1 (features_30_v002)
+make profile               # profile une epoch M1 sur dataset réduit
+make quality               # CQAF en lecture seule
 make mlflow-smoke          # smoke test MLflow isolé (store temporaire)
 make mlflow-ui             # interface MLflow locale
 ```
@@ -49,31 +55,61 @@ make mlflow-ui             # interface MLflow locale
 ```text
 src/coenergy/
 ├── config.py                # configuration centralisée et validée
-├── tracking.py              # MLflow : runs pipeline/modèle, tags, smoke test
+├── tracking.py              # MLflow : runs, tags, smoke test
+├── lineage.py               # commit, branche, SHA-256 du diff Git
 ├── data/
-│   ├── schema.py            # contrat de données (dimensions, labels, splits)
+│   ├── paths.py             # chemins canoniques (module feuille)
+│   ├── schema.py            # contrat de données (cibles, splits, OUTPUT_SLICES)
 │   ├── loader.py            # chargement d'un batch + verrou test 35-40
 │   ├── validation.py        # contrôles physiques et structurels
 │   ├── manifest.py          # manifeste SHA-256 des batchs .pt
 │   ├── dataset.py           # Parquet partitionné, atomique, reprise
 │   ├── splits.py            # split déterministe + JSON
-│   └── normalization.py     # scaler train-only, JSON, transform
-└── features/
-    ├── schema.py            # contrat exécutable des 30 features
-    ├── extraction.py        # calcul vectorisé torch
-    ├── pipeline.py          # partition par batch + contrôles
-    └── quality.py           # statistiques streaming, figures
+│   ├── normalization.py     # scaler train-only, JSON, transform
+│   └── torch_dataset.py     # dataset lazy par partition (parquet|pt)
+├── features/                # contrat + extraction des 30 features
+├── models/
+│   ├── base.py              # contrat commun (formes, positivité, HLC)
+│   ├── registry.py          # parseur unique du registre TOML
+│   ├── factory.py           # résolution sécurisée des modèles
+│   ├── baseline.py          # M0 MeanBaseline
+│   └── mlp.py               # M1 ThermalModel
+├── training/
+│   ├── loop.py              # loss multi-sorties, epoch, prédiction physique
+│   ├── trainer.py           # Trainer réutilisable
+│   ├── callbacks.py         # EarlyStopping
+│   ├── checkpoint.py        # sauvegarde atomique
+│   ├── artifacts.py         # ArtifactWriter + artefacts obligatoires
+│   ├── seeding.py           # déterminisme
+│   └── experiment.py        # orchestration Trainer + MLflow + artefacts
+├── evaluation/              # 66 métriques, résidus, comparaison
+├── quality/                 # CQAF lecture seule
+└── utils/                   # sérialisation JSON, environnement
 
 configs/                     # YAML lus par coenergy.config + registre TOML
-tests/                       # 100 tests
-scripts/                     # CLI manifeste, features, finalize, smoke test
+tests/                       # 293 tests (dataset complet non requis)
+scripts/                     # CLI minces : features, finalize, train, profile
+docs/                        # architecture, reproductibilité, CQAF
 data/manifests/              # manifeste des .pt (versionné)
 data/processed/              # dataset Parquet généré (non versionné)
 reports/                     # audits et rapports (versionnés)
 ```
 
-Les dossiers `models/`, `training/` et `analysis/` ne contiennent pas encore
-d'implémentation : ils correspondent aux sprints suivants.
+## État d'avancement
+
+| Sprint | Contenu | État |
+|---|---|---|
+| 1 | Fondations : Git, config, manifeste, tests, MLflow | terminé |
+| 2 | Feature Engineering (30 features, Parquet, scaler) | terminé |
+| 3 | Baseline M0 | implémenté et testé |
+| 4 | MLP multi-sorties M1 | implémenté et testé |
+| 5 | Modèles M2–M4 | déclarés, non implémentés (décision requise) |
+| 6 | Orchestration et interface de pilotage | à décider |
+
+M0 et M1 sont exécutables via `make train-m0` / `make train-m1`. Les modèles
+M2–M4 sont déclarés dans le registre mais la factory refuse explicitement de
+les instancier tant qu'ils ne sont pas implémentés. Aucune promotion de modèle
+n'est automatique.
 
 ## Données sources
 
@@ -110,16 +146,8 @@ reproductible via `make dataset` et vérifiable par ses manifestes.
 - L'ordre `["HLC_mit", "HLC_ext"]` est un contrat figé et testé.
 - `corr_TU` mesure une **corrélation**, jamais une causalité.
 
-## État d'avancement
+## Documentation
 
-| Sprint | Contenu | État |
-|---|---|---|
-| 1 | Fondations : Git, config, manifeste, tests, MLflow | terminé |
-| 2 | Feature Engineering (30 features, Parquet, scaler) | **en attente de validation** |
-| 3 | Baseline M0 | non commencé |
-| 4 | MLP multi-sorties M1 | non commencé |
-| 5 | Signatures, packaging, Model Registry | non commencé |
-| 6 | Orchestration et interface de pilotage | non commencé |
-
-Aucun modèle n'a été entraîné et aucun résultat de prédiction n'est publié à ce
-stade.
+- `docs/architecture.md` — packages, frontières et flux.
+- `docs/reproducibility.md` — seeds, artefacts, MLflow, CI sans dataset.
+- `docs/cqaf.md` — cadre qualité en lecture seule.

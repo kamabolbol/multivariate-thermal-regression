@@ -188,7 +188,6 @@ class ModelConfig:
 class TrainingConfig:
     seed: int
     batch_size: int
-    num_workers: int
     optimizer: str
     lr: float
     weight_decay: float
@@ -200,7 +199,6 @@ class TrainingConfig:
     scheduler_patience: int
     device: str
     deterministic: bool
-    max_train_samples: int | None
     loss_name: str
     loss_beta: float
     loss_weights: dict[str, float]
@@ -402,7 +400,7 @@ def load_training_config(path: str | Path = TRAINING_CONFIG_PATH) -> TrainingCon
     raw = load_yaml(path)
     context = str(path)
     _require(raw, ("seed", "data", "training", "loss"), context)
-    data = _require(raw["data"], ("batch_size", "num_workers"), f"{context}:data")
+    data = _require(raw["data"], ("batch_size",), f"{context}:data")
     training = _require(
         raw["training"],
         (
@@ -417,7 +415,6 @@ def load_training_config(path: str | Path = TRAINING_CONFIG_PATH) -> TrainingCon
             "scheduler_patience",
             "device",
             "deterministic",
-            "max_train_samples",
         ),
         f"{context}:training",
     )
@@ -425,7 +422,6 @@ def load_training_config(path: str | Path = TRAINING_CONFIG_PATH) -> TrainingCon
     return TrainingConfig(
         seed=int(raw["seed"]),
         batch_size=int(data["batch_size"]),
-        num_workers=int(data["num_workers"]),
         optimizer=str(training["optimizer"]),
         lr=float(training["lr"]),
         weight_decay=float(training["weight_decay"]),
@@ -437,7 +433,6 @@ def load_training_config(path: str | Path = TRAINING_CONFIG_PATH) -> TrainingCon
         scheduler_patience=int(training["scheduler_patience"]),
         device=str(training["device"]),
         deterministic=bool(training["deterministic"]),
-        max_train_samples=training["max_train_samples"],
         loss_name=str(loss["name"]),
         loss_beta=float(loss["beta"]),
         loss_weights={key: float(value) for key, value in loss["weights"].items()},
@@ -463,6 +458,27 @@ def load_experiment_config(path: str | Path = EXPERIMENT_CONFIG_PATH) -> Experim
     )
 
 
+def _resolve_tracking_uri(uri: str, context: str) -> str:
+    """Résout l'URI de tracking de façon portable.
+
+    Accepte deux formes :
+
+    - ``file:///chemin/absolu`` (historique) ;
+    - un chemin relatif au projet (ex. ``mlruns``), recommandé : le dépôt reste
+      clonable sur n'importe quelle machine.
+    """
+
+    if uri.startswith("file:///"):
+        path = Path(uri.removeprefix("file://"))
+    elif "://" in uri:
+        return uri
+    else:
+        path = Path(uri).expanduser()
+        if not path.is_absolute():
+            path = PROJECT_ROOT / path
+    return path.resolve().as_uri()
+
+
 def load_tracking_config(path: str | Path = MLFLOW_CONFIG_PATH) -> TrackingConfig:
     raw = load_yaml(path)
     context = str(path)
@@ -475,12 +491,8 @@ def load_tracking_config(path: str | Path = MLFLOW_CONFIG_PATH) -> TrackingConfi
     if len(names) != len(set(names)):
         duplicates = sorted({name for name in names if names.count(name) > 1})
         raise ConfigError(f"{context}: noms d'expériences dupliqués : {duplicates}")
-    if not uri.startswith("file:///") or not Path(uri.removeprefix("file://")).is_absolute():
-        raise ConfigError(
-            f"{context}:tracking_uri doit être un URI absolu 'file:///...', reçu {uri!r}"
-        )
     return TrackingConfig(
-        tracking_uri=uri,
+        tracking_uri=_resolve_tracking_uri(uri, context),
         experiments={str(key): str(value) for key, value in experiments.items()},
     )
 

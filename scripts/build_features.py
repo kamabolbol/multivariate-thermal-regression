@@ -27,13 +27,16 @@ import numpy as np
 
 from coenergy.config import PROJECT_ROOT, load_project_config
 from coenergy.data.dataset import (
-    build_manifest,
     is_partition_valid,
     read_partition,
     write_manifest,
     write_partition,
 )
-from coenergy.data.manifest import DEFAULT_MANIFEST_PATH, load_manifest
+from coenergy.data.manifest import (
+    DEFAULT_MANIFEST_PATH,
+    build_partition_manifest,
+    load_manifest,
+)
 from coenergy.data.schema import N_PER_BATCH, TRAIN_BATCHES, VAL_BATCHES
 from coenergy.features.pipeline import DEFAULT_CHUNK_SIZE, build_batch_frame
 from coenergy.features.quality import (
@@ -157,7 +160,7 @@ def build(args: argparse.Namespace) -> int:
     ]
 
     # --- Manifeste brut -----------------------------------------------------
-    manifest = build_manifest(
+    manifest = build_partition_manifest(
         root,
         available,
         dataset_version=dataset_version,

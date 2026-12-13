@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "reference": "baseline_v001",
+  "frozen_at": "2026-12-13T21:34:01+00:00",
+  "canonical_batch_size": 256,
+  "expected_metrics": 66,
+  "expected_common_metrics": 48,
+  "dataset_hash": "1a40d2e0ef7712f20db071b4b0314f0b7556f9ed532df2ecb927dc0f42518653",
+  "normalization_sha256": "62999c06f038fca41a352f2d1d146bde7200ded23407e754d050fdb1b8d9094a",
+  "git_commit": "6734a17c193d073d4e84c45d236acca3407e4333",
+  "git_branch": "refactor/architecture-ml-platform",
+  "git_dirty": true,
+  "python_version": "3.12.15",
+  "torch_version": "2.6.0+cu124",
+  "mlflow_version": "3.18.1",
+  "config": {
+    "epochs": 100,
+    "patience": 10,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "scheduler": "ReduceLROnPlateau",
+    "loss": "smooth_l1",
+    "loss_beta": 1.0,
+    "loss_weights": {
+      "HLC": 1.0,
+      "Hb": 1.0,
+      "CDT": 2.0
+    }
+  },
+  "runs": {
+    "M0": {
+      "run_id": "1975f37cf7d9436094384bb64c8a1010",
+      "run_name": "S1_M0_MeanBaseline_seed42_v001",
+      "model_id": "M0",
+      "status": "FINISHED",
+      "n_metrics": 66,
+      "metrics_sha256": "08b6e6d061a74426d0b68f26d27fb78d924c1f7830ae584f15e286650dee6b42",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "checkpoint_status": "not_applicable",
+      "normalization_sha256": "62999c06f038fca41a352f2d1d146bde7200ded23407e754d050fdb1b8d9094a",
+      "dataset_hash": "1a40d2e0ef7712f20db071b4b0314f0b7556f9ed532df2ecb927dc0f42518653",
+      "regression_check": "passed",
+      "historical_run_id": "ceea1b75f7ce4581a685dd4b1851a98f",
+      "common_metrics": 48,
+      "max_abs_delta": 0.0
+    },
+    "M1": {
+      "run_id": "5d0dcf596daa48939b758095a3f1da72",
+      "run_name": "S1_M1_MLP_30features_seed42_v001",
+      "model_id": "M1",
+      "status": "FINISHED",
+      "n_metrics": 66,
+      "batch_size": 256,
+      "metrics_sha256": "40cf7f8151c5219523379d73853510a4edda60311b91537042802768b44cc7ba",
+      "checkpoint": "checkpoints/M1_MLP_seed42/5d0dcf596daa48939b758095a3f1da72/best_model.pt",
+      "checkpoint_sha256": "72537609564e4a6fa6707dedfa24363c25a326e593399eced90c581bae8d4876",
+      "checkpoint_status": "verified",
+      "normalization_sha256": "62999c06f038fca41a352f2d1d146bde7200ded23407e754d050fdb1b8d9094a",
+      "dataset_hash": "1a40d2e0ef7712f20db071b4b0314f0b7556f9ed532df2ecb927dc0f42518653",
+      "regression_check": "passed",
+      "historical_run_id": "ac2d5593d7b344c6a21a2081424ad625",
+      "common_metrics": 48,
+      "max_abs_delta": 0.0
+    }
+  }
+}

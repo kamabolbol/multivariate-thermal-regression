@@ -7,7 +7,6 @@ import pandas as pd
 import pytest
 
 from coenergy.data.dataset import (
-    build_manifest,
     is_partition_valid,
     load_marker,
     partition_path,
@@ -15,6 +14,7 @@ from coenergy.data.dataset import (
     sha256_file,
     write_partition,
 )
+from coenergy.data.manifest import build_partition_manifest
 from coenergy.features.schema import FEATURE_NAMES
 
 DATASET_VERSION = "v001"
@@ -140,7 +140,7 @@ def test_manifeste_partitions(tmp_path):
             feature_version=FEATURE_VERSION,
         )
 
-    manifest = build_manifest(
+    manifest = build_partition_manifest(
         tmp_path, [1, 2, 3], dataset_version=DATASET_VERSION, feature_version=FEATURE_VERSION
     )
     assert manifest["n_partitions"] == 3

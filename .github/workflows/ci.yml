@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "refactor/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: lint + tests (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Installer uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Synchroniser les dépendances (hors torch CUDA)
+        run: uv sync --all-groups --no-install-package torch
+
+      - name: Installer torch CPU
+        run: uv pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Lint
+        run: uv run ruff check src tests scripts
+
+      - name: Vérification du format
+        run: uv run ruff format --check src tests scripts
+
+      - name: Tests (sans dataset complet, sans GPU, sans test set)
+        run: uv run pytest -q

@@ -1,0 +1,155 @@
+# ============================================================
+# COENERGY QUALITY ASSURANCE FRAMEWORK (CQAF)
+# ============================================================
+# Configuration unique du sous-systeme qualite. Les seuils statistiques
+# sont explicites et justifies. Les seuils marques "provisional" doivent
+# etre revalides sur le jeu de validation avant toute decision de release.
+# ============================================================
+
+cqaf:
+  version: "1.0.0"
+  report_root: artifacts/quality
+  history_file: history.jsonl
+
+thresholds:
+  # --- Integrite numerique ------------------------------------------------
+  nan_fraction_max: 0.0
+  inf_fraction_max: 0.0
+  near_zero_variance_max: 1.0e-12
+
+  # --- Signal et redondance ----------------------------------------------
+  high_correlation_min: 0.95
+  batch_drift_z_max: 3.0
+  outlier_rate_warn: 0.05
+
+  # --- Physique -----------------------------------------------------------
+  physical_tolerance: 1.0e-3
+  physical_violation_rate_max: 1.0e-6
+  physical_violation_magnitude_max: 1.0e-3
+
+  # --- Modeles ------------------------------------------------------------
+  # Provisoire : aucune baseline M0 n'existe encore pour caler ce seuil.
+  min_r2: 0.0
+  max_train_val_mae_ratio: 2.0
+  max_negative_r2: -1.0
+  max_residual_bias_ratio: 0.10
+  convergence_ratio_max: 1.05
+
+  # --- Modeles : plafonds des 11 metriques canoniques (provisional) --------
+  # Valeurs exprimees dans l'unite physique de la cible (W/K ou h).
+  # Elles alimentent la regle ML-011 avec max_residual_bias_ratio.
+  max_p99_HLC: 150.0
+  max_p99_HLC_mit: 110.0
+  max_p99_HLC_ext: 90.0
+  max_p99_tau_b: 120.0
+  max_p99_tau_n: 40.0
+  max_p99_tau_inf: 100.0
+  max_residual_std_HLC: 60.0
+  max_residual_std_HLC_mit: 45.0
+  max_residual_std_HLC_ext: 35.0
+  max_residual_std_tau_b: 45.0
+  max_residual_std_tau_n: 15.0
+  max_residual_std_tau_inf: 40.0
+
+  # --- Preprocessing ------------------------------------------------------
+  scaler_mean_tolerance: 1.0e-6
+  scaler_scale_min: 1.0e-12
+  transform_atol: 1.0e-5
+  feature_recompute_atol: 1.0e-5
+
+  # --- Infrastructure -----------------------------------------------------
+  min_free_ram_gib: 0.5
+  min_free_disk_gib: 1.0
+  max_inspection_seconds: 600.0
+
+rationales:
+  nan_fraction_max: "Aucune valeur manquante n'est toleree dans les tenseurs sources ni dans les features."
+  inf_fraction_max: "Une valeur infinie invalide tout calcul statistique et toute normalisation."
+  near_zero_variance_max: "Variance quasi nulle : feature potentiellement inutilisable, mais non bloquante sans revue."
+  high_correlation_min: "Seuil de redondance descriptive ; aucune suppression automatique n'est autorisee."
+  batch_drift_z_max: "Ecart inter-batchs exprime en ecarts-types des moyennes de batchs ; seuil de surveillance provisional."
+  outlier_rate_warn: "Fraction d'outliers IQR au-dela de laquelle une revue est recommandee ; provisional, non bloquant."
+  physical_tolerance: "Tolerance du contrat HLC = HLC_mit + HLC_ext, alignee sur data/schema.py."
+  physical_violation_rate_max: "Taux de violations physiques tolere dans les predictions ; provisional."
+  physical_violation_magnitude_max: "Magnitude maximale d'une violation physique ; provisional."
+  min_r2: "Plancher minimal de R2 ; provisional tant qu'aucune baseline M0 n'est disponible."
+  max_train_val_mae_ratio: "Un ecart train/validation superieur a 2x suggere un surapprentissage."
+  max_p99_HLC: "Plafond P99 de l'erreur absolue sur HLC ; provisional, a recaler sur M0/M1 valides."
+  max_residual_std_HLC: "Plafond de dispersion des residus sur HLC ; provisional, non bloquant."
+  scaler_mean_tolerance: "Tolerance de round-trip des parametres du scaler."
+  transform_atol: "Tolerance de comparaison float32 entre transformation recalculee et Parquet normalise."
+  feature_recompute_atol: "Tolerance de comparaison entre features recalculees et features materialisees."
+
+experiment_contract:
+  required_params:
+    - dataset_version
+    - feature_version
+    - seed
+  required_metrics:
+    - n_rows
+  required_tags:
+    - git_commit
+    - git_dirty
+    - python_version
+    - mlflow_version
+  dataset_params:
+    - dataset_manifest_sha256
+  split_params:
+    - batch_ids
+  model_tags:
+    - model_id
+    - model_name
+  checkpoint_artifact_tokens:
+    - checkpoint
+    - model
+    - .pt
+    - .pth
+    - .ckpt
+
+# Politiques de blocage par etape. Une regle mandatory qui echoue bloque
+# l'etape. Une regle mandatory SKIPPED bloque si fail_on_skipped_mandatory.
+stage_gates:
+  data_ingestion:
+    domains: [data]
+    fail_on_skipped_mandatory: true
+    fail_on_any_fail: false
+    allow_warnings: true
+  feature_materialization:
+    domains: [feature]
+    fail_on_skipped_mandatory: true
+    fail_on_any_fail: false
+    allow_warnings: true
+  dataset_materialization:
+    domains: [dataset, preprocessing]
+    fail_on_skipped_mandatory: true
+    fail_on_any_fail: false
+    allow_warnings: true
+  training:
+    domains: [data, feature, dataset, preprocessing]
+    fail_on_skipped_mandatory: true
+    fail_on_any_fail: false
+    allow_warnings: true
+  evaluation:
+    domains: [model]
+    fail_on_skipped_mandatory: true
+    fail_on_any_fail: false
+    allow_warnings: true
+  release:
+    domains: [model, mlflow, preprocessing]
+    fail_on_skipped_mandatory: true
+    fail_on_any_fail: false
+    # Les avertissements restent visibles mais ne bloquent jamais la release.
+    allow_warnings: true
+  monitoring:
+    domains: [infrastructure, mlflow]
+    fail_on_skipped_mandatory: false
+    fail_on_any_fail: false
+    allow_warnings: true
+
+# Surcharges optionnelles de severite / caractere obligatoire.
+# Exemple :
+# rules:
+#   FQ-009:
+#     mandatory: false
+#     severity: LOW
+rules: {}

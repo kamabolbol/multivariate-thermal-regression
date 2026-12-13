@@ -15,7 +15,6 @@ versions (dataset / features) sont celles attendues.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 from collections.abc import Iterator
@@ -28,33 +27,22 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from coenergy.config import PROJECT_ROOT
+from coenergy.data.manifest import (
+    aggregate_sha256,
+    build_dataset_manifest,
+    build_partition_manifest,
+    sha256_file,
+)
+from coenergy.data.paths import (
+    marker_path,
+    partition_path,
+)
 
 COMPRESSION = "snappy"
-PARTITION_PREFIX = "part-batch_"
 
 
 def _utc_now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
-
-
-def partition_name(batch_id: int) -> str:
-    return f"{PARTITION_PREFIX}{batch_id:02d}.parquet"
-
-
-def partition_path(root: str | Path, batch_id: int, *, layer: str = "raw") -> Path:
-    return Path(root) / layer / partition_name(batch_id)
-
-
-def marker_path(root: str | Path, batch_id: int, *, layer: str = "raw") -> Path:
-    return Path(root) / "_SUCCESS" / f"{layer}-part-batch_{batch_id:02d}.json"
-
-
-def sha256_file(path: str | Path, chunk_size: int = 1 << 20) -> str:
-    digest = hashlib.sha256()
-    with Path(path).open("rb") as handle:
-        for chunk in iter(lambda: handle.read(chunk_size), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def _write_table_atomic(table: pa.Table, destination: Path) -> None:
@@ -182,49 +170,12 @@ def write_manifest(root: str | Path, manifest: dict[str, Any]) -> Path:
     return destination
 
 
-def build_manifest(
-    root: str | Path,
-    batch_ids: list[int],
-    *,
-    dataset_version: str,
-    feature_version: str,
-    layer: str = "raw",
-) -> dict[str, Any]:
-    """Manifeste d'un dataset Parquet (partitions + hash agrégé)."""
-
-    entries = []
-    for batch_id in batch_ids:
-        path = partition_path(root, batch_id, layer=layer)
-        if not path.is_file():
-            continue
-        entries.append(
-            {
-                "batch_id": batch_id,
-                "path": str(path.relative_to(PROJECT_ROOT))
-                if path.is_relative_to(PROJECT_ROOT)
-                else str(path),
-                "rows": int(pq.ParquetFile(path).metadata.num_rows),
-                "size_bytes": path.stat().st_size,
-                "sha256": sha256_file(path),
-            }
-        )
-    canonical = "\n".join(f"{entry['batch_id']}:{entry['sha256']}" for entry in entries)
-    return {
-        "manifest_version": "1.0",
-        "layer": layer,
-        "dataset_version": dataset_version,
-        "feature_version": feature_version,
-        "generated_at": _utc_now(),
-        "n_partitions": len(entries),
-        "n_rows": sum(entry["rows"] for entry in entries),
-        "aggregate_sha256": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
-        "partitions": entries,
-    }
-
-
 __all__ = [
     "COMPRESSION",
-    "build_manifest",
+    # Réexports : les manifestes canoniques vivent dans coenergy.data.manifest.
+    "aggregate_sha256",
+    "build_dataset_manifest",
+    "build_partition_manifest",
     "is_partition_valid",
     "iter_partitions",
     "load_marker",

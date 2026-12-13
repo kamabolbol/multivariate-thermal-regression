@@ -5,8 +5,12 @@
 
 PYTHON := uv run python
 PYTEST := uv run pytest
+RUFF := uv run ruff
 
-.PHONY: help install sync test test-fast lint format check features finalize dataset manifest manifest-verify mlflow-smoke mlflow-ui clean
+.PHONY: help install sync test test-fast lint format check ci \
+        features finalize dataset normalize manifest manifest-verify \
+        train-m0 train-m1 quality profile \
+        mlflow-smoke mlflow-ui clean
 
 help:
 > @echo "CoEnergy — cibles disponibles"
@@ -15,11 +19,17 @@ help:
 > @echo "  make lint             ruff check"
 > @echo "  make format           ruff format"
 > @echo "  make check            lint + tests"
+> @echo "  make ci               lint + tests (identique à la CI GitHub)"
 > @echo "  make features         calculer les 30 features (batchs 1-34)"
+> @echo "  make normalize        recalculer le scaler train-only"
 > @echo "  make finalize         split + scaler train-only + couche normalisée"
 > @echo "  make dataset          features + finalize"
 > @echo "  make manifest         générer data/manifests/dataset_manifest.json"
 > @echo "  make manifest-verify  vérifier le manifeste contre le disque"
+> @echo "  make train-m0         entraîner la baseline M0 (moyennes train)"
+> @echo "  make train-m1         entraîner le MLP M1"
+> @echo "  make quality          exécuter le CQAF sur les artefacts disponibles"
+> @echo "  make profile          profiler une epoch M1 (CPU, dataset réduit)"
 > @echo "  make mlflow-smoke     smoke test MLflow isolé (store temporaire)"
 > @echo "  make mlflow-ui        lancer l'interface MLflow locale"
 
@@ -34,15 +44,20 @@ test-fast:
 > $(PYTEST) -q -x
 
 lint:
-> uv run ruff check src tests scripts
+> $(RUFF) check src tests scripts
+> $(RUFF) format --check src tests scripts
 
 format:
-> uv run ruff format src tests scripts
+> $(RUFF) format src tests scripts
 
 check: lint test
+ci: check
 
 features:
 > $(PYTHON) scripts/build_features.py
+
+normalize:
+> $(PYTHON) scripts/compute_normalization.py
 
 finalize:
 > $(PYTHON) scripts/finalize_dataset.py
@@ -54,6 +69,18 @@ manifest:
 
 manifest-verify:
 > $(PYTHON) scripts/build_dataset_manifest.py --verify
+
+train-m0:
+> $(PYTHON) scripts/train_baseline.py
+
+train-m1:
+> $(PYTHON) scripts/train_mlp.py
+
+quality:
+> $(PYTHON) -m coenergy.quality --config configs/quality.yaml
+
+profile:
+> $(PYTHON) scripts/profile_training.py
 
 mlflow-smoke:
 > $(PYTHON) scripts/mlflow_smoke_test.py

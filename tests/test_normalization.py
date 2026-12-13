@@ -9,7 +9,10 @@ from sklearn.preprocessing import StandardScaler
 
 from coenergy.data.dataset import write_partition
 from coenergy.data.normalization import (
+    DEFAULT_NORMALIZATION_PATH,
+    NormalizationError,
     fit_standard_scaler,
+    load_normalization,
     load_scaler,
     save_scaler,
     transform_frame,
@@ -103,3 +106,25 @@ def test_scaler_incomplet_rejete(tmp_path):
     path.write_text('{"columns": ["a"]}')
     with pytest.raises(ValueError, match="incomplet"):
         load_scaler(path)
+
+
+def test_normalization_json_canonique_est_chargeable():
+    """``normalization.json`` est l'artefact unique consommé par le projet."""
+
+    if not DEFAULT_NORMALIZATION_PATH.is_file():
+        pytest.skip(f"Artefact absent : {DEFAULT_NORMALIZATION_PATH}")
+
+    payload = load_normalization(DEFAULT_NORMALIZATION_PATH)
+
+    assert "inputs" in payload
+    assert "targets" in payload
+    assert set(payload["targets"]) >= {"HLC", "HLC_mit", "HLC_ext", "tau_b", "tau_n", "tau_inf"}
+    recomposed = payload["targets"]["HLC_mit"]["mean"] + payload["targets"]["HLC_ext"]["mean"]
+    assert abs(payload["targets"]["HLC"]["mean"] - recomposed) < 1.0e-3
+
+
+def test_normalization_section_manquante_rejetee(tmp_path):
+    path = tmp_path / "normalization.json"
+    path.write_text('{"inputs": {}, "targets": {}}', encoding="utf-8")
+    with pytest.raises(NormalizationError, match="features"):
+        load_normalization(path)

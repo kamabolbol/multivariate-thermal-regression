@@ -1,4 +1,4 @@
-tracking_uri: "file:///home/stone/Bureau/DataCoEnergy/mlruns"
+tracking_uri: "mlruns"
 experiments:
   sprint1_baselines: "CoEnergy_Sprint1_Baselines"
   sprint1_mlp: "CoEnergy_Sprint1_MLP"
