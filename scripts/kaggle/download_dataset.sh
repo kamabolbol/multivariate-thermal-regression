@@ -34,6 +34,22 @@ fi
 
 require_primary_account
 
+download_per_file() {
+  local tmp
+  tmp="$(mktemp -d)"
+  kaggle_primary datasets files "$DATASET_REF" --page-size 200 --format json > "$tmp/files.json"
+  python3 -c 'import json,sys; print("\n".join(f["name"] for f in json.load(open(sys.argv[1]))))' \
+    "$tmp/files.json" > "$tmp/names.txt"
+  while IFS= read -r name; do
+    [ -n "$name" ] || continue
+    kaggle_primary datasets download -d "$DATASET_REF" -f "$name" -p "$DEST" -q
+  done < "$tmp/names.txt"
+  rm -rf "$tmp"
+}
+
 log "Téléchargement de $DATASET_REF vers $DEST"
-kaggle_primary datasets download -d "$DATASET_REF" -p "$DEST" --unzip
+if ! kaggle_primary datasets download -d "$DATASET_REF" -p "$DEST" --unzip; then
+  warn "téléchargement groupé indisponible — repli fichier par fichier"
+  download_per_file
+fi
 log "Terminé."

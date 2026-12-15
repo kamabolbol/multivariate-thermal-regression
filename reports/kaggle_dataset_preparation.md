@@ -105,23 +105,20 @@ la CLI ; elle est **à ajuster** si votre politique de données impose autre cho
 - L'évaluation finale doit être un notebook séparé, avec le dataset test attaché
   uniquement à celui-ci.
 
-## 6. Upload : non exécuté
+## 6. Upload : exécuté le 2026-12-15
 
-Aucun `kaggle datasets create` ni `kaggle datasets version` n'a été lancé.
-État attendu après upload (à titre indicatif) :
+Les deux datasets ont été publiés après cette préparation. Résultat observé :
+la CLI envoie `train.zip`, `validation.zip` / `raw.zip` (`-r zip`, obligatoire
+pour les sous-dossiers), puis **Kaggle décompresse côté serveur**. Le dataset
+publié expose donc directement :
 
-| Dataset | Contenu côté Kaggle |
+| Dataset | Contenu réel côté Kaggle |
 |---|---|
-| `coenergy-development` | `train.zip`, `validation.zip`, + métadonnées |
-| `coenergy-final-test` | `raw.zip` |
+| `coenergy-development` | `train/batch_1..28.pt`, `validation/batch_29..34.pt`, `manifests/*` |
+| `coenergy-final-test` | `raw/batch_35..40.pt`, `manifests/*` |
 
-La CLI n'uploade pas les sous-dossiers sans `--dir-mode zip` ; les scripts
-utilisent `-r zip`. Côté notebook :
-
-```bash
-unzip -q /kaggle/input/coenergy-development/train.zip -d data/train
-unzip -q /kaggle/input/coenergy-development/validation.zip -d data/validation
-```
+Côté notebook, utiliser directement `/kaggle/input/coenergy-development/train/`.
+Détails et vérifications : `reports/kaggle_preparation/publication_report.md`.
 
 ## 7. Limites
 

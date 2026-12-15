@@ -85,10 +85,12 @@ et les métadonnées (`id`, `isPrivate=true`). Ils distinguent création
 (`kaggle datasets create`, privé par défaut) et nouvelle version
 (`kaggle datasets version -m`). Ils n'écrasent jamais un dataset existant.
 
-> **Dossiers = archives.** La CLI n'uploade pas les sous-dossiers sans
-> `--dir-mode zip`. Les scripts utilisent donc `-r zip` : le dataset contient
-> `train.zip`, `validation.zip` (dev) ou `raw.zip` (test). Côté notebook :
-> `unzip -q /kaggle/input/coenergy-development/train.zip -d data/train`.
+> **Dossiers = archives à l'envoi, arborescence à l'arrivée.** La CLI n'uploade
+> pas les sous-dossiers sans `--dir-mode zip`. Les scripts utilisent donc
+> `-r zip` (envoi de `train.zip`, `validation.zip` / `raw.zip`), mais Kaggle
+> **décompresse côté serveur** : le dataset publié expose directement
+> `train/batch_*.pt`, `validation/batch_*.pt` (ou `raw/batch_*.pt`). Côté
+> notebook : `/kaggle/input/coenergy-development/train/`.
 
 ## Téléchargement
 
@@ -96,7 +98,9 @@ et les métadonnées (`id`, `isPrivate=true`). Ils distinguent création
 ./scripts/kaggle/download_dataset.sh boulbebabouchelliga/coenergy-development ~/data/coenergy-development
 ```
 
-La destination doit être inexistante ou vide.
+La destination doit être inexistante ou vide. Si le téléchargement groupé renvoie
+`404` (observé sur l'API 2.2.5 pour certains datasets privés), le script bascule
+automatiquement sur un téléchargement fichier par fichier.
 
 ## Aide-mémoire CLI (version installée : 2.2.5)
 
