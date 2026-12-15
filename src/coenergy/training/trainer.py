@@ -60,6 +60,7 @@ class TrainingResult:
     elapsed_seconds: float
     checkpoint_path: Path | None
     n_parameters: int
+    last_checkpoint_path: Path | None = None
 
     @property
     def metrics(self) -> dict[str, float]:
@@ -93,6 +94,7 @@ class Trainer:
         logger: Any | None = None,
         input_key: str = "features",
         feature_normalization: dict | None = None,
+        save_last: bool = True,
     ) -> None:
         self.model = model
         self.train_dataset = train_dataset
@@ -119,6 +121,7 @@ class Trainer:
         self.early_stopping = EarlyStopping(patience=int(patience))
         self.callbacks = list(callbacks or [])
         self.logger = logger
+        self.save_last = bool(save_last)
 
     # ------------------------------------------------------------------
     def fit(self, epochs: int, *, run_config: dict[str, Any] | None = None) -> TrainingResult:
@@ -127,7 +130,7 @@ class Trainer:
 
         self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
         best_checkpoint = self.checkpoint_dir / "best_model.pt"
-        last_checkpoint = self.checkpoint_dir / "last_model.pt"
+        last_checkpoint = self.checkpoint_dir / "last_model.pt" if self.save_last else None
         run_config = dict(run_config or {})
 
         history: list[dict[str, float]] = []
@@ -188,19 +191,20 @@ class Trainer:
                     git_commit=self.git_commit,
                     best_val_loss=self.early_stopping.best,
                 )
-            save_checkpoint(
-                last_checkpoint,
-                model=self.model,
-                optimizer=self.optimizer,
-                scheduler=self.scheduler,
-                epoch=epoch,
-                config=run_config,
-                normalization=self.normalization,
-                feature_normalization=self.feature_normalization,
-                seed=self.seed,
-                git_commit=self.git_commit,
-                best_val_loss=self.early_stopping.best,
-            )
+            if last_checkpoint is not None:
+                save_checkpoint(
+                    last_checkpoint,
+                    model=self.model,
+                    optimizer=self.optimizer,
+                    scheduler=self.scheduler,
+                    epoch=epoch,
+                    config=run_config,
+                    normalization=self.normalization,
+                    feature_normalization=self.feature_normalization,
+                    seed=self.seed,
+                    git_commit=self.git_commit,
+                    best_val_loss=self.early_stopping.best,
+                )
 
             if self.logger is not None:
                 self.logger(epoch, row)
@@ -240,6 +244,11 @@ class Trainer:
             elapsed_seconds=elapsed,
             checkpoint_path=best_checkpoint,
             n_parameters=int(sum(parameter.numel() for parameter in self.model.parameters())),
+            last_checkpoint_path=(
+                last_checkpoint
+                if last_checkpoint is not None and last_checkpoint.is_file()
+                else None
+            ),
         )
 
 

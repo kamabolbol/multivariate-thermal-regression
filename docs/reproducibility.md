@@ -18,17 +18,29 @@
 - `CUBLAS_WORKSPACE_CONFIG=:4096:8` avant la première opération cuBLAS.
 
 Le déterminisme strict n'est jamais garanti à 100 % sur GPU ; les runs
-documentent le périphérique utilisé.
+documentent le périphérique utilisé. Pour M2, `training.deterministic` est
+transmis à `seed_everything` : à `false`, les algorithmes déterministes sont
+désactivés explicitement.
+
+`best_model.pt` et `last_model.pt` sont persistés, mais il n'existe pas encore
+de reprise d'entraînement (`--resume`) : les checkpoints ne contiennent ni
+l'état RNG/générateur du dataset ni l'état complet de l'early stopping et de
+l'historique. Une réexécution repart de l'epoch 1 avec la graine configurée.
 
 ## 3. Données et normalisation
 
 - Splits verrouillés : train **1–28**, validation **29–34**, test **35–40**.
 - Le test n'est jamais chargé pendant l'entraînement ; `test_used_in_sprint_1`
   vaut `False` et `_validate_splits` refuse tout batch de test.
-- La normalisation est ajustée sur le train uniquement et stockée dans
-  `data/processed/normalization.json` (artefact canonique).
-- Chaque run copie `normalization.json`, `split_manifest.json`,
-  `data_manifest.json` et `feature_schema.json`.
+- La normalisation M1 (features) est ajustée sur le train uniquement et
+  stockée dans `data/processed/normalization.json` (artefact canonique).
+- La normalisation temporelle M2 est stockée par défaut sous
+  `checkpoints/M2_CNN1D_seed42/series_normalization.json` (ou sous
+  `--output-dir`), avec SHA-256, empreinte du contenu des batchs de fit et
+  contrôle strict au rechargement. En smoke test sans chemin explicite, elle
+  reste en mémoire.
+- Chaque run copie `normalization.json` ; les runs M1 copient en plus
+  `split_manifest.json`, `data_manifest.json` et `feature_schema.json`.
 
 ## 4. Traçabilité d'un run
 
@@ -80,5 +92,7 @@ uv run pytest -q
   provisoires et non bloquants.
 - Deux backends MLflow ont coexisté historiquement (`mlruns/` et `mlflow.db`) ;
   `mlflow.db*` est désormais ignoré et le store de référence est `mlruns/`.
-- Aucun modèle M2–M4 n'est implémenté ; leur implémentation exigera une
-  décision scientifique explicite.
+- M2 (CNN1D sur séries brutes) est implémenté ; M3–M4 restent non implémentés
+  et exigeront une décision scientifique explicite.
+- Les checkpoints utilisent `torch.load(..., weights_only=False)` : ne charger
+  que des checkpoints produits par le projet.

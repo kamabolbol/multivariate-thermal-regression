@@ -24,10 +24,20 @@ import torch
 from torch import nn
 
 from coenergy.config import M2Config, load_project_config
+from coenergy.data.normalization import NormalizationError
 from coenergy.data.paths import PROJECT_ROOT
-from coenergy.data.schema import TARGET_LABELS, TEST_BATCHES
+from coenergy.data.schema import (
+    TARGET_LABELS,
+    TARGET_UNITS,
+    TEST_BATCHES,
+    TRAIN_BATCHES,
+    VAL_BATCHES,
+)
 from coenergy.data.series_dataset import SeriesSimulationDataset
-from coenergy.data.series_normalization import normalization_hash
+from coenergy.data.series_normalization import (
+    normalization_hash,
+    validate_series_normalization_payload,
+)
 from coenergy.lineage import git_snapshot, write_git_diff
 from coenergy.models.factory import build_model, model_metadata
 from coenergy.tracking import log_model_pickle, start_model_run
@@ -75,6 +85,7 @@ class CNNExperimentOutcome:
     checkpoint_path: Path
     combined_metrics: dict[str, float]
     extra_metrics: dict[str, float]
+    last_checkpoint_sha256: str | None = None
 
 
 def sha256_file(path: str | Path) -> str:
@@ -99,6 +110,17 @@ def _validate_splits(
     forbidden = sorted((set(train) | set(validation)) & set(TEST_BATCHES))
     if forbidden:
         raise CNNExperimentError(f"Batchs de test interdits dans l'entraînement : {forbidden}.")
+    invalid_train = sorted(set(train) - set(TRAIN_BATCHES))
+    if invalid_train:
+        raise CNNExperimentError(
+            f"Batches hors plage d'entraînement {TRAIN_BATCHES[0]}..{TRAIN_BATCHES[-1]} : "
+            f"{invalid_train}."
+        )
+    invalid_val = sorted(set(validation) - set(VAL_BATCHES))
+    if invalid_val:
+        raise CNNExperimentError(
+            f"Batches hors plage de validation {VAL_BATCHES[0]}..{VAL_BATCHES[-1]} : {invalid_val}."
+        )
     metadata = normalization.get("metadata", {})
     if metadata.get("batch_ids") != train:
         raise CNNExperimentError(
@@ -172,10 +194,10 @@ def compute_extra_metrics(
     extra: dict[str, float] = {}
     for target in TARGET_LABELS:
         values = np.asarray(predictions[target], dtype=np.float64).reshape(-1)
-        if values.size == 0:
+        if values.size == 0 or not np.isfinite(values).all():
             extra[f"pct_positive_{target}"] = float("nan")
         else:
-            extra[f"pct_positive_{target}"] = float(100.0 * (values >= 0.0).mean())
+            extra[f"pct_positive_{target}"] = float(100.0 * (values > 0.0).mean())
     hlc = np.asarray(predictions["HLC"], dtype=np.float64).reshape(-1)
     hlc_mit = np.asarray(predictions["HLC_mit"], dtype=np.float64).reshape(-1)
     hlc_ext = np.asarray(predictions["HLC_ext"], dtype=np.float64).reshape(-1)
@@ -230,6 +252,7 @@ def _evaluation_summary(
     normalization: dict[str, Any],
     normalization_sha256: str,
     checkpoint_sha256: str,
+    last_checkpoint_sha256: str | None,
     extra_metrics: dict[str, float],
 ) -> dict[str, Any]:
     evaluation = result.evaluation
@@ -247,6 +270,8 @@ def _evaluation_summary(
         "n_rows": evaluation.n_rows,
         "n_metrics": len(evaluation.metrics),
         "nan_metrics": evaluation.nan_metrics,
+        "evaluation_ok": bool(evaluation.ok),
+        "units": dict(TARGET_UNITS),
         "per_target": evaluation.per_target,
         "extra_metrics": extra_metrics,
         "best_epoch": result.best_epoch,
@@ -261,6 +286,7 @@ def _evaluation_summary(
         "normalization_hash": normalization_sha256,
         "normalization_fit_on": normalization.get("metadata", {}).get("fit_on"),
         "checkpoint_sha256": checkpoint_sha256,
+        "last_checkpoint_sha256": last_checkpoint_sha256,
     }
 
 
@@ -285,19 +311,40 @@ def run_cnn_experiment(
 ) -> CNNExperimentOutcome:
     """Entraîne le CNN1D, évalue sur validation et journalise le run MLflow."""
 
+    try:
+        validate_series_normalization_payload(
+            normalization,
+            require_hash=True,
+            validate_hash=True,
+        )
+    except NormalizationError as exc:
+        raise CNNExperimentError(f"Normalizer invalide ou incomplet : {exc}") from exc
+
     train_ids = list(train_batch_ids or config.data.train_batch_ids)
     val_ids = list(val_batch_ids or config.data.val_batch_ids)
     _validate_splits(train_ids, val_ids, normalization)
 
+    metadata_obj = normalization["metadata"]
+    if metadata_obj.get("ddof") != config.normalization.ddof:
+        raise CNNExperimentError(
+            "ddof du normalizer incohérent avec la configuration "
+            f"({metadata_obj.get('ddof')} ≠ {config.normalization.ddof})."
+        )
+    if float(metadata_obj.get("epsilon")) != float(config.normalization.epsilon):
+        raise CNNExperimentError(
+            "epsilon du normalizer incohérent avec la configuration "
+            f"({metadata_obj.get('epsilon')} ≠ {config.normalization.epsilon})."
+        )
+
     training = config.training
     metadata = model_metadata(MODEL_KEY)
-    stored_hash = normalization.get("hash")
-    computed_hash = normalization_hash(normalization)
-    if stored_hash is not None and stored_hash != computed_hash:
-        raise CNNExperimentError("Hash du normalizer incohérent avec son contenu.")
-    normalizer_hash = computed_hash
+    normalizer_hash = normalization_hash(normalization)
 
-    device = seed_everything(training.seed, device=training.device)
+    device = seed_everything(
+        training.seed,
+        device=training.device,
+        deterministic=training.deterministic,
+    )
 
     train_dataset = SeriesSimulationDataset(
         data_dir,
@@ -440,9 +487,14 @@ def run_cnn_experiment(
             "git_dirty": git_dirty,
             "command": command,
             "config_source": config.source_path,
+            "checkpoint_root": str(checkpoint_base),
+            "save_last": bool(config.save_last),
         }
 
-        writer = ArtifactWriter(run_dir, mandatory=M2_MANDATORY_ARTIFACTS)
+        mandatory_artifacts = list(M2_MANDATORY_ARTIFACTS)
+        if config.save_last:
+            mandatory_artifacts.append("last_model.pt")
+        writer = ArtifactWriter(run_dir, mandatory=mandatory_artifacts)
         writer.write_config(config_payload)
         writer.write_text(_model_summary(model, metadata), "model_summary.txt")
         writer.write_json(normalization, "normalization.json")
@@ -529,10 +581,17 @@ def run_cnn_experiment(
             logger=lambda epoch, row: _log_epoch(epoch, row),
             input_key="series",
             feature_normalization=normalization["targets"],
+            save_last=config.save_last,
         )
         result = trainer.fit(training.epochs, run_config=config_payload)
 
         checkpoint_sha256 = sha256_file(result.checkpoint_path)
+        last_checkpoint_sha256: str | None = None
+        if config.save_last:
+            if result.last_checkpoint_path is None or not result.last_checkpoint_path.is_file():
+                raise CNNExperimentError("Checkpoint last_model.pt manquant malgré save_last=true.")
+            writer.copy(result.last_checkpoint_path, "last_model.pt", required=True)
+            last_checkpoint_sha256 = sha256_file(result.last_checkpoint_path)
         extra_metrics = compute_extra_metrics(result.predictions)
         combined_metrics = {**result.metrics, **extra_metrics}
 
@@ -550,6 +609,7 @@ def run_cnn_experiment(
                 normalization=normalization,
                 normalization_sha256=normalizer_hash,
                 checkpoint_sha256=checkpoint_sha256,
+                last_checkpoint_sha256=last_checkpoint_sha256,
                 extra_metrics=extra_metrics,
             ),
             "evaluation_summary.json",
@@ -565,9 +625,17 @@ def run_cnn_experiment(
             {
                 "checkpoint_sha256": checkpoint_sha256,
                 "checkpoint_path": str(result.checkpoint_path),
+                "last_checkpoint_sha256": last_checkpoint_sha256 or "disabled",
+                "last_checkpoint_path": (
+                    str(result.last_checkpoint_path)
+                    if result.last_checkpoint_path is not None
+                    else "disabled"
+                ),
             }
         )
         mlflow.set_tag("checkpoint_sha256", checkpoint_sha256)
+        if last_checkpoint_sha256 is not None:
+            mlflow.set_tag("last_checkpoint_sha256", last_checkpoint_sha256)
         mlflow.log_metrics(
             {f"val_{name}": value for name, value in combined_metrics.items() if _finite(value)}
         )
@@ -589,7 +657,7 @@ def run_cnn_experiment(
         mlflow.set_tag("artifact_status", "complete")
 
         for name in writer.files():
-            if name == "best_model.pt":
+            if name in {"best_model.pt", "last_model.pt"}:
                 mlflow.log_artifact(str(writer.path(name)), artifact_path="checkpoint")
             else:
                 mlflow.log_artifact(str(writer.path(name)), artifact_path="reports")
@@ -610,6 +678,7 @@ def run_cnn_experiment(
         checkpoint_path=Path(result.checkpoint_path),
         combined_metrics=combined_metrics,
         extra_metrics=extra_metrics,
+        last_checkpoint_sha256=last_checkpoint_sha256,
     )
 
 

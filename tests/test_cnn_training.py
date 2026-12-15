@@ -184,7 +184,19 @@ def test_extra_metrics_positivity_and_hlc_residual():
     metrics = compute_extra_metrics(predictions)
     assert metrics["hlc_residual_max_abs"] == pytest.approx(3.0)
     assert metrics["hlc_residual_mae"] == pytest.approx(2.0)
-    assert metrics["pct_positive_HLC"] == 100.0
+    # Positivité stricte : un zéro n'est pas compté comme positif.
+    assert metrics["pct_positive_HLC"] == 75.0
+
+    # Un tableau non fini ne doit pas produire une positivité artificielle.
+    predictions["HLC"] = np.array([1.0, float("nan"), 1.0, 1.0])
+    non_finite = compute_extra_metrics(predictions)
+    assert np.isnan(non_finite["pct_positive_HLC"])
+
+    # Précision : toutes les cibles à zéro => 0 % de positivité stricte.
+    zeros = {target: np.zeros(3, dtype=np.float64) for target in TARGET_LABELS}
+    metrics = compute_extra_metrics(zeros)
+    for target in TARGET_LABELS:
+        assert metrics[f"pct_positive_{target}"] == 0.0
 
 
 # ---------------------------------------------------------------------------
@@ -249,9 +261,11 @@ def test_run_cnn_experiment_logs_mlflow_and_artifacts(tmp_path, isolated_trackin
         "validation_predictions.csv",
         "validation_residuals.csv",
         "best_model.pt",
+        "last_model.pt",
         "evaluation_summary.json",
     }
     assert expected_artifacts <= {path.name for path in outcome.run_dir.iterdir()}
+    assert outcome.last_checkpoint_sha256 == sha256_file(outcome.run_dir / "last_model.pt")
 
     metrics = json.loads((outcome.run_dir / "metrics.json").read_text(encoding="utf-8"))
     for target in TARGET_LABELS:
@@ -265,8 +279,13 @@ def test_run_cnn_experiment_logs_mlflow_and_artifacts(tmp_path, isolated_trackin
     summary = json.loads((outcome.run_dir / "evaluation_summary.json").read_text(encoding="utf-8"))
     assert summary["test_used"] is False
     assert summary["hlc_consistency"]["ok"] is True
+    assert summary["evaluation_ok"] is True
+    assert summary["nan_metrics"] == []
     assert summary["normalization_hash"] == normalization["hash"]
     assert summary["checkpoint_sha256"] == outcome.checkpoint_sha256
+    assert summary["last_checkpoint_sha256"] == outcome.last_checkpoint_sha256
+    assert summary["units"]["HLC"] == "W/K"
+    assert summary["units"]["tau_b"] == "h"
 
     # Le normalizer sauvegardé est rechargeable et inchangé.
     saved = load_series_normalization(outcome.run_dir / "normalization.json")
@@ -293,6 +312,8 @@ def test_run_cnn_experiment_logs_mlflow_and_artifacts(tmp_path, isolated_trackin
     assert stored.data.params["dataset_version"] == "1"
     assert stored.data.params["normalizer_hash"] == normalization["hash"]
     assert stored.data.params["checkpoint_sha256"] == outcome.checkpoint_sha256
+    assert stored.data.params["last_checkpoint_sha256"] == outcome.last_checkpoint_sha256
+    assert stored.data.tags["last_checkpoint_sha256"] == outcome.last_checkpoint_sha256
     assert stored.data.params["seed"] == "42"
     assert stored.data.params["batch_size"] == "4"
     assert stored.data.params["test_used"] == "false"
@@ -317,4 +338,37 @@ def test_run_cnn_experiment_logs_mlflow_and_artifacts(tmp_path, isolated_trackin
         Path(item.path).name for item in client.list_artifacts(outcome.run_id, "reports")
     }
     assert "best_model.pt" in checkpoint_artifacts
+    assert "last_model.pt" in checkpoint_artifacts
     assert {"metrics.json", "normalization.json", "training_curves.png"} <= report_artifacts
+
+
+def test_run_cnn_experiment_can_disable_last_checkpoint(tmp_path, isolated_tracking):
+    root, normalization = _tiny_data(tmp_path)
+    config = dataclasses.replace(_tiny_config(), save_last=False)
+    outcome = run_cnn_experiment(
+        config=config,
+        data_dir=root,
+        normalization=normalization,
+        normalization_source="fitted_train_only_test",
+        train_batch_ids=[1, 2],
+        val_batch_ids=[29, 30],
+        checkpoint_root=tmp_path / "checkpoints",
+        reports_root=tmp_path / "reports",
+        eval_batch_size=4,
+        run_name="unit_m2_no_last",
+        command="pytest",
+    )
+    assert outcome.last_checkpoint_sha256 is None
+    assert not (outcome.run_dir / "last_model.pt").exists()
+    summary = json.loads((outcome.run_dir / "evaluation_summary.json").read_text(encoding="utf-8"))
+    assert summary["last_checkpoint_sha256"] is None
+    from mlflow.tracking import MlflowClient
+
+    client = MlflowClient(tracking_uri=isolated_tracking.tracking.tracking_uri)
+    stored = client.get_run(outcome.run_id)
+    assert stored.data.params["last_checkpoint_sha256"] == "disabled"
+    checkpoint_artifacts = {
+        Path(item.path).name for item in client.list_artifacts(outcome.run_id, "checkpoint")
+    }
+    assert "best_model.pt" in checkpoint_artifacts
+    assert "last_model.pt" not in checkpoint_artifacts

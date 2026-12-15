@@ -14,12 +14,18 @@ Le normalizer produit un JSON auditable (sans pickle) contenant :
 Le fit n'accepte que des batches de train (1–28) : tout batch de test lève
 ``PermissionError`` avant lecture. La validation n'est jamais utilisée pour
 ajuster les statistiques.
+
+La sauvegarde est atomique et le rechargement vérifie le schéma complet, la
+cohérence des métadonnées avec le dataset courant ainsi que le hash SHA-256.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import math
+import os
+import uuid
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -37,6 +43,7 @@ from coenergy.data.schema import (
     T,
 )
 from coenergy.data.series_dataset import (
+    SeriesDatasetError,
     detect_layout,
     extract_batch_arrays,
     resolve_batch_path,
@@ -44,6 +51,7 @@ from coenergy.data.series_dataset import (
 )
 
 SERIES_NORMALIZATION_VERSION = "series_standard_v001"
+_FINGERPRINT_CHUNK_BYTES = 1024 * 1024
 
 
 def _utc_now() -> str:
@@ -60,15 +68,38 @@ def _canonical_json(payload: dict[str, Any]) -> str:
     )
 
 
+def _is_finite_number(value: Any) -> bool:
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(float(value))
+    )
+
+
+def _is_positive_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(_FINGERPRINT_CHUNK_BYTES), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def normalization_hash(payload: dict[str, Any]) -> str:
     """Hash SHA-256 canonique du normalizer (clé ``hash`` exclue)."""
 
-    body = {key: value for key, value in payload.items() if key != "hash"}
-    return hashlib.sha256(_canonical_json(body).encode("utf-8")).hexdigest()
+    try:
+        body = {key: value for key, value in payload.items() if key != "hash"}
+        return hashlib.sha256(_canonical_json(body).encode("utf-8")).hexdigest()
+    except (TypeError, ValueError) as exc:
+        raise NormalizationError(f"Normalizer non sérialisable en JSON strict : {exc}") from exc
 
 
 def dataset_fingerprint(data_dir: str | Path, batch_ids: Sequence[int]) -> str:
-    """Empreinte déterministe (identifiants, chemins relatifs, tailles)."""
+    """Empreinte déterministe du contenu des batches (chemins, tailles, SHA-256)."""
 
     root = Path(data_dir)
     entries: list[dict[str, Any]] = []
@@ -80,6 +111,7 @@ def dataset_fingerprint(data_dir: str | Path, batch_ids: Sequence[int]) -> str:
                 "batch_id": batch_id,
                 "path": relative,
                 "size_bytes": int(path.stat().st_size),
+                "sha256": _sha256_file(path),
             }
         )
     return hashlib.sha256(_canonical_json({"files": entries}).encode("utf-8")).hexdigest()
@@ -95,6 +127,156 @@ def _statistics(sum_value: float, sum_square: float, count: int, ddof: int, epsi
     variance = max(variance, 0.0)
     std = max(variance**0.5, epsilon)
     return float(mean), float(std)
+
+
+def _validate_statistics_section(
+    section: Any,
+    labels: Sequence[str],
+    *,
+    section_name: str,
+) -> None:
+    if not isinstance(section, dict):
+        raise NormalizationError(f"Section {section_name} invalide.")
+    expected = set(labels)
+    missing = [label for label in labels if label not in section]
+    if missing:
+        libelle = "entrée" if section_name == "inputs" else "cible"
+        raise NormalizationError(f"Statistiques de {libelle} manquantes : {missing}")
+    extra = sorted(set(section) - expected)
+    if extra:
+        raise NormalizationError(f"Cibles ou canaux inconnus dans {section_name} : {extra}")
+    for label in labels:
+        stats = section[label]
+        libelle = "entrée" if section_name == "inputs" else "cible"
+        if not isinstance(stats, dict) or "mean" not in stats:
+            raise NormalizationError(f"Statistiques de {libelle} manquantes : {label}")
+        if "std" not in stats and "scale" not in stats:
+            raise NormalizationError(f"Écart-type de {libelle} manquant : {label}")
+        raw_mean = stats["mean"]
+        raw_std = stats["std"] if "std" in stats else stats["scale"]
+        if (
+            "std" in stats
+            and "scale" in stats
+            and not (
+                _is_finite_number(stats["std"])
+                and _is_finite_number(stats["scale"])
+                and float(stats["std"]) == float(stats["scale"])
+            )
+        ):
+            raise NormalizationError(f"std et scale incohérents pour {libelle} : {label}")
+        if not (_is_finite_number(raw_mean) and _is_finite_number(raw_std)):
+            raise NormalizationError(
+                f"Statistiques de {libelle} non numériques ou non finies : {label}"
+            )
+        if not (float(raw_std) > 0.0):
+            raise NormalizationError(f"Écart-type de {libelle} nul ou négatif : {label}")
+
+
+def _validate_metadata(metadata: Any) -> None:
+    if not isinstance(metadata, dict):
+        raise NormalizationError("Métadonnées de normalisation invalides.")
+    if metadata.get("method") != "standard":
+        raise NormalizationError(
+            f"Méthode de normalisation non prise en charge : {metadata.get('method')!r}"
+        )
+    if metadata.get("fit_on") != "train_only":
+        raise NormalizationError("Le normalizer doit déclarer fit_on='train_only'.")
+
+    ddof = metadata.get("ddof")
+    if not isinstance(ddof, int) or isinstance(ddof, bool) or ddof < 0:
+        raise NormalizationError(f"ddof invalide dans le normalizer : {ddof!r}")
+    epsilon = metadata.get("epsilon")
+    if not _is_finite_number(epsilon) or float(epsilon) <= 0.0:
+        raise NormalizationError(f"epsilon invalide dans le normalizer : {epsilon!r}")
+
+    raw_ids = metadata.get("batch_ids")
+    if not isinstance(raw_ids, list) or not raw_ids:
+        raise NormalizationError("batch_ids invalides dans le normalizer.")
+    if any(not isinstance(value, int) or isinstance(value, bool) for value in raw_ids):
+        raise NormalizationError("batch_ids doit contenir uniquement des entiers.")
+    try:
+        ids = validate_allowed_batch_ids(raw_ids)
+    except (SeriesDatasetError, PermissionError) as exc:
+        raise NormalizationError(f"batch_ids invalides dans le normalizer : {exc}") from exc
+    if ids != raw_ids:
+        raise NormalizationError("batch_ids doit être trié et sans doublon dans le normalizer.")
+    non_train = sorted(set(ids) - set(TRAIN_BATCHES))
+    if non_train:
+        raise NormalizationError(
+            "Le normalizer déclare fit_on='train_only' mais inclut des batches hors train : "
+            f"{non_train}"
+        )
+
+    n_rows = metadata.get("n_rows_fit")
+    if not _is_positive_int(n_rows):
+        raise NormalizationError(f"n_rows_fit invalide dans le normalizer : {n_rows!r}")
+    n_series_values = metadata.get("n_series_values")
+    if not _is_positive_int(n_series_values) or n_series_values != n_rows * T:
+        raise NormalizationError(
+            "n_series_values invalide ou incohérent avec n_rows_fit × sequence_length."
+        )
+    if metadata.get("input_channels") != list(INPUT_LABELS):
+        raise NormalizationError(
+            f"input_channels attendu {list(INPUT_LABELS)}, reçu {metadata.get('input_channels')!r}"
+        )
+    if metadata.get("sequence_length") != T:
+        raise NormalizationError(
+            f"sequence_length attendu {T}, reçu {metadata.get('sequence_length')!r}"
+        )
+    max_rows = metadata.get("max_rows_per_batch")
+    if max_rows is not None and not _is_positive_int(max_rows):
+        raise NormalizationError(f"max_rows_per_batch invalide : {max_rows!r}")
+    if max_rows is not None and n_rows > len(ids) * max_rows:
+        raise NormalizationError(
+            "n_rows_fit incohérent avec max_rows_per_batch et le nombre de batches."
+        )
+    fingerprint = metadata.get("dataset_fingerprint")
+    if (
+        not isinstance(fingerprint, str)
+        or len(fingerprint) != 64
+        or any(character not in "0123456789abcdef" for character in fingerprint)
+    ):
+        raise NormalizationError("dataset_fingerprint invalide dans le normalizer.")
+    if metadata.get("source_layout") not in {"flat", "train_validation"}:
+        raise NormalizationError(
+            f"source_layout invalide dans le normalizer : {metadata.get('source_layout')!r}"
+        )
+    created_at = metadata.get("created_at")
+    if not isinstance(created_at, str) or not created_at:
+        raise NormalizationError("created_at manquant ou invalide dans le normalizer.")
+
+
+def validate_series_normalization_payload(
+    payload: Any,
+    *,
+    require_hash: bool = True,
+    validate_hash: bool = True,
+) -> None:
+    """Valide le schéma, les valeurs, les métadonnées et éventuellement le hash."""
+
+    if not isinstance(payload, dict):
+        raise NormalizationError("Normalizer attendu sous forme de mapping.")
+    for section in ("metadata", "inputs", "targets"):
+        if section not in payload or not isinstance(payload[section], dict):
+            raise NormalizationError(f"Section de normalisation manquante : {section}")
+    if payload.get("version") != SERIES_NORMALIZATION_VERSION:
+        raise NormalizationError(
+            f"Version de normalizer non prise en charge : {payload.get('version')!r}"
+        )
+
+    _validate_statistics_section(payload["inputs"], INPUT_LABELS, section_name="inputs")
+    _validate_statistics_section(payload["targets"], TARGET_LABELS, section_name="targets")
+    _validate_metadata(payload["metadata"])
+
+    stored_hash = payload.get("hash")
+    expected = normalization_hash(payload) if validate_hash else None
+    if stored_hash is not None:
+        if not isinstance(stored_hash, str) or not stored_hash:
+            raise NormalizationError("Hash du normalizer invalide.")
+        if validate_hash and stored_hash != expected:
+            raise NormalizationError("Hash du normalizer invalide (fichier altéré ?).")
+    elif require_hash:
+        raise NormalizationError("Hash manquant dans le normalizer.")
 
 
 def fit_series_normalization(
@@ -130,12 +312,16 @@ def fit_series_normalization(
                 f"Normalisation ajustée uniquement sur le train {TRAIN_BATCHES[0]}.."
                 f"{TRAIN_BATCHES[-1]} ; batches refusés : {non_train}."
             )
-    if ddof < 0:
-        raise NormalizationError("ddof doit être >= 0.")
-    if not (epsilon > 0.0):
-        raise NormalizationError("epsilon doit être > 0.")
-    if max_rows_per_batch is not None and int(max_rows_per_batch) <= 0:
-        raise NormalizationError("max_rows_per_batch doit être > 0 ou None.")
+    if not isinstance(ddof, int) or isinstance(ddof, bool) or ddof < 0:
+        raise NormalizationError("ddof doit être un entier >= 0.")
+    if not _is_finite_number(epsilon) or not (float(epsilon) > 0.0):
+        raise NormalizationError("epsilon doit être un nombre fini > 0.")
+    if max_rows_per_batch is not None and (
+        not isinstance(max_rows_per_batch, int)
+        or isinstance(max_rows_per_batch, bool)
+        or max_rows_per_batch <= 0
+    ):
+        raise NormalizationError("max_rows_per_batch doit être un entier > 0 ou None.")
 
     channel_sums = [0.0] * len(INPUT_LABELS)
     channel_squares = [0.0] * len(INPUT_LABELS)
@@ -224,70 +410,45 @@ def fit_series_normalization(
         "targets": targets_payload,
     }
     payload["hash"] = normalization_hash(payload)
+    validate_series_normalization_payload(payload)
     return payload
 
 
 def save_series_normalization(payload: dict[str, Any], path: str | Path) -> Path:
-    """Écrit le normalizer en JSON avec hash recalculé et vérifié."""
+    """Écrit le normalizer en JSON strict avec hash recalculé et écriture atomique."""
+
+    stored = dict(payload)
+    validate_series_normalization_payload(stored, require_hash=False, validate_hash=True)
+    expected = normalization_hash(stored)
+    stored["hash"] = expected
+    serialized = json.dumps(stored, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
 
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    stored = dict(payload)
-    expected = normalization_hash(stored)
-    if "hash" in stored and stored["hash"] != expected:
-        raise NormalizationError("Hash du normalizer incohérent avant sauvegarde.")
-    stored["hash"] = expected
-    destination.write_text(
-        json.dumps(stored, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
-        encoding="utf-8",
-    )
+    temporary = destination.with_name(f".{destination.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp")
+    try:
+        temporary.write_text(serialized, encoding="utf-8")
+        os.replace(temporary, destination)
+    except BaseException:
+        try:
+            temporary.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
     return destination
 
 
 def load_series_normalization(path: str | Path) -> dict[str, Any]:
-    """Charge un normalizer JSON et vérifie schéma, valeurs et hash SHA-256."""
+    """Charge un normalizer JSON et vérifie schéma, valeurs, métadonnées et hash SHA-256."""
 
     source = Path(path)
     if not source.is_file():
         raise FileNotFoundError(f"Normalizer introuvable : {source}")
     try:
         payload = json.loads(source.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         raise NormalizationError(f"Normalizer JSON invalide : {source}") from exc
-    if not isinstance(payload, dict):
-        raise NormalizationError(f"Normalizer attendu sous forme de mapping : {source}")
-    for section in ("metadata", "inputs", "targets"):
-        if section not in payload or not isinstance(payload[section], dict):
-            raise NormalizationError(f"Section de normalisation manquante : {section}")
-    if not isinstance(payload["inputs"], dict) or not isinstance(payload["targets"], dict):
-        raise NormalizationError("Sections inputs/targets invalides.")
-    for channel in INPUT_LABELS:
-        stats = payload["inputs"].get(channel)
-        if not isinstance(stats, dict) or "mean" not in stats:
-            raise NormalizationError(f"Statistiques d'entrée manquantes : {channel}")
-        std = stats.get("std", stats.get("scale"))
-        if std is None:
-            raise NormalizationError(f"Écart-type d'entrée manquant : {channel}")
-        if not (isinstance(stats["mean"], (int, float)) and isinstance(std, (int, float))):
-            raise NormalizationError(f"Statistiques d'entrée non numériques : {channel}")
-        if not (float(std) > 0.0):
-            raise NormalizationError(f"Écart-type d'entrée nul ou négatif : {channel}")
-    for target in TARGET_LABELS:
-        stats = payload["targets"].get(target)
-        if not isinstance(stats, dict) or "mean" not in stats:
-            raise NormalizationError(f"Statistiques de cible manquantes : {target}")
-        std = stats.get("std", stats.get("scale"))
-        if std is None:
-            raise NormalizationError(f"Écart-type de cible manquant : {target}")
-        if not (isinstance(stats["mean"], (int, float)) and isinstance(std, (int, float))):
-            raise NormalizationError(f"Statistiques de cible non numériques : {target}")
-        if not (float(std) > 0.0):
-            raise NormalizationError(f"Écart-type de cible nul ou négatif : {target}")
-    stored_hash = payload.get("hash")
-    if not isinstance(stored_hash, str) or not stored_hash:
-        raise NormalizationError(f"Hash manquant dans le normalizer : {source}")
-    if stored_hash != normalization_hash(payload):
-        raise NormalizationError(f"Hash du normalizer invalide (fichier altéré ?) : {source}")
+    validate_series_normalization_payload(payload, require_hash=True, validate_hash=True)
     return payload
 
 
@@ -309,12 +470,59 @@ def load_or_fit_series_normalization(
     """
 
     ids = validate_allowed_batch_ids(train_batch_ids)
+    non_train = sorted(set(ids) - set(TRAIN_BATCHES))
+    if non_train:
+        raise NormalizationError(
+            f"Normalisation ajustée uniquement sur le train {TRAIN_BATCHES[0]}.."
+            f"{TRAIN_BATCHES[-1]} ; batches refusés : {non_train}."
+        )
+    if not isinstance(ddof, int) or isinstance(ddof, bool) or ddof < 0:
+        raise NormalizationError("ddof doit être un entier >= 0.")
+    if not _is_finite_number(epsilon) or not (float(epsilon) > 0.0):
+        raise NormalizationError("epsilon doit être un nombre fini > 0.")
+    if max_rows_per_batch is not None and (
+        not isinstance(max_rows_per_batch, int)
+        or isinstance(max_rows_per_batch, bool)
+        or max_rows_per_batch <= 0
+    ):
+        raise NormalizationError("max_rows_per_batch doit être un entier > 0 ou None.")
+
     destination = Path(path) if path is not None else None
     if destination is not None and destination.is_file() and not refit:
         payload = load_series_normalization(destination)
-        if payload["metadata"].get("batch_ids") != ids:
+        metadata = payload["metadata"]
+        if metadata.get("batch_ids") != ids:
             raise NormalizationError(
                 "Le normalizer existant n'a pas été ajusté sur le split train attendu "
+                f"({destination})."
+            )
+        if metadata.get("ddof") != int(ddof):
+            raise NormalizationError(
+                f"ddof du normalizer existant incompatible avec la configuration ({destination})."
+            )
+        if float(metadata.get("epsilon")) != float(epsilon):
+            raise NormalizationError(
+                "epsilon du normalizer existant incompatible avec la configuration "
+                f"({destination})."
+            )
+        if metadata.get("max_rows_per_batch") != (
+            None if max_rows_per_batch is None else int(max_rows_per_batch)
+        ):
+            raise NormalizationError(
+                "max_rows_per_batch du normalizer existant incompatible avec la requête "
+                f"({destination})."
+            )
+        expected_fingerprint = dataset_fingerprint(data_dir, ids)
+        if metadata.get("dataset_fingerprint") != expected_fingerprint:
+            raise NormalizationError(
+                "L'empreinte du jeu de données ne correspond pas au normalizer existant "
+                f"({destination}). Utiliser --refit-normalization après vérification."
+            )
+        train_dir, validation_dir = detect_layout(data_dir)
+        layout = "train_validation" if train_dir and validation_dir else "flat"
+        if metadata.get("source_layout") != layout:
+            raise NormalizationError(
+                "Le layout du jeu de données ne correspond pas au normalizer existant "
                 f"({destination})."
             )
         return payload, f"loaded:{destination}"
@@ -339,4 +547,5 @@ __all__ = [
     "load_series_normalization",
     "normalization_hash",
     "save_series_normalization",
+    "validate_series_normalization_payload",
 ]
