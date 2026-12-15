@@ -62,6 +62,9 @@ reports/[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*/
 .DS_Store
 *.log
 
+# Fichier local hors périmètre (jamais versionné, jamais commité)
+/plannn
+
 # ---------------------------------------------------------------------------
 # Rapports : tout est versionné sauf les exports binaires lourds
 # ---------------------------------------------------------------------------

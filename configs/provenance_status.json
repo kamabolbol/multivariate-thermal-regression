@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "reference": "provenance_clean_2026-12-15",
+  "created_at": "2026-12-15T10:12:50Z",
+  "purpose": "Enregistrer l'etat Git propre et le statut de provenance des runs M0/M1 sans modifier ni reactribuer la baseline historique baseline_v001.",
+  "experiment_reference": null,
+  "source_commit_verified": false,
+  "reproduced_from_commit": false,
+  "historical_baseline": {
+    "reference": "baseline_v001",
+    "manifest_path": "configs/baseline_reference.json",
+    "manifest_sha256": "2db02a494b6e686b5a429b288a5783fdc446d82871fc8da086e1882fd87f1a22",
+    "modified": false,
+    "preserved": true,
+    "runs": {
+      "M0": {
+        "run_id": "1975f37cf7d9436094384bb64c8a1010",
+        "run_name": "S1_M0_MeanBaseline_seed42_v001",
+        "source_commit": "6734a17c193d073d4e84c45d236acca3407e4333",
+        "source_branch": "refactor/architecture-ml-platform",
+        "git_dirty": true,
+        "n_dirty_files": 80,
+        "n_metrics": 66,
+        "metrics_sha256": "08b6e6d061a74426d0b68f26d27fb78d924c1f7830ae584f15e286650dee6b42",
+        "checkpoint_status": "not_applicable",
+        "source_commit_verified": false,
+        "reproduced_from_commit": false
+      },
+      "M1": {
+        "run_id": "5d0dcf596daa48939b758095a3f1da72",
+        "run_name": "S1_M1_MLP_30features_seed42_v001",
+        "source_commit": "6734a17c193d073d4e84c45d236acca3407e4333",
+        "source_branch": "refactor/architecture-ml-platform",
+        "git_dirty": true,
+        "n_dirty_files": 80,
+        "n_metrics": 66,
+        "metrics_sha256": "40cf7f8151c5219523379d73853510a4edda60311b91537042802768b44cc7ba",
+        "checkpoint_status": "verified",
+        "checkpoint": "checkpoints/M1_MLP_seed42/5d0dcf596daa48939b758095a3f1da72/best_model.pt",
+        "checkpoint_sha256": "72537609564e4a6fa6707dedfa24363c25a326e593399eced90c581bae8d4876",
+        "source_commit_verified": false,
+        "reproduced_from_commit": false
+      }
+    }
+  },
+  "clean_state": {
+    "code_commit": "53c60236774bdaf566f34827113fd3ae112cdbfb",
+    "branch": "baseline-reference",
+    "remote_branch": "origin/baseline-reference",
+    "git_dirty_after_commit": false,
+    "note": "53c6023 contient le refactoring, la CI et le gel deja commits. Il ne prouve pas que l'etat exact du code au moment des runs M0/M1 soit identique : ces runs portent git_dirty=true sur la base 6734a17."
+  },
+  "policy": {
+    "historical_runs_modified": false,
+    "historical_mlflow_tags_modified": false,
+    "runs_reassigned_to_new_commit": false,
+    "new_experiment_reference_created": false,
+    "reproduction_executed": false,
+    "training_launched": false,
+    "test_batches_accessed": false,
+    "checkpoints_modified": false,
+    "baseline_manifest_modified": false
+  },
+  "verification": {
+    "dataset_hash": "1a40d2e0ef7712f20db071b4b0314f0b7556f9ed532df2ecb927dc0f42518653",
+    "normalization_sha256": "62999c06f038fca41a352f2d1d146bde7200ded23407e754d050fdb1b8d9094a",
+    "M0_metrics_sha256": "08b6e6d061a74426d0b68f26d27fb78d924c1f7830ae584f15e286650dee6b42",
+    "M1_metrics_sha256": "40cf7f8151c5219523379d73853510a4edda60311b91537042802768b44cc7ba",
+    "M1_checkpoint_sha256": "72537609564e4a6fa6707dedfa24363c25a326e593399eced90c581bae8d4876",
+    "historical_tags_preserved": {
+      "reference": "baseline_v001",
+      "frozen_at": "2026-12-13T21:34:01+00:00",
+      "n_metrics": "66",
+      "regression_check": "passed",
+      "git_commit": "6734a17c193d073d4e84c45d236acca3407e4333",
+      "git_dirty": "True",
+      "M1_batch_size": "256"
+    }
+  },
+  "limitations": [
+    "Les runs M0/M1 ont ete produits avec git_dirty=true sur la base 6734a17 ; l'etat source exact n'est pas un commit.",
+    "Aucune reproduction n'a ete executee depuis 53c6023 : reproduced_from_commit=false.",
+    "source_commit_verified et reproduced_from_commit sont deux proprietes distinctes et valent toutes deux false.",
+    "Aucune nouvelle reference d'experience n'est creee : les runs historiques ne sont pas associes au commit propre.",
+    "Le determinisme GPU n'est pas strict ; une reproduction future devra etre comparee avec tolerance, pas bit a bit."
+  ]
+}
