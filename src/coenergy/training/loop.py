@@ -78,8 +78,12 @@ def compute_loss(
     return total, {"hlc": loss_hlc.detach(), "hb": loss_hb.detach(), "cdt": loss_cdt.detach()}
 
 
-def _batch_to_device(batch: dict[str, Any], device: torch.device) -> tuple[torch.Tensor, dict]:
-    features = batch["features"].to(device, non_blocking=True)
+def _batch_to_device(
+    batch: dict[str, Any],
+    device: torch.device,
+    input_key: str = "features",
+) -> tuple[torch.Tensor, dict]:
+    features = batch[input_key].to(device, non_blocking=True)
     targets = {
         name: value.to(device, non_blocking=True) for name, value in batch["targets"].items()
     }
@@ -98,6 +102,7 @@ def train_one_epoch(
     batch_size: int,
     grad_clip: float,
     generator: torch.Generator | None = None,
+    input_key: str = "features",
 ) -> dict[str, float]:
     model.train()
     total_loss = 0.0
@@ -106,7 +111,7 @@ def train_one_epoch(
     learning_rate = float(optimizer.param_groups[0]["lr"])
 
     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=True, generator=generator):
-        features, targets = _batch_to_device(batch, device)
+        features, targets = _batch_to_device(batch, device, input_key)
         optimizer.zero_grad(set_to_none=True)
         outputs = model(features)
         loss, _ = compute_loss(outputs, targets, statistics, weights, criterion)
@@ -141,12 +146,13 @@ def validate_loss(
     *,
     device: torch.device,
     batch_size: int,
+    input_key: str = "features",
 ) -> float:
     model.eval()
     total_loss = 0.0
     total_rows = 0
     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=False):
-        features, targets = _batch_to_device(batch, device)
+        features, targets = _batch_to_device(batch, device, input_key)
         outputs = model(features)
         loss, _ = compute_loss(outputs, targets, statistics, weights, criterion)
         if not torch.isfinite(loss):
@@ -166,6 +172,7 @@ def predict_physical(
     *,
     device: torch.device,
     batch_size: int,
+    input_key: str = "features",
 ) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
     """Retourne prédictions et cibles en unités physiques."""
 
@@ -174,7 +181,7 @@ def predict_physical(
     truths: dict[str, list[np.ndarray]] = {name: [] for name in TARGET_LABELS}
 
     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=False):
-        features = batch["features"].to(device, non_blocking=True)
+        features = batch[input_key].to(device, non_blocking=True)
         outputs = model(features)
         for target in TARGET_LABELS:
             source, column = OUTPUT_SLICES[target]

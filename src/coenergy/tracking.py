@@ -121,11 +121,17 @@ def get_tracking_uri() -> str:
     return load_project_config().tracking.tracking_uri
 
 
-def setup_mlflow(experiment_key: str = "sprint1_baselines"):
+def setup_mlflow(
+    experiment_key: str = "sprint1_baselines",
+    *,
+    experiment_name: str | None = None,
+):
     """Configure MLflow : tracking URI + expérience.
 
     Args:
         experiment_key : clé courte déclarée dans ``configs/mlflow.yaml``.
+        experiment_name : nom explicite d'expérience (prioritaire sur la clé
+            lorsqu'il est fourni).
 
     Returns:
         module mlflow configuré.
@@ -134,7 +140,7 @@ def setup_mlflow(experiment_key: str = "sprint1_baselines"):
 
     tracking = load_project_config().tracking
     mlflow.set_tracking_uri(tracking.tracking_uri)
-    mlflow.set_experiment(tracking.experiment_name(experiment_key))
+    mlflow.set_experiment(experiment_name or tracking.experiment_name(experiment_key))
     return mlflow
 
 
@@ -144,6 +150,8 @@ def start_model_run(
     experiment_key: str = "sprint1_baselines",
     run_name: str | None = None,
     extra_tags: dict | None = None,
+    *,
+    experiment_name: str | None = None,
 ):
     """Context manager : démarre un run avec tags automatiques depuis le TOML.
 
@@ -154,7 +162,7 @@ def start_model_run(
     """
     import mlflow
 
-    setup_mlflow(experiment_key)
+    setup_mlflow(experiment_key, experiment_name=experiment_name)
 
     tags: dict[str, Any] = {**get_model_tags(model_key), **get_env_tags()}
     tags.update(_protected_and_reserved(extra_tags, set(tags)))

@@ -37,7 +37,10 @@ name = "M2_CNN1D"
 family = "convolutional"
 version = "1.0"
 architecture = "cnn1d"
+module = "coenergy.models.cnn1d"
+class = "ThermalCNN1D"
 description = "CNN 1D sur séries temporelles brutes"
+default_config = { input_channels = 2, sequence_length = 240, conv_channels = [32, 64, 128], kernels = [7, 5, 3], paddings = [3, 2, 1], dropout = 0.0 }
 
 [models.gru]
 id = "M3"

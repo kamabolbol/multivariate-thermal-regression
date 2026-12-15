@@ -39,9 +39,16 @@ def test_registry_ids_and_names_are_unique():
 
 
 def test_declared_but_unimplemented_models_fail_explicitly():
-    for key in ("cnn1d", "gru", "cnn_gru"):
+    # M2 (cnn1d) est désormais implémenté ; gru/cnn_gru restent déclarés seuls.
+    for key in ("gru", "cnn_gru"):
         with pytest.raises(ModelNotImplementedError, match="déclaré mais non implémenté"):
             build_model(key)
+
+
+def test_factory_builds_cnn1d_and_validates_contract():
+    model = build_model("cnn1d")
+    output = model(torch.zeros(4, 2, 240))
+    validate_model_output(output, batch_size=4)
 
 
 def test_unknown_model_error_lists_available_models():
@@ -101,7 +108,7 @@ def test_contract_rejects_wrong_shapes():
 
 def test_model_metadata_does_not_instantiate():
     metadata = model_metadata("cnn1d")
-    assert metadata["implemented"] is False
+    assert metadata["implemented"] is True
     assert metadata["model_id"] == "M2"
 
 

@@ -91,6 +91,8 @@ class Trainer:
         patience: int = 10,
         callbacks: Sequence[Callback] | None = None,
         logger: Any | None = None,
+        input_key: str = "features",
+        feature_normalization: dict | None = None,
     ) -> None:
         self.model = model
         self.train_dataset = train_dataset
@@ -103,6 +105,12 @@ class Trainer:
         self.device = device
         self.checkpoint_dir = Path(checkpoint_dir)
         self.normalization = normalization
+        self.input_key = str(input_key)
+        self.feature_normalization = (
+            feature_normalization
+            if feature_normalization is not None
+            else normalization.get("features", {})
+        )
         self.seed = int(seed)
         self.git_commit = str(git_commit)
         self.batch_size = int(batch_size)
@@ -137,6 +145,7 @@ class Trainer:
                 device=self.device,
                 batch_size=self.batch_size,
                 grad_clip=self.grad_clip,
+                input_key=self.input_key,
             )
             val_loss = validate_loss(
                 self.model,
@@ -146,6 +155,7 @@ class Trainer:
                 self.weights,
                 device=self.device,
                 batch_size=self.eval_batch_size,
+                input_key=self.input_key,
             )
             if self.scheduler is not None:
                 self.scheduler.step(val_loss)
@@ -173,7 +183,7 @@ class Trainer:
                     epoch=epoch,
                     config=run_config,
                     normalization=self.normalization,
-                    feature_normalization=self.normalization["features"],
+                    feature_normalization=self.feature_normalization,
                     seed=self.seed,
                     git_commit=self.git_commit,
                     best_val_loss=self.early_stopping.best,
@@ -186,7 +196,7 @@ class Trainer:
                 epoch=epoch,
                 config=run_config,
                 normalization=self.normalization,
-                feature_normalization=self.normalization["features"],
+                feature_normalization=self.feature_normalization,
                 seed=self.seed,
                 git_commit=self.git_commit,
                 best_val_loss=self.early_stopping.best,
@@ -210,7 +220,11 @@ class Trainer:
         self.model.eval()
 
         predictions, truths = predict_physical(
-            self.model, self.val_dataset, device=self.device, batch_size=self.eval_batch_size
+            self.model,
+            self.val_dataset,
+            device=self.device,
+            batch_size=self.eval_batch_size,
+            input_key=self.input_key,
         )
         evaluation = evaluate_predictions(truths, predictions)
         elapsed = time.perf_counter() - started
