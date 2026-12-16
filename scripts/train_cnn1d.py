@@ -136,6 +136,10 @@ def train(args: argparse.Namespace) -> int:
     print(f"Normalizer hash   : {outcome.normalization_hash}")
     print(f"Checkpoint SHA256 : {outcome.checkpoint_sha256}")
     print(f"Meilleure epoch   : {result.best_epoch} (val_loss={result.best_val_loss:.5f})")
+    print(
+        f"Epochs exécutées  : {result.epochs_run} / {config.training.epochs} "
+        f"(arrêt={result.stop_reason})"
+    )
     print(f"Durée             : {result.elapsed_seconds:.1f} s")
     print(f"Modèle            : {metadata['model_id']} — {metadata['name']}")
     print("Métriques physiques de validation :")

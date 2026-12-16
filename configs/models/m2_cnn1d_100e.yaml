@@ -1,0 +1,76 @@
+# ============================================================
+# CoEnergy — M2 CNN1D, expérience contrôlée 100 epochs
+# ============================================================
+# Référence intacte : configs/models/m2_cnn1d.yaml (commit ab14dcc, 30 epochs).
+# Seuls le plafond d'epochs (100) et la patience d'early stopping (12) changent
+# pour le protocole d'entraînement. Architecture, perte, normalisation, splits,
+# seed et optimiseur sont identiques à la référence.
+# Chargeur : coenergy.config.load_m2_config
+
+seed: 42
+
+model:
+  key: cnn1d
+  input_channels: 2
+  sequence_length: 240
+  # Bloc 1 : 2 -> 32 (k=7, p=3) MaxPool(2)
+  # Bloc 2 : 32 -> 64 (k=5, p=2) MaxPool(2)
+  # Bloc 3 : 64 -> 128 (k=3, p=1) AdaptiveAvgPool(1)
+  conv_channels: [32, 64, 128]
+  kernels: [7, 5, 3]
+  paddings: [3, 2, 1]
+  pool_sizes: [2, 2, null]
+  activation: relu
+  dropout: 0.0
+  output_dim: 6
+  hb_dim: 2
+  cdt_dim: 3
+  output_activation: softplus
+  hlc_reconstruction: "HLC = HLC_mit + HLC_ext"
+
+data:
+  dataset_id: boulbebabouchelliga/coenergy-development
+  dataset_version: "1"
+  split_name: "train_1-28__validation_29-34"
+  train_batch_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+  val_batch_ids: [29, 30, 31, 32, 33, 34]
+  test_batch_ids: [35, 36, 37, 38, 39, 40]
+  batch_size: 128
+
+training:
+  optimizer: AdamW
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 100
+  patience: 12
+  grad_clip: 1.0
+  scheduler: ReduceLROnPlateau
+  scheduler_factor: 0.5
+  scheduler_patience: 3
+  device: auto
+  deterministic: true
+
+loss:
+  name: smooth_l1
+  beta: 1.0
+  weights:
+    HLC: 1.0
+    Hb: 1.0
+    CDT: 2.0
+
+normalization:
+  method: standard
+  fit_on: train_only
+  ddof: 0
+  epsilon: 1.0e-8
+
+checkpointing:
+  root: checkpoints/M2_CNN1D_100E_seed42
+  save_last: true
+
+mlflow:
+  experiment_name: "CoEnergy-M2-CNN1D"
+  # {git_commit_short} est résolu à l'exécution depuis git rev-parse HEAD :
+  # le nom porte le commit réel du nouveau run, pas celui de la référence ab14dcc.
+  # Le commit parent ab14dcc est enregistré séparément dans le lineage/MLflow.
+  run_name: "M2_CNN1D_100E_{git_commit_short}_seed42"

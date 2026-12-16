@@ -74,12 +74,21 @@ def get_model_tags(model_key: str) -> dict:
 # ---------------------------------------------------------------------------
 def get_env_tags() -> dict:
     """Tags d'environnement (git, python, torch, cuda, gpu, mlflow)."""
+    git_parent_sha = "unknown"
     try:
         git_sha = (
             subprocess.check_output(["git", "rev-parse", "HEAD"], stderr=subprocess.DEVNULL)
             .decode()
             .strip()
         )
+        try:
+            git_parent_sha = (
+                subprocess.check_output(["git", "rev-parse", "HEAD^"], stderr=subprocess.DEVNULL)
+                .decode()
+                .strip()
+            )
+        except subprocess.CalledProcessError:
+            git_parent_sha = "unknown"
         git_branch = (
             subprocess.check_output(
                 ["git", "rev-parse", "--abbrev-ref", "HEAD"],
@@ -96,6 +105,7 @@ def get_env_tags() -> dict:
         )
     except (subprocess.CalledProcessError, FileNotFoundError):
         git_sha = git_branch = "unversioned"
+        git_parent_sha = "unknown"
         git_dirty = "unknown"
 
     import mlflow
@@ -103,6 +113,7 @@ def get_env_tags() -> dict:
 
     return {
         "git_commit": git_sha,
+        "git_parent_commit": git_parent_sha,
         "git_branch": git_branch,
         "git_dirty": str(git_dirty),
         "python_version": sys.version.split()[0],

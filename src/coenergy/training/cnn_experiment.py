@@ -38,7 +38,7 @@ from coenergy.data.series_normalization import (
     normalization_hash,
     validate_series_normalization_payload,
 )
-from coenergy.lineage import git_snapshot, write_git_diff
+from coenergy.lineage import git_snapshot, resolve_run_name, write_git_diff
 from coenergy.models.factory import build_model, model_metadata
 from coenergy.tracking import log_model_pickle, start_model_run
 from coenergy.training.artifacts import ArtifactWriter
@@ -216,19 +216,29 @@ def _finite(value: float) -> bool:
 
 
 def _log_epoch(epoch: int, row: dict[str, float]) -> None:
+    payload: dict[str, float] = {
+        "train_loss": row["train_loss"],
+        "val_loss": row["val_loss"],
+        "grad_norm": row["grad_norm"],
+        "lr": row["lr"],
+        "epoch_seconds": row["epoch_seconds"],
+        "epoch_best_epoch": row["best_epoch"],
+        "epoch_best_val_loss": row["best_val_loss"],
+        "epoch_patience_counter": row["patience_counter"],
+    }
+    for target in TARGET_LABELS:
+        for metric_name in ("mae", "rmse", "r2"):
+            key = f"{metric_name}_{target}"
+            if key in row:
+                payload[f"epoch_val_{key}"] = row[key]
     mlflow.log_metrics(
-        {
-            "train_loss": row["train_loss"],
-            "val_loss": row["val_loss"],
-            "grad_norm": row["grad_norm"],
-            "lr": row["lr"],
-            "epoch_seconds": row["epoch_seconds"],
-        },
+        {key: value for key, value in payload.items() if _finite(value)},
         step=epoch,
     )
     print(
         f"  epoch {epoch:03d} train={row['train_loss']:.5f} val={row['val_loss']:.5f} "
-        f"lr={row['lr']:.2e} grad={row['grad_norm']:.3f} {row['epoch_seconds']:.1f}s",
+        f"lr={row['lr']:.2e} grad={row['grad_norm']:.3f} {row['epoch_seconds']:.1f}s "
+        f"best={row['best_epoch']} pat={row['patience_counter']}",
         flush=True,
     )
 
@@ -276,6 +286,10 @@ def _evaluation_summary(
         "extra_metrics": extra_metrics,
         "best_epoch": result.best_epoch,
         "best_val_loss": result.best_val_loss,
+        "epochs_configured": int(config.training.epochs),
+        "epochs_run": int(result.epochs_run),
+        "early_stopped": bool(result.stopped_early),
+        "stop_reason": result.stop_reason,
         "elapsed_seconds": result.elapsed_seconds,
         "mean_epoch_seconds": float(np.mean(epoch_seconds)) if epoch_seconds else float("nan"),
         "device": str(device),
@@ -395,8 +409,13 @@ def run_cnn_experiment(
 
     env = collect_environment()
     git_commit = str(env["tags"]["git_commit"])
+    git_parent_commit = str(env["tags"].get("git_parent_commit", "unknown"))
     git_dirty = str(env["tags"]["git_dirty"])
     dataset_hash = str(normalization.get("metadata", {}).get("dataset_fingerprint", "unknown"))
+    resolved_run_name = resolve_run_name(
+        run_name or config.default_run_name,
+        commit=git_commit,
+    )
 
     base_tags: dict[str, Any] = {
         "phase": "phase2",
@@ -417,7 +436,7 @@ def run_cnn_experiment(
     effective_experiment_name = experiment_name or config.mlflow_experiment_name
     with start_model_run(
         MODEL_KEY,
-        run_name=run_name or config.default_run_name,
+        run_name=resolved_run_name,
         extra_tags=base_tags,
         experiment_name=effective_experiment_name,
     ) as run:
@@ -483,7 +502,9 @@ def run_cnn_experiment(
             },
             "smoke_test": bool(smoke_test),
             "test_batches_used": False,
+            "run_name": resolved_run_name,
             "git_commit": git_commit,
+            "git_parent_commit": git_parent_commit,
             "git_dirty": git_dirty,
             "command": command,
             "config_source": config.source_path,
@@ -554,7 +575,9 @@ def run_cnn_experiment(
                 "test_used": "false",
                 "smoke_test": str(bool(smoke_test)),
                 "git_commit": git_commit,
+                "git_parent_commit": git_parent_commit,
                 "git_dirty": git_dirty,
+                "run_name": resolved_run_name,
                 "device": str(device),
                 "config_source": config.source_path,
             }
@@ -582,6 +605,7 @@ def run_cnn_experiment(
             input_key="series",
             feature_normalization=normalization["targets"],
             save_last=config.save_last,
+            compute_epoch_metrics=True,
         )
         result = trainer.fit(training.epochs, run_config=config_payload)
 
@@ -631,9 +655,14 @@ def run_cnn_experiment(
                     if result.last_checkpoint_path is not None
                     else "disabled"
                 ),
+                "epochs_run": int(result.epochs_run),
+                "stop_reason": result.stop_reason,
+                "early_stopped": str(bool(result.stopped_early)),
             }
         )
         mlflow.set_tag("checkpoint_sha256", checkpoint_sha256)
+        mlflow.set_tag("stop_reason", result.stop_reason)
+        mlflow.set_tag("early_stopped", str(bool(result.stopped_early)))
         if last_checkpoint_sha256 is not None:
             mlflow.set_tag("last_checkpoint_sha256", last_checkpoint_sha256)
         mlflow.log_metrics(
@@ -643,6 +672,7 @@ def run_cnn_experiment(
             {
                 "best_val_loss": float(result.best_val_loss),
                 "best_epoch": float(result.best_epoch),
+                "epochs_run": float(result.epochs_run),
                 "elapsed_seconds": float(result.elapsed_seconds),
                 "n_parameters": float(result.n_parameters),
                 "final_train_loss": final_train_loss,

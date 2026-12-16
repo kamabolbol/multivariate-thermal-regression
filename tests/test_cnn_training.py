@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import dataclasses
 import json
 from pathlib import Path
@@ -12,8 +13,15 @@ import torch
 from m2_helpers import make_batch, write_batches
 from torch import nn
 
+from coenergy import lineage as lineage_module
 from coenergy import tracking as tracking_module
-from coenergy.config import TrackingConfig, load_m2_config, reload_project_config
+from coenergy.config import (
+    M2_100E_CONFIG_PATH,
+    M2_DEFAULT_CONFIG_PATH,
+    TrackingConfig,
+    load_m2_config,
+    reload_project_config,
+)
 from coenergy.data.schema import TARGET_LABELS
 from coenergy.data.series_dataset import SeriesSimulationDataset
 from coenergy.data.series_normalization import (
@@ -21,6 +29,7 @@ from coenergy.data.series_normalization import (
     load_series_normalization,
 )
 from coenergy.models.cnn1d import ThermalCNN1D
+from coenergy.training import trainer as trainer_module
 from coenergy.training.checkpoint import load_checkpoint, save_checkpoint
 from coenergy.training.cnn_experiment import (
     compute_extra_metrics,
@@ -286,6 +295,22 @@ def test_run_cnn_experiment_logs_mlflow_and_artifacts(tmp_path, isolated_trackin
     assert summary["last_checkpoint_sha256"] == outcome.last_checkpoint_sha256
     assert summary["units"]["HLC"] == "W/K"
     assert summary["units"]["tau_b"] == "h"
+    assert summary["epochs_configured"] == 1
+    assert summary["epochs_run"] == 1
+    assert summary["early_stopped"] is False
+    assert summary["best_epoch"] == 1
+    assert summary["stop_reason"] == "max_epochs"
+
+    # Monitoring par epoch : métriques physiques, meilleure epoch, patience.
+    history_rows = list(
+        csv.DictReader((outcome.run_dir / "training_history.csv").open(encoding="utf-8"))
+    )
+    assert len(history_rows) == 1
+    first_row = history_rows[0]
+    assert "best_epoch" in first_row and "patience_counter" in first_row
+    for target in TARGET_LABELS:
+        for metric_name in ("mae", "rmse", "r2"):
+            assert f"{metric_name}_{target}" in first_row
 
     # Le normalizer sauvegardé est rechargeable et inchangé.
     saved = load_series_normalization(outcome.run_dir / "normalization.json")
@@ -322,14 +347,48 @@ def test_run_cnn_experiment_logs_mlflow_and_artifacts(tmp_path, isolated_trackin
     assert stored.data.tags["test_used"] == "false"
     assert stored.data.tags["normalization"] == "train_only"
     assert stored.data.tags["artifact_status"] == "complete"
+    assert stored.data.tags["stop_reason"] == "max_epochs"
+    assert stored.data.tags["early_stopped"] == "False"
     assert "git_commit" in stored.data.tags
+    assert "git_parent_commit" in stored.data.tags
+    assert stored.data.params["git_commit"] == stored.data.tags["git_commit"]
+    assert stored.data.params["git_parent_commit"] == stored.data.tags["git_parent_commit"]
+    lineage = json.loads((outcome.run_dir / "lineage.json").read_text(encoding="utf-8"))
+    assert lineage["commit"] == stored.data.tags["git_commit"]
+    assert lineage["parent_commit"] == stored.data.tags["git_parent_commit"]
+    import yaml
+
+    run_config = yaml.safe_load((outcome.run_dir / "config.yaml").read_text(encoding="utf-8"))
+    assert run_config["git_commit"] == stored.data.tags["git_commit"]
+    assert run_config["git_parent_commit"] == stored.data.tags["git_parent_commit"]
+    assert stored.data.tags["mlflow.runName"] == "unit_m2"
+    assert stored.data.params["epochs_run"] == "1"
+    assert stored.data.params["stop_reason"] == "max_epochs"
     assert "val_mae_HLC" in stored.data.metrics
     assert "val_rmse_HLC" in stored.data.metrics
     assert "val_r2_HLC" in stored.data.metrics
     assert "val_pct_positive_HLC" in stored.data.metrics
     assert "best_val_loss" in stored.data.metrics
+    assert "best_epoch" in stored.data.metrics
+    assert "epochs_run" in stored.data.metrics
     assert "elapsed_seconds" in stored.data.metrics
     assert "mean_epoch_seconds" in stored.data.metrics
+    epoch_metrics = {
+        "train_loss",
+        "val_loss",
+        "grad_norm",
+        "lr",
+        "epoch_seconds",
+        "epoch_best_epoch",
+        "epoch_best_val_loss",
+        "epoch_patience_counter",
+    }
+    for target in TARGET_LABELS:
+        for metric_name in ("mae", "rmse", "r2"):
+            epoch_metrics.add(f"epoch_val_{metric_name}_{target}")
+    assert epoch_metrics <= set(stored.data.metrics)
+    assert len(client.get_metric_history(outcome.run_id, "epoch_val_mae_HLC")) == 1
+    assert len(client.get_metric_history(outcome.run_id, "lr")) == 1
 
     checkpoint_artifacts = {
         Path(item.path).name for item in client.list_artifacts(outcome.run_id, "checkpoint")
@@ -372,3 +431,136 @@ def test_run_cnn_experiment_can_disable_last_checkpoint(tmp_path, isolated_track
     }
     assert "best_model.pt" in checkpoint_artifacts
     assert "last_model.pt" not in checkpoint_artifacts
+
+
+def test_m2_100e_config_only_changes_epoch_budget_and_identifiers():
+    reference = load_m2_config(M2_DEFAULT_CONFIG_PATH)
+    candidate = load_m2_config(M2_100E_CONFIG_PATH)
+    assert candidate.model == reference.model
+    assert candidate.data == reference.data
+    assert candidate.normalization == reference.normalization
+    assert candidate.training.seed == reference.training.seed == 42
+    assert candidate.training.batch_size == reference.training.batch_size == 128
+    assert candidate.training.optimizer == reference.training.optimizer == "AdamW"
+    assert candidate.training.lr == reference.training.lr == 0.001
+    assert candidate.training.weight_decay == reference.training.weight_decay == 0.0001
+    assert candidate.training.loss_name == reference.training.loss_name == "smooth_l1"
+    assert candidate.training.loss_beta == reference.training.loss_beta == 1.0
+    assert candidate.training.loss_weights == reference.training.loss_weights
+    assert candidate.training.scheduler == reference.training.scheduler == "ReduceLROnPlateau"
+    assert candidate.training.scheduler_factor == reference.training.scheduler_factor == 0.5
+    assert candidate.training.scheduler_patience == reference.training.scheduler_patience == 3
+    assert candidate.training.grad_clip == reference.training.grad_clip == 1.0
+    assert candidate.training.deterministic is True
+    reference_training = dataclasses.asdict(reference.training)
+    candidate_training = dataclasses.asdict(candidate.training)
+    assert reference_training.pop("epochs") == 30
+    assert reference_training.pop("patience") == 8
+    assert candidate_training.pop("epochs") == 100
+    assert candidate_training.pop("patience") == 12
+    assert candidate_training == reference_training
+    assert candidate.checkpoint_root != reference.checkpoint_root
+    assert "{git_commit_short}" in candidate.default_run_name
+    assert "ab14dcc" not in candidate.default_run_name
+    resolved = lineage_module.resolve_run_name(
+        candidate.default_run_name,
+        commit="1234567890abcdef1234567890abcdef12345678",
+    )
+    assert resolved == "M2_CNN1D_100E_1234567_seed42"
+
+
+def test_git_snapshot_records_parent_commit(monkeypatch):
+    responses = {
+        "rev-parse HEAD": "1234567890abcdef1234567890abcdef12345678",
+        "rev-parse HEAD^": "ab14dcc51427ed6374972b1a311636c158f40479",
+        "rev-parse --abbrev-ref HEAD": "experiment/m2-cnn1d-kaggle",
+        "status --porcelain": "",
+        "diff HEAD": "",
+    }
+    monkeypatch.setattr(lineage_module, "_git", lambda *args: responses.get(" ".join(args), ""))
+    snapshot = lineage_module.git_snapshot()
+    assert snapshot["commit"] == "1234567890abcdef1234567890abcdef12345678"
+    assert snapshot["parent_commit"] == "ab14dcc51427ed6374972b1a311636c158f40479"
+    assert snapshot["dirty"] is False
+
+
+def test_m2_epoch_metrics_use_single_validation_pass(tmp_path, isolated_tracking, monkeypatch):
+    root, normalization = _tiny_data(tmp_path)
+    config = dataclasses.replace(
+        _tiny_config(),
+        training=dataclasses.replace(_tiny_config().training, epochs=2, patience=2),
+    )
+    calls = {"validate_epoch_with_metrics": 0}
+    original = trainer_module.validate_epoch_with_metrics
+
+    def counted(*args, **kwargs):
+        calls["validate_epoch_with_metrics"] += 1
+        return original(*args, **kwargs)
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("validate_loss ne doit pas être appelé en plus des métriques")
+
+    monkeypatch.setattr(trainer_module, "validate_epoch_with_metrics", counted)
+    monkeypatch.setattr(trainer_module, "validate_loss", forbidden)
+    outcome = run_cnn_experiment(
+        config=config,
+        data_dir=root,
+        normalization=normalization,
+        normalization_source="fitted_train_only_test",
+        train_batch_ids=[1, 2],
+        val_batch_ids=[29, 30],
+        checkpoint_root=tmp_path / "checkpoints",
+        reports_root=tmp_path / "reports",
+        eval_batch_size=4,
+        run_name="unit_m2_single_val_pass",
+        command="pytest",
+    )
+    assert outcome.result.epochs_run == 2
+    assert calls["validate_epoch_with_metrics"] == 2
+
+
+def test_cnn_early_stopping_records_reason_and_patience(tmp_path, isolated_tracking):
+    root, normalization = _tiny_data(tmp_path)
+    config = _tiny_config()
+    frozen_training = dataclasses.replace(
+        config.training,
+        epochs=5,
+        patience=2,
+        lr=0.0,
+    )
+    config = dataclasses.replace(config, training=frozen_training)
+    outcome = run_cnn_experiment(
+        config=config,
+        data_dir=root,
+        normalization=normalization,
+        normalization_source="fitted_train_only_test",
+        train_batch_ids=[1, 2],
+        val_batch_ids=[29, 30],
+        checkpoint_root=tmp_path / "checkpoints",
+        reports_root=tmp_path / "reports",
+        eval_batch_size=4,
+        run_name="unit_m2_early_stop",
+        command="pytest",
+    )
+    summary = json.loads((outcome.run_dir / "evaluation_summary.json").read_text(encoding="utf-8"))
+    assert outcome.result.epochs_run == 3
+    assert outcome.result.best_epoch == 1
+    assert outcome.result.stopped_early is True
+    assert outcome.result.stop_reason == "early_stopping"
+    assert summary["epochs_configured"] == 5
+    assert summary["epochs_run"] == 3
+    assert summary["best_epoch"] == 1
+    assert summary["early_stopped"] is True
+    assert summary["stop_reason"] == "early_stopping"
+    history = outcome.result.history
+    assert len(history) == 3
+    assert [row["patience_counter"] for row in history] == [0, 1, 2]
+    assert [row["best_epoch"] for row in history] == [1, 1, 1]
+    for target in TARGET_LABELS:
+        for metric_name in ("mae", "rmse", "r2"):
+            assert np.isfinite(history[-1][f"{metric_name}_{target}"])
+    payload = load_checkpoint(outcome.run_dir / "best_model.pt")
+    assert payload["epoch"] == 1
+    assert payload["best_val_loss"] == pytest.approx(history[0]["val_loss"])
+    last_payload = load_checkpoint(outcome.run_dir / "last_model.pt")
+    assert last_payload["epoch"] == 3

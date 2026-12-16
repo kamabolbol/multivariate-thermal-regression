@@ -25,6 +25,7 @@ from coenergy.training.loop import (
     LossWeights,
     predict_physical,
     train_one_epoch,
+    validate_epoch_with_metrics,
     validate_loss,
 )
 
@@ -61,6 +62,9 @@ class TrainingResult:
     checkpoint_path: Path | None
     n_parameters: int
     last_checkpoint_path: Path | None = None
+    epochs_run: int = 0
+    stopped_early: bool = False
+    stop_reason: str = "max_epochs"
 
     @property
     def metrics(self) -> dict[str, float]:
@@ -95,6 +99,7 @@ class Trainer:
         input_key: str = "features",
         feature_normalization: dict | None = None,
         save_last: bool = True,
+        compute_epoch_metrics: bool = False,
     ) -> None:
         self.model = model
         self.train_dataset = train_dataset
@@ -122,6 +127,7 @@ class Trainer:
         self.callbacks = list(callbacks or [])
         self.logger = logger
         self.save_last = bool(save_last)
+        self.compute_epoch_metrics = bool(compute_epoch_metrics)
 
     # ------------------------------------------------------------------
     def fit(self, epochs: int, *, run_config: dict[str, Any] | None = None) -> TrainingResult:
@@ -134,6 +140,7 @@ class Trainer:
         run_config = dict(run_config or {})
 
         history: list[dict[str, float]] = []
+        stop_reason = "max_epochs"
         started = time.perf_counter()
 
         for epoch in range(1, int(epochs) + 1):
@@ -150,18 +157,35 @@ class Trainer:
                 grad_clip=self.grad_clip,
                 input_key=self.input_key,
             )
-            val_loss = validate_loss(
-                self.model,
-                self.val_dataset,
-                self.criterion,
-                self.statistics,
-                self.weights,
-                device=self.device,
-                batch_size=self.eval_batch_size,
-                input_key=self.input_key,
-            )
+            epoch_metrics: dict[str, float] = {}
+            if self.compute_epoch_metrics:
+                val_loss, epoch_metrics, _, _ = validate_epoch_with_metrics(
+                    self.model,
+                    self.val_dataset,
+                    self.criterion,
+                    self.statistics,
+                    self.weights,
+                    device=self.device,
+                    batch_size=self.eval_batch_size,
+                    input_key=self.input_key,
+                )
+            else:
+                val_loss = validate_loss(
+                    self.model,
+                    self.val_dataset,
+                    self.criterion,
+                    self.statistics,
+                    self.weights,
+                    device=self.device,
+                    batch_size=self.eval_batch_size,
+                    input_key=self.input_key,
+                )
             if self.scheduler is not None:
                 self.scheduler.step(val_loss)
+
+            previous_best_epoch = self.early_stopping.best_epoch
+            continue_training = self.early_stopping.on_epoch_end(epoch, {"val_loss": val_loss})
+            improved = self.early_stopping.best_epoch != previous_best_epoch
 
             row = {
                 "epoch": epoch,
@@ -171,12 +195,13 @@ class Trainer:
                 "lr": float(self.optimizer.param_groups[0]["lr"]),
                 "epoch_seconds": float(time.perf_counter() - epoch_started),
                 "n_train_rows": int(train_metrics["n_rows"]),
+                "best_epoch": int(self.early_stopping.best_epoch),
+                "best_val_loss": float(self.early_stopping.best),
+                "patience_counter": int(self.early_stopping.epochs_without_improvement),
             }
+            row.update(epoch_metrics)
             history.append(row)
 
-            previous_best_epoch = self.early_stopping.best_epoch
-            continue_training = self.early_stopping.on_epoch_end(epoch, {"val_loss": val_loss})
-            improved = self.early_stopping.best_epoch != previous_best_epoch
             if improved:
                 save_checkpoint(
                     best_checkpoint,
@@ -210,10 +235,20 @@ class Trainer:
                 self.logger(epoch, row)
 
             stop = not continue_training
+            callback_stopped = False
             for callback in self.callbacks:
                 if callback.on_epoch_end(epoch, row) is False:
                     stop = True
+                    callback_stopped = True
             if stop:
+                if self.early_stopping.stopped_epoch == epoch:
+                    stop_reason = "early_stopping"
+                elif epoch >= int(epochs):
+                    stop_reason = "max_epochs"
+                elif callback_stopped:
+                    stop_reason = "callback"
+                else:
+                    stop_reason = "early_stopping"
                 break
 
         if self.early_stopping.best_epoch < 0 or not best_checkpoint.is_file():
@@ -249,6 +284,9 @@ class Trainer:
                 if last_checkpoint is not None and last_checkpoint.is_file()
                 else None
             ),
+            epochs_run=len(history),
+            stopped_early=bool(self.early_stopping.stopped_epoch is not None),
+            stop_reason=stop_reason,
         )
 
 

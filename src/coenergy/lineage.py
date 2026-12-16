@@ -39,15 +39,34 @@ def _git(*args: str) -> str:
     return completed.stdout
 
 
+def resolve_run_name(template: str, *, commit: str | None = None) -> str:
+    """Résout les marqueurs de commit d'un nom de run à l'exécution.
+
+    Marqueurs supportés : ``{git_commit}`` (SHA complet) et
+    ``{git_commit_short}`` (7 premiers caractères). Cela permet de nommer un
+    run avec son commit réel sans devoir réécrire la configuration après le
+    commit (ce qui modifierait son propre hash).
+    """
+
+    runtime_commit = (commit or _git("rev-parse", "HEAD").strip() or "unversioned").strip()
+    return (
+        str(template)
+        .replace("{git_commit_short}", runtime_commit[:7])
+        .replace("{git_commit}", runtime_commit)
+    )
+
+
 def git_snapshot(*, include_diff: bool = True) -> dict[str, Any]:
     """Décrit l'état Git courant de façon sérialisable."""
 
     commit = _git("rev-parse", "HEAD").strip() or "unversioned"
+    parent_commit = _git("rev-parse", "HEAD^").strip() or "unknown"
     branch = _git("rev-parse", "--abbrev-ref", "HEAD").strip() or "unversioned"
     status = _git("status", "--porcelain").strip()
     dirty_files = [line[3:] for line in status.splitlines() if line.strip()]
     snapshot: dict[str, Any] = {
         "commit": commit,
+        "parent_commit": parent_commit,
         "branch": branch,
         "dirty": bool(status),
         "n_dirty_files": len(dirty_files),
@@ -78,4 +97,4 @@ def write_git_diff(path: str | Path) -> Path | None:
     return destination
 
 
-__all__ = ["git_snapshot", "write_git_diff"]
+__all__ = ["git_snapshot", "resolve_run_name", "write_git_diff"]

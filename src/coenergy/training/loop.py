@@ -16,6 +16,7 @@ import torch
 from torch import nn
 
 from coenergy.data.schema import OUTPUT_SLICES, TARGET_LABELS
+from coenergy.evaluation.metrics import mae, r2, rmse
 from coenergy.training.checkpoint import load_checkpoint, save_checkpoint
 
 
@@ -165,6 +166,14 @@ def validate_loss(
     return total_loss / total_rows
 
 
+def _target_output(outputs: dict[str, torch.Tensor], target: str) -> torch.Tensor:
+    source, column = OUTPUT_SLICES[target]
+    values = outputs[source]
+    if column is None:
+        return values.squeeze(1)
+    return values[:, column]
+
+
 @torch.no_grad()
 def predict_physical(
     model: nn.Module,
@@ -184,19 +193,70 @@ def predict_physical(
         features = batch[input_key].to(device, non_blocking=True)
         outputs = model(features)
         for target in TARGET_LABELS:
-            source, column = OUTPUT_SLICES[target]
-            values = outputs[source]
-            if column is None:
-                values = values.squeeze(1)
-            else:
-                values = values[:, column]
-            predictions[target].append(values.detach().cpu().numpy().astype(np.float64))
+            predictions[target].append(
+                _target_output(outputs, target).detach().cpu().numpy().astype(np.float64)
+            )
             truths[target].append(batch["targets_physical"][target].numpy().astype(np.float64))
 
     return (
         {name: np.concatenate(parts) for name, parts in predictions.items()},
         {name: np.concatenate(parts) for name, parts in truths.items()},
     )
+
+
+@torch.no_grad()
+def validate_epoch_with_metrics(
+    model: nn.Module,
+    dataset: Any,
+    criterion: nn.Module,
+    statistics: dict[str, torch.Tensor],
+    weights: LossWeights,
+    *,
+    device: torch.device,
+    batch_size: int,
+    input_key: str = "features",
+) -> tuple[float, dict[str, float], dict[str, np.ndarray], dict[str, np.ndarray]]:
+    """Évalue une epoch : perte de validation et MAE/RMSE/R² physiques par cible.
+
+    Un seul passage de validation est effectué : la perte est accumulée comme
+    dans :func:`validate_loss` et les sorties physiques sont conservées pour le
+    calcul des métriques par cible, sans modifier l'état du modèle ni le RNG.
+    """
+
+    model.eval()
+    total_loss = 0.0
+    total_rows = 0
+    predictions: dict[str, list[np.ndarray]] = {name: [] for name in TARGET_LABELS}
+    truths: dict[str, list[np.ndarray]] = {name: [] for name in TARGET_LABELS}
+
+    for batch in dataset.iter_batches(batch_size=batch_size, shuffle=False):
+        features, targets = _batch_to_device(batch, device, input_key)
+        outputs = model(features)
+        loss, _ = compute_loss(outputs, targets, statistics, weights, criterion)
+        if not torch.isfinite(loss):
+            raise FloatingPointError(f"Perte de validation non finie : {loss.item()}")
+        rows = int(features.shape[0])
+        total_loss += float(loss.item()) * rows
+        total_rows += rows
+        for target in TARGET_LABELS:
+            predictions[target].append(
+                _target_output(outputs, target).detach().cpu().numpy().astype(np.float64)
+            )
+            truths[target].append(batch["targets_physical"][target].numpy().astype(np.float64))
+
+    if total_rows == 0:
+        raise RuntimeError("Aucune ligne de validation.")
+
+    predictions_np = {name: np.concatenate(parts) for name, parts in predictions.items()}
+    truths_np = {name: np.concatenate(parts) for name, parts in truths.items()}
+    epoch_metrics: dict[str, float] = {}
+    for target in TARGET_LABELS:
+        y_true = truths_np[target]
+        y_pred = predictions_np[target]
+        epoch_metrics[f"mae_{target}"] = mae(y_true, y_pred)
+        epoch_metrics[f"rmse_{target}"] = rmse(y_true, y_pred)
+        epoch_metrics[f"r2_{target}"] = r2(y_true, y_pred)
+    return total_loss / total_rows, epoch_metrics, predictions_np, truths_np
 
 
 def plot_training_curves(history: list[dict[str, float]], path: str | Path) -> Path:
@@ -238,5 +298,6 @@ __all__ = [
     "predict_physical",
     "save_checkpoint",
     "train_one_epoch",
+    "validate_epoch_with_metrics",
     "validate_loss",
 ]

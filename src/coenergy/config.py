@@ -503,6 +503,7 @@ def load_tracking_config(path: str | Path = MLFLOW_CONFIG_PATH) -> TrackingConfi
 # Configuration M2 (CNN1D sur séries brutes)
 # ---------------------------------------------------------------------------
 M2_DEFAULT_CONFIG_PATH = CONFIG_DIR / "models" / "m2_cnn1d.yaml"
+M2_100E_CONFIG_PATH = CONFIG_DIR / "models" / "m2_cnn1d_100e.yaml"
 
 
 @dataclass(frozen=True)
@@ -864,6 +865,7 @@ def reload_project_config() -> ProjectConfig:
 
 __all__ = [
     "CONFIG_DIR",
+    "M2_100E_CONFIG_PATH",
     "M2_DEFAULT_CONFIG_PATH",
     "PROJECT_ROOT",
     "ConfigError",
