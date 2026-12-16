@@ -40,7 +40,7 @@ from coenergy.data.series_normalization import (
 )
 from coenergy.lineage import git_snapshot, resolve_run_name, write_git_diff
 from coenergy.models.factory import build_model, model_metadata
-from coenergy.tracking import log_model_pickle, start_model_run
+from coenergy.tracking import get_env_tags, log_model_pickle, start_model_run
 from coenergy.training.artifacts import ArtifactWriter
 from coenergy.training.loop import (
     LossWeights,
@@ -85,6 +85,7 @@ class CNNExperimentOutcome:
     checkpoint_path: Path
     combined_metrics: dict[str, float]
     extra_metrics: dict[str, float]
+    lineage: dict[str, Any]
     last_checkpoint_sha256: str | None = None
 
 
@@ -264,6 +265,7 @@ def _evaluation_summary(
     checkpoint_sha256: str,
     last_checkpoint_sha256: str | None,
     extra_metrics: dict[str, float],
+    provenance: dict[str, Any],
 ) -> dict[str, Any]:
     evaluation = result.evaluation
     epoch_seconds = [float(row["epoch_seconds"]) for row in result.history]
@@ -301,6 +303,17 @@ def _evaluation_summary(
         "normalization_fit_on": normalization.get("metadata", {}).get("fit_on"),
         "checkpoint_sha256": checkpoint_sha256,
         "last_checkpoint_sha256": last_checkpoint_sha256,
+        "git_commit": provenance["commit"],
+        "git_parent_commit": provenance["parent_commit"],
+        "git_branch": provenance["branch"],
+        "git_dirty": (
+            "unknown" if provenance.get("dirty") is None else str(bool(provenance["dirty"]))
+        ),
+        "git_available": bool(provenance["git_available"]),
+        "provenance_source": provenance["provenance_source"],
+        "git_history_included": bool(provenance["git_history_included"]),
+        "parent_verification": provenance["parent_verification"],
+        "source_tree_clean": bool(provenance["source_tree_clean"]),
     }
 
 
@@ -407,10 +420,17 @@ def run_cnn_experiment(
         checkpoint_base = PROJECT_ROOT / checkpoint_base
     n_parameters = int(sum(parameter.numel() for parameter in model.parameters()))
 
-    env = collect_environment()
-    git_commit = str(env["tags"]["git_commit"])
-    git_parent_commit = str(env["tags"].get("git_parent_commit", "unknown"))
+    lineage_snapshot = git_snapshot()
+    env = collect_environment(tags=get_env_tags(lineage_snapshot=lineage_snapshot))
+    git_commit = str(lineage_snapshot["commit"])
+    git_parent_commit = str(lineage_snapshot["parent_commit"])
+    git_branch = str(lineage_snapshot["branch"])
     git_dirty = str(env["tags"]["git_dirty"])
+    provenance_source = str(lineage_snapshot["provenance_source"])
+    git_available = bool(lineage_snapshot["git_available"])
+    git_history_included = bool(lineage_snapshot["git_history_included"])
+    parent_verification = str(lineage_snapshot["parent_verification"])
+    source_tree_clean = bool(lineage_snapshot["source_tree_clean"])
     dataset_hash = str(normalization.get("metadata", {}).get("dataset_fingerprint", "unknown"))
     resolved_run_name = resolve_run_name(
         run_name or config.default_run_name,
@@ -505,7 +525,13 @@ def run_cnn_experiment(
             "run_name": resolved_run_name,
             "git_commit": git_commit,
             "git_parent_commit": git_parent_commit,
+            "git_branch": git_branch,
             "git_dirty": git_dirty,
+            "provenance_source": provenance_source,
+            "git_available": git_available,
+            "git_history_included": git_history_included,
+            "parent_verification": parent_verification,
+            "source_tree_clean": source_tree_clean,
             "command": command,
             "config_source": config.source_path,
             "checkpoint_root": str(checkpoint_base),
@@ -520,7 +546,7 @@ def run_cnn_experiment(
         writer.write_text(_model_summary(model, metadata), "model_summary.txt")
         writer.write_json(normalization, "normalization.json")
         writer.write_json(env, "environment.json")
-        writer.write_json(git_snapshot(), "lineage.json")
+        writer.write_json(lineage_snapshot, "lineage.json")
         write_git_diff(writer.path("git_diff.patch"))
 
         mlflow.log_params(
@@ -576,7 +602,13 @@ def run_cnn_experiment(
                 "smoke_test": str(bool(smoke_test)),
                 "git_commit": git_commit,
                 "git_parent_commit": git_parent_commit,
+                "git_branch": git_branch,
                 "git_dirty": git_dirty,
+                "provenance_source": provenance_source,
+                "git_available": str(git_available),
+                "git_history_included": str(git_history_included),
+                "parent_verification": parent_verification,
+                "source_tree_clean": str(source_tree_clean),
                 "run_name": resolved_run_name,
                 "device": str(device),
                 "config_source": config.source_path,
@@ -635,6 +667,7 @@ def run_cnn_experiment(
                 checkpoint_sha256=checkpoint_sha256,
                 last_checkpoint_sha256=last_checkpoint_sha256,
                 extra_metrics=extra_metrics,
+                provenance=lineage_snapshot,
             ),
             "evaluation_summary.json",
         )
@@ -708,6 +741,7 @@ def run_cnn_experiment(
         checkpoint_path=Path(result.checkpoint_path),
         combined_metrics=combined_metrics,
         extra_metrics=extra_metrics,
+        lineage=lineage_snapshot,
         last_checkpoint_sha256=last_checkpoint_sha256,
     )
 

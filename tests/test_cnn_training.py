@@ -401,6 +401,168 @@ def test_run_cnn_experiment_logs_mlflow_and_artifacts(tmp_path, isolated_trackin
     assert {"metrics.json", "normalization.json", "training_curves.png"} <= report_artifacts
 
 
+def test_run_cnn_experiment_logs_consistent_snapshot_provenance(
+    tmp_path, isolated_tracking, monkeypatch
+):
+    from mlflow.tracking import MlflowClient
+
+    commit = "e4ceda7cf641354eaa72b556666470719a0e36f4"
+    parent = "ab14dcc51427ed6374972b1a311636c158f40479"
+    branch = "experiment/m2-cnn1d-kaggle"
+    provenance_root = tmp_path / "coenergy"
+    provenance_root.mkdir()
+    manifest = {
+        "schema_version": "coenergy_snapshot_provenance_v1",
+        "snapshot_id": "boulbebabouchelliga/coenergy-code-e4ceda7",
+        "source_commit": commit,
+        "source_parent_commit": parent,
+        "source_tree_sha": "e" * 40,
+        "source_branch": branch,
+        "source_commit_subject": "test fixture",
+        "built_at_utc": "2026-12-16T03:01:39+00:00",
+        "build_method": f"git archive {commit}",
+        "git_history_included": False,
+        "parent_verification": "declared from source repository",
+        "expected_python_version": "==3.12.*",
+        "python_version_file": "3.12",
+        "tracked_files_count": 1,
+        "included_files_count": 1,
+        "included_total_bytes": 5,
+        "snapshot_content_sha256": "a" * 64,
+        "manifest_self_excluded": True,
+        "dataset_metadata_self_excluded": True,
+        "included_files": [
+            {"path": "coenergy/pyproject.toml", "size_bytes": 5, "sha256": "b" * 64}
+        ],
+    }
+    (provenance_root / "SNAPSHOT_PROVENANCE.json").write_text(
+        json.dumps(manifest), encoding="utf-8"
+    )
+    monkeypatch.setattr(lineage_module, "PROJECT_ROOT", provenance_root)
+
+    root, normalization = _tiny_data(tmp_path)
+    outcome = run_cnn_experiment(
+        config=_tiny_config(),
+        data_dir=root,
+        normalization=normalization,
+        normalization_source="fitted_train_only_test",
+        train_batch_ids=[1, 2],
+        val_batch_ids=[29, 30],
+        checkpoint_root=tmp_path / "checkpoints",
+        reports_root=tmp_path / "reports",
+        eval_batch_size=4,
+        run_name="M2_CNN1D_100E_{git_commit_short}_seed42",
+        command="pytest",
+    )
+
+    assert outcome.lineage["commit"] == commit
+    assert outcome.lineage["parent_commit"] == parent
+    assert outcome.lineage["branch"] == branch
+    assert outcome.lineage["provenance_source"] == "snapshot_manifest"
+    assert outcome.lineage["git_available"] is False
+    assert outcome.lineage["git_history_included"] is False
+    assert outcome.lineage["parent_verification"] == "declared_in_manifest"
+    assert outcome.lineage["source_tree_clean"] is True
+
+    lineage = json.loads((outcome.run_dir / "lineage.json").read_text(encoding="utf-8"))
+    assert lineage == outcome.lineage
+    assert lineage["dirty"] is None
+
+    environment = json.loads((outcome.run_dir / "environment.json").read_text(encoding="utf-8"))
+    env_tags = environment["tags"]
+    assert env_tags["git_commit"] == commit
+    assert env_tags["git_parent_commit"] == parent
+    assert env_tags["git_branch"] == branch
+    assert env_tags["git_dirty"] == "unknown"
+    assert env_tags["provenance_source"] == "snapshot_manifest"
+    assert env_tags["git_available"] == "False"
+    assert env_tags["git_history_included"] == "False"
+    assert env_tags["parent_verification"] == "declared_in_manifest"
+    assert env_tags["source_tree_clean"] == "True"
+
+    import yaml
+
+    run_config = yaml.safe_load((outcome.run_dir / "config.yaml").read_text(encoding="utf-8"))
+    assert run_config["run_name"] == "M2_CNN1D_100E_e4ceda7_seed42"
+    for key in (
+        "provenance_source",
+        "git_available",
+        "git_history_included",
+        "parent_verification",
+        "source_tree_clean",
+    ):
+        assert run_config[key] == outcome.lineage[key]
+    assert run_config["git_commit"] == commit
+    assert run_config["git_parent_commit"] == parent
+    assert run_config["git_branch"] == branch
+    assert run_config["git_dirty"] == "unknown"
+
+    summary = json.loads((outcome.run_dir / "evaluation_summary.json").read_text(encoding="utf-8"))
+    assert summary["git_commit"] == commit
+    assert summary["git_parent_commit"] == parent
+    assert summary["git_branch"] == branch
+    assert summary["git_dirty"] == "unknown"
+    assert summary["provenance_source"] == "snapshot_manifest"
+    assert summary["git_available"] is False
+    assert summary["git_history_included"] is False
+    assert summary["parent_verification"] == "declared_in_manifest"
+    assert summary["source_tree_clean"] is True
+
+    client = MlflowClient(tracking_uri=isolated_tracking.tracking.tracking_uri)
+    stored = client.get_run(outcome.run_id)
+    assert stored.data.tags["mlflow.runName"] == "M2_CNN1D_100E_e4ceda7_seed42"
+    assert stored.data.tags["git_commit"] == commit
+    assert stored.data.tags["git_parent_commit"] == parent
+    assert stored.data.tags["git_branch"] == branch
+    assert stored.data.tags["git_dirty"] == "unknown"
+    assert stored.data.tags["provenance_source"] == "snapshot_manifest"
+    assert stored.data.tags["git_available"] == "False"
+    assert stored.data.tags["git_history_included"] == "False"
+    assert stored.data.tags["parent_verification"] == "declared_in_manifest"
+    assert stored.data.tags["source_tree_clean"] == "True"
+
+    assert stored.data.params["git_commit"] == commit
+    assert stored.data.params["git_parent_commit"] == parent
+    assert stored.data.params["git_branch"] == branch
+    assert stored.data.params["git_dirty"] == "unknown"
+    assert stored.data.params["provenance_source"] == "snapshot_manifest"
+    assert stored.data.params["git_available"] == "False"
+    assert stored.data.params["git_history_included"] == "False"
+    assert stored.data.params["parent_verification"] == "declared_in_manifest"
+    assert stored.data.params["source_tree_clean"] == "True"
+    assert stored.data.params["run_name"] == "M2_CNN1D_100E_e4ceda7_seed42"
+
+
+def test_run_cnn_experiment_blocks_without_git_or_manifest(
+    tmp_path, isolated_tracking, monkeypatch
+):
+    from coenergy.lineage import LineageError
+
+    root, normalization = _tiny_data(tmp_path)
+    provenance_root = tmp_path / "no_manifest_root"
+    provenance_root.mkdir()
+    monkeypatch.setattr(lineage_module, "PROJECT_ROOT", provenance_root)
+    reports_root = tmp_path / "reports_blocked"
+    checkpoint_root = tmp_path / "checkpoints_blocked"
+
+    with pytest.raises(LineageError, match="introuvable"):
+        run_cnn_experiment(
+            config=_tiny_config(),
+            data_dir=root,
+            normalization=normalization,
+            normalization_source="fitted_train_only_test",
+            train_batch_ids=[1, 2],
+            val_batch_ids=[29, 30],
+            checkpoint_root=checkpoint_root,
+            reports_root=reports_root,
+            eval_batch_size=4,
+            run_name="M2_CNN1D_100E_{git_commit_short}_seed42",
+            command="pytest",
+        )
+    assert not reports_root.exists()
+    assert not checkpoint_root.exists()
+
+
 def test_run_cnn_experiment_can_disable_last_checkpoint(tmp_path, isolated_tracking):
     root, normalization = _tiny_data(tmp_path)
     config = dataclasses.replace(_tiny_config(), save_last=False)

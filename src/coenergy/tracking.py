@@ -9,7 +9,6 @@ from __future__ import annotations
 import inspect
 import logging
 import os
-import subprocess
 import sys
 import tempfile
 import uuid
@@ -72,56 +71,55 @@ def get_model_tags(model_key: str) -> dict:
 # ---------------------------------------------------------------------------
 # Tags d'environnement
 # ---------------------------------------------------------------------------
-def get_env_tags() -> dict:
-    """Tags d'environnement (git, python, torch, cuda, gpu, mlflow)."""
-    git_parent_sha = "unknown"
-    try:
-        git_sha = (
-            subprocess.check_output(["git", "rev-parse", "HEAD"], stderr=subprocess.DEVNULL)
-            .decode()
-            .strip()
-        )
-        try:
-            git_parent_sha = (
-                subprocess.check_output(["git", "rev-parse", "HEAD^"], stderr=subprocess.DEVNULL)
-                .decode()
-                .strip()
-            )
-        except subprocess.CalledProcessError:
-            git_parent_sha = "unknown"
-        git_branch = (
-            subprocess.check_output(
-                ["git", "rev-parse", "--abbrev-ref", "HEAD"],
-                stderr=subprocess.DEVNULL,
-            )
-            .decode()
-            .strip()
-        )
-        git_dirty = (
-            subprocess.check_output(["git", "status", "--porcelain"], stderr=subprocess.DEVNULL)
-            .decode()
-            .strip()
-            != ""
-        )
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        git_sha = git_branch = "unversioned"
-        git_parent_sha = "unknown"
-        git_dirty = "unknown"
+def _runtime_environment_tags() -> dict[str, Any]:
+    """Tags runtime Python/PyTorch/CUDA/MLflow, sans dépendance à Git."""
 
     import mlflow
     import torch
 
     return {
-        "git_commit": git_sha,
-        "git_parent_commit": git_parent_sha,
-        "git_branch": git_branch,
-        "git_dirty": str(git_dirty),
         "python_version": sys.version.split()[0],
         "torch_version": torch.__version__,
         "cuda_available": str(torch.cuda.is_available()),
         "gpu_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
         "mlflow_version": mlflow.__version__,
     }
+
+
+def get_env_tags(
+    project_root: str | Path | None = None,
+    *,
+    lineage_snapshot: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Tags d'environnement (provenance, python, torch, cuda, gpu, mlflow).
+
+    La provenance provient de Git si ``.git`` est présent, sinon du manifeste
+    ``SNAPSHOT_PROVENANCE.json``. En l'absence des deux, une erreur bloquante
+    est levée : aucun fallback silencieux vers ``unversioned``.
+
+    ``git_dirty`` conserve sa sémantique historique d'état de l'arbre de travail
+    Git runtime. Sans Git, il vaut ``"unknown"`` (jamais ``"false"``) ; l'état
+    du code source est porté séparément par ``source_tree_clean``.
+    """
+
+    from coenergy.lineage import resolve_provenance
+
+    snapshot = lineage_snapshot or resolve_provenance(project_root=project_root, include_diff=False)
+    dirty = snapshot.get("dirty")
+    git_dirty = "unknown" if dirty is None else str(bool(dirty))
+    tags: dict[str, Any] = {
+        "git_commit": str(snapshot["commit"]),
+        "git_parent_commit": str(snapshot["parent_commit"]),
+        "git_branch": str(snapshot["branch"]),
+        "git_dirty": git_dirty,
+        "provenance_source": str(snapshot["provenance_source"]),
+        "git_available": str(bool(snapshot["git_available"])),
+        "git_history_included": str(bool(snapshot["git_history_included"])),
+        "parent_verification": str(snapshot["parent_verification"]),
+        "source_tree_clean": str(bool(snapshot["source_tree_clean"])),
+    }
+    tags.update(_runtime_environment_tags())
+    return tags
 
 
 # ---------------------------------------------------------------------------

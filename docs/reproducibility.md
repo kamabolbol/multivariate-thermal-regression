@@ -49,9 +49,9 @@ Chaque run contient au minimum :
 | Artefact | Contenu |
 |---|---|
 | `config.yaml` | configuration complète et overrides |
-| `environment.json` | versions, matériel, RAM, tags Git |
-| `lineage.json` | commit, branche, propreté, SHA-256 du diff |
-| `git_diff.patch` | diff complet si l'arbre était sale |
+| `environment.json` | versions, matériel, RAM, tags de provenance |
+| `lineage.json` | provenance, commit, parent, branche, état source/Git |
+| `git_diff.patch` | diff complet si l'arbre Git runtime était sale |
 | `metrics.json` | 66 métriques de validation |
 | `training_history.csv` | une ligne par epoch |
 | `validation_predictions.csv` | vérité / prédiction par cible |
@@ -61,6 +61,28 @@ Chaque run contient au minimum :
 
 Un artefact manquant fait échouer le run (`ArtifactError`) : un run incomplet
 n'est jamais marqué `SUCCESS`.
+
+### Provenance Git ou snapshot
+
+- Si `.git` est disponible, `coenergy.lineage` conserve la lecture Git runtime
+  (`provenance_source="git"`, `git_available=true`, `git_history_included=true`)
+  et enregistre aussi l'état de l'arbre de travail (`dirty`) et le diff.
+- Si `.git` est absent, la provenance est lue dans
+  `SNAPSHOT_PROVENANCE.json`, cherché à la racine du projet puis dans son parent
+  immédiat. Le manifeste doit respecter le schéma
+  `coenergy_snapshot_provenance_v1` avec commit et parent complets, branche non
+  vide et `git_history_included=false`. Un manifeste absent, malformé ou
+  incohérent lève une `LineageError` bloquante : aucun run ne retombe
+  silencieusement sur `unversioned`.
+- Pour un snapshot, le parent est enregistré comme déclaré dans le manifeste
+  (`parent_verification="declared_in_manifest"`) car l'historique Git n'est pas
+  inclus. `git_dirty` vaut alors `"unknown"` (aucune vérification runtime) et
+  `source_tree_clean` n'est `true` que si les métadonnées de construction
+  (`git archive <commit>`, compteurs et fichiers inclus) le justifient.
+- La provenance résolue est réutilisée de manière identique dans les tags et
+  paramètres MLflow, `lineage.json`, `config.yaml`, `environment.json` et
+  `evaluation_summary.json`. Le nom du run utilise les 7 premiers caractères du
+  commit résolu.
 
 ## 5. MLflow
 

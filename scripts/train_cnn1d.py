@@ -134,6 +134,14 @@ def train(args: argparse.Namespace) -> int:
     print(f"Checkpoint        : {outcome.checkpoint_path}")
     print(f"Normalizer        : {normalization_source}")
     print(f"Normalizer hash   : {outcome.normalization_hash}")
+    print(
+        "Provenance        : "
+        f"{outcome.lineage['provenance_source']} | commit={outcome.lineage['commit']} | "
+        f"parent={outcome.lineage['parent_commit']} | "
+        f"parent_verification={outcome.lineage['parent_verification']} | "
+        f"git_available={outcome.lineage['git_available']} | "
+        f"git_history_included={outcome.lineage['git_history_included']}"
+    )
     print(f"Checkpoint SHA256 : {outcome.checkpoint_sha256}")
     print(f"Meilleure epoch   : {result.best_epoch} (val_loss={result.best_val_loss:.5f})")
     print(
