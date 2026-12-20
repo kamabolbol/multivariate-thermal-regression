@@ -1,0 +1,89 @@
+# P5 réel — explicabilité Captum/SHAP sur checkpoints vérifiés (M3/M4/M5).
+# Échantillon réduit volontairement (budget Kaggle), split interne 1–28.
+schema_version: coenergy_explainability_campaign_config_v1
+campaign_id: p5_real_models_m3_m4_m5_v001
+split_manifest: configs/splits/internal_v001.json
+expected:
+  split_manifest_hash: c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5
+checkpoints_root: /kaggle/input/coenergy-explainability-checkpoints-v1
+data_dir: Batchs
+output_dir: reports/explainability/p5_real_models_m3_m4_m5_v001
+sample_size: 8
+seed: 42
+window_size: 10
+device: cpu
+timeout_seconds_per_method: 1800
+targets: [HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf]
+methods:
+  input_gradients: {}
+  integrated_gradients:
+    n_steps: 50
+  occlusion:
+    window_size: 10
+    stride: 10
+  feature_ablation: {}
+  permutation:
+    n_samples: 3
+    seed: 0
+    batch_size: 8
+  shap_deep: {}
+  shap_gradient:
+    nsamples: 25
+    seed: 0
+  shap_permutation:
+    max_samples: 1
+    max_evals: 961
+    seed: 0
+  shap_kernel:
+    nsamples: 50
+    seed: 0
+    background_size: 1
+models:
+  - label: M3_GRU
+    model_key: gru
+    checkpoint_rel: M3_GRU/best_model.pt
+    methods:
+      - input_gradients
+      - integrated_gradients
+      - occlusion
+      - feature_ablation
+      - permutation
+      - shap_deep
+      - shap_gradient
+      - shap_permutation
+      - shap_kernel
+  - label: M4_CNNGru
+    model_key: cnn_gru
+    checkpoint_rel: M4_CNNGru/best_model.pt
+    methods:
+      - input_gradients
+      - integrated_gradients
+      - occlusion
+      - feature_ablation
+      - permutation
+      - shap_deep
+      - shap_gradient
+      - shap_permutation
+      - shap_kernel
+  - label: M5_LSTM
+    model_key: lstm
+    checkpoint_rel: M5_LSTM/best_model.pt
+    methods:
+      - input_gradients
+      - integrated_gradients
+      - occlusion
+      - feature_ablation
+      - permutation
+      - shap_deep
+      - shap_gradient
+      - shap_permutation
+      - shap_kernel
+stability_checks:
+  - label: M3_GRU
+    model_key: gru
+    checkpoint_rel: M3_GRU/best_model.pt
+    method: integrated_gradients
+  - label: M5_LSTM
+    model_key: lstm
+    checkpoint_rel: M5_LSTM/best_model.pt
+    method: integrated_gradients

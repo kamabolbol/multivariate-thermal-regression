@@ -7,8 +7,9 @@ responsabilités restent dans :mod:`coenergy.training.experiment`.
 
 from __future__ import annotations
 
+import shutil
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -65,6 +66,7 @@ class TrainingResult:
     epochs_run: int = 0
     stopped_early: bool = False
     stop_reason: str = "max_epochs"
+    batch_ids: np.ndarray | None = None
 
     @property
     def metrics(self) -> dict[str, float]:
@@ -97,9 +99,11 @@ class Trainer:
         callbacks: Sequence[Callback] | None = None,
         logger: Any | None = None,
         input_key: str = "features",
+        input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
         feature_normalization: dict | None = None,
         save_last: bool = True,
         compute_epoch_metrics: bool = False,
+        resume_checkpoint: str | Path | None = None,
     ) -> None:
         self.model = model
         self.train_dataset = train_dataset
@@ -113,6 +117,7 @@ class Trainer:
         self.checkpoint_dir = Path(checkpoint_dir)
         self.normalization = normalization
         self.input_key = str(input_key)
+        self.input_transform = input_transform
         self.feature_normalization = (
             feature_normalization
             if feature_normalization is not None
@@ -128,6 +133,9 @@ class Trainer:
         self.logger = logger
         self.save_last = bool(save_last)
         self.compute_epoch_metrics = bool(compute_epoch_metrics)
+        self.resume_checkpoint = (
+            Path(resume_checkpoint) if resume_checkpoint is not None else None
+        )
 
     # ------------------------------------------------------------------
     def fit(self, epochs: int, *, run_config: dict[str, Any] | None = None) -> TrainingResult:
@@ -141,9 +149,43 @@ class Trainer:
 
         history: list[dict[str, float]] = []
         stop_reason = "max_epochs"
+        start_epoch = 1
+        if self.resume_checkpoint is not None:
+            resume_path = Path(self.resume_checkpoint)
+            checkpoint = load_checkpoint(resume_path, map_location=self.device)
+            if int(checkpoint.get("seed", self.seed)) != self.seed:
+                raise ValueError(
+                    "Seed du checkpoint de reprise incohérente avec la configuration "
+                    f"({checkpoint.get('seed')} ≠ {self.seed})."
+                )
+            self.model.load_state_dict(checkpoint["model_state_dict"])
+            self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
+            if self.scheduler is not None and checkpoint.get("scheduler_state_dict") is not None:
+                self.scheduler.load_state_dict(checkpoint["scheduler_state_dict"])
+            start_epoch = int(checkpoint.get("epoch", 0)) + 1
+            resume_state = checkpoint.get("resume_state")
+            if isinstance(resume_state, dict):
+                history = [dict(row) for row in resume_state.get("history", [])]
+                early_state = resume_state.get("early_stopping")
+                if isinstance(early_state, dict):
+                    self.early_stopping.best = float(early_state.get("best", float("inf")))
+                    self.early_stopping.best_epoch = int(early_state.get("best_epoch", -1))
+                    self.early_stopping.epochs_without_improvement = int(
+                        early_state.get("epochs_without_improvement", 0)
+                    )
+                    self.early_stopping.stopped_epoch = early_state.get("stopped_epoch")
+                else:
+                    self.early_stopping.best = float(checkpoint.get("best_val_loss", float("inf")))
+                    self.early_stopping.best_epoch = start_epoch - 1
+            else:
+                self.early_stopping.best = float(checkpoint.get("best_val_loss", float("inf")))
+                self.early_stopping.best_epoch = start_epoch - 1
+            if not best_checkpoint.is_file():
+                source_best = resume_path.with_name("best_model.pt")
+                shutil.copy2(source_best if source_best.is_file() else resume_path, best_checkpoint)
         started = time.perf_counter()
 
-        for epoch in range(1, int(epochs) + 1):
+        for epoch in range(start_epoch, int(epochs) + 1):
             epoch_started = time.perf_counter()
             train_metrics = train_one_epoch(
                 self.model,
@@ -156,6 +198,7 @@ class Trainer:
                 batch_size=self.batch_size,
                 grad_clip=self.grad_clip,
                 input_key=self.input_key,
+                input_transform=self.input_transform,
             )
             epoch_metrics: dict[str, float] = {}
             if self.compute_epoch_metrics:
@@ -168,6 +211,7 @@ class Trainer:
                     device=self.device,
                     batch_size=self.eval_batch_size,
                     input_key=self.input_key,
+                    input_transform=self.input_transform,
                 )
             else:
                 val_loss = validate_loss(
@@ -179,6 +223,7 @@ class Trainer:
                     device=self.device,
                     batch_size=self.eval_batch_size,
                     input_key=self.input_key,
+                    input_transform=self.input_transform,
                 )
             if self.scheduler is not None:
                 self.scheduler.step(val_loss)
@@ -202,7 +247,18 @@ class Trainer:
             row.update(epoch_metrics)
             history.append(row)
 
-            if improved:
+            resume_state = {
+                "history": [dict(item) for item in history],
+                "early_stopping": {
+                    "best": float(self.early_stopping.best),
+                    "best_epoch": int(self.early_stopping.best_epoch),
+                    "epochs_without_improvement": int(
+                        self.early_stopping.epochs_without_improvement
+                    ),
+                    "stopped_epoch": self.early_stopping.stopped_epoch,
+                },
+            }
+            if improved or not best_checkpoint.is_file():
                 save_checkpoint(
                     best_checkpoint,
                     model=self.model,
@@ -215,6 +271,7 @@ class Trainer:
                     seed=self.seed,
                     git_commit=self.git_commit,
                     best_val_loss=self.early_stopping.best,
+                    extra_state=resume_state,
                 )
             if last_checkpoint is not None:
                 save_checkpoint(
@@ -229,6 +286,7 @@ class Trainer:
                     seed=self.seed,
                     git_commit=self.git_commit,
                     best_val_loss=self.early_stopping.best,
+                    extra_state=resume_state,
                 )
 
             if self.logger is not None:
@@ -258,12 +316,14 @@ class Trainer:
         self.model.load_state_dict(checkpoint["model_state_dict"])
         self.model.eval()
 
-        predictions, truths = predict_physical(
+        predictions, truths, validation_batch_ids = predict_physical(
             self.model,
             self.val_dataset,
             device=self.device,
             batch_size=self.eval_batch_size,
             input_key=self.input_key,
+            input_transform=self.input_transform,
+            include_batch_metadata=True,
         )
         evaluation = evaluate_predictions(truths, predictions)
         elapsed = time.perf_counter() - started
@@ -287,6 +347,7 @@ class Trainer:
             epochs_run=len(history),
             stopped_early=bool(self.early_stopping.stopped_epoch is not None),
             stop_reason=stop_reason,
+            batch_ids=validation_batch_ids,
         )
 
 

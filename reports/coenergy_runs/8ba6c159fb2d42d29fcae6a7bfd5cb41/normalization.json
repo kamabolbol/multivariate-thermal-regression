@@ -1,0 +1,90 @@
+{
+  "version": "series_standard_v001",
+  "metadata": {
+    "method": "standard",
+    "fit_on": "train_only",
+    "ddof": 0,
+    "epsilon": 1e-08,
+    "batch_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "n_rows_fit": 1260000,
+    "n_series_values": 302400000,
+    "input_channels": [
+      "T_int",
+      "U"
+    ],
+    "sequence_length": 240,
+    "max_rows_per_batch": null,
+    "dataset_fingerprint": "577b8fa13e9610a11b148447fb1e9eb4f85746ba21dde7daaea374ff0941c917",
+    "source_layout": "flat",
+    "created_at": "2026-12-17T08:50:42+00:00",
+    "row_selection_sha256": "3675ec9006b7ce911ff4f7a800637fe667eff90f5f27aaf0a40dd52b3dd69d4a",
+    "row_key_definition": "(batch_id, row)",
+    "split_manifest_hash": "36c8e01dcfca90c4b116b4ba8a4c9e75e4939d9d0ebea635ad22f0568057e87e"
+  },
+  "inputs": {
+    "T_int": {
+      "mean": 5.761161783294118,
+      "std": 1.2773280744987094
+    },
+    "U": {
+      "mean": 4957.695289721298,
+      "std": 2503.9327711164333
+    }
+  },
+  "targets": {
+    "HLC": {
+      "mean": 218.66919467313252,
+      "std": 42.955489523205195
+    },
+    "HLC_mit": {
+      "mean": 106.03066513162038,
+      "std": 27.271843983375856
+    },
+    "HLC_ext": {
+      "mean": 112.63852954318334,
+      "std": 33.20454047145877
+    },
+    "tau_b": {
+      "mean": 143.61999859525892,
+      "std": 35.634630536187444
+    },
+    "tau_n": {
+      "mean": 42.388184787043315,
+      "std": 9.517703462760329
+    },
+    "tau_inf": {
+      "mean": 130.11328047843207,
+      "std": 32.89971665921152
+    }
+  },
+  "hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28"
+}

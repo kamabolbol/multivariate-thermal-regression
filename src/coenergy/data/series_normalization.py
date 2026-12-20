@@ -89,27 +89,97 @@ def _sha256_file(path: Path) -> str:
 
 
 def normalization_hash(payload: dict[str, Any]) -> str:
-    """Hash SHA-256 canonique du normalizer (clé ``hash`` exclue)."""
+    """Hash SHA-256 canonique du normalizer (horodatage ``created_at`` exclu).
+
+    Le hash couvre toutes les valeurs scientifiques et les métadonnées de
+    provenance (batches, sélection de lignes, empreinte dataset, split).
+    ``metadata.created_at`` est exclu et ``metadata.source_layout`` est
+    canonisé à ``"flat"`` : le layout de stockage (plat local ou
+    ``train/``+``validation/`` Kaggle) n'est pas un contenu scientifique et ne
+    doit pas changer le hash d'un même jeu de données.
+    """
 
     try:
         body = {key: value for key, value in payload.items() if key != "hash"}
+        if isinstance(body.get("metadata"), dict):
+            metadata = {
+                key: value
+                for key, value in body["metadata"].items()
+                if key != "created_at"
+            }
+            if "source_layout" in metadata:
+                metadata["source_layout"] = "flat"
+            body = {**body, "metadata": metadata}
         return hashlib.sha256(_canonical_json(body).encode("utf-8")).hexdigest()
     except (TypeError, ValueError) as exc:
         raise NormalizationError(f"Normalizer non sérialisable en JSON strict : {exc}") from exc
 
 
+def _normalize_row_selection(
+    row_selection: Any,
+    batch_ids: Sequence[int],
+) -> dict[int, list[int]] | None:
+    """Valide une sélection de lignes par batch et la normalise en entiers triés."""
+
+    if row_selection is None:
+        return None
+    if not isinstance(row_selection, dict):
+        raise NormalizationError("row_selection doit être un mapping batch_id -> indices de lignes.")
+    normalized: dict[int, list[int]] = {}
+    allowed = {int(value) for value in batch_ids}
+    for raw_batch_id, raw_rows in row_selection.items():
+        if not isinstance(raw_batch_id, int) or isinstance(raw_batch_id, bool):
+            raise NormalizationError("row_selection : batch_id doit être un entier.")
+        batch_id = int(raw_batch_id)
+        if batch_id not in allowed:
+            raise NormalizationError(
+                f"row_selection référence le batch {batch_id} hors des batches de fit {sorted(allowed)}."
+            )
+        if raw_rows is None:
+            raise NormalizationError(f"row_selection vide (None) pour le batch {batch_id}.")
+        rows = list(raw_rows)
+        if any(not isinstance(row, int) or isinstance(row, bool) for row in rows):
+            raise NormalizationError(
+                f"row_selection du batch {batch_id} doit contenir uniquement des entiers."
+            )
+        if len(rows) != len(set(rows)):
+            raise NormalizationError(f"row_selection du batch {batch_id} contient des doublons.")
+        if any(row < 0 for row in rows):
+            raise NormalizationError(f"row_selection du batch {batch_id} contient un indice négatif.")
+        normalized[batch_id] = sorted(rows)
+    if not normalized:
+        return None
+    return normalized
+
+
+def row_selection_hash(row_selection: dict[int, Sequence[int]] | None) -> str | None:
+    """Hash canonique d'une sélection de lignes ``(batch_id, row)``."""
+
+    if row_selection is None:
+        return None
+    payload = [
+        {"batch_id": int(batch_id), "rows": [int(row) for row in sorted(rows)]}
+        for batch_id, rows in sorted(row_selection.items())
+    ]
+    return hashlib.sha256(_canonical_json({"row_selection": payload}).encode("utf-8")).hexdigest()
+
+
 def dataset_fingerprint(data_dir: str | Path, batch_ids: Sequence[int]) -> str:
-    """Empreinte déterministe du contenu des batches (chemins, tailles, SHA-256)."""
+    """Empreinte déterministe du contenu des batches (taille, SHA-256).
+
+    Le chemin canonique est toujours ``batch_<id>.pt`` afin que l'empreinte
+    reste identique entre un dépôt plat et un montage Kaggle
+    ``train/`` + ``validation/`` : le layout de stockage n'est pas un contenu.
+    """
 
     root = Path(data_dir)
     entries: list[dict[str, Any]] = []
     for batch_id in sorted(int(value) for value in batch_ids):
         path = resolve_batch_path(root, batch_id)
-        relative = str(path.relative_to(root))
         entries.append(
             {
                 "batch_id": batch_id,
-                "path": relative,
+                "path": f"batch_{batch_id}.pt",
                 "size_bytes": int(path.stat().st_size),
                 "sha256": _sha256_file(path),
             }
@@ -244,6 +314,22 @@ def _validate_metadata(metadata: Any) -> None:
     created_at = metadata.get("created_at")
     if not isinstance(created_at, str) or not created_at:
         raise NormalizationError("created_at manquant ou invalide dans le normalizer.")
+    row_hash = metadata.get("row_selection_sha256")
+    if row_hash is not None and (
+        not isinstance(row_hash, str)
+        or len(row_hash) != 64
+        or any(character not in "0123456789abcdef" for character in row_hash)
+    ):
+        raise NormalizationError("row_selection_sha256 invalide dans le normalizer.")
+    if metadata.get("row_key_definition") not in (None, "(batch_id, row)"):
+        raise NormalizationError("row_key_definition invalide dans le normalizer.")
+    split_hash = metadata.get("split_manifest_hash")
+    if split_hash is not None and (
+        not isinstance(split_hash, str)
+        or len(split_hash) != 64
+        or any(character not in "0123456789abcdef" for character in split_hash)
+    ):
+        raise NormalizationError("split_manifest_hash invalide dans le normalizer.")
 
 
 def validate_series_normalization_payload(
@@ -287,6 +373,8 @@ def fit_series_normalization(
     epsilon: float = 1e-8,
     max_rows_per_batch: int | None = None,
     validate_train_only: bool = True,
+    row_selection: dict[int, Sequence[int]] | None = None,
+    split_manifest_hash: str | None = None,
 ) -> dict[str, Any]:
     """Ajuste le normalizer temporel en streaming sur les batches fournis.
 
@@ -312,6 +400,13 @@ def fit_series_normalization(
                 f"Normalisation ajustée uniquement sur le train {TRAIN_BATCHES[0]}.."
                 f"{TRAIN_BATCHES[-1]} ; batches refusés : {non_train}."
             )
+    normalized_selection = _normalize_row_selection(row_selection, ids)
+    if split_manifest_hash is not None and (
+        not isinstance(split_manifest_hash, str)
+        or len(split_manifest_hash) != 64
+        or any(character not in "0123456789abcdef" for character in split_manifest_hash)
+    ):
+        raise NormalizationError("split_manifest_hash invalide (SHA-256 hexadécimal attendu).")
     if not isinstance(ddof, int) or isinstance(ddof, bool) or ddof < 0:
         raise NormalizationError("ddof doit être un entier >= 0.")
     if not _is_finite_number(epsilon) or not (float(epsilon) > 0.0):
@@ -343,8 +438,24 @@ def fit_series_normalization(
         )
         series = raw.series
         targets = raw.targets_physical
+        if normalized_selection is not None:
+            selected_rows = normalized_selection.get(batch_id, [])
+            if selected_rows:
+                if selected_rows[-1] >= raw.length:
+                    raise NormalizationError(
+                        f"row_selection du batch {batch_id} dépasse sa longueur ({raw.length})."
+                    )
+                index = torch.as_tensor(selected_rows, dtype=torch.int64)
+                series = series.index_select(0, index)
+                targets = {
+                    name: values.index_select(0, index)
+                    for name, values in targets.items()
+                }
+            else:
+                series = series[:0]
+                targets = {name: values[:0] for name, values in targets.items()}
         if max_rows_per_batch is not None:
-            limit = min(int(max_rows_per_batch), raw.length)
+            limit = min(int(max_rows_per_batch), int(series.shape[0]))
             series = series[:limit]
             targets = {name: values[:limit] for name, values in targets.items()}
         n_rows = int(series.shape[0])
@@ -409,6 +520,11 @@ def fit_series_normalization(
         "inputs": inputs_payload,
         "targets": targets_payload,
     }
+    if normalized_selection is not None:
+        payload["metadata"]["row_selection_sha256"] = row_selection_hash(normalized_selection)
+        payload["metadata"]["row_key_definition"] = "(batch_id, row)"
+    if split_manifest_hash is not None:
+        payload["metadata"]["split_manifest_hash"] = split_manifest_hash
     payload["hash"] = normalization_hash(payload)
     validate_series_normalization_payload(payload)
     return payload
@@ -461,6 +577,8 @@ def load_or_fit_series_normalization(
     ddof: int = 0,
     epsilon: float = 1e-8,
     max_rows_per_batch: int | None = None,
+    row_selection: dict[int, Sequence[int]] | None = None,
+    split_manifest_hash: str | None = None,
 ) -> tuple[dict[str, Any], str]:
     """Recharge un normalizer existant ou l'ajuste sur le train puis le sauvegarde.
 
@@ -487,6 +605,15 @@ def load_or_fit_series_normalization(
     ):
         raise NormalizationError("max_rows_per_batch doit être un entier > 0 ou None.")
 
+    normalized_selection = _normalize_row_selection(row_selection, ids)
+    expected_row_hash = row_selection_hash(normalized_selection)
+    if split_manifest_hash is not None and (
+        not isinstance(split_manifest_hash, str)
+        or len(split_manifest_hash) != 64
+        or any(character not in "0123456789abcdef" for character in split_manifest_hash)
+    ):
+        raise NormalizationError("split_manifest_hash invalide (SHA-256 hexadécimal attendu).")
+
     destination = Path(path) if path is not None else None
     if destination is not None and destination.is_file() and not refit:
         payload = load_series_normalization(destination)
@@ -512,19 +639,31 @@ def load_or_fit_series_normalization(
                 "max_rows_per_batch du normalizer existant incompatible avec la requête "
                 f"({destination})."
             )
+        if metadata.get("row_selection_sha256") != expected_row_hash:
+            raise NormalizationError(
+                "La sélection de lignes du normalizer existant ne correspond pas à la "
+                f"requête ({destination})."
+            )
+        if metadata.get("row_key_definition") != (
+            "(batch_id, row)" if expected_row_hash is not None else None
+        ):
+            raise NormalizationError(
+                "row_key_definition du normalizer existant incompatible avec la requête "
+                f"({destination})."
+            )
+        if metadata.get("split_manifest_hash") != split_manifest_hash:
+            raise NormalizationError(
+                "split_manifest_hash du normalizer existant incompatible avec la requête "
+                f"({destination})."
+            )
         expected_fingerprint = dataset_fingerprint(data_dir, ids)
         if metadata.get("dataset_fingerprint") != expected_fingerprint:
             raise NormalizationError(
                 "L'empreinte du jeu de données ne correspond pas au normalizer existant "
                 f"({destination}). Utiliser --refit-normalization après vérification."
             )
-        train_dir, validation_dir = detect_layout(data_dir)
-        layout = "train_validation" if train_dir and validation_dir else "flat"
-        if metadata.get("source_layout") != layout:
-            raise NormalizationError(
-                "Le layout du jeu de données ne correspond pas au normalizer existant "
-                f"({destination})."
-            )
+        # Le layout de stockage n'est pas une propriété du contenu : l'empreinte
+        # dataset (canonique) et la sélection suffisent à garantir l'identité.
         return payload, f"loaded:{destination}"
     payload = fit_series_normalization(
         data_dir,
@@ -532,6 +671,8 @@ def load_or_fit_series_normalization(
         ddof=ddof,
         epsilon=epsilon,
         max_rows_per_batch=max_rows_per_batch,
+        row_selection=normalized_selection,
+        split_manifest_hash=split_manifest_hash,
     )
     if destination is not None:
         save_series_normalization(payload, destination)
@@ -546,6 +687,7 @@ __all__ = [
     "load_or_fit_series_normalization",
     "load_series_normalization",
     "normalization_hash",
+    "row_selection_hash",
     "save_series_normalization",
     "validate_series_normalization_payload",
 ]

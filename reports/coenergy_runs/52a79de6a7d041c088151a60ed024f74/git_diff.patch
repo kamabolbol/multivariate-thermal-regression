@@ -1,0 +1,1409 @@
+diff --git a/configs/model_registry.toml b/configs/model_registry.toml
+index 9e382ef..73577f6 100644
+--- a/configs/model_registry.toml
++++ b/configs/model_registry.toml
+@@ -48,7 +48,10 @@ name = "M3_GRU"
+ family = "recurrent"
+ version = "1.0"
+ architecture = "gru"
+-description = "GRU sur séries temporelles brutes"
++module = "coenergy.models.gru"
++class = "ThermalGRU"
++description = "GRU sur séries temporelles brutes (layout NTC (B,240,2))"
++default_config = { input_channels = 2, sequence_length = 240, hidden_size = 64, num_layers = 1, dropout = 0.0 }
+ 
+ [models.cnn_gru]
+ id = "M4"
+@@ -56,4 +59,7 @@ name = "M4_CNNGru"
+ family = "hybrid"
+ version = "1.0"
+ architecture = "cnn_gru"
+-description = "CNN 1D + GRU (hybride)"
++module = "coenergy.models.cnn_gru"
++class = "ThermalCNNGru"
++description = "CNN 1D + GRU (hybride, layout NCT (B,2,240), sans pooling global avant GRU)"
++default_config = { input_channels = 2, sequence_length = 240, conv_channels = [32], kernels = [5], paddings = [2], pool_sizes = [1], dropout = 0.0, hidden_size = 64, num_layers = 1 }
+diff --git a/docs/reproducibility.md b/docs/reproducibility.md
+index 1a27047..61a3738 100644
+--- a/docs/reproducibility.md
++++ b/docs/reproducibility.md
+@@ -22,14 +22,32 @@ documentent le périphérique utilisé. Pour M2, `training.deterministic` est
+ transmis à `seed_everything` : à `false`, les algorithmes déterministes sont
+ désactivés explicitement.
+ 
+-`best_model.pt` et `last_model.pt` sont persistés, mais il n'existe pas encore
+-de reprise d'entraînement (`--resume`) : les checkpoints ne contiennent ni
+-l'état RNG/générateur du dataset ni l'état complet de l'early stopping et de
+-l'historique. Une réexécution repart de l'epoch 1 avec la graine configurée.
++`best_model.pt` et `last_model.pt` sont persistés. Pour les séries M3/M4, la
++reprise est disponible via `--resume-checkpoint <last_model.pt>` (CLI
++`scripts/train_series.py`) ou `resume_checkpoint` dans
++`run_series_experiment`. Le checkpoint contient l'état modèle, optimiseur,
++scheduler, early stopping, historique et un `extra_state` (epoch, meilleure
++valeur, patience, ressources d'exécution). Limites documentées :
++
++- l'état RNG interne du générateur du dataset n'est pas restauré à l'identique ;
++  la graine configurée est réappliquée ;
++- si `best_model.pt` est absent au moment de la reprise, le checkpoint de
++  reprise est copié comme meilleur modèle initial ;
++- le déterminisme strict sur GPU reste non garanti.
++
++Les runs M2 historiques restent inchangés et ne bénéficient pas de cette reprise.
+ 
+ ## 3. Données et normalisation
+ 
+ - Splits verrouillés : train **1–28**, validation **29–34**, test **35–40**.
++- Pour M3/M4 (et les campagnes P5–P13), le split de sélection est le split
++  interne S1 `configs/splits/internal_v001.json` : tirage 90/10 par ligne
++  `(batch_id, row)` avec seed 42, strictement dans 1–28, manifeste hashé
++  (`hash=c3f6d56e…`, `normalization_hash=db16ab5c…`). Les batches 29–34 ne
++  servent qu'à une comparaison historique descriptive ; 35–40 ne sont jamais
++  accédés. La limite d'indépendance des simulations (clé opérationnelle, pas
++  d'identifiant scientifique officiel) est documentée dans le manifeste et les
++  protocoles.
+ - Le test n'est jamais chargé pendant l'entraînement ; `test_used_in_sprint_1`
+   vaut `False` et `_validate_splits` refuse tout batch de test.
+ - La normalisation M1 (features) est ajustée sur le train uniquement et
+@@ -87,6 +105,10 @@ n'est jamais marqué `SUCCESS`.
+ ## 5. MLflow
+ 
+ - Store de référence : `mlruns/` à la racine du dépôt (non versionné).
++- Les profils d'exécution P15 peuvent surcharger le store via
++  `COENERGY_MLFLOW_TRACKING_URI` (local ou Kaggle), sans modifier les
++  hyperparamètres ; les runs enrichissent `config.yaml`, `evaluation_summary.json`
++  et les tags MLflow avec les ressources détectées et le profil utilisé.
+ - `configs/mlflow.yaml` utilise un chemin **relatif** (`mlruns`), résolu contre
+   la racine du projet ; un URI `file:///…` absolu reste accepté.
+ - MLflow 3 exige `MLFLOW_ALLOW_FILE_STORE=true` : la variable est posée dans
+@@ -114,7 +136,19 @@ uv run pytest -q
+   provisoires et non bloquants.
+ - Deux backends MLflow ont coexisté historiquement (`mlruns/` et `mlflow.db`) ;
+   `mlflow.db*` est désormais ignoré et le store de référence est `mlruns/`.
+-- M2 (CNN1D sur séries brutes) est implémenté ; M3–M4 restent non implémentés
+-  et exigeront une décision scientifique explicite.
++- M2 (CNN1D sur séries brutes), M3 (GRU) et M4 (CNN1D-GRU) sont implémentés ;
++  les exécutions réelles M3/M4 et les campagnes P5/P7/P8/P10/P11 ne sont pas
++  lancées dans cette passe et dépendent des données/checkpoints/extras.
++- Extras optionnels épinglés et paresseux : `captum==0.8.0`, `shap==0.47.0`,
++  `optuna==4.2.0` ; non installés par défaut. Les dry-runs restent disponibles
++  sans eux.
++- Le protocole final P13 est gelé dans `configs/final_protocol.lock.json`
++  (`test_access_authorized=false`, `selected_candidate=null`,
++  `release_run_ids=[]`). Toute publication M2+ ou tout accès test 35–40 exige
++  une décision humaine et une mise à jour du verrou.
++- Kaggle (P15) est un environnement complémentaire explicite : mêmes configs,
++  seeds, split et normalisation ; checkpoints et `/kaggle/working` sont
++  éphémères et doivent être synchronisés avant la fin de session. Voir
++  `docs/guides/kaggle_execution.md`.
+ - Les checkpoints utilisent `torch.load(..., weights_only=False)` : ne charger
+   que des checkpoints produits par le projet.
+diff --git a/pyproject.toml b/pyproject.toml
+index 2f63841..7a22d6a 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -24,6 +24,12 @@ dependencies = [
+ # Airflow n'est volontairement pas verrouillé : l'adaptateur
+ # `quality/integrations/airflow.py` reste importable sans dépendance installée.
+ viz = ["streamlit>=1.30"]
++# Extras d'explicabilite et d'optimisation : optionnels, epingles, a importer
++# paresseusement. La compatibilite d'installation Python 3.12 / torch 2.6.0
++# doit etre verifiee avant toute installation (non installee par defaut).
++explain-captum = ["captum==0.8.0"]
++explain-shap = ["shap==0.47.0"]
++tuning = ["optuna==4.2.0"]
+ 
+ [dependency-groups]
+ dev = [
+diff --git a/scripts/verify_release.py b/scripts/verify_release.py
+index 57110fa..ea35142 100644
+--- a/scripts/verify_release.py
++++ b/scripts/verify_release.py
+@@ -8,7 +8,10 @@ Règles de publication :
+ 
+ - M0/M1 doivent porter ``reference=baseline_v001`` (références gelées) ;
+ - tout autre modèle (M2+) doit porter ``release_approved=true``, posé
+-  manuellement après validation ; sans ce tag, la publication est refusée ;
++  manuellement après validation, ET être autorisé par le verrou de protocole
++  final P13 (``configs/final_protocol.lock.json`` par défaut) ; sans ce tag ou
++  sans verrou valide contenant le ``run_id`` dans ``release_run_ids``, la
++  publication est refusée ;
+ - ``test_used=false`` et ``artifact_status=complete`` sont obligatoires.
+ 
+ Usage :
+@@ -34,6 +37,10 @@ os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
+ from mlflow.tracking import MlflowClient
+ 
+ from coenergy.config import PROJECT_ROOT
++from coenergy.evaluation.final_comparison import (
++    FinalProtocolError,
++    validate_release_authorization,
++)
+ 
+ MANIFEST_PATH = PROJECT_ROOT / "configs" / "baseline_reference.json"
+ EXPECTED_N_METRICS = 66
+@@ -67,6 +74,12 @@ def main(argv: list[str] | None = None) -> int:
+         default=os.environ.get("MLFLOW_TRACKING_URI", ""),
+         help="URI MLflow en lecture seule. Défaut : MLFLOW_TRACKING_URI.",
+     )
++    parser.add_argument(
++        "--protocol-lock",
++        type=Path,
++        default=PROJECT_ROOT / "configs" / "final_protocol.lock.json",
++        help="Verrou de protocole final P13 requis pour M2+.",
++    )
+     args = parser.parse_args(argv)
+ 
+     if not args.tracking_uri:
+@@ -92,11 +105,16 @@ def main(argv: list[str] | None = None) -> int:
+     if args.model in BASELINE_MODELS:
+         if tags.get("reference") != "baseline_v001":
+             fail(f"{args.model} n'est pas tagué reference=baseline_v001")
+-    elif tags.get("release_approved") != "true":
+-        fail(
+-            f"{args.model} n'est pas approuvé pour publication "
+-            "(tag release_approved=true requis après validation)"
+-        )
++    else:
++        if tags.get("release_approved") != "true":
++            fail(
++                f"{args.model} n'est pas approuvé pour publication "
++                "(tag release_approved=true requis après validation)"
++            )
++        try:
++            validate_release_authorization(args.model, args.run_id, args.protocol_lock)
++        except (FinalProtocolError, OSError, ValueError) as exc:
++            fail(f"{args.model} : publication bloquée par le gel P13 — {exc}")
+ 
+     output = args.output_dir
+     output.mkdir(parents=True, exist_ok=True)
+diff --git a/src/coenergy/config.py b/src/coenergy/config.py
+index 77d98d3..065161b 100644
+--- a/src/coenergy/config.py
++++ b/src/coenergy/config.py
+@@ -21,7 +21,7 @@ modification à chaud (tests, notebooks).
+ from __future__ import annotations
+ 
+ import functools
+-from dataclasses import dataclass
++from dataclasses import dataclass, field
+ from datetime import UTC, datetime
+ from pathlib import Path
+ from typing import Any
+@@ -741,6 +741,199 @@ def load_m2_config(path: str | Path = M2_DEFAULT_CONFIG_PATH) -> M2Config:
+     )
+ 
+ 
++# ---------------------------------------------------------------------------
++# Configuration générique séries (M3 GRU, M4 CNN1D-GRU, futurs modèles)
++# ---------------------------------------------------------------------------
++@dataclass(frozen=True)
++class SeriesModelConfig:
++    """Configuration modèle générique ; ``kwargs`` est filtré par la factory."""
++
++    key: str
++    input_layout: str
++    kwargs: dict[str, Any]
++
++    def model_kwargs(self) -> dict[str, Any]:
++        return dict(self.kwargs)
++
++
++@dataclass(frozen=True)
++class SeriesDataConfig:
++    dataset_id: str
++    dataset_version: str
++    split_name: str
++    split_manifest: Path
++    test_batch_ids: list[int]
++    batch_size: int
++
++
++@dataclass(frozen=True)
++class SeriesConfig:
++    model: SeriesModelConfig
++    data: SeriesDataConfig
++    training: TrainingConfig
++    normalization: M2NormalizationConfig
++    checkpoint_root: Path
++    save_last: bool
++    mlflow_experiment_name: str
++    default_run_name: str
++    source_path: str
++    execution_environment: str = "local"
++    resource_policy: dict[str, Any] = field(default_factory=dict)
++
++
++_SERIES_MODEL_CONTROL_KEYS = {
++    "key",
++    "input_layout",
++    "output_dim",
++    "output_activation",
++    "hlc_reconstruction",
++}
++
++
++def load_series_config(path: str | Path) -> SeriesConfig:
++    """Charge une configuration de modèle séries sur split interne 1–28.
++
++    Les configs M2 historiques restent chargées par :func:`load_m2_config` ;
++    ce parseur générique ne relâche aucune contrainte M2 et n'accepte que des
++    manifestes de split interne 1–28 (29–40 refusés).
++    """
++
++    source = Path(path)
++    raw = load_yaml(source)
++    context = str(source)
++    _require(
++        raw,
++        ("seed", "data", "model", "training", "loss", "normalization", "checkpointing", "mlflow"),
++        context,
++    )
++    model_raw = _require(raw["model"], ("key",), f"{context}:model")
++    model_key = str(model_raw["key"])
++    from coenergy.models.registry import RegistryError, get_model_record
++
++    try:
++        record = get_model_record(model_key)
++    except RegistryError as exc:
++        raise ConfigError(f"{context}:model.key inconnu : {model_key!r}.") from exc
++    if not record.implemented:
++        raise ConfigError(f"{context}:model.key={model_key!r} déclaré mais non implémenté.")
++    default_layout = "NTC" if model_key == "gru" else "NCT"
++    input_layout = str(model_raw.get("input_layout", default_layout)).upper()
++    if input_layout not in {"NCT", "NTC"}:
++        raise ConfigError(f"{context}:model.input_layout doit valoir NCT ou NTC.")
++    if model_key == "gru" and input_layout != "NTC":
++        raise ConfigError(f"{context}:model.input_layout='NTC' requis pour gru.")
++    if model_key in {"cnn1d", "cnn_gru"} and input_layout != "NCT":
++        raise ConfigError(f"{context}:model.input_layout='NCT' requis pour {model_key}.")
++    if "input_channels" in model_raw and int(model_raw["input_channels"]) != N_INPUT_CHANNELS:
++        raise ConfigError(f"{context}:model.input_channels doit valoir {N_INPUT_CHANNELS}.")
++    if "sequence_length" in model_raw and int(model_raw["sequence_length"]) != T:
++        raise ConfigError(f"{context}:model.sequence_length doit valoir {T}.")
++    if "output_dim" in model_raw and int(model_raw["output_dim"]) != len(TARGET_LABELS):
++        raise ConfigError(f"{context}:model.output_dim doit valoir {len(TARGET_LABELS)}.")
++    if "hb_dim" in model_raw and int(model_raw["hb_dim"]) != 2:
++        raise ConfigError(f"{context}:model.hb_dim doit valoir 2.")
++    if "cdt_dim" in model_raw and int(model_raw["cdt_dim"]) != 3:
++        raise ConfigError(f"{context}:model.cdt_dim doit valoir 3.")
++    if "output_activation" in model_raw and str(model_raw["output_activation"]) != "softplus":
++        raise ConfigError(f"{context}:model.output_activation doit valoir 'softplus'.")
++    if (
++        "hlc_reconstruction" in model_raw
++        and str(model_raw["hlc_reconstruction"]) != "HLC = HLC_mit + HLC_ext"
++    ):
++        raise ConfigError(
++            f"{context}:model.hlc_reconstruction doit valoir 'HLC = HLC_mit + HLC_ext'."
++        )
++    kwargs = {
++        str(key): value
++        for key, value in model_raw.items()
++        if key not in _SERIES_MODEL_CONTROL_KEYS
++    }
++    if "dropout" in kwargs and not 0.0 <= float(kwargs["dropout"]) < 1.0:
++        raise ConfigError(f"{context}:model.dropout doit appartenir à [0, 1[.")
++
++    data_raw = _require(
++        raw["data"],
++        ("dataset_id", "dataset_version", "split_name", "split_manifest", "batch_size"),
++        f"{context}:data",
++    )
++    manifest_path = _resolve_project_path(data_raw["split_manifest"])
++    if not manifest_path.is_file():
++        raise ConfigError(f"{context}:data.split_manifest introuvable : {manifest_path}")
++    test_ids = [int(value) for value in data_raw.get("test_batch_ids", TEST_BATCHES)]
++    if test_ids != TEST_BATCHES:
++        raise ConfigError(
++            f"{context}:data.test_batch_ids doit rester {TEST_BATCHES} (jamais utilisés)."
++        )
++    if int(data_raw["batch_size"]) <= 0:
++        raise ConfigError(f"{context}:data.batch_size doit être > 0.")
++
++    normalization = _require(
++        raw["normalization"], ("method", "fit_on", "ddof", "epsilon"), f"{context}:normalization"
++    )
++    if str(normalization["method"]) != "standard":
++        raise ConfigError(f"{context}:normalization.method doit valoir 'standard'.")
++    if str(normalization["fit_on"]) != "train_only":
++        raise ConfigError(f"{context}:normalization.fit_on doit valoir 'train_only'.")
++    if float(normalization["epsilon"]) <= 0:
++        raise ConfigError(f"{context}:normalization.epsilon doit être > 0.")
++
++    checkpointing = _require(
++        raw["checkpointing"], ("root", "save_last"), f"{context}:checkpointing"
++    )
++    mlflow_raw = _require(raw["mlflow"], ("experiment_name", "run_name"), f"{context}:mlflow")
++    if not str(mlflow_raw["experiment_name"]).strip() or not str(mlflow_raw["run_name"]).strip():
++        raise ConfigError(f"{context}:mlflow.experiment_name/run_name ne doivent pas être vides.")
++
++    training = _parse_training_config(raw, context)
++    if training.seed < 0 or training.batch_size <= 0 or training.epochs <= 0:
++        raise ConfigError(f"{context}: seed >= 0, batch_size > 0 et epochs > 0 requis.")
++    if training.patience < 0:
++        raise ConfigError(f"{context}: training.patience doit être >= 0.")
++    unknown_loss_keys = set(training.loss_weights) - {"HLC", "Hb", "CDT"}
++    if unknown_loss_keys:
++        raise ConfigError(
++            f"{context}:loss.weights contient des clés inconnues : {sorted(unknown_loss_keys)}"
++        )
++    execution = raw.get("execution", {})
++    if execution is None:
++        execution = {}
++    if not isinstance(execution, dict):
++        raise ConfigError(f"{context}:execution doit être un mapping.")
++    environment = str(execution.get("environment", "local")).lower()
++    if environment not in {"local", "kaggle"}:
++        raise ConfigError(f"{context}:execution.environment doit valoir 'local' ou 'kaggle'.")
++    resource_policy = {
++        str(key): value
++        for key, value in execution.items()
++        if key != "environment"
++    }
++    return SeriesConfig(
++        model=SeriesModelConfig(key=model_key, input_layout=input_layout, kwargs=kwargs),
++        data=SeriesDataConfig(
++            dataset_id=str(data_raw["dataset_id"]),
++            dataset_version=str(data_raw["dataset_version"]),
++            split_name=str(data_raw["split_name"]),
++            split_manifest=manifest_path,
++            test_batch_ids=test_ids,
++            batch_size=int(data_raw["batch_size"]),
++        ),
++        training=training,
++        normalization=M2NormalizationConfig(
++            method=str(normalization["method"]),
++            fit_on=str(normalization["fit_on"]),
++            ddof=int(normalization["ddof"]),
++            epsilon=float(normalization["epsilon"]),
++        ),
++        checkpoint_root=_resolve_project_path(checkpointing["root"]),
++        save_last=bool(checkpointing["save_last"]),
++        mlflow_experiment_name=str(mlflow_raw["experiment_name"]),
++        default_run_name=str(mlflow_raw["run_name"]),
++        source_path=str(source),
++        execution_environment=environment,
++        resource_policy=resource_policy,
++    )
++
++
+ # ---------------------------------------------------------------------------
+ # Validation de cohérence inter-fichiers
+ # ---------------------------------------------------------------------------
+@@ -878,6 +1071,9 @@ __all__ = [
+     "M2ModelConfig",
+     "M2NormalizationConfig",
+     "ModelConfig",
++    "SeriesConfig",
++    "SeriesDataConfig",
++    "SeriesModelConfig",
+     "NormalizationConfig",
+     "ProjectConfig",
+     "TrackingConfig",
+@@ -888,6 +1084,7 @@ __all__ = [
+     "load_m2_config",
+     "load_model_config",
+     "load_project_config",
++    "load_series_config",
+     "load_tracking_config",
+     "load_training_config",
+     "load_yaml",
+diff --git a/src/coenergy/data/series_dataset.py b/src/coenergy/data/series_dataset.py
+index 33f984f..ec9c780 100644
+--- a/src/coenergy/data/series_dataset.py
++++ b/src/coenergy/data/series_dataset.py
+@@ -136,6 +136,7 @@ class _Partition:
+     targets: dict[str, torch.Tensor]
+     targets_physical: dict[str, torch.Tensor]
+     simulation_ids: torch.Tensor
++    rows: torch.Tensor
+     length: int
+ 
+ 
+@@ -297,6 +298,7 @@ class SeriesSimulationDataset:
+         sequence_length: int = T,
+         input_channels: int = N_INPUT_CHANNELS,
+         max_rows_per_batch: int | None = None,
++        row_selection: dict[int, Sequence[int]] | None = None,
+     ) -> None:
+         self.data_dir = Path(data_dir)
+         if not self.data_dir.is_dir():
+@@ -310,6 +312,9 @@ class SeriesSimulationDataset:
+         self.input_channels = int(input_channels)
+         self.max_rows_per_batch = None if max_rows_per_batch is None else int(max_rows_per_batch)
+         self.seed = int(seed)
++        self.row_selection: dict[int, list[int]] | None = self._normalize_row_selection(
++            row_selection
++        )
+ 
+         (
+             self._input_mean,
+@@ -327,6 +332,45 @@ class SeriesSimulationDataset:
+         self._lengths: dict[int, int] = {}
+         self._shuffle_generator = torch.Generator().manual_seed(self.seed)
+ 
++    def _normalize_row_selection(
++        self, row_selection: dict[int, Sequence[int]] | None
++    ) -> dict[int, list[int]] | None:
++        if row_selection is None:
++            return None
++        if not isinstance(row_selection, dict):
++            raise SeriesDatasetError(
++                "row_selection doit être un mapping batch_id -> indices de lignes."
++            )
++        normalized: dict[int, list[int]] = {}
++        allowed = set(self.batch_ids)
++        for raw_batch_id, raw_rows in row_selection.items():
++            if not isinstance(raw_batch_id, int) or isinstance(raw_batch_id, bool):
++                raise SeriesDatasetError("row_selection : batch_id doit être un entier.")
++            batch_id = int(raw_batch_id)
++            if batch_id not in allowed:
++                raise SeriesDatasetError(
++                    f"row_selection référence le batch {batch_id} hors de batch_ids={self.batch_ids}."
++                )
++            if raw_rows is None:
++                raise SeriesDatasetError(f"row_selection vide (None) pour le batch {batch_id}.")
++            rows = list(raw_rows)
++            if any(not isinstance(row, int) or isinstance(row, bool) for row in rows):
++                raise SeriesDatasetError(
++                    f"row_selection du batch {batch_id} doit contenir uniquement des entiers."
++                )
++            if len(rows) != len(set(rows)):
++                raise SeriesDatasetError(
++                    f"row_selection du batch {batch_id} contient des doublons."
++                )
++            if any(row < 0 for row in rows):
++                raise SeriesDatasetError(
++                    f"row_selection du batch {batch_id} contient un indice négatif."
++                )
++            normalized[batch_id] = sorted(rows)
++        if not normalized:
++            return None
++        return normalized
++
+     # ------------------------------------------------------------------
+     # Partitions
+     # ------------------------------------------------------------------
+@@ -343,15 +387,32 @@ class SeriesSimulationDataset:
+         )
+         series = raw.series
+         targets_physical = raw.targets_physical
++        rows = torch.arange(raw.length, dtype=torch.int64)
++        if self.row_selection is not None:
++            selected = self.row_selection.get(batch_id, [])
++            if selected:
++                if selected[-1] >= raw.length:
++                    raise SeriesDatasetError(
++                        f"row_selection du batch {batch_id} dépasse sa longueur ({raw.length})."
++                    )
++                rows = torch.as_tensor(selected, dtype=torch.int64)
++                series = series.index_select(0, rows)
++                targets_physical = {
++                    name: values.index_select(0, rows)
++                    for name, values in targets_physical.items()
++                }
++            else:
++                rows = rows[:0]
++                series = series[:0]
++                targets_physical = {name: values[:0] for name, values in targets_physical.items()}
+         if self.max_rows_per_batch is not None:
+-            limit = min(self.max_rows_per_batch, raw.length)
++            limit = min(self.max_rows_per_batch, int(series.shape[0]))
+             series = series[:limit].contiguous()
++            rows = rows[:limit].contiguous()
+             targets_physical = {
+                 name: values[:limit].contiguous() for name, values in targets_physical.items()
+             }
+-            length = limit
+-        else:
+-            length = raw.length
++        length = int(series.shape[0])
+ 
+         input_mean = self._input_mean.view(1, -1, 1)
+         input_scale = self._input_scale.view(1, -1, 1)
+@@ -367,12 +428,13 @@ class SeriesSimulationDataset:
+             normalized_targets[name] = values
+ 
+         start = (batch_id - 1) * N_PER_BATCH
+-        ids = torch.arange(start, start + length, dtype=torch.int64)
++        ids = start + rows
+         partition = _Partition(
+             series=normalized_series,
+             targets=normalized_targets,
+             targets_physical=targets_physical,
+             simulation_ids=ids,
++            rows=rows,
+             length=length,
+         )
+         self._cache_batch_id = batch_id
+@@ -418,6 +480,7 @@ class SeriesSimulationDataset:
+                         name: partition.targets_physical[name][row] for name in TARGET_LABELS
+                     },
+                     "batch_id": batch_id,
++                    "row": int(partition.rows[row]),
+                     "simulation_id": int(partition.simulation_ids[row]),
+                 }
+         raise IndexError(index)
+@@ -457,6 +520,7 @@ class SeriesSimulationDataset:
+                         name: partition.targets_physical[name][selected] for name in TARGET_LABELS
+                     },
+                     "batch_id": torch.full((int(selected.numel()),), batch_id, dtype=torch.int64),
++                    "row": partition.rows[selected],
+                     "simulation_id": partition.simulation_ids[selected],
+                 }
+ 
+diff --git a/src/coenergy/data/series_normalization.py b/src/coenergy/data/series_normalization.py
+index 8b7c63d..f1e83c8 100644
+--- a/src/coenergy/data/series_normalization.py
++++ b/src/coenergy/data/series_normalization.py
+@@ -89,15 +89,77 @@ def _sha256_file(path: Path) -> str:
+ 
+ 
+ def normalization_hash(payload: dict[str, Any]) -> str:
+-    """Hash SHA-256 canonique du normalizer (clé ``hash`` exclue)."""
++    """Hash SHA-256 canonique du normalizer (horodatage ``created_at`` exclu).
++
++    Le hash couvre toutes les valeurs scientifiques et les métadonnées de
++    provenance (batches, sélection de lignes, empreinte dataset, split). Seul
++    ``metadata.created_at`` est exclu afin qu'un ajustement reproductible sur
++    les mêmes données produise le même hash.
++    """
+ 
+     try:
+         body = {key: value for key, value in payload.items() if key != "hash"}
++        if isinstance(body.get("metadata"), dict):
++            metadata = {
++                key: value
++                for key, value in body["metadata"].items()
++                if key != "created_at"
++            }
++            body = {**body, "metadata": metadata}
+         return hashlib.sha256(_canonical_json(body).encode("utf-8")).hexdigest()
+     except (TypeError, ValueError) as exc:
+         raise NormalizationError(f"Normalizer non sérialisable en JSON strict : {exc}") from exc
+ 
+ 
++def _normalize_row_selection(
++    row_selection: Any,
++    batch_ids: Sequence[int],
++) -> dict[int, list[int]] | None:
++    """Valide une sélection de lignes par batch et la normalise en entiers triés."""
++
++    if row_selection is None:
++        return None
++    if not isinstance(row_selection, dict):
++        raise NormalizationError("row_selection doit être un mapping batch_id -> indices de lignes.")
++    normalized: dict[int, list[int]] = {}
++    allowed = set(int(value) for value in batch_ids)
++    for raw_batch_id, raw_rows in row_selection.items():
++        if not isinstance(raw_batch_id, int) or isinstance(raw_batch_id, bool):
++            raise NormalizationError("row_selection : batch_id doit être un entier.")
++        batch_id = int(raw_batch_id)
++        if batch_id not in allowed:
++            raise NormalizationError(
++                f"row_selection référence le batch {batch_id} hors des batches de fit {sorted(allowed)}."
++            )
++        if raw_rows is None:
++            raise NormalizationError(f"row_selection vide (None) pour le batch {batch_id}.")
++        rows = list(raw_rows)
++        if any(not isinstance(row, int) or isinstance(row, bool) for row in rows):
++            raise NormalizationError(
++                f"row_selection du batch {batch_id} doit contenir uniquement des entiers."
++            )
++        if len(rows) != len(set(rows)):
++            raise NormalizationError(f"row_selection du batch {batch_id} contient des doublons.")
++        if any(row < 0 for row in rows):
++            raise NormalizationError(f"row_selection du batch {batch_id} contient un indice négatif.")
++        normalized[batch_id] = sorted(rows)
++    if not normalized:
++        return None
++    return normalized
++
++
++def row_selection_hash(row_selection: dict[int, Sequence[int]] | None) -> str | None:
++    """Hash canonique d'une sélection de lignes ``(batch_id, row)``."""
++
++    if row_selection is None:
++        return None
++    payload = [
++        {"batch_id": int(batch_id), "rows": [int(row) for row in sorted(rows)]}
++        for batch_id, rows in sorted(row_selection.items())
++    ]
++    return hashlib.sha256(_canonical_json({"row_selection": payload}).encode("utf-8")).hexdigest()
++
++
+ def dataset_fingerprint(data_dir: str | Path, batch_ids: Sequence[int]) -> str:
+     """Empreinte déterministe du contenu des batches (chemins, tailles, SHA-256)."""
+ 
+@@ -244,6 +306,23 @@ def _validate_metadata(metadata: Any) -> None:
+     created_at = metadata.get("created_at")
+     if not isinstance(created_at, str) or not created_at:
+         raise NormalizationError("created_at manquant ou invalide dans le normalizer.")
++    row_hash = metadata.get("row_selection_sha256")
++    if row_hash is not None:
++        if (
++            not isinstance(row_hash, str)
++            or len(row_hash) != 64
++            or any(character not in "0123456789abcdef" for character in row_hash)
++        ):
++            raise NormalizationError("row_selection_sha256 invalide dans le normalizer.")
++    if metadata.get("row_key_definition") not in (None, "(batch_id, row)"):
++        raise NormalizationError("row_key_definition invalide dans le normalizer.")
++    split_hash = metadata.get("split_manifest_hash")
++    if split_hash is not None and (
++        not isinstance(split_hash, str)
++        or len(split_hash) != 64
++        or any(character not in "0123456789abcdef" for character in split_hash)
++    ):
++        raise NormalizationError("split_manifest_hash invalide dans le normalizer.")
+ 
+ 
+ def validate_series_normalization_payload(
+@@ -287,6 +366,8 @@ def fit_series_normalization(
+     epsilon: float = 1e-8,
+     max_rows_per_batch: int | None = None,
+     validate_train_only: bool = True,
++    row_selection: dict[int, Sequence[int]] | None = None,
++    split_manifest_hash: str | None = None,
+ ) -> dict[str, Any]:
+     """Ajuste le normalizer temporel en streaming sur les batches fournis.
+ 
+@@ -312,6 +393,13 @@ def fit_series_normalization(
+                 f"Normalisation ajustée uniquement sur le train {TRAIN_BATCHES[0]}.."
+                 f"{TRAIN_BATCHES[-1]} ; batches refusés : {non_train}."
+             )
++    normalized_selection = _normalize_row_selection(row_selection, ids)
++    if split_manifest_hash is not None and (
++        not isinstance(split_manifest_hash, str)
++        or len(split_manifest_hash) != 64
++        or any(character not in "0123456789abcdef" for character in split_manifest_hash)
++    ):
++        raise NormalizationError("split_manifest_hash invalide (SHA-256 hexadécimal attendu).")
+     if not isinstance(ddof, int) or isinstance(ddof, bool) or ddof < 0:
+         raise NormalizationError("ddof doit être un entier >= 0.")
+     if not _is_finite_number(epsilon) or not (float(epsilon) > 0.0):
+@@ -343,8 +431,24 @@ def fit_series_normalization(
+         )
+         series = raw.series
+         targets = raw.targets_physical
++        if normalized_selection is not None:
++            selected_rows = normalized_selection.get(batch_id, [])
++            if selected_rows:
++                if selected_rows[-1] >= raw.length:
++                    raise NormalizationError(
++                        f"row_selection du batch {batch_id} dépasse sa longueur ({raw.length})."
++                    )
++                index = torch.as_tensor(selected_rows, dtype=torch.int64)
++                series = series.index_select(0, index)
++                targets = {
++                    name: values.index_select(0, index)
++                    for name, values in targets.items()
++                }
++            else:
++                series = series[:0]
++                targets = {name: values[:0] for name, values in targets.items()}
+         if max_rows_per_batch is not None:
+-            limit = min(int(max_rows_per_batch), raw.length)
++            limit = min(int(max_rows_per_batch), int(series.shape[0]))
+             series = series[:limit]
+             targets = {name: values[:limit] for name, values in targets.items()}
+         n_rows = int(series.shape[0])
+@@ -409,6 +513,11 @@ def fit_series_normalization(
+         "inputs": inputs_payload,
+         "targets": targets_payload,
+     }
++    if normalized_selection is not None:
++        payload["metadata"]["row_selection_sha256"] = row_selection_hash(normalized_selection)
++        payload["metadata"]["row_key_definition"] = "(batch_id, row)"
++    if split_manifest_hash is not None:
++        payload["metadata"]["split_manifest_hash"] = split_manifest_hash
+     payload["hash"] = normalization_hash(payload)
+     validate_series_normalization_payload(payload)
+     return payload
+@@ -461,6 +570,8 @@ def load_or_fit_series_normalization(
+     ddof: int = 0,
+     epsilon: float = 1e-8,
+     max_rows_per_batch: int | None = None,
++    row_selection: dict[int, Sequence[int]] | None = None,
++    split_manifest_hash: str | None = None,
+ ) -> tuple[dict[str, Any], str]:
+     """Recharge un normalizer existant ou l'ajuste sur le train puis le sauvegarde.
+ 
+@@ -487,6 +598,15 @@ def load_or_fit_series_normalization(
+     ):
+         raise NormalizationError("max_rows_per_batch doit être un entier > 0 ou None.")
+ 
++    normalized_selection = _normalize_row_selection(row_selection, ids)
++    expected_row_hash = row_selection_hash(normalized_selection)
++    if split_manifest_hash is not None and (
++        not isinstance(split_manifest_hash, str)
++        or len(split_manifest_hash) != 64
++        or any(character not in "0123456789abcdef" for character in split_manifest_hash)
++    ):
++        raise NormalizationError("split_manifest_hash invalide (SHA-256 hexadécimal attendu).")
++
+     destination = Path(path) if path is not None else None
+     if destination is not None and destination.is_file() and not refit:
+         payload = load_series_normalization(destination)
+@@ -512,6 +632,23 @@ def load_or_fit_series_normalization(
+                 "max_rows_per_batch du normalizer existant incompatible avec la requête "
+                 f"({destination})."
+             )
++        if metadata.get("row_selection_sha256") != expected_row_hash:
++            raise NormalizationError(
++                "La sélection de lignes du normalizer existant ne correspond pas à la "
++                f"requête ({destination})."
++            )
++        if metadata.get("row_key_definition") != (
++            "(batch_id, row)" if expected_row_hash is not None else None
++        ):
++            raise NormalizationError(
++                "row_key_definition du normalizer existant incompatible avec la requête "
++                f"({destination})."
++            )
++        if metadata.get("split_manifest_hash") != split_manifest_hash:
++            raise NormalizationError(
++                "split_manifest_hash du normalizer existant incompatible avec la requête "
++                f"({destination})."
++            )
+         expected_fingerprint = dataset_fingerprint(data_dir, ids)
+         if metadata.get("dataset_fingerprint") != expected_fingerprint:
+             raise NormalizationError(
+@@ -532,6 +669,8 @@ def load_or_fit_series_normalization(
+         ddof=ddof,
+         epsilon=epsilon,
+         max_rows_per_batch=max_rows_per_batch,
++        row_selection=normalized_selection,
++        split_manifest_hash=split_manifest_hash,
+     )
+     if destination is not None:
+         save_series_normalization(payload, destination)
+@@ -546,6 +685,7 @@ __all__ = [
+     "load_or_fit_series_normalization",
+     "load_series_normalization",
+     "normalization_hash",
++    "row_selection_hash",
+     "save_series_normalization",
+     "validate_series_normalization_payload",
+ ]
+diff --git a/src/coenergy/evaluation/residuals.py b/src/coenergy/evaluation/residuals.py
+index cebf994..94e9406 100644
+--- a/src/coenergy/evaluation/residuals.py
++++ b/src/coenergy/evaluation/residuals.py
+@@ -69,26 +69,58 @@ def check_hlc_consistency(
+     }
+ 
+ 
++def _normalize_batch_ids(batch_id: Any, n_rows: int) -> list[int] | None:
++    if batch_id is None:
++        return None
++    values = np.asarray(batch_id).reshape(-1)
++    if values.size != n_rows:
++        raise ValueError(
++            f"batch_id doit contenir {n_rows} valeurs, reçu {values.size}."
++        )
++    normalized: list[int] = []
++    for value in values:
++        if isinstance(value, (bool, np.bool_)):
++            raise ValueError("batch_id doit contenir des entiers.")
++        integer = int(value)
++        if integer != value:
++            raise ValueError("batch_id doit contenir des entiers.")
++        normalized.append(integer)
++    return normalized
++
++
+ def write_predictions_csv(
+     predictions: dict[str, np.ndarray],
+     truths: dict[str, np.ndarray],
+     path: str | Path,
++    *,
++    batch_id: Any = None,
++    precision: int = 6,
+ ) -> Path:
++    """Écrit les prédictions ; schéma historique inchangé si ``batch_id=None``.
++
++    Les nouveaux exports P9 fournissent ``batch_id`` (colonne dédiée) et une
++    précision supérieure ; les CSV historiques restent strictement au format
++    ``row`` + ``.6g``.
++    """
++
++    if isinstance(precision, bool) or not isinstance(precision, int) or not 1 <= precision <= 17:
++        raise ValueError("precision doit être un entier entre 1 et 17.")
+     destination = Path(path)
+     n_rows = int(next(iter(truths.values())).size)
++    batch_ids = _normalize_batch_ids(batch_id, n_rows)
+     with destination.open("w", encoding="utf-8", newline="") as handle:
+         writer = csv.writer(handle)
+-        header = ["row"]
++        header = (["batch_id", "row"] if batch_ids is not None else ["row"])
+         for target in TARGET_LABELS:
+             header.extend([f"true_{target}", f"pred_{target}"])
+         writer.writerow(header)
+         for index in range(n_rows):
+-            row: list[Any] = [index]
++            row: list[Any] = [batch_ids[index], index] if batch_ids is not None else [index]
+             for target in TARGET_LABELS:
+                 row.extend(
+                     [
+-                        f"{float(truths[target][index]):.6g}",
+-                        f"{float(predictions[target][index]):.6g}",
++                        f"{float(truths[target][index]):.{precision}g}",
++                        f"{float(predictions[target][index]):.{precision}g}",
+                     ]
+                 )
+             writer.writerow(row)
+@@ -99,16 +131,27 @@ def write_residuals_csv(
+     predictions: dict[str, np.ndarray],
+     truths: dict[str, np.ndarray],
+     path: str | Path,
++    *,
++    batch_id: Any = None,
++    precision: int = 6,
+ ) -> Path:
++    if isinstance(precision, bool) or not isinstance(precision, int) or not 1 <= precision <= 17:
++        raise ValueError("precision doit être un entier entre 1 et 17.")
+     destination = Path(path)
+     values = residuals(predictions, truths)
+     n_rows = int(next(iter(truths.values())).size)
++    batch_ids = _normalize_batch_ids(batch_id, n_rows)
+     with destination.open("w", encoding="utf-8", newline="") as handle:
+         writer = csv.writer(handle)
+-        writer.writerow(["row", *[f"residual_{target}" for target in TARGET_LABELS]])
++        prefix = ["batch_id", "row"] if batch_ids is not None else ["row"]
++        writer.writerow([*prefix, *[f"residual_{target}" for target in TARGET_LABELS]])
+         for index in range(n_rows):
++            prefix_values = [batch_ids[index], index] if batch_ids is not None else [index]
+             writer.writerow(
+-                [index, *[f"{float(values[target][index]):.6g}" for target in TARGET_LABELS]]
++                [
++                    *prefix_values,
++                    *[f"{float(values[target][index]):.{precision}g}" for target in TARGET_LABELS],
++                ]
+             )
+     return destination
+ 
+diff --git a/src/coenergy/models/factory.py b/src/coenergy/models/factory.py
+index 61a9a1e..4182e93 100644
+--- a/src/coenergy/models/factory.py
++++ b/src/coenergy/models/factory.py
+@@ -67,13 +67,16 @@ def build_model(
+     device: torch.device | str | None = None,
+     validate: bool = True,
+     contract_input_dim: int | None = None,
++    contract_input_shape: tuple[int, ...] | None = None,
+     **kwargs: Any,
+ ) -> nn.Module:
+     """Instancie un modèle, le place sur ``device`` et valide son contrat.
+ 
+-    ``kwargs`` sont transmis au constructeur. La dimension d'entrée utilisée
+-    pour la validation est ``contract_input_dim`` si fournie, sinon
+-    ``kwargs["input_dim"]`` lorsqu'il existe.
++    ``kwargs`` sont transmis au constructeur. Pour la validation de contrat,
++    ``contract_input_shape`` (hors dimension batch) est prioritaire, sinon
++    ``contract_input_dim`` / ``kwargs["input_dim"]`` pour les modèles tabulaires,
++    sinon la forme est déduite de ``architecture_config()`` pour les modèles
++    séries exposant ``input_layout``.
+     """
+ 
+     record = get_model_record(model_key)
+@@ -83,14 +86,44 @@ def build_model(
+         model = model.to(torch.device(device))
+ 
+     if validate:
+-        input_dim = (
+-            contract_input_dim if contract_input_dim is not None else kwargs.get("input_dim")
+-        )
+-        _check_contract(model, record, input_dim=input_dim)
++        input_shape = contract_input_shape
++        if input_shape is None:
++            if contract_input_dim is not None:
++                input_shape = (int(contract_input_dim),)
++            elif kwargs.get("input_dim") is not None:
++                input_shape = (int(kwargs["input_dim"]),)
++            else:
++                input_shape = _infer_series_input_shape(model)
++        _check_contract(model, record, input_dim=input_shape)
+     return model
+ 
+ 
+-def _check_contract(model: nn.Module, record: ModelRecord, *, input_dim: int | None) -> None:
++def _infer_series_input_shape(model: nn.Module) -> tuple[int, ...] | None:
++    config_fn = getattr(model, "architecture_config", None)
++    if not callable(config_fn):
++        return None
++    try:
++        architecture = config_fn()
++    except Exception:  # noqa: BLE001
++        return None
++    if not isinstance(architecture, dict):
++        return None
++    layout = architecture.get("input_layout")
++    channels = architecture.get("input_channels")
++    length = architecture.get("sequence_length")
++    if layout not in {"NCT", "NTC"} or channels is None or length is None:
++        return None
++    if layout == "NTC":
++        return (int(length), int(channels))
++    return (int(channels), int(length))
++
++
++def _check_contract(
++    model: nn.Module,
++    record: ModelRecord,
++    *,
++    input_dim: tuple[int, ...] | None,
++) -> None:
+     if not isinstance(model, ThermalModelProtocol):
+         raise ModelContractError(
+             f"'{record.key}' n'expose pas forward()/architecture_config() conformément au contrat."
+@@ -103,7 +136,7 @@ def _check_contract(model: nn.Module, record: ModelRecord, *, input_dim: int | N
+         parameter = next(model.parameters(), None)
+         device = parameter.device if parameter is not None else torch.device("cpu")
+         with torch.no_grad():
+-            outputs = model(torch.zeros(2, input_dim, device=device))
++            outputs = model(torch.zeros(2, *input_dim, device=device))
+     finally:
+         model.train(was_training)
+     validate_model_output(outputs, batch_size=2)
+diff --git a/src/coenergy/tracking.py b/src/coenergy/tracking.py
+index 011d890..490f6ec 100644
+--- a/src/coenergy/tracking.py
++++ b/src/coenergy/tracking.py
+@@ -126,7 +126,17 @@ def get_env_tags(
+ # Configuration MLflow
+ # ---------------------------------------------------------------------------
+ def get_tracking_uri() -> str:
+-    """Lit l'URI absolu depuis ``configs/mlflow.yaml`` via :mod:`coenergy.config`."""
++    """Lit l'URI absolu (surcharge explicite de profil d'exécution acceptée).
++
++    ``COENERGY_MLFLOW_TRACKING_URI`` est posée uniquement par les scripts
++    lorsqu'un profil d'exécution explicite (local/Kaggle) est sélectionné.
++    Sans surcharge, le comportement historique de ``configs/mlflow.yaml`` est
++    strictement conservé.
++    """
++
++    override = os.environ.get("COENERGY_MLFLOW_TRACKING_URI", "").strip()
++    if override:
++        return override
+     return load_project_config().tracking.tracking_uri
+ 
+ 
+@@ -148,7 +158,7 @@ def setup_mlflow(
+     import mlflow
+ 
+     tracking = load_project_config().tracking
+-    mlflow.set_tracking_uri(tracking.tracking_uri)
++    mlflow.set_tracking_uri(get_tracking_uri())
+     mlflow.set_experiment(experiment_name or tracking.experiment_name(experiment_key))
+     return mlflow
+ 
+diff --git a/src/coenergy/training/artifacts.py b/src/coenergy/training/artifacts.py
+index 8e32a33..c1bbdc8 100644
+--- a/src/coenergy/training/artifacts.py
++++ b/src/coenergy/training/artifacts.py
+@@ -97,12 +97,23 @@ class ArtifactWriter:
+         self,
+         predictions: dict[str, np.ndarray],
+         truths: dict[str, np.ndarray],
++        *,
++        batch_id: Any = None,
++        precision: int = 6,
+     ) -> tuple[Path, Path]:
+         predictions_path = write_predictions_csv(
+-            predictions, truths, self.path("validation_predictions.csv")
++            predictions,
++            truths,
++            self.path("validation_predictions.csv"),
++            batch_id=batch_id,
++            precision=precision,
+         )
+         residuals_path = write_residuals_csv(
+-            predictions, truths, self.path("validation_residuals.csv")
++            predictions,
++            truths,
++            self.path("validation_residuals.csv"),
++            batch_id=batch_id,
++            precision=precision,
+         )
+         self.written.update({"validation_predictions.csv", "validation_residuals.csv"})
+         return predictions_path, residuals_path
+diff --git a/src/coenergy/training/checkpoint.py b/src/coenergy/training/checkpoint.py
+index 4cf9b47..6e453f1 100644
+--- a/src/coenergy/training/checkpoint.py
++++ b/src/coenergy/training/checkpoint.py
+@@ -28,6 +28,7 @@ def save_checkpoint(
+     seed: int,
+     git_commit: str,
+     best_val_loss: float,
++    extra_state: dict[str, Any] | None = None,
+ ) -> Path:
+     destination = Path(path)
+     destination.parent.mkdir(parents=True, exist_ok=True)
+@@ -46,6 +47,8 @@ def save_checkpoint(
+         "git_commit": str(git_commit),
+         "best_val_loss": float(best_val_loss),
+     }
++    if extra_state is not None:
++        payload["resume_state"] = dict(extra_state)
+     temporary = destination.with_suffix(destination.suffix + ".tmp")
+     torch.save(payload, temporary)
+     os.replace(temporary, destination)
+diff --git a/src/coenergy/training/loop.py b/src/coenergy/training/loop.py
+index 812c672..e8a47c3 100644
+--- a/src/coenergy/training/loop.py
++++ b/src/coenergy/training/loop.py
+@@ -2,6 +2,7 @@
+ 
+ from __future__ import annotations
+ 
++from collections.abc import Callable
+ from dataclasses import dataclass
+ from pathlib import Path
+ from typing import Any
+@@ -83,8 +84,11 @@ def _batch_to_device(
+     batch: dict[str, Any],
+     device: torch.device,
+     input_key: str = "features",
++    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
+ ) -> tuple[torch.Tensor, dict]:
+     features = batch[input_key].to(device, non_blocking=True)
++    if input_transform is not None:
++        features = input_transform(features)
+     targets = {
+         name: value.to(device, non_blocking=True) for name, value in batch["targets"].items()
+     }
+@@ -104,6 +108,7 @@ def train_one_epoch(
+     grad_clip: float,
+     generator: torch.Generator | None = None,
+     input_key: str = "features",
++    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
+ ) -> dict[str, float]:
+     model.train()
+     total_loss = 0.0
+@@ -112,7 +117,7 @@ def train_one_epoch(
+     learning_rate = float(optimizer.param_groups[0]["lr"])
+ 
+     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=True, generator=generator):
+-        features, targets = _batch_to_device(batch, device, input_key)
++        features, targets = _batch_to_device(batch, device, input_key, input_transform)
+         optimizer.zero_grad(set_to_none=True)
+         outputs = model(features)
+         loss, _ = compute_loss(outputs, targets, statistics, weights, criterion)
+@@ -148,12 +153,13 @@ def validate_loss(
+     device: torch.device,
+     batch_size: int,
+     input_key: str = "features",
++    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
+ ) -> float:
+     model.eval()
+     total_loss = 0.0
+     total_rows = 0
+     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=False):
+-        features, targets = _batch_to_device(batch, device, input_key)
++        features, targets = _batch_to_device(batch, device, input_key, input_transform)
+         outputs = model(features)
+         loss, _ = compute_loss(outputs, targets, statistics, weights, criterion)
+         if not torch.isfinite(loss):
+@@ -182,26 +188,45 @@ def predict_physical(
+     device: torch.device,
+     batch_size: int,
+     input_key: str = "features",
+-) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
+-    """Retourne prédictions et cibles en unités physiques."""
++    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
++    include_batch_metadata: bool = False,
++) -> Any:
++    """Retourne prédictions et cibles en unités physiques.
++
++    Si ``include_batch_metadata=True`` (nouveaux exports P9), retourne aussi le
++    tableau des ``batch_id`` (ou ``None`` si le dataset ne les expose pas).
++    Le schéma de retour historique (2-uplet) reste inchangé par défaut.
++    """
+ 
+     model.eval()
+     predictions: dict[str, list[np.ndarray]] = {name: [] for name in TARGET_LABELS}
+     truths: dict[str, list[np.ndarray]] = {name: [] for name in TARGET_LABELS}
++    batch_id_parts: list[np.ndarray] = []
+ 
+     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=False):
+         features = batch[input_key].to(device, non_blocking=True)
++        if input_transform is not None:
++            features = input_transform(features)
+         outputs = model(features)
+         for target in TARGET_LABELS:
+             predictions[target].append(
+                 _target_output(outputs, target).detach().cpu().numpy().astype(np.float64)
+             )
+             truths[target].append(batch["targets_physical"][target].numpy().astype(np.float64))
++        if include_batch_metadata and "batch_id" in batch:
++            batch_id_parts.append(
++                np.asarray(batch["batch_id"]).reshape(-1).astype(np.int64, copy=False)
++            )
+ 
+-    return (
+-        {name: np.concatenate(parts) for name, parts in predictions.items()},
+-        {name: np.concatenate(parts) for name, parts in truths.items()},
+-    )
++    pred_np = {name: np.concatenate(parts) for name, parts in predictions.items()}
++    true_np = {name: np.concatenate(parts) for name, parts in truths.items()}
++    if not include_batch_metadata:
++        return pred_np, true_np
++    n_rows = int(next(iter(true_np.values())).size)
++    batch_ids = np.concatenate(batch_id_parts) if batch_id_parts else None
++    if batch_ids is not None and batch_ids.size != n_rows:
++        raise ValueError("batch_id de validation incohérent avec le nombre de prédictions.")
++    return pred_np, true_np, batch_ids
+ 
+ 
+ @torch.no_grad()
+@@ -215,6 +240,7 @@ def validate_epoch_with_metrics(
+     device: torch.device,
+     batch_size: int,
+     input_key: str = "features",
++    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
+ ) -> tuple[float, dict[str, float], dict[str, np.ndarray], dict[str, np.ndarray]]:
+     """Évalue une epoch : perte de validation et MAE/RMSE/R² physiques par cible.
+ 
+@@ -230,7 +256,7 @@ def validate_epoch_with_metrics(
+     truths: dict[str, list[np.ndarray]] = {name: [] for name in TARGET_LABELS}
+ 
+     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=False):
+-        features, targets = _batch_to_device(batch, device, input_key)
++        features, targets = _batch_to_device(batch, device, input_key, input_transform)
+         outputs = model(features)
+         loss, _ = compute_loss(outputs, targets, statistics, weights, criterion)
+         if not torch.isfinite(loss):
+diff --git a/src/coenergy/training/trainer.py b/src/coenergy/training/trainer.py
+index c74d5a2..b84a788 100644
+--- a/src/coenergy/training/trainer.py
++++ b/src/coenergy/training/trainer.py
+@@ -7,8 +7,9 @@ responsabilités restent dans :mod:`coenergy.training.experiment`.
+ 
+ from __future__ import annotations
+ 
++import shutil
+ import time
+-from collections.abc import Sequence
++from collections.abc import Callable, Sequence
+ from dataclasses import dataclass, field
+ from pathlib import Path
+ from typing import Any
+@@ -65,6 +66,7 @@ class TrainingResult:
+     epochs_run: int = 0
+     stopped_early: bool = False
+     stop_reason: str = "max_epochs"
++    batch_ids: np.ndarray | None = None
+ 
+     @property
+     def metrics(self) -> dict[str, float]:
+@@ -97,9 +99,11 @@ class Trainer:
+         callbacks: Sequence[Callback] | None = None,
+         logger: Any | None = None,
+         input_key: str = "features",
++        input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
+         feature_normalization: dict | None = None,
+         save_last: bool = True,
+         compute_epoch_metrics: bool = False,
++        resume_checkpoint: str | Path | None = None,
+     ) -> None:
+         self.model = model
+         self.train_dataset = train_dataset
+@@ -113,6 +117,7 @@ class Trainer:
+         self.checkpoint_dir = Path(checkpoint_dir)
+         self.normalization = normalization
+         self.input_key = str(input_key)
++        self.input_transform = input_transform
+         self.feature_normalization = (
+             feature_normalization
+             if feature_normalization is not None
+@@ -128,6 +133,9 @@ class Trainer:
+         self.logger = logger
+         self.save_last = bool(save_last)
+         self.compute_epoch_metrics = bool(compute_epoch_metrics)
++        self.resume_checkpoint = (
++            Path(resume_checkpoint) if resume_checkpoint is not None else None
++        )
+ 
+     # ------------------------------------------------------------------
+     def fit(self, epochs: int, *, run_config: dict[str, Any] | None = None) -> TrainingResult:
+@@ -141,9 +149,45 @@ class Trainer:
+ 
+         history: list[dict[str, float]] = []
+         stop_reason = "max_epochs"
++        start_epoch = 1
++        resumed_from: str | None = None
++        if self.resume_checkpoint is not None:
++            resume_path = Path(self.resume_checkpoint)
++            checkpoint = load_checkpoint(resume_path, map_location=self.device)
++            if int(checkpoint.get("seed", self.seed)) != self.seed:
++                raise ValueError(
++                    "Seed du checkpoint de reprise incohérente avec la configuration "
++                    f"({checkpoint.get('seed')} ≠ {self.seed})."
++                )
++            self.model.load_state_dict(checkpoint["model_state_dict"])
++            self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
++            if self.scheduler is not None and checkpoint.get("scheduler_state_dict") is not None:
++                self.scheduler.load_state_dict(checkpoint["scheduler_state_dict"])
++            start_epoch = int(checkpoint.get("epoch", 0)) + 1
++            resumed_from = str(resume_path)
++            resume_state = checkpoint.get("resume_state")
++            if isinstance(resume_state, dict):
++                history = [dict(row) for row in resume_state.get("history", [])]
++                early_state = resume_state.get("early_stopping")
++                if isinstance(early_state, dict):
++                    self.early_stopping.best = float(early_state.get("best", float("inf")))
++                    self.early_stopping.best_epoch = int(early_state.get("best_epoch", -1))
++                    self.early_stopping.epochs_without_improvement = int(
++                        early_state.get("epochs_without_improvement", 0)
++                    )
++                    self.early_stopping.stopped_epoch = early_state.get("stopped_epoch")
++                else:
++                    self.early_stopping.best = float(checkpoint.get("best_val_loss", float("inf")))
++                    self.early_stopping.best_epoch = start_epoch - 1
++            else:
++                self.early_stopping.best = float(checkpoint.get("best_val_loss", float("inf")))
++                self.early_stopping.best_epoch = start_epoch - 1
++            if not best_checkpoint.is_file():
++                source_best = resume_path.with_name("best_model.pt")
++                shutil.copy2(source_best if source_best.is_file() else resume_path, best_checkpoint)
+         started = time.perf_counter()
+ 
+-        for epoch in range(1, int(epochs) + 1):
++        for epoch in range(start_epoch, int(epochs) + 1):
+             epoch_started = time.perf_counter()
+             train_metrics = train_one_epoch(
+                 self.model,
+@@ -156,6 +200,7 @@ class Trainer:
+                 batch_size=self.batch_size,
+                 grad_clip=self.grad_clip,
+                 input_key=self.input_key,
++                input_transform=self.input_transform,
+             )
+             epoch_metrics: dict[str, float] = {}
+             if self.compute_epoch_metrics:
+@@ -168,6 +213,7 @@ class Trainer:
+                     device=self.device,
+                     batch_size=self.eval_batch_size,
+                     input_key=self.input_key,
++                    input_transform=self.input_transform,
+                 )
+             else:
+                 val_loss = validate_loss(
+@@ -179,6 +225,7 @@ class Trainer:
+                     device=self.device,
+                     batch_size=self.eval_batch_size,
+                     input_key=self.input_key,
++                    input_transform=self.input_transform,
+                 )
+             if self.scheduler is not None:
+                 self.scheduler.step(val_loss)
+@@ -202,7 +249,18 @@ class Trainer:
+             row.update(epoch_metrics)
+             history.append(row)
+ 
+-            if improved:
++            resume_state = {
++                "history": [dict(item) for item in history],
++                "early_stopping": {
++                    "best": float(self.early_stopping.best),
++                    "best_epoch": int(self.early_stopping.best_epoch),
++                    "epochs_without_improvement": int(
++                        self.early_stopping.epochs_without_improvement
++                    ),
++                    "stopped_epoch": self.early_stopping.stopped_epoch,
++                },
++            }
++            if improved or not best_checkpoint.is_file():
+                 save_checkpoint(
+                     best_checkpoint,
+                     model=self.model,
+@@ -215,6 +273,7 @@ class Trainer:
+                     seed=self.seed,
+                     git_commit=self.git_commit,
+                     best_val_loss=self.early_stopping.best,
++                    extra_state=resume_state,
+                 )
+             if last_checkpoint is not None:
+                 save_checkpoint(
+@@ -229,6 +288,7 @@ class Trainer:
+                     seed=self.seed,
+                     git_commit=self.git_commit,
+                     best_val_loss=self.early_stopping.best,
++                    extra_state=resume_state,
+                 )
+ 
+             if self.logger is not None:
+@@ -258,12 +318,14 @@ class Trainer:
+         self.model.load_state_dict(checkpoint["model_state_dict"])
+         self.model.eval()
+ 
+-        predictions, truths = predict_physical(
++        predictions, truths, validation_batch_ids = predict_physical(
+             self.model,
+             self.val_dataset,
+             device=self.device,
+             batch_size=self.eval_batch_size,
+             input_key=self.input_key,
++            input_transform=self.input_transform,
++            include_batch_metadata=True,
+         )
+         evaluation = evaluate_predictions(truths, predictions)
+         elapsed = time.perf_counter() - started
+@@ -287,6 +349,7 @@ class Trainer:
+             epochs_run=len(history),
+             stopped_early=bool(self.early_stopping.stopped_epoch is not None),
+             stop_reason=stop_reason,
++            batch_ids=validation_batch_ids,
+         )
+ 
+ 
+diff --git a/tests/test_architecture_contracts.py b/tests/test_architecture_contracts.py
+index 6012321..18636bd 100644
+--- a/tests/test_architecture_contracts.py
++++ b/tests/test_architecture_contracts.py
+@@ -39,10 +39,41 @@ def test_registry_ids_and_names_are_unique():
+ 
+ 
+ def test_declared_but_unimplemented_models_fail_explicitly():
+-    # M2 (cnn1d) est désormais implémenté ; gru/cnn_gru restent déclarés seuls.
+-    for key in ("gru", "cnn_gru"):
+-        with pytest.raises(ModelNotImplementedError, match="déclaré mais non implémenté"):
+-            build_model(key)
++    from coenergy.models.factory import _resolve_class
++    from coenergy.models.registry import ModelRecord
++
++    record = ModelRecord(
++        key="future_model",
++        model_id="M9",
++        name="M9_Future",
++        family="future",
++        version="0.1",
++        description="déclaré sans implémentation",
++        architecture="future",
++        module=None,
++        class_name=None,
++        default_config={},
++    )
++    with pytest.raises(ModelNotImplementedError, match="déclaré mais non implémenté"):
++        _resolve_class(record)
++
++
++def test_gru_and_cnn_gru_are_implemented_and_validate_contract():
++    for key, expected_layout in (("gru", "NTC"), ("cnn_gru", "NCT")):
++        metadata = model_metadata(key)
++        assert metadata["implemented"] is True
++        model = build_model(key, validate=True)
++        architecture = model.architecture_config()
++        assert architecture["input_layout"] == expected_layout
++        assert model.training is True
++        model.eval()
++        with torch.no_grad():
++            series = (
++                torch.zeros(2, 240, 2)
++                if expected_layout == "NTC"
++                else torch.zeros(2, 2, 240)
++            )
++            validate_model_output(model(series), batch_size=2)
+ 
+ 
+ def test_factory_builds_cnn1d_and_validates_contract():

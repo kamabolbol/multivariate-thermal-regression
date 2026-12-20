@@ -33,16 +33,47 @@ def _mlp_kwargs() -> dict:
 
 def test_registry_ids_and_names_are_unique():
     records = load_registry()
-    assert {"mean_baseline", "mlp", "cnn1d", "gru", "cnn_gru"} <= set(records)
+    assert {"mean_baseline", "mlp", "cnn1d", "gru", "cnn_gru", "lstm"} <= set(records)
     assert len({record.model_id for record in records.values()}) == len(records)
     assert len({record.name for record in records.values()}) == len(records)
 
 
 def test_declared_but_unimplemented_models_fail_explicitly():
-    # M2 (cnn1d) est désormais implémenté ; gru/cnn_gru restent déclarés seuls.
-    for key in ("gru", "cnn_gru"):
-        with pytest.raises(ModelNotImplementedError, match="déclaré mais non implémenté"):
-            build_model(key)
+    from coenergy.models.factory import _resolve_class
+    from coenergy.models.registry import ModelRecord
+
+    record = ModelRecord(
+        key="future_model",
+        model_id="M9",
+        name="M9_Future",
+        family="future",
+        version="0.1",
+        description="déclaré sans implémentation",
+        architecture="future",
+        module=None,
+        class_name=None,
+        default_config={},
+    )
+    with pytest.raises(ModelNotImplementedError, match="déclaré mais non implémenté"):
+        _resolve_class(record)
+
+
+def test_gru_and_cnn_gru_are_implemented_and_validate_contract():
+    for key, expected_layout in (("gru", "NTC"), ("cnn_gru", "NCT"), ("lstm", "NTC")):
+        metadata = model_metadata(key)
+        assert metadata["implemented"] is True
+        model = build_model(key, validate=True)
+        architecture = model.architecture_config()
+        assert architecture["input_layout"] == expected_layout
+        assert model.training is True
+        model.eval()
+        with torch.no_grad():
+            series = (
+                torch.zeros(2, 240, 2)
+                if expected_layout == "NTC"
+                else torch.zeros(2, 2, 240)
+            )
+            validate_model_output(model(series), batch_size=2)
 
 
 def test_factory_builds_cnn1d_and_validates_contract():

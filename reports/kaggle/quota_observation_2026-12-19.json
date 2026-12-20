@@ -1,0 +1,19 @@
+{
+  "schema_version": "coenergy_kaggle_quota_observation_v1",
+  "observed_at": "2026-12-19T08:12:05+00:00",
+  "source": "kaggle quota (Kaggle CLI 2.2.5, compte principal boulbebabouchelliga)",
+  "raw_stdout": "resource  used   remaining  total   refreshAt                  \n--------  -----  ---------  ------  ---------------------------\nGPU       0.32h  29.68h     30.00h  2026-12-26T00:00:00+00:00  \nTPU       0.00h  20.00h     20.00h  2026-12-26T00:00:00+00:00  ",
+  "gpu": {
+    "used_hours": 0.32,
+    "remaining_hours": 29.68,
+    "total_hours": 30.0,
+    "refresh_at": "2026-12-26T00:00:00+00:00"
+  },
+  "tpu": {
+    "used_hours": 0.0,
+    "remaining_hours": 20.0,
+    "total_hours": 20.0,
+    "refresh_at": "2026-12-26T00:00:00+00:00"
+  },
+  "note": "Relevé effectué pendant l'exécution des kernels p29 v2 (explainability, CPU) et p30 (M3 seed43, GPU) ; le temps GPU consommé évolue. Le relevé précédent du 2026-12-18T21:01:45Z indiquait 18,23 h utilisées et un renouvellement au 2026-12-19T00:00:00Z."
+}

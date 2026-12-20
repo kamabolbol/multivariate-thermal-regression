@@ -7,7 +7,7 @@ requires-python = "==3.12.*"
 dependencies = [
     "numpy>=1.26",
     "pandas>=2.1",
-    "pyarrow>=15.0",
+    "pyarrow>=15.0,<19",
     "scipy>=1.11",
     "scikit-learn>=1.4",
     "matplotlib>=3.8",
@@ -24,11 +24,23 @@ dependencies = [
 # Airflow n'est volontairement pas verrouillé : l'adaptateur
 # `quality/integrations/airflow.py` reste importable sans dépendance installée.
 viz = ["streamlit>=1.30"]
+# Extras d'explicabilite et d'optimisation : optionnels, epingles, a importer
+# paresseusement. La compatibilite d'installation Python 3.12 / torch 2.6.0
+# doit etre verifiee avant toute installation (non installee par defaut).
+explain-captum = ["captum==0.8.0"]
+explain-shap = ["shap==0.47.0"]
+tuning = ["optuna==4.2.0"]
 
 [dependency-groups]
 dev = [
     "pytest>=8.0",
     "ruff>=0.3",
+]
+notebook = [
+    "ipykernel>=6.29",
+    "nbclient>=0.10",
+    "nbformat>=5.10",
+    "nbconvert>=7.16",
 ]
 
 [build-system]
@@ -40,6 +52,7 @@ packages = ["src/coenergy"]
 
 [tool.uv]
 package = true
+default-groups = ["dev", "notebook"]
 
 [[tool.uv.index]]
 name = "pytorch-cu124"
@@ -55,3 +68,4 @@ target-version = "py312"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]

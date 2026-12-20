@@ -1,0 +1,14 @@
+protocol_version: physics_informed_v001
+status: disabled_no_approved_extra_constraint
+enabled: false
+existing_contract_constraints:
+  - outputs_positive
+  - "HLC = HLC_mit + HLC_ext"
+approved_extra_constraints: []
+decision_document: docs/decisions/physics_informed_decision_v001.md
+rationale: >-
+  Aucune relation physique supplémentaire établie et documentée n'est disponible
+  au-delà de la positivité et de la reconstruction HLC. Aucune pénalité arbitraire
+  n'est implémentée ; toute activation ultérieure exige une proposition écrite
+  et une décision humaine explicite.
+test_batches_used: false

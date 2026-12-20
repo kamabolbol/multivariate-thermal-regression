@@ -21,8 +21,10 @@ from coenergy.models.registry import REGISTRY_PATH
 from coenergy.models.registry import load_registry as _load_registry
 
 # MLflow 3 bloque le backend filesystem par défaut. Le contournement est
-# volontaire et documenté dans docs/reproducibility.md ; il doit être posé
-# AVANT toute création de store.
+# volontaire, local au processus et documenté dans docs/reproducibility.md ; il
+# doit être posé AVANT tout import MLflow ou toute création de store. Le backend
+# par défaut du projet est SQLite (configs/mlflow.yaml), pour lequel cette
+# variable n'est pas nécessaire.
 os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
 
 
@@ -126,8 +128,87 @@ def get_env_tags(
 # Configuration MLflow
 # ---------------------------------------------------------------------------
 def get_tracking_uri() -> str:
-    """Lit l'URI absolu depuis ``configs/mlflow.yaml`` via :mod:`coenergy.config`."""
+    """Lit l'URI absolu (surcharge explicite de profil d'exécution acceptée).
+
+    ``COENERGY_MLFLOW_TRACKING_URI`` est posée uniquement par les scripts
+    lorsqu'un profil d'exécution explicite (local/Kaggle) est sélectionné.
+    Sans surcharge, le comportement historique de ``configs/mlflow.yaml`` est
+    strictement conservé.
+    """
+
+    override = os.environ.get("COENERGY_MLFLOW_TRACKING_URI", "").strip()
+    if override:
+        return override
     return load_project_config().tracking.tracking_uri
+
+
+def _sqlite_database_path(tracking_uri: str) -> Path | None:
+    """Chemin fichier d'une URI SQLite SQLAlchemy (``sqlite:///...``)."""
+
+    if not tracking_uri.startswith("sqlite:///"):
+        return None
+    raw = tracking_uri[len("sqlite:///"):]
+    if raw in {"", ":memory:"}:
+        return None
+    path = Path(raw).expanduser()
+    return path if path.is_absolute() else (Path.cwd() / path).resolve()
+
+
+def configure_mlflow_environment(tracking_uri: str | None = None) -> dict[str, Any]:
+    """Pose/valide l'environnement MLflow AVANT tout import ou accès au store.
+
+    Centralise le backend et évite le recours à un import MLflow précoce dans
+    les scripts. Retourne le rapport de validation du backend.
+    """
+
+    report = validate_mlflow_backend(tracking_uri)
+    if report["backend"] == "file":
+        os.environ["MLFLOW_ALLOW_FILE_STORE"] = "true"
+    elif report["backend"] == "sqlite":
+        path = _sqlite_database_path(report["tracking_uri"])
+        if path is not None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+    return report
+
+
+def validate_mlflow_backend(tracking_uri: str | None = None) -> dict[str, Any]:
+    """Validation explicite du backend MLflow avant toute utilisation.
+
+    Le backend fichier est autorisé uniquement via la variable locale au
+    processus ``MLFLOW_ALLOW_FILE_STORE=true`` (posée ici avant le store).
+    SQLite est le backend portable privilégié ; la variable fichier n'est pas
+    modifiée pour SQLite.
+    """
+
+    uri = tracking_uri or get_tracking_uri()
+    if not isinstance(uri, str) or not uri.strip():
+        raise RuntimeError("URI de tracking MLflow vide.")
+    is_file = uri.startswith("file:")
+    if is_file:
+        os.environ["MLFLOW_ALLOW_FILE_STORE"] = "true"
+    backend = "file" if is_file else "sqlite" if uri.startswith("sqlite:") else "remote"
+    allowed = os.environ.get("MLFLOW_ALLOW_FILE_STORE", "").lower() in {"1", "true", "yes"}
+    if is_file and not allowed:
+        raise RuntimeError(
+            "Backend MLflow fichier refusé : MLFLOW_ALLOW_FILE_STORE doit valoir true "
+            "dans ce processus."
+        )
+    return {
+        "tracking_uri": uri,
+        "backend": backend,
+        "allow_file_store": bool(allowed),
+    }
+
+
+def get_artifact_root() -> str | None:
+    """Racine d'artefacts MLflow (séparée du tracking SQLite), surchargable."""
+
+    override = os.environ.get("COENERGY_MLFLOW_ARTIFACT_ROOT", "").strip()
+    if override:
+        if "://" in override:
+            return override
+        return Path(override).expanduser().resolve().as_uri()
+    return load_project_config().tracking.artifact_root
 
 
 def setup_mlflow(
@@ -135,21 +216,33 @@ def setup_mlflow(
     *,
     experiment_name: str | None = None,
 ):
-    """Configure MLflow : tracking URI + expérience.
+    """Configure MLflow : validation backend + tracking URI + expérience.
 
-    Args:
-        experiment_key : clé courte déclarée dans ``configs/mlflow.yaml``.
-        experiment_name : nom explicite d'expérience (prioritaire sur la clé
-            lorsqu'il est fourni).
-
-    Returns:
-        module mlflow configuré.
+    La configuration du backend et des variables d'environnement est faite
+    avant le premier import de ``mlflow``. L'expérience est créée si nécessaire
+    avec la racine d'artefacts configurée (``artifact_root``), ce qui découple
+    les métadonnées SQLite des artefacts sur disque.
     """
-    import mlflow
 
     tracking = load_project_config().tracking
-    mlflow.set_tracking_uri(tracking.tracking_uri)
-    mlflow.set_experiment(experiment_name or tracking.experiment_name(experiment_key))
+    backend = configure_mlflow_environment(get_tracking_uri())
+
+    import mlflow
+    from mlflow.tracking import MlflowClient
+
+    mlflow.set_tracking_uri(backend["tracking_uri"])
+    client = MlflowClient(tracking_uri=backend["tracking_uri"])
+    name = experiment_name or tracking.experiment_name(experiment_key)
+    existing = client.get_experiment_by_name(name)
+    if existing is None:
+        artifact_root = get_artifact_root()
+        kwargs: dict[str, Any] = {}
+        if artifact_root:
+            kwargs["artifact_location"] = artifact_root
+        experiment_id = client.create_experiment(name, **kwargs)
+    else:
+        experiment_id = existing.experiment_id
+    mlflow.set_experiment(experiment_id=experiment_id)
     return mlflow
 
 
@@ -272,15 +365,17 @@ def run_smoke_test(
     Raises:
         RuntimeError : si l'une des vérifications échoue.
     """
-    import mlflow
-    from mlflow.tracking import MlflowClient
-
-    previous_uri = mlflow.get_tracking_uri()
     temporary_dir: tempfile.TemporaryDirectory | None = None
 
     if tracking_uri is None:
         temporary_dir = tempfile.TemporaryDirectory(prefix="coenergy_mlflow_smoke_")
         tracking_uri = Path(temporary_dir.name).as_uri()
+
+    configure_mlflow_environment(tracking_uri)
+    import mlflow
+    from mlflow.tracking import MlflowClient
+
+    previous_uri = mlflow.get_tracking_uri()
 
     experiment_name = f"smoke_{uuid.uuid4().hex[:12]}"
     run_id: str | None = None
@@ -338,6 +433,8 @@ def run_smoke_test(
 
 __all__ = [
     "REGISTRY_PATH",
+    "configure_mlflow_environment",
+    "get_artifact_root",
     "get_env_tags",
     "get_model_tags",
     "get_tracking_uri",
@@ -347,4 +444,5 @@ __all__ = [
     "setup_mlflow",
     "start_model_run",
     "start_pipeline_run",
+    "validate_mlflow_backend",
 ]

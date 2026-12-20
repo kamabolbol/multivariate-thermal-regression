@@ -1,0 +1,1 @@
+337d276217a18f9d399f0b8e3dcf54292a295a6cafe4d086b4febe23aa051894  configs/releases/coenergy_m4_release_v001.json

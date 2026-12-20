@@ -1,0 +1,186 @@
+{
+  "schema_version": "coenergy_assessment_acceptance_a01_a20_v1",
+  "generated_at": "2026-12-20T11:00:00+00:00",
+  "scope": "Évaluation finale des critères d'acceptation A01–A20 de l'assessment CoEnergy, sans accès aux batches 35–40.",
+  "verdict": "ASSESSMENT_BLOCKED",
+  "verdict_rationale": "Tous les pans indépendants autorisés sont finalisés et vérifiés (notebook 16 sections exécuté avec un véritable kernel Jupyter, package PyTorch importable, UV/Jupyter validé, 530 tests PASS, docs alignées), mais le test final indépendant 35–40 et la release restent bloqués par G05 PASS_WITH_WARNINGS non strict, G07 FAIL (P14_ACCESS_IMPLEMENTED=false), G10 BLOCKED et G15 NOT_EXECUTED.",
+  "counts": {
+    "PASS": 12,
+    "PASS_WITH_WARNINGS": 7,
+    "BLOCKED": 1
+  },
+  "criteria": [
+    {
+      "id": "A01",
+      "criterion": "Audit du dépôt",
+      "expected": "Complet",
+      "status": "PASS",
+      "evidence": "docs/reports/finalization/global_project_audit.md/.json, git_inventory.md, github_publishability_audit.md",
+      "comment": "Inventaire Git, code, configs, notebooks, tests, docs, rapports, hashes et blocages documentés sans accès à Batchs/."
+    },
+    {
+      "id": "A02",
+      "criterion": "Provenance des runs",
+      "expected": "Vérifiée",
+      "status": "PASS_WITH_WARNINGS",
+      "evidence": "reports/final/final_validation_report.json, reports/final/mlflow_sqlite_validation_report.json, reports/final/new_runs_inventory.json",
+      "comment": "6/6 runs M0–M5 VERIFIED (artefacts, MLflow SQLite, prédictions, checkpoints) ; réserve : provenance Git limitée pour certains historiques et échecs remplacés conservés."
+    },
+    {
+      "id": "A03",
+      "criterion": "Modèles M0–M5",
+      "expected": "Vérifiés",
+      "status": "PASS",
+      "evidence": "docs/reports/finalization/global_project_audit.json (model_architecture_audit), docs/reports/finalization/scientific_audit.json, docs/model_card.md",
+      "comment": "Instanciation défensive et forward synthétique : dimensions, layouts NCT/NTC, paramètres (M0 0, M1 4229, M2 36581, M3 13381, M4 19557, M5 17733), positivité, identité HLC, déterminisme, contrats de sortie."
+    },
+    {
+      "id": "A04",
+      "criterion": "PyTorch",
+      "expected": "Exclusif pour le Deep Learning",
+      "status": "PASS",
+      "evidence": "src/coenergy/models/*.py, grep tensorflow/keras/jax = 0 import",
+      "comment": "Toutes les architectures DL M1–M5 reposent sur PyTorch ; aucune dépendance DL concurrente détectée."
+    },
+    {
+      "id": "A05",
+      "criterion": "Architecture Python",
+      "expected": "Cohérente et importable",
+      "status": "PASS",
+      "evidence": "src/coenergy/, tests/, pyproject.toml, uv run python -c 'import coenergy'",
+      "comment": "Package importable depuis l'environnement UV, modules propriétaires réutilisés sans duplication, tests d'architecture et de contrats PASS."
+    },
+    {
+      "id": "A06",
+      "criterion": "Typage et documentation",
+      "expected": "Vérifiés",
+      "status": "PASS_WITH_WARNINGS",
+      "evidence": "docstrings/annotations des modules de finalisation, docs/architecture.md, docs/reports/finalization/architecture_documentation.md, ruff check src tests scripts",
+      "comment": "Modules de finalisation typés et documentés ; réserve : dette historique de formatage/typage partiel hors périmètre ciblé, non masquée."
+    },
+    {
+      "id": "A07",
+      "criterion": "UV",
+      "expected": "Installation validée",
+      "status": "PASS",
+      "evidence": "pyproject.toml, uv.lock, .python-version, uv lock --check, uv sync --frozen --all-groups --extra explain-captum --extra explain-shap --extra tuning",
+      "comment": "Environnement Python 3.12.15, torch 2.6.0+cu124 et stack Jupyter (ipykernel 7.4.0, nbclient 0.11.0, nbconvert 7.18.0, nbformat 5.11.1) validés dans .venv ; extras optionnels préservés."
+    },
+    {
+      "id": "A08",
+      "criterion": "Lockfile",
+      "expected": "Cohérent",
+      "status": "PASS",
+      "evidence": "uv.lock, commande uv lock --check",
+      "comment": "uv lock --check : Resolved 177 packages ; aucun écart de résolution."
+    },
+    {
+      "id": "A09",
+      "criterion": "Tests",
+      "expected": "Exécutés et rapportés",
+      "status": "PASS",
+      "evidence": "docs/reports/finalization/final_delivery_report.md, verification_summary.json, pytest_finalization.log, junit_finalization.xml",
+      "comment": "Suite complète : 530 passed, 4 warnings in 305.29s ; Ruff src/tests/scripts : All checks passed! ; tests ciblés release/garde/modèles PASS."
+    },
+    {
+      "id": "A10",
+      "criterion": "Notebook",
+      "expected": "Exécuté de bout en bout",
+      "status": "PASS",
+      "evidence": "notebooks/assessment_coenergy_final.ipynb, docs/reports/finalization/assessment_notebook_execution_report.json, assessment_notebook_verification.json",
+      "comment": "Véritable kernel Jupyter ipykernel python3 dans l'environnement UV : 16/16 cellules code exécutées, 0 erreur, 16 sections, 6 figures PNG réelles, imports coenergy."
+    },
+    {
+      "id": "A11",
+      "criterion": "EDA",
+      "expected": "Complète et interprétée",
+      "status": "PASS_WITH_WARNINGS",
+      "evidence": "notebooks/assessment_coenergy_final.ipynb sections 2–3, docs/reports/finalization/scientific_audit.md/.json",
+      "comment": "Audit données/features, statistiques, distributions, colinéarité, contraintes et figures ; réserve : pas d'EDA exhaustif par famille/scénario, limites d'indépendance documentées."
+    },
+    {
+      "id": "A12",
+      "criterion": "Comparaison interne",
+      "expected": "Vérifiée",
+      "status": "PASS",
+      "evidence": "reports/final_comparison/final_comparison.json, docs/reports/finalization/experiments_inventory.md",
+      "comment": "6/6 runs vérifiés sur validation interne 1–28 ; comparaison par cible MAE/RMSE/R²/biais/NMBE strictement descriptive (eligible_for_selection=false)."
+    },
+    {
+      "id": "A13",
+      "criterion": "Mission 2",
+      "expected": "Résultats réconciliés",
+      "status": "PASS_WITH_WARNINGS",
+      "evidence": "reports/kaggle/raw/p23_mission2_v6/output/mission2_complete_v001/mission2_complete_manifest.json, audit provenance, Mission 2 interne M4",
+      "comment": "Manifeste SHA vérifié 30/30 fichiers, provenance M3 corrigée/documentée, analyses A–J descriptives ; réserve : 1 WARNING auto-référentiel historique non modifié."
+    },
+    {
+      "id": "A14",
+      "criterion": "Explicabilité",
+      "expected": "Résultats et limites vérifiés",
+      "status": "PASS_WITH_WARNINGS",
+      "evidence": "reports/kaggle/raw/p29_explainability_v2/output/explainability/reports/campaign_report.json",
+      "comment": "27 tentatives, 24 succès, 3 échecs shap_deep (background requis) non masqués, stabilité IG max_abs_diff=0.0, attribution HLC dérivée."
+    },
+    {
+      "id": "A15",
+      "criterion": "Test 35–40",
+      "expected": "Exécuté selon les gates",
+      "status": "BLOCKED",
+      "evidence": "docs/reports/release/gates_g01_g15.json, authorization_status.json, final_test_report_m4.md",
+      "comment": "Non exécuté (NOT_EXECUTED_BLOCKED) : G05 PASS_WITH_WARNINGS non PASS strict, G07 FAIL (P14_ACCESS_IMPLEMENTED=false), G10 BLOCKED, G15 NOT_EXECUTED ; aucun batch 35–40 accédé."
+    },
+    {
+      "id": "A16",
+      "criterion": "Absence de fuite",
+      "expected": "Vérifiée",
+      "status": "PASS",
+      "evidence": "configs/final_protocol.lock.json, configs/splits/internal_v001.json, final_test_guard.py, tests/test_final_test_guard.py, tests/test_release_m4.py",
+      "comment": "Split interne 1–28, normalisation train-only, batches 29–34 non utilisés pour sélection, accès 35–40 refusé par garde, manifestes test_batches_accessed=false."
+    },
+    {
+      "id": "A17",
+      "criterion": "Documentation",
+      "expected": "Cohérente",
+      "status": "PASS",
+      "evidence": "README.md, JOURNAL.md, notebooks/README.md, docs/, docs/reports/finalization/, docs/reports/release/",
+      "comment": "Documentation alignée sur l'état réel : UV/Jupyter, notebook 16 sections, 530 tests, gates et release BLOCKED."
+    },
+    {
+      "id": "A18",
+      "criterion": "GitHub",
+      "expected": "Structure propre",
+      "status": "PASS_WITH_WARNINGS",
+      "evidence": "docs/reports/finalization/github_publishability_audit.md, .gitignore",
+      "comment": ".gitignore corrigé pour publier docs/reports/release/, notebooks/release/, reports/release/ ; aucun secret réel détecté ; réserve : fichiers historiques non suivis, script sys (~46,7 Mo), aucun commit/staging."
+    },
+    {
+      "id": "A19",
+      "criterion": "Rapport final",
+      "expected": "Présent",
+      "status": "PASS",
+      "evidence": "docs/reports/finalization/final_delivery_report.md, final_project_status.md, acceptance_criteria_a01_a20.md/.json, docs/reports/release/final_test_report.md",
+      "comment": "Rapport de clôture, statut, critères d'acceptation et rapport de test final bloqué présents et cohérents."
+    },
+    {
+      "id": "A20",
+      "criterion": "Reproductibilité",
+      "expected": "Démontrée dans les limites documentées",
+      "status": "PASS_WITH_WARNINGS",
+      "evidence": "docs/reproducibility.md, docs/reports/finalization/reproducibility_report.md, uv.lock, scripts/execute_notebook_kernel.py",
+      "comment": "Versions verrouillées, commandes UV testées, notebook exécuté par kernel réel, seeds et artefacts documentés ; réserves : déterminisme GPU non garanti et test final non exécuté."
+    }
+  ],
+  "release_status": "BLOCKED",
+  "authorization_status": "NOT_GRANTED",
+  "report_integration_status": "REPORT_INTEGRATION_BLOCKED",
+  "test_final_status": "NOT_EXECUTED_BLOCKED",
+  "test_batches_accessed": false,
+  "restrictions_respected": {
+    "no_retraining": true,
+    "no_batch_35_40_access": true,
+    "historical_results_modified": false,
+    "protocol_lock_modified": false,
+    "git_commit_push_staging": false
+  }
+}

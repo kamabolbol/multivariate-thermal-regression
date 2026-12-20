@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-17T08:58:22+00:00",
+  "python_version": "3.12.15",
+  "torch_version": "2.6.0+cu124",
+  "mlflow_version": "3.18.1",
+  "cuda_available": true,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "cudnn_version": 90100,
+  "cpu_count": 16,
+  "ram_total_bytes": 8016416768,
+  "ram_available_bytes": 2360143872,
+  "tags": {
+    "git_commit": "5c13eaaa83340767e27a3540ea0ca04d2742a0e4",
+    "git_parent_commit": "e4ceda7cf641354eaa72b556666470719a0e36f4",
+    "git_branch": "experiment/m2-cnn1d-kaggle",
+    "git_dirty": "True",
+    "provenance_source": "git",
+    "git_available": "True",
+    "git_history_included": "True",
+    "parent_verification": "verified_by_git",
+    "source_tree_clean": "False",
+    "python_version": "3.12.15",
+    "torch_version": "2.6.0+cu124",
+    "cuda_available": "True",
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "mlflow_version": "3.18.1"
+  }
+}

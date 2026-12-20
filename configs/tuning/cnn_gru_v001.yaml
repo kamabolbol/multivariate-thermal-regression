@@ -1,0 +1,55 @@
+# P7 — Étude Optuna M4 CNN1D-GRU sur folds internes disjoints 1–28 (dry-run par défaut).
+# Aucun accès aux batches 29–34 ou 35–40. Une étude par cible (MAE), jamais de R² global.
+schema_version: coenergy_optuna_tuning_v1
+protocol_version: optuna_v001
+description: "Recherche d'hyperparamètres M4 CNN1D-GRU sur folds internes disjoints 1–28."
+dry_run: true
+model_key: cnn_gru
+base_config: configs/models/m4_cnn_gru.yaml
+split_manifest: configs/splits/internal_v001.json
+n_folds: 5
+seed: 42
+targets: [HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf]
+metric: mae
+direction: minimize
+search_space:
+  conv_channels:
+    type: categorical
+    choices: [[16], [32], [64]]
+  hidden_size:
+    type: int
+    low: 32
+    high: 128
+    step: 16
+  num_layers:
+    type: int
+    low: 1
+    high: 2
+  dropout:
+    type: float
+    low: 0.0
+    high: 0.3
+    step: 0.05
+  lr:
+    type: float
+    low: 0.0001
+    high: 0.005
+    log: true
+  weight_decay:
+    type: float
+    low: 0.000001
+    high: 0.01
+    log: true
+training_overrides:
+  epochs: 30
+  patience: 6
+budget:
+  n_trials: 20
+  timeout_seconds: null
+storage_uri: sqlite:///checkpoints/tuning/optuna_cnn_gru.db
+reports_root: reports/tuning/cnn_gru
+experiment_name: "CoEnergy-Optuna-CNNGru"
+limits:
+  - "Folds batch_holdout disjoints dans 1–28 ; aucune sélection sur 29–34 ou 35–40."
+  - "Normalisation ajustée sur le train de chaque fold uniquement."
+  - "Objectif scalaire par cible ; aucun score global unique."

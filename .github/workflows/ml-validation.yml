@@ -2,9 +2,9 @@ name: ML Validation
 
 on:
   push:
-    branches: [main, baseline-reference]
+    branches: [main, baseline-reference, experiment/m2-cnn1d-kaggle]
   pull_request:
-    branches: [main, baseline-reference]
+    branches: [main, baseline-reference, experiment/m2-cnn1d-kaggle]
   workflow_dispatch:
 
 permissions:
@@ -33,16 +33,16 @@ jobs:
         run: uv sync --locked --no-install-package torch
 
       - name: Installer torch CPU
-        run: uv pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+        run: uv pip install --python .venv/bin/python "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
 
       - name: Configuration canonique (batch 256)
-        run: uv run python scripts/ci_checks.py configs --report reports/ml_configs.md
+        run: uv run --no-sync python scripts/ci_checks.py configs --report reports/ml_configs.md
 
       - name: Manifeste M0/M1 versionné
-        run: uv run python scripts/ci_checks.py manifest --report reports/ml_manifest.md
+        run: uv run --no-sync python scripts/ci_checks.py manifest --report reports/ml_manifest.md
 
       - name: Intégrité expérimentale (test set verrouillé)
-        run: uv run python scripts/ci_checks.py integrity --report reports/ml_integrity.md
+        run: uv run --no-sync python scripts/ci_checks.py integrity --report reports/ml_integrity.md
 
       - name: Résumé
         run: |
@@ -109,4 +109,4 @@ jobs:
       - name: Vérifier M0/M1 contre le manifeste
         env:
           MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
-        run: uv run python scripts/verify_mlflow_reference.py
+        run: uv run --no-sync python scripts/verify_mlflow_reference.py

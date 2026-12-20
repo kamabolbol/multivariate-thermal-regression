@@ -1,0 +1,118 @@
+{
+  "schema_version": "coenergy_release_authorization_status_v1",
+  "evaluated_at": "2026-12-20T09:44:00+00:00",
+  "authorization_name": "PROJECT_OWNER_CONDITIONAL_AUTHORIZATION",
+  "authorization_status": "NOT_GRANTED",
+  "authorization_triggered": false,
+  "conditional_authorization_validated": false,
+  "test_access_authorized": false,
+  "final_test_access_granted": false,
+  "release_status": "BLOCKED",
+  "report_integration_status": "REPORT_INTEGRATION_BLOCKED",
+  "candidate_release_id": "coenergy_m4_release_v001",
+  "candidate_run_id": "381c3194a2ab4888a0fabe1de1938e45",
+  "hashes": {
+    "protocol_lock_sha256": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+    "split_file_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+    "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+    "m4_checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+    "m4_predictions_sha256": "72c73add27e020b9c03070ccc4f361b5b204b90f5034cb051f6aa6bdb65ff37b",
+    "m4_normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+    "release_manifest_sha256": "337d276217a18f9d399f0b8e3dcf54292a295a6cafe4d086b4febe23aa051894"
+  },
+  "gate_results": {
+    "G01": "PASS",
+    "G02": "PASS",
+    "G03": "PASS",
+    "G04": "PASS",
+    "G05": "PASS_WITH_WARNINGS",
+    "G06": "PASS",
+    "G07": "FAIL",
+    "G08": "PASS",
+    "G09": "PASS",
+    "G10": "BLOCKED",
+    "G11": "PASS",
+    "G12": "PASS",
+    "G13": "PASS",
+    "G14": "PASS",
+    "G15": "NOT_EXECUTED"
+  },
+  "failing_or_blocking_gates": [
+    "G05",
+    "G07",
+    "G10",
+    "G15"
+  ],
+  "blocking_reasons": [
+    "G05 PASS_WITH_WARNINGS: identité historique M4 confirmée avec avertissements (architecture, entrées séries brutes (2,240), ordre canonique des sorties ; provenance Git limitée ; écart de libellé historique features_30_v002 / HLC-Hb_ext-Hb_mit vs séries brutes / HLC-HLC_mit-HLC_ext). Le manifeste historique v001 reste intact et la proposition corrigée v002_proposed n'est pas activée ; G05 n'est pas PASS et reste bloquant pour la règle stricte G02–G15 PASS.",
+    "G07 FAIL: P14_ACCESS_IMPLEMENTED=false: aucun mécanisme officiel de déverrouillage sûr n'est implémenté/testé.",
+    "Conditions G01–G15 non toutes satisfaites: G05 PASS_WITH_WARNINGS, G07 FAIL, G10 BLOCKED, G15 NOT_EXECUTED."
+  ],
+  "actions_performed": [
+    "Audits et inventaires en lecture seule",
+    "Vérification des artefacts M4 et recalcul des métriques internes",
+    "Création du manifeste de gel release M4",
+    "Smoke test synthétique déterministe sur données autorisées",
+    "Évaluation formelle G01–G15 et constat de non-satisfaction",
+    "Réconciliation en lecture seule de l'identité historique M4 et proposition de manifeste corrigé v002 non activée",
+    "Provisionnement de la stack Jupyter dans l'environnement UV (groupe notebook) et exécution réelle des notebooks avec un véritable kernel ipykernel",
+    "Audit des architectures/paramètres/contrats M0–M5 et réconciliation des preuves MLflow archivées"
+  ],
+  "actions_not_performed": [
+    "Aucune ouverture des batches 35–40",
+    "Aucune autorisation conditionnelle déclenchée",
+    "Aucun réentraînement, recalibrage, seuil post-hoc, nouveau seed ou campagne GPU",
+    "Aucun Optuna; uv lock/uv sync exécutés uniquement pour ajouter la stack Jupyter requise et préserver les extras, sans modifier le verrou de protocole",
+    "Aucune modification du verrou, du split, du garde ou des artefacts/manifestes historiques",
+    "Aucun commit, push ou suppression"
+  ],
+  "required_before_any_test_access": [
+    "Finaliser G05 par décision humaine explicite : approuver et activer formellement la correction du manifeste (configs/releases/coenergy_m4_release_v002_proposed.json, actuellement NON ACTIVÉE) ou fournir un autre candidat conforme au protocole, sans altérer le verrou ni les faits historiques et sans conversion silencieuse de PASS_WITH_WARNINGS en PASS.",
+    "Implémenter et tester un mécanisme officiel de déverrouillage sûr distinct du garde d entraînement (G07), sans modifier le verrou ni les garanties historiques.",
+    "Réévaluer G01–G15; déclencher PROJECT_OWNER_CONDITIONAL_AUTHORIZATION uniquement si toutes les conditions sont satisfaites.",
+    "Exécuter alors un seul passage 35–40 sans réentraînement/réglage, produire métriques, contrôles physiques, Mission 2 finale, manifestes et rapports séparés.",
+    "Mettre à jour le notebook d assessment et le rapport d intégration avec les résultats réels (statut REPORT_INTEGRATION_COMPLETE)."
+  ],
+  "notebook_assessment_status": "EXECUTED_REAL_JUPYTER_KERNEL_WITH_FINAL_TEST_BLOCKED",
+  "notes": [
+    "Aucun résultat final 35–40 n est simulé ou présenté comme obtenu.",
+    "Le notebook d assessment (16 sections) affiche explicitement FINAL_TEST_INCOMPLETE/BLOCKED pour les sections finales.",
+    "Le rapport d intégration global reste REPORT_INTEGRATION_BLOCKED tant que le test final n est pas exécuté.",
+    "Le verrou de protocole, le split, la normalisation et les manifestes historiques restent inchangés."
+  ],
+  "gates_pass_with_warnings": [
+    "G05"
+  ],
+  "historical_definition_conflicts": [
+    {
+      "code": "CANDIDATE_INPUT_MISMATCH",
+      "prompt": "features_30_v002, dimension d'entrée 30",
+      "actual": "séries brutes T_int/U (NCT, 2 x 240), normalisation train-only",
+      "blocking_in_active_v001": true,
+      "blocking_in_proposed_manifest": false,
+      "reconciliation_status": "RESOLVED_IN_PROPOSAL_NOT_ACTIVATED"
+    },
+    {
+      "code": "CANDIDATE_OUTPUT_ORDER_MISMATCH",
+      "prompt": [
+        "HLC",
+        "Hb_ext",
+        "Hb_mit",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "actual": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "blocking_in_active_v001": true,
+      "blocking_in_proposed_manifest": false,
+      "reconciliation_status": "RESOLVED_IN_PROPOSAL_NOT_ACTIVATED"
+    }
+  ]
+}

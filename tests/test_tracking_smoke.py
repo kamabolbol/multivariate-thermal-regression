@@ -119,7 +119,8 @@ def test_modele_inconnu_refuse(isolated_tracking):
         pass
 
 
-def test_registre_cinq_modeles():
+def test_registre_six_modeles():
     registry = tracking_module.load_model_registry()
-    assert len(registry) == 5
+    assert len(registry) == 6
     assert get_model_tags("cnn_gru")["model_id"] == "M4"
+    assert get_model_tags("lstm")["model_id"] == "M5"

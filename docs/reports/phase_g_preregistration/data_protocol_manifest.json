@@ -1,0 +1,187 @@
+{
+  "schema_version": "coenergy_phase_g_data_protocol_manifest_v1",
+  "generated_at": "2026-12-20T12:26:58+00:00",
+  "phase": "G1",
+  "date": "2026-12-20",
+  "input_contract": {
+    "channels": [
+      "indoor_temperature",
+      "indoor_U"
+    ],
+    "input_labels": [
+      "T_int",
+      "U"
+    ],
+    "timesteps": 240,
+    "dt_seconds": 120,
+    "window_hours": 8,
+    "units": {
+      "T_int": "°C",
+      "U": "W"
+    }
+  },
+  "output_contract": {
+    "targets_order": [
+      "HLC",
+      "HLC_mit",
+      "HLC_ext",
+      "tau_b",
+      "tau_n",
+      "tau_inf"
+    ],
+    "units": {
+      "HLC": "W/K",
+      "HLC_mit": "W/K",
+      "HLC_ext": "W/K",
+      "tau_b": "h",
+      "tau_n": "h",
+      "tau_inf": "h"
+    },
+    "hlc_identity": "HLC = HLC_mit + HLC_ext",
+    "positivity_required": true,
+    "notes": "Les tau_* suivent la convention existante en heures ; aucune conversion silencieuse."
+  },
+  "features_contract": {
+    "feature_version": "features_30_v002",
+    "feature_count": 30,
+    "families": {
+      "statistical": 16,
+      "temporal": 8,
+      "heating": 4,
+      "physical": 2
+    },
+    "normalization_hash": "b48262c70e847ca557aae00b70c1a649fe59db77bcbc7899ff19987b981bffdb",
+    "normalization_reference": "standard_v001.json",
+    "fit_on": "train_only",
+    "batch_ids_fit": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "n_rows_fit": 1400000
+  },
+  "split_protocol": {
+    "split_file": "configs/splits/internal_v001.json",
+    "split_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+    "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+    "split_version": "internal_v001",
+    "strategy": "row_random",
+    "seed": 42,
+    "source_batches": [
+      1,
+      28
+    ],
+    "train_batch_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "val_batch_ids": null,
+    "n_train_rows": 1260000,
+    "n_val_rows": 140000,
+    "dataset_fingerprint": "577b8fa13e9610a11b148447fb1e9eb4f85746ba21dde7daaea374ff0941c917",
+    "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+    "test_batches_accessed": false,
+    "limitations": [
+      "Clé (batch_id, row) opérationnelle de traçabilité, pas un identifiant scientifique officiel.",
+      "Aucune métadonnée de bâtiment/scénario/famille n'est disponible ; l'hypothèse d'indépendance des simulations doit être documentée."
+    ]
+  },
+  "data_roles": {
+    "development_internal": {
+      "batches": "1–28",
+      "use": "entraînement et validation interne; split internal_v001; aucune sélection sur 29–34",
+      "allowed_for_phase_g_reporting": true
+    },
+    "historical_descriptive": {
+      "batches": "29–34",
+      "use": "analyses historiques descriptives séparées (reports/m2_scientific_analysis 300 000 lignes) ; jamais utilisées pour la sélection",
+      "protocol_separated": true,
+      "allowed_for_phase_g_reporting": "uniquement avec étiquette de protocole distincte"
+    },
+    "independent_final": {
+      "batches": "35–40",
+      "use": "test indépendant final; non ouvert; dataset coenergy-final-test interdit",
+      "accessed_in_phase_g": false,
+      "test_access_authorized": false
+    }
+  },
+  "dataset_manifest_metadata": {
+    "path": "data/manifests/dataset_manifest.json",
+    "sha256": "bbdfd9be18bd893475176b90180a62b62b85db5d290d6d7671f2cf8657586984",
+    "n_batches_listed": 40,
+    "n_batches_inspected": 34,
+    "note": "Métadonnées uniquement ; aucun batch 35–40 inspecté/chargé en Phase G."
+  },
+  "protocol_references": {
+    "configs/final_protocol.lock.json": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+    "configs/splits/internal_v001.json": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+    "data/processed/normalization.json": "62999c06f038fca41a352f2d1d146bde7200ded23407e754d050fdb1b8d9094a",
+    "data/manifests/dataset_manifest.json": "bbdfd9be18bd893475176b90180a62b62b85db5d290d6d7671f2cf8657586984",
+    "configs/releases/coenergy_m4_release_v001.json": "337d276217a18f9d399f0b8e3dcf54292a295a6cafe4d086b4febe23aa051894",
+    "configs/releases/coenergy_m4_release_v002_proposed.json": "a55bf639fa59ad6242e53716f5ce9f9264bf94fb3508eb0f8088d38a53a86923",
+    "reports/final/final_validation_report.json": "eb167987d1f08f24464a24a4c208ad925071b07e0bd96321ab52ad6eda064857",
+    "reports/final/mlflow_sqlite_validation_report.json": "ec6cd0d1709218f59752085255de449dbe29baf05f7fb512997e2eb827770619",
+    "reports/final_comparison/final_comparison.json": "ffa9786dfec78049858142e1e07a0364d4dde44ad67e27704d1bb27f447f7ca8",
+    "docs/reports/release/gates_g01_g15.json": "b64d7622006ddfd56760dd35da87999acf5ce46f25ef41a9d5b7429923037180",
+    "docs/reports/release/authorization_status.json": "7cbe25ff61e6f84345744abed22edea21165e40de5e20896c93d5388f6854227"
+  },
+  "protections": {
+    "batchs_35_40_accessed": false,
+    "batchs_35_40_listed_or_hashed": false,
+    "final_dataset_accessed": false,
+    "split_modified": false,
+    "lock_modified": false,
+    "release_manifests_modified": false
+  }
+}

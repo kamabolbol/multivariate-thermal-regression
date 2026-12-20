@@ -38,6 +38,7 @@ data/processed/
 # Artefacts d'exécution
 # ---------------------------------------------------------------------------
 mlruns/
+mlartifacts/
 mlruns_backup_*/
 mlflow.db
 mlflow.db-shm
@@ -83,4 +84,31 @@ reports/ci_integrity.md
 reports/ml_configs.md
 reports/ml_manifest.md
 reports/ml_integrity.md
+# Le motif ignore les sorties de release génériques, mais les preuves et
+# notebooks de release versionnés dans le dépôt restent publiables.
 release/
+!docs/reports/release/
+!notebooks/release/
+!reports/release/
+
+# ---------------------------------------------------------------------------
+# Phase D — périmètre Git ciblé (aucune suppression de fichiers)
+# ---------------------------------------------------------------------------
+# Fichier local volumineux hors périmètre scientifique (46,7 Mo), non versionné.
+/sys
+
+# Verrous temporaires LibreOffice (.~lock.<fichier>#), ponctuels et non publiables.
+.~lock*
+
+# Dossier de livraison locale : conservé sur disque mais hors dépôt Git principal.
+/livrable/
+
+# Preuves brutes Kaggle volumineuses (prédictions, résidus, figures, sorties
+# de kernels). Les rapports synthétiques et manifestes restent publiables dans
+# reports/final/, reports/finalization/, reports/release/ et reports/analysis/.
+/reports/kaggle/raw/
+
+# Sorties de prédictions et résidus volumineuses où qu'elles soient sous reports/.
+# Les rapports agrégés (JSON/MD/PNG de synthèse) ne sont pas concernés.
+reports/**/validation_predictions.csv
+reports/**/validation_residuals.csv

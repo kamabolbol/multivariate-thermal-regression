@@ -1,0 +1,109 @@
+{
+  "schema_version": "coenergy_phase_g_preregistration_validation_v1",
+  "generated_at": "2026-12-20T12:26:58+00:00",
+  "phase": "G1",
+  "date": "2026-12-20",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "checks": [
+    {
+      "check": "six_models_present",
+      "status": "PASS",
+      "detail": "M0–M5 présents"
+    },
+    {
+      "check": "run_ids_match_verified",
+      "status": "PASS",
+      "detail": "run_id alignés sur final_validation_report"
+    },
+    {
+      "check": "config_hashes_recorded",
+      "status": "PASS",
+      "detail": "SHA-256 configs enregistrés"
+    },
+    {
+      "check": "checkpoint_identity_verified",
+      "status": "PASS",
+      "detail": "M1–M5 vérifiés ; M0 not_applicable"
+    },
+    {
+      "check": "metrics_defined",
+      "status": "PASS",
+      "detail": "20 métriques définies"
+    },
+    {
+      "check": "protocols_separated",
+      "status": "PASS",
+      "detail": "1–28 / 29–34 / 35–40 séparés"
+    },
+    {
+      "check": "no_official_selection",
+      "status": "PASS",
+      "detail": "selected_candidate=null, pas de sélection rétroactive"
+    },
+    {
+      "check": "no_test_access",
+      "status": "PASS",
+      "detail": "test_access_authorized=false, test_batches_accessed=false"
+    },
+    {
+      "check": "authorization_not_granted",
+      "status": "PASS",
+      "detail": "NOT_GRANTED"
+    },
+    {
+      "check": "release_manifests_unchanged",
+      "status": "PASS",
+      "detail": "hashes manifestes de release identiques"
+    },
+    {
+      "check": "protocol_lock_unchanged",
+      "status": "PASS",
+      "detail": "hash verrou identique"
+    },
+    {
+      "check": "files_present",
+      "status": "PASS",
+      "detail": "7 fichiers requis présents"
+    }
+  ],
+  "failures": [],
+  "hashes": {
+    "protocol_files": {
+      "configs/final_protocol.lock.json": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+      "configs/splits/internal_v001.json": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+      "data/processed/normalization.json": "62999c06f038fca41a352f2d1d146bde7200ded23407e754d050fdb1b8d9094a",
+      "data/manifests/dataset_manifest.json": "bbdfd9be18bd893475176b90180a62b62b85db5d290d6d7671f2cf8657586984",
+      "configs/releases/coenergy_m4_release_v001.json": "337d276217a18f9d399f0b8e3dcf54292a295a6cafe4d086b4febe23aa051894",
+      "configs/releases/coenergy_m4_release_v002_proposed.json": "a55bf639fa59ad6242e53716f5ce9f9264bf94fb3508eb0f8088d38a53a86923",
+      "reports/final/final_validation_report.json": "eb167987d1f08f24464a24a4c208ad925071b07e0bd96321ab52ad6eda064857",
+      "reports/final/mlflow_sqlite_validation_report.json": "ec6cd0d1709218f59752085255de449dbe29baf05f7fb512997e2eb827770619",
+      "reports/final_comparison/final_comparison.json": "ffa9786dfec78049858142e1e07a0364d4dde44ad67e27704d1bb27f447f7ca8",
+      "docs/reports/release/gates_g01_g15.json": "b64d7622006ddfd56760dd35da87999acf5ce46f25ef41a9d5b7429923037180",
+      "docs/reports/release/authorization_status.json": "7cbe25ff61e6f84345744abed22edea21165e40de5e20896c93d5388f6854227"
+    },
+    "preregistration_files": {
+      "preregistration_protocol.md": "400169f1a1158a4b0250818c9a7e05187c8d4aabb597fd7d961ddae699048a19",
+      "model_cohort_manifest.json": "e3994a31f4f1cee6a1f4d2bf94ac9b4858d3e0aeefdf73086f240a815c362f7d",
+      "metric_definitions.json": "22a9c02aceaf6b64254aab9ec57c1df1aa0d294fc6db89a30f3c66733fbaee88",
+      "metric_comparison_protocol.md": "2f9dcde21ae0d5465863317322397b27bad1d33979548348cf8ccc9d343c0c7e",
+      "model_checkpoint_audit.json": "4ea81d4dbced19b8feb43c0ba32bb3608230d445697b86c003643e4925226318",
+      "data_protocol_manifest.json": "3c1c50b7d70ecef6d8ec3065d44b6208c7af8926a87af41d17b32201c1406c28",
+      "future_campaign_execution_plan.md": "6b748f052674be46203f62096893c4abeff7c006d915a54601ac7a06f4a42195"
+    }
+  },
+  "self_excluded": "preregistration_validation.json",
+  "warnings": [
+    "G05 PASS_WITH_WARNINGS, G07 FAIL, G10 BLOCKED, G15 NOT_EXECUTED : pré-enregistrement établi mais campagne finale interdite.",
+    "Divergences historiques documentées : M0 historique indisponible ; M0/M1 libellé local_cpu vs archive Kaggle CPU ; M4 G05.",
+    "Aucun seuil de performance officiel nouveau ; les propositions restent PROPOSED_NOT_APPROVED."
+  ],
+  "constraints": {
+    "test_batches_35_40_accessed": false,
+    "final_dataset_accessed": false,
+    "training_performed": false,
+    "optuna_executed": false,
+    "shap_captum_rerun": false,
+    "historical_files_modified": false,
+    "staging_commit_push": false
+  }
+}

@@ -136,6 +136,7 @@ class _Partition:
     targets: dict[str, torch.Tensor]
     targets_physical: dict[str, torch.Tensor]
     simulation_ids: torch.Tensor
+    rows: torch.Tensor
     length: int
 
 
@@ -297,6 +298,7 @@ class SeriesSimulationDataset:
         sequence_length: int = T,
         input_channels: int = N_INPUT_CHANNELS,
         max_rows_per_batch: int | None = None,
+        row_selection: dict[int, Sequence[int]] | None = None,
     ) -> None:
         self.data_dir = Path(data_dir)
         if not self.data_dir.is_dir():
@@ -310,6 +312,9 @@ class SeriesSimulationDataset:
         self.input_channels = int(input_channels)
         self.max_rows_per_batch = None if max_rows_per_batch is None else int(max_rows_per_batch)
         self.seed = int(seed)
+        self.row_selection: dict[int, list[int]] | None = self._normalize_row_selection(
+            row_selection
+        )
 
         (
             self._input_mean,
@@ -327,6 +332,45 @@ class SeriesSimulationDataset:
         self._lengths: dict[int, int] = {}
         self._shuffle_generator = torch.Generator().manual_seed(self.seed)
 
+    def _normalize_row_selection(
+        self, row_selection: dict[int, Sequence[int]] | None
+    ) -> dict[int, list[int]] | None:
+        if row_selection is None:
+            return None
+        if not isinstance(row_selection, dict):
+            raise SeriesDatasetError(
+                "row_selection doit être un mapping batch_id -> indices de lignes."
+            )
+        normalized: dict[int, list[int]] = {}
+        allowed = set(self.batch_ids)
+        for raw_batch_id, raw_rows in row_selection.items():
+            if not isinstance(raw_batch_id, int) or isinstance(raw_batch_id, bool):
+                raise SeriesDatasetError("row_selection : batch_id doit être un entier.")
+            batch_id = int(raw_batch_id)
+            if batch_id not in allowed:
+                raise SeriesDatasetError(
+                    f"row_selection référence le batch {batch_id} hors de batch_ids={self.batch_ids}."
+                )
+            if raw_rows is None:
+                raise SeriesDatasetError(f"row_selection vide (None) pour le batch {batch_id}.")
+            rows = list(raw_rows)
+            if any(not isinstance(row, int) or isinstance(row, bool) for row in rows):
+                raise SeriesDatasetError(
+                    f"row_selection du batch {batch_id} doit contenir uniquement des entiers."
+                )
+            if len(rows) != len(set(rows)):
+                raise SeriesDatasetError(
+                    f"row_selection du batch {batch_id} contient des doublons."
+                )
+            if any(row < 0 for row in rows):
+                raise SeriesDatasetError(
+                    f"row_selection du batch {batch_id} contient un indice négatif."
+                )
+            normalized[batch_id] = sorted(rows)
+        if not normalized:
+            return None
+        return normalized
+
     # ------------------------------------------------------------------
     # Partitions
     # ------------------------------------------------------------------
@@ -343,15 +387,32 @@ class SeriesSimulationDataset:
         )
         series = raw.series
         targets_physical = raw.targets_physical
+        rows = torch.arange(raw.length, dtype=torch.int64)
+        if self.row_selection is not None:
+            selected = self.row_selection.get(batch_id, [])
+            if selected:
+                if selected[-1] >= raw.length:
+                    raise SeriesDatasetError(
+                        f"row_selection du batch {batch_id} dépasse sa longueur ({raw.length})."
+                    )
+                rows = torch.as_tensor(selected, dtype=torch.int64)
+                series = series.index_select(0, rows)
+                targets_physical = {
+                    name: values.index_select(0, rows)
+                    for name, values in targets_physical.items()
+                }
+            else:
+                rows = rows[:0]
+                series = series[:0]
+                targets_physical = {name: values[:0] for name, values in targets_physical.items()}
         if self.max_rows_per_batch is not None:
-            limit = min(self.max_rows_per_batch, raw.length)
+            limit = min(self.max_rows_per_batch, int(series.shape[0]))
             series = series[:limit].contiguous()
+            rows = rows[:limit].contiguous()
             targets_physical = {
                 name: values[:limit].contiguous() for name, values in targets_physical.items()
             }
-            length = limit
-        else:
-            length = raw.length
+        length = int(series.shape[0])
 
         input_mean = self._input_mean.view(1, -1, 1)
         input_scale = self._input_scale.view(1, -1, 1)
@@ -367,12 +428,13 @@ class SeriesSimulationDataset:
             normalized_targets[name] = values
 
         start = (batch_id - 1) * N_PER_BATCH
-        ids = torch.arange(start, start + length, dtype=torch.int64)
+        ids = start + rows
         partition = _Partition(
             series=normalized_series,
             targets=normalized_targets,
             targets_physical=targets_physical,
             simulation_ids=ids,
+            rows=rows,
             length=length,
         )
         self._cache_batch_id = batch_id
@@ -418,6 +480,7 @@ class SeriesSimulationDataset:
                         name: partition.targets_physical[name][row] for name in TARGET_LABELS
                     },
                     "batch_id": batch_id,
+                    "row": int(partition.rows[row]),
                     "simulation_id": int(partition.simulation_ids[row]),
                 }
         raise IndexError(index)
@@ -457,6 +520,7 @@ class SeriesSimulationDataset:
                         name: partition.targets_physical[name][selected] for name in TARGET_LABELS
                     },
                     "batch_id": torch.full((int(selected.numel()),), batch_id, dtype=torch.int64),
+                    "row": partition.rows[selected],
                     "simulation_id": partition.simulation_ids[selected],
                 }
 

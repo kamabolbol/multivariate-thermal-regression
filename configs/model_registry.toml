@@ -48,7 +48,10 @@ name = "M3_GRU"
 family = "recurrent"
 version = "1.0"
 architecture = "gru"
-description = "GRU sur séries temporelles brutes"
+module = "coenergy.models.gru"
+class = "ThermalGRU"
+description = "GRU sur séries temporelles brutes (layout NTC (B,240,2))"
+default_config = { input_channels = 2, sequence_length = 240, hidden_size = 64, num_layers = 1, dropout = 0.0 }
 
 [models.cnn_gru]
 id = "M4"
@@ -56,4 +59,7 @@ name = "M4_CNNGru"
 family = "hybrid"
 version = "1.0"
 architecture = "cnn_gru"
-description = "CNN 1D + GRU (hybride)"
+module = "coenergy.models.cnn_gru"
+class = "ThermalCNNGru"
+description = "CNN 1D + GRU (hybride, layout NCT (B,2,240), sans pooling global avant GRU)"
+default_config = { input_channels = 2, sequence_length = 240, conv_channels = [32], kernels = [5], paddings = [2], pool_sizes = [1], dropout = 0.0, hidden_size = 64, num_layers = 1 }

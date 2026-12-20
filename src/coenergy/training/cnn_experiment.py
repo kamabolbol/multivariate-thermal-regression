@@ -18,7 +18,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import mlflow
 import numpy as np
 import torch
 from torch import nn
@@ -38,14 +37,24 @@ from coenergy.data.series_normalization import (
     normalization_hash,
     validate_series_normalization_payload,
 )
-from coenergy.lineage import git_snapshot, resolve_run_name, write_git_diff
+from coenergy.lineage import git_snapshot, resolve_run_name
 from coenergy.models.factory import build_model, model_metadata
-from coenergy.tracking import get_env_tags, log_model_pickle, start_model_run
+from coenergy.tracking import get_env_tags, start_model_run
+from coenergy.training.artifact_contract import (
+    canonical_git_dirty,
+    compute_split_hash,
+    get_artifact_contract,
+)
 from coenergy.training.artifacts import ArtifactWriter
 from coenergy.training.loop import (
     LossWeights,
     build_target_statistics,
     plot_training_curves,
+)
+from coenergy.training.publication import (
+    ResilientModelRun,
+    finalize_run_publication,
+    log_training_epochs,
 )
 from coenergy.training.seeding import seed_everything
 from coenergy.training.trainer import Trainer, TrainingResult
@@ -54,20 +63,7 @@ from coenergy.utils.serialization import utc_now
 
 MODEL_KEY = "cnn1d"
 
-M2_MANDATORY_ARTIFACTS: tuple[str, ...] = (
-    "config.yaml",
-    "metrics.json",
-    "normalization.json",
-    "model_summary.txt",
-    "environment.json",
-    "lineage.json",
-    "training_history.csv",
-    "training_curves.png",
-    "validation_predictions.csv",
-    "validation_residuals.csv",
-    "best_model.pt",
-    "evaluation_summary.json",
-)
+M2_MANDATORY_ARTIFACTS: tuple[str, ...] = get_artifact_contract(MODEL_KEY).mandatory
 
 
 class CNNExperimentError(RuntimeError):
@@ -217,25 +213,6 @@ def _finite(value: float) -> bool:
 
 
 def _log_epoch(epoch: int, row: dict[str, float]) -> None:
-    payload: dict[str, float] = {
-        "train_loss": row["train_loss"],
-        "val_loss": row["val_loss"],
-        "grad_norm": row["grad_norm"],
-        "lr": row["lr"],
-        "epoch_seconds": row["epoch_seconds"],
-        "epoch_best_epoch": row["best_epoch"],
-        "epoch_best_val_loss": row["best_val_loss"],
-        "epoch_patience_counter": row["patience_counter"],
-    }
-    for target in TARGET_LABELS:
-        for metric_name in ("mae", "rmse", "r2"):
-            key = f"{metric_name}_{target}"
-            if key in row:
-                payload[f"epoch_val_{key}"] = row[key]
-    mlflow.log_metrics(
-        {key: value for key, value in payload.items() if _finite(value)},
-        step=epoch,
-    )
     print(
         f"  epoch {epoch:03d} train={row['train_loss']:.5f} val={row['val_loss']:.5f} "
         f"lr={row['lr']:.2e} grad={row['grad_norm']:.3f} {row['epoch_seconds']:.1f}s "
@@ -454,12 +431,22 @@ def run_cnn_experiment(
     base_tags.update(extra_tags or {})
 
     effective_experiment_name = experiment_name or config.mlflow_experiment_name
-    with start_model_run(
+    split_version = config.data.split_name
+    split_hash = compute_split_hash(
+        split_version=split_version,
+        dataset_id=config.data.dataset_id,
+        dataset_version=config.data.dataset_version,
+        train_batch_ids=train_ids,
+        val_batch_ids=val_ids,
+    )
+    tracker = ResilientModelRun(
         MODEL_KEY,
         run_name=resolved_run_name,
         extra_tags=base_tags,
         experiment_name=effective_experiment_name,
-    ) as run:
+        start_fn=start_model_run,
+    )
+    with tracker as run:
         run_id = run.info.run_id
         run_dir = reports_base / run_id
         checkpoint_dir = checkpoint_base / run_id
@@ -541,79 +528,79 @@ def run_cnn_experiment(
         mandatory_artifacts = list(M2_MANDATORY_ARTIFACTS)
         if config.save_last:
             mandatory_artifacts.append("last_model.pt")
-        writer = ArtifactWriter(run_dir, mandatory=mandatory_artifacts)
+        writer = ArtifactWriter(
+            run_dir, mandatory=mandatory_artifacts, contract=MODEL_KEY
+        )
         writer.write_config(config_payload)
         writer.write_text(_model_summary(model, metadata), "model_summary.txt")
         writer.write_json(normalization, "normalization.json")
         writer.write_json(env, "environment.json")
         writer.write_json(lineage_snapshot, "lineage.json")
-        write_git_diff(writer.path("git_diff.patch"))
+        writer.write_git_diff(lineage_snapshot)
 
-        mlflow.log_params(
-            {
-                "model_id": metadata["model_id"],
-                "model_name": metadata["name"],
-                "model_family": metadata["family"],
-                "model_key": MODEL_KEY,
-                "architecture_config": json.dumps(architecture, sort_keys=True),
-                "input_channels": config.model.input_channels,
-                "sequence_length": config.model.sequence_length,
-                "conv_channels": str(list(config.model.conv_channels)),
-                "kernels": str(list(config.model.kernels)),
-                "paddings": str(list(config.model.paddings)),
-                "pool_sizes": str(list(config.model.pool_sizes)),
-                "dropout": config.model.dropout,
-                "output_dim": config.model.output_dim,
-                "hb_dim": config.model.hb_dim,
-                "cdt_dim": config.model.cdt_dim,
-                "seed": training.seed,
-                "batch_size": training.batch_size,
-                "epochs": training.epochs,
-                "patience": training.patience,
-                "optimizer": training.optimizer,
-                "lr": training.lr,
-                "weight_decay": training.weight_decay,
-                "scheduler": training.scheduler,
-                "scheduler_factor": training.scheduler_factor,
-                "scheduler_patience": training.scheduler_patience,
-                "grad_clip": training.grad_clip,
-                "loss": "SmoothL1Loss",
-                "loss_beta": training.loss_beta,
-                "loss_weight_hlc": weights.hlc,
-                "loss_weight_hb": weights.hb,
-                "loss_weight_cdt": weights.cdt,
-                "normalization": config.normalization.method,
-                "normalization_fit_on": config.normalization.fit_on,
-                "normalization_source": normalization_source,
-                "normalizer_hash": normalizer_hash,
-                "dataset_id": config.data.dataset_id,
-                "dataset_version": config.data.dataset_version,
-                "dataset_hash": dataset_hash,
-                "split_name": config.data.split_name,
-                "n_train_batches": len(train_ids),
-                "n_val_batches": len(val_ids),
-                "n_train_rows": n_train_rows,
-                "n_val_rows": n_val_rows,
-                "max_rows_per_batch": max_rows_per_batch
-                if max_rows_per_batch is not None
-                else "all",
-                "n_parameters": n_parameters,
-                "test_used": "false",
-                "smoke_test": str(bool(smoke_test)),
-                "git_commit": git_commit,
-                "git_parent_commit": git_parent_commit,
-                "git_branch": git_branch,
-                "git_dirty": git_dirty,
-                "provenance_source": provenance_source,
-                "git_available": str(git_available),
-                "git_history_included": str(git_history_included),
-                "parent_verification": parent_verification,
-                "source_tree_clean": str(source_tree_clean),
-                "run_name": resolved_run_name,
-                "device": str(device),
-                "config_source": config.source_path,
-            }
-        )
+        params_payload: dict[str, Any] = {
+            "model_id": metadata["model_id"],
+            "model_name": metadata["name"],
+            "model_family": metadata["family"],
+            "model_key": MODEL_KEY,
+            "architecture_config": json.dumps(architecture, sort_keys=True),
+            "input_channels": config.model.input_channels,
+            "sequence_length": config.model.sequence_length,
+            "conv_channels": str(list(config.model.conv_channels)),
+            "kernels": str(list(config.model.kernels)),
+            "paddings": str(list(config.model.paddings)),
+            "pool_sizes": str(list(config.model.pool_sizes)),
+            "dropout": config.model.dropout,
+            "output_dim": config.model.output_dim,
+            "hb_dim": config.model.hb_dim,
+            "cdt_dim": config.model.cdt_dim,
+            "seed": training.seed,
+            "batch_size": training.batch_size,
+            "epochs": training.epochs,
+            "patience": training.patience,
+            "optimizer": training.optimizer,
+            "lr": training.lr,
+            "weight_decay": training.weight_decay,
+            "scheduler": training.scheduler,
+            "scheduler_factor": training.scheduler_factor,
+            "scheduler_patience": training.scheduler_patience,
+            "grad_clip": training.grad_clip,
+            "loss": "SmoothL1Loss",
+            "loss_beta": training.loss_beta,
+            "loss_weight_hlc": weights.hlc,
+            "loss_weight_hb": weights.hb,
+            "loss_weight_cdt": weights.cdt,
+            "normalization": config.normalization.method,
+            "normalization_fit_on": config.normalization.fit_on,
+            "normalization_source": normalization_source,
+            "normalizer_hash": normalizer_hash,
+            "dataset_id": config.data.dataset_id,
+            "dataset_version": config.data.dataset_version,
+            "dataset_hash": dataset_hash,
+            "split_name": config.data.split_name,
+            "n_train_batches": len(train_ids),
+            "n_val_batches": len(val_ids),
+            "n_train_rows": n_train_rows,
+            "n_val_rows": n_val_rows,
+            "max_rows_per_batch": max_rows_per_batch
+            if max_rows_per_batch is not None
+            else "all",
+            "n_parameters": n_parameters,
+            "test_used": "false",
+            "smoke_test": str(bool(smoke_test)),
+            "git_commit": git_commit,
+            "git_parent_commit": git_parent_commit,
+            "git_branch": git_branch,
+            "git_dirty": git_dirty,
+            "provenance_source": provenance_source,
+            "git_available": str(git_available),
+            "git_history_included": str(git_history_included),
+            "parent_verification": parent_verification,
+            "source_tree_clean": str(source_tree_clean),
+            "run_name": resolved_run_name,
+            "device": str(device),
+            "config_source": config.source_path,
+        }
 
         trainer = Trainer(
             model=model,
@@ -678,7 +665,23 @@ def run_cnn_experiment(
         epoch_seconds = [float(row["epoch_seconds"]) for row in result.history]
         final_train_loss = float(result.history[-1]["train_loss"])
         final_val_loss = float(result.history[-1]["val_loss"])
-        mlflow.log_params(
+
+        writer.assert_complete()
+        manifest = writer.write_manifest(
+            run_id=run_id,
+            model_key=MODEL_KEY,
+            git_commit=git_commit,
+            git_dirty=canonical_git_dirty(lineage_snapshot),
+            split_version=split_version,
+            split_hash=split_hash,
+            normalization_hash=normalizer_hash,
+            seed=training.seed,
+            training_completed=True,
+            test_used=False,
+        )
+
+        tracker.log_params(params_payload)
+        tracker.log_params(
             {
                 "checkpoint_sha256": checkpoint_sha256,
                 "checkpoint_path": str(result.checkpoint_path),
@@ -693,15 +696,16 @@ def run_cnn_experiment(
                 "early_stopped": str(bool(result.stopped_early)),
             }
         )
-        mlflow.set_tag("checkpoint_sha256", checkpoint_sha256)
-        mlflow.set_tag("stop_reason", result.stop_reason)
-        mlflow.set_tag("early_stopped", str(bool(result.stopped_early)))
+        tracker.set_tag("checkpoint_sha256", checkpoint_sha256)
+        tracker.set_tag("stop_reason", result.stop_reason)
+        tracker.set_tag("early_stopped", str(bool(result.stopped_early)))
         if last_checkpoint_sha256 is not None:
-            mlflow.set_tag("last_checkpoint_sha256", last_checkpoint_sha256)
-        mlflow.log_metrics(
+            tracker.set_tag("last_checkpoint_sha256", last_checkpoint_sha256)
+        log_training_epochs(tracker, result.history, include_diagnostics=True)
+        tracker.log_metrics(
             {f"val_{name}": value for name, value in combined_metrics.items() if _finite(value)}
         )
-        mlflow.log_metrics(
+        tracker.log_metrics(
             {
                 "best_val_loss": float(result.best_val_loss),
                 "best_epoch": float(result.best_epoch),
@@ -715,21 +719,28 @@ def run_cnn_experiment(
                 ),
             }
         )
-
-        writer.assert_complete()
-        mlflow.set_tag("artifact_status", "complete")
+        tracker.set_tag("artifact_status", "complete")
 
         for name in writer.files():
             if name in {"best_model.pt", "last_model.pt"}:
-                mlflow.log_artifact(str(writer.path(name)), artifact_path="checkpoint")
+                tracker.log_artifact(str(writer.path(name)), artifact_path="checkpoint")
             else:
-                mlflow.log_artifact(str(writer.path(name)), artifact_path="reports")
+                tracker.log_artifact(str(writer.path(name)), artifact_path="reports")
 
-        log_model_pickle(
+        tracker.log_model_pickle(
             model,
             artifact_path="model",
             input_example=torch.zeros(1, config.model.input_channels, config.model.sequence_length),
         )
+
+    finalize_run_publication(
+        run_dir,
+        contract=MODEL_KEY,
+        manifest=manifest,
+        tracker=tracker,
+        training_completed=True,
+        artifacts_written=True,
+    )
 
     return CNNExperimentOutcome(
         run_id=run_id,

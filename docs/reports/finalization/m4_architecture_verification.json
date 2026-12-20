@@ -1,0 +1,489 @@
+{
+  "schema_version": "coenergy_m4_architecture_verification_v1",
+  "generated_at": "2026-12-20T09:25:00+00:00",
+  "scope": "Vérification en lecture seule de l'architecture et du contrat M4 historique ; aucun batch Batchs/ ni 35–40 consulté, aucun entraînement/recalibrage.",
+  "source_run": {
+    "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+    "run_dir": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45",
+    "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+    "checkpoint_sha256_after": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+    "checkpoint_unchanged": true,
+    "checkpoint_epoch": 95,
+    "checkpoint_seed": 42,
+    "git_commit": "5c13eaaa83340767e27a3540ea0ca04d2742a0e4",
+    "git_available": false,
+    "source_tree_clean": false,
+    "git_dirty": "unknown",
+    "provenance_source": "snapshot_manifest"
+  },
+  "overall_status": "PASS",
+  "checks": {
+    "checkpoint_sha_matches_reference": true,
+    "checkpoint_unchanged_after_load": true,
+    "architecture_class_equals_checkpoint_model_config": true,
+    "architecture_checkpoint_equals_artifact_config": true,
+    "artifact_requested_kwargs_equals_checkpoint_config": true,
+    "strict_state_dict_load_without_missing_or_unexpected_keys": true,
+    "single_stream_state_dict_prefixes": true,
+    "parameters_equal_19557": true,
+    "conv_weight_shape_32_2_5": true,
+    "hb_head_shape_2": true,
+    "cdt_head_shape_3": true,
+    "no_features_30_in_artifact_config": true,
+    "no_features_30_in_checkpoint_config": true,
+    "model_rejects_30_feature_vector": true,
+    "cnn_encoder_output_shape": true,
+    "transposed_sequence_shape": true,
+    "gru_output_shape": true,
+    "representation_shape": true,
+    "output_shapes_valid": true,
+    "deterministic_eval_repeat": true,
+    "positive_finite_outputs": true,
+    "hlc_identity_max_abs_zero": true,
+    "normalization_input_order": true,
+    "normalization_target_order": true,
+    "normalization_train_only": true,
+    "normalization_matches_checkpoint": true,
+    "target_order_schema": true,
+    "hb_order_schema": true,
+    "output_slices_schema": true,
+    "features_30_contract_has_30_ordered_features": true,
+    "evaluation_summary_uses_canonical_target_order": true,
+    "test_used_false": true
+  },
+  "failures": [],
+  "mission1_architecture": {
+    "two_parallel_branches": false,
+    "architecture_type": "single-stream séquentiel CNN1D -> transposition (B,F,T)->(B,T,F) -> GRU -> dernier état caché -> têtes linéaires Hb(2)/CDT(3)",
+    "cnn_input": "séries brutes T_int/U (B, 2, 240), layout NCT",
+    "cnn_consumes_features_30_v002": false,
+    "cnn_encoder": "Conv1d(2,32,k=5,p=2) + BatchNorm1d(32) + ReLU ; pooling temporel [1] ; global_pooling_before_gru=false",
+    "gru_input": "sortie CNN transposée (B, 240, 32), pas les séries brutes",
+    "gru": "GRU(input=32, hidden=64, num_layers=1, batch_first=True)",
+    "fusion": "aucune fusion multimodale ni branche parallèle : enchaînement séquentiel unique CNN1D puis GRU ; têtes Hb et CDT sur le dernier état caché",
+    "heads": {
+      "Hb": "Linear(64, 2) + softplus",
+      "CDT": "Linear(64, 3) + softplus",
+      "HLC": "somme des deux composantes Hb"
+    },
+    "parameters": 19557,
+    "state_dict_prefixes": [
+      "cdt_head",
+      "encoder",
+      "gru",
+      "hb_head"
+    ],
+    "state_dict_shapes": {
+      "encoder.blocks.0.0.weight": [
+        32,
+        2,
+        5
+      ],
+      "encoder.blocks.0.0.bias": [
+        32
+      ],
+      "encoder.blocks.0.1.weight": [
+        32
+      ],
+      "encoder.blocks.0.1.bias": [
+        32
+      ],
+      "encoder.blocks.0.1.running_mean": [
+        32
+      ],
+      "encoder.blocks.0.1.running_var": [
+        32
+      ],
+      "encoder.blocks.0.1.num_batches_tracked": [],
+      "gru.weight_ih_l0": [
+        192,
+        32
+      ],
+      "gru.weight_hh_l0": [
+        192,
+        64
+      ],
+      "gru.bias_ih_l0": [
+        192
+      ],
+      "gru.bias_hh_l0": [
+        192
+      ],
+      "hb_head.weight": [
+        2,
+        64
+      ],
+      "hb_head.bias": [
+        2
+      ],
+      "cdt_head.weight": [
+        3,
+        64
+      ],
+      "cdt_head.bias": [
+        3
+      ]
+    },
+    "cnn_output_shape": [
+      4,
+      32,
+      240
+    ],
+    "transposed_shape": [
+      4,
+      240,
+      32
+    ],
+    "gru_output_shape": [
+      4,
+      240,
+      64
+    ],
+    "representation_shape": [
+      4,
+      64
+    ],
+    "checkpoint_model_config_equals_class": true,
+    "checkpoint_model_config": {
+      "input_layout": "NCT",
+      "input_channels": 2,
+      "sequence_length": 240,
+      "encoder": {
+        "input_channels": 2,
+        "sequence_length": 240,
+        "conv_channels": [
+          32
+        ],
+        "kernels": [
+          5
+        ],
+        "paddings": [
+          2
+        ],
+        "pool_sizes": [
+          1
+        ],
+        "activation": "relu",
+        "dropout": 0.0,
+        "output_channels": 32,
+        "output_length": 240,
+        "global_pooling_before_gru": false
+      },
+      "temporal_transposition": "(B,F,T)->(B,T,F)",
+      "hidden_size": 64,
+      "num_layers": 1,
+      "dropout": 0.0,
+      "dropout_placement": "after_gru_before_heads",
+      "gru_dropout": 0.0,
+      "hb_dim": 2,
+      "cdt_dim": 3,
+      "activations": {
+        "hb": "softplus",
+        "cdt": "softplus"
+      },
+      "hlc_reconstruction": "HLC = HLC_mit + HLC_ext"
+    }
+  },
+  "mission2_reference_comparison": {
+    "reference": {
+      "citation": "Kim et al. (2023), The Design of the 1D CNN–GRU Network Based on the RCS for Classification of Multiclass Missiles, Remote Sensing 15(3), 577",
+      "doi": "10.3390/rs15030577",
+      "chain": "CNN1D -> Global Average Pooling -> GRU -> classification"
+    },
+    "A_publication_chain": {
+      "data": "signaux RCS (séries) pour classification de missiles multi-classes",
+      "task": "classification supervisée multi-classes",
+      "cnn_role": "extraction de caractéristiques locales",
+      "pooling": "Global Average Pooling avant GRU (compression temporelle)",
+      "gru_role": "dépendances temporelles sur les caractéristiques agrégées",
+      "output": "scores de classes / classe prédite"
+    },
+    "B_hypothetical_coenergy_bimodal": {
+      "exists_in_historical_m4": false,
+      "description": "CNN1D(features_30_v002) + GRU(time_series T_int/U) -> fusion multimodale",
+      "status": "hypothèse écartée par le code, la configuration et le checkpoint M4"
+    },
+    "actual_coenergy_m4": {
+      "data": "séries thermiques T_int (°C) et U (W), 240 pas de 120 s (8 h)",
+      "task": "régression multi-cibles (six indicateurs thermiques)",
+      "chain": "CNN1D sans pooling global -> transpose -> GRU -> dernier état caché -> têtes de régression Hb(2), CDT(3)",
+      "output": "six cibles physiques positives, HLC = HLC_mit + HLC_ext"
+    },
+    "conclusion": "M4 n'est pas une reproduction de Kim et al. (2023) : ni le pooling global, ni la tâche de classification, ni les données RCS ne sont reproduits ; la similarité est limitée à l'idée générale d'enchaîner CNN1D puis GRU. La variante B (deux branches parallèles + fusion multimodale) n'existe pas dans M4 historique."
+  },
+  "mission3_data_output_contract": {
+    "features_30_v002": {
+      "version": "features_30_v002",
+      "count": 30,
+      "order": [
+        "T_int__mean",
+        "T_int__std",
+        "T_int__min",
+        "T_int__max",
+        "T_int__median",
+        "T_int__q25",
+        "T_int__q75",
+        "T_int__iqr",
+        "U__mean",
+        "U__std",
+        "U__min",
+        "U__max",
+        "U__median",
+        "U__q25",
+        "U__q75",
+        "U__iqr",
+        "T_int__final",
+        "T_int__slope_per_hour",
+        "T_int__diff_std_per_hour",
+        "T_int__peak_position_hour",
+        "U__final",
+        "U__slope_per_hour",
+        "U__diff_std_per_hour",
+        "U__peak_position_hour",
+        "U__activation_rate",
+        "U__n_starts",
+        "U__mean_on_duration",
+        "U__max_off_duration_hour",
+        "phys__corr_TU",
+        "phys__temp_amp_per_kwh"
+      ],
+      "used_by_m4": false,
+      "note": "Contrat tabulaire défini par src/coenergy/features/schema.py et configs/features.yaml ; M4 ne le consomme pas."
+    },
+    "series_input": {
+      "labels": [
+        "T_int",
+        "U"
+      ],
+      "channel_order": {
+        "0": "T_int (indoor_temperature)",
+        "1": "U (indoor_U)"
+      },
+      "shape_per_sample": [
+        2,
+        240
+      ],
+      "layout": "NCT",
+      "normalization": "standard (z-score) par canal, fit train-only batches 1–28",
+      "n_rows_fit": 1260000,
+      "input_stats": {
+        "T_int": {
+          "mean": 5.761161783294118,
+          "std": 1.2773280744987094
+        },
+        "U": {
+          "mean": 4957.695289721298,
+          "std": 2503.9327711164333
+        }
+      },
+      "source": "src/coenergy/data/schema.py (INPUT_LABELS), src/coenergy/data/series_dataset.py (extract_batch_arrays)"
+    },
+    "branch_dimensions": {
+      "cnn_input": [
+        "B",
+        2,
+        240
+      ],
+      "cnn_output": [
+        "B",
+        32,
+        240
+      ],
+      "transposed_gru_input": [
+        "B",
+        240,
+        32
+      ],
+      "gru_output_sequence": [
+        "B",
+        240,
+        64
+      ],
+      "last_hidden_state": [
+        "B",
+        64
+      ],
+      "hb_output": [
+        "B",
+        2
+      ],
+      "cdt_output": [
+        "B",
+        3
+      ],
+      "hlc_output": [
+        "B",
+        1
+      ]
+    },
+    "fusion": "Aucune fusion de branches : un seul flux séquentiel CNN1D -> GRU ; les têtes Hb et CDT lisent le dernier état caché du GRU.",
+    "targets": {
+      "canonical_order": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "hb_order": [
+        "HLC_mit",
+        "HLC_ext"
+      ],
+      "hb_index": {
+        "HLC_mit": 0,
+        "HLC_ext": 1
+      },
+      "cdt_order": [
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "output_slices": {
+        "HLC": [
+          "HLC",
+          null
+        ],
+        "HLC_mit": [
+          "Hb",
+          0
+        ],
+        "HLC_ext": [
+          "Hb",
+          1
+        ],
+        "tau_b": [
+          "CDT",
+          0
+        ],
+        "tau_n": [
+          "CDT",
+          1
+        ],
+        "tau_inf": [
+          "CDT",
+          2
+        ]
+      },
+      "units": {
+        "HLC": "W/K",
+        "HLC_mit": "W/K",
+        "HLC_ext": "W/K",
+        "tau_b": "h",
+        "tau_n": "h",
+        "tau_inf": "h"
+      }
+    },
+    "normalization_targets_for_loss": {
+      "fit_on": "train_only",
+      "stats": {
+        "HLC": {
+          "mean": 218.66919467313252,
+          "std": 42.955489523205195
+        },
+        "HLC_mit": {
+          "mean": 106.03066513162038,
+          "std": 27.271843983375856
+        },
+        "HLC_ext": {
+          "mean": 112.63852954318334,
+          "std": 33.20454047145877
+        },
+        "tau_b": {
+          "mean": 143.61999859525892,
+          "std": 35.634630536187444
+        },
+        "tau_n": {
+          "mean": 42.388184787043315,
+          "std": 9.517703462760329
+        },
+        "tau_inf": {
+          "mean": 130.11328047843207,
+          "std": 32.89971665921152
+        }
+      },
+      "note": "Les cibles sont standardisées uniquement pour le calcul de la perte SmoothL1 ; les sorties modèle restent en unités physiques."
+    },
+    "output_transformations": {
+      "positivity": "softplus(.) avec clamp_min(SOFTPLUS_FLOOR) sur Hb et CDT",
+      "hlc_reconstruction": "HLC = Hb[:, 0] + Hb[:, 1] = HLC_mit + HLC_ext",
+      "physical_units": true,
+      "identity_verified_synthetic_max_abs": 0.0,
+      "identity_verified_internal_archived_max_abs": 1.52587890625e-05
+    },
+    "checkpoint_compatibility": {
+      "strict_load_ok": true,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "architecture_equal": true,
+      "artifact_architecture_equal": true,
+      "parameters": 19557,
+      "deterministic_eval_repeat": true,
+      "positive_finite": true,
+      "checkpoint_sha_unchanged": true
+    },
+    "output_order_demonstration": {
+      "code": [
+        "src/coenergy/data/schema.py: HB_LABELS=['HLC_mit','HLC_ext'], IDX_HLC_MIT=0, IDX_HLC_EXT=1, OUTPUT_SLICES",
+        "src/coenergy/data/series_dataset.py: Hb[:,0]->HLC_mit, Hb[:,1]->HLC_ext, CDT[:,0..2]->tau_b,tau_n,tau_inf",
+        "src/coenergy/training/loop.py: cible Hb empilée [HLC_mit, HLC_ext] ; _target_output via OUTPUT_SLICES",
+        "src/coenergy/models/cnn_gru.py: HLC = hb.sum(dim=1)"
+      ],
+      "config": [
+        "config.yaml/checkpoint config: hb_dim=2, cdt_dim=3, activations softplus, hlc_reconstruction",
+        "normalization.json: ordre inputs [T_int, U], ordre targets canonique"
+      ],
+      "artifacts": [
+        "validation_predictions.csv: colonnes true/pred HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf",
+        "evaluation_summary.json: per_target dans l'ordre canonique ; MAE recalculées identiques",
+        "artifact_manifest.json/checkpoint chiffrés et inchangés"
+      ],
+      "tests": [
+        "tests/test_schema.py: HB_LABELS et indices 0/1",
+        "tests/test_series_dataset.py: mapping Hb[:,0]/Hb[:,1] et somme HLC",
+        "tests/test_training_loop.py: ordre Hb et identité HLC",
+        "tests/test_cnn_gru_model.py: architecture, absence de pooling global, contrat, 19 557 paramètres, roundtrip"
+      ],
+      "assessment": "Ordre des sorties du modèle historique démontré de façon convergente par le code, les configurations, les artefacts et les tests ; aucune incertitude sur HLC_mit=Hb[:,0] et HLC_ext=Hb[:,1] dans le contrat exécutable."
+    }
+  },
+  "mission4_g05_decision": {
+    "status": "PASS_WITH_WARNINGS",
+    "criterion": "Les caractéristiques du modèle historique M4 sont démontrées par le code, les configurations, les artefacts et les tests ; l'ordre des sorties est établi. L'écart de libellé du protocole historique (features_30_v002, sorties Hb_ext/Hb_mit) est documenté et corrigé uniquement dans une proposition de manifeste non activée ; la provenance Git est limitée. G05 n'est donc pas PASS strict et demeure bloquant pour l'autorisation.",
+    "cross_reference": {
+      "identity_reconciliation_json": "docs/reports/finalization/m4_identity_reconciliation.json",
+      "identity_reconciliation_md": "docs/reports/finalization/m4_identity_reconciliation.md",
+      "proposed_manifest": "configs/releases/coenergy_m4_release_v002_proposed.json",
+      "proposed_manifest_status": "PROPOSED_NOT_ACTIVATED",
+      "historical_manifest": "configs/releases/coenergy_m4_release_v001.json"
+    },
+    "warnings": [
+      "Provenance Git non cryptographiquement vérifiable : git_available=false, source_tree_clean=false, git_dirty=unknown.",
+      "Écart de libellé du protocole historique : features_30_v002/dimension 30 et HLC/Hb_ext/Hb_mit/... vs séries brutes (2,240) et HLC/HLC_mit/HLC_ext/... ; divergence de nommage et d'ordre, pas simple alias.",
+      "La proposition de manifeste corrigé v002_proposed n'est pas activée ; le manifeste historique v001 reste intact.",
+      "Le checkpoint seul ne contient pas de noms textuels de colonnes ; l'ordre est établi par le contrat exécutable et les artefacts cohérents."
+    ],
+    "verified_facts": [
+      "M4 est un CNN1D->GRU séquentiel mono-flux sur séries brutes (2,240), sans branches parallèles ni fusion multimodale.",
+      "CNN1D ne consomme pas features_30_v002 ; GRU consomme la sortie CNN transposée (B,240,32), pas les séries brutes.",
+      "Checkpoint compatible strictement avec ThermalCNNGru (aucune clé manquante/inattendue, 19 557 paramètres, hash inchangé).",
+      "Ordre des entrées [T_int, U] et des cibles [HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf], Hb[:,0]=HLC_mit, Hb[:,1]=HLC_ext, CDT[:,0..2]=tau_b/tau_n/tau_inf.",
+      "Sorties positives softplus et identité HLC = HLC_mit + HLC_ext vérifiées (0.0 synthétique ; 1.526e-05 archivé interne)."
+    ],
+    "hypotheses": [
+      "La publication Kim et al. (2023) est une justification méthodologique générale, pas une preuve de reproduction exacte.",
+      "La description initiale du prompt de release (features_30_v002, sorties Hb_ext avant Hb_mit) est une hypothèse de départ réfutée par les artefacts historiques."
+    ],
+    "not_verifiable_from_available_artifacts": [
+      "L'état exact du code source au moment de l'entraînement n'est pas archivé cryptographiquement : git_available=false, source_tree_clean=false, git_dirty=unknown.",
+      "Le checkpoint seul ne contient pas de noms textuels de colonnes pour les têtes ; l'ordre est fixé par le contrat du code, les tests et les artefacts de prédiction cohérents.",
+      "Aucune reproduction de l'entraînement ni évaluation sur les batches 35–40 n'est possible/autorisée dans cette mission."
+    ]
+  },
+  "limits_and_forbidden_actions": {
+    "batchs_or_test_batches_accessed": false,
+    "training_recalibration_checkpoint_replacement": false,
+    "test_batches_35_40_accessed": false,
+    "note": "Vérification strictement en lecture seule ; le checkpoint et les artefacts historiques n'ont pas été modifiés."
+  }
+}

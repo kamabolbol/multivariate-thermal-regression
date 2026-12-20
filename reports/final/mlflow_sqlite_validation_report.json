@@ -1,0 +1,738 @@
+{
+  "schema_version": "coenergy_mlflow_sqlite_validation_report_v2",
+  "generated_at": "2026-12-19T08:42:56+00:00",
+  "scope": "Validation du backend MLflow SQLite et de la publication pour les 6 runs internes M0–M5 (split internal_v001, batches 1–28). M0/M1 classés entraînement local CPU ; M2–M5 exécutés Kaggle GPU. Aucun accès test 35–40.",
+  "protocol_lock": {
+    "path": "configs/final_protocol.lock.json",
+    "sha256": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+    "selected_candidate": null,
+    "candidate_run_ids": [],
+    "release_run_ids": [],
+    "test_access_authorized": false,
+    "historical_29_34_for_selection": false,
+    "human_approval_required": true
+  },
+  "preflight": {
+    "path": "reports/kaggle/raw/p00_coenergy-p00-kaggle-preflight_final/output/coenergy_runs/mlflow_preflight_report.json",
+    "sha256": "4eb648938d80ea995bcaa5aa386d23ba349e949f03ec13f6cea77e4b513fc506",
+    "ok": true,
+    "backend": {
+      "allow_file_store": true,
+      "backend": "sqlite",
+      "tracking_uri": "sqlite:////kaggle/working/coenergy_runs/mlflow_preflight.db"
+    },
+    "checks": {
+      "artifact_retrieved": true,
+      "artifact_sha256_match": true,
+      "backend_sqlite_configured": true,
+      "close_failure_isolated": true,
+      "experiment_created": true,
+      "experiment_relookup": true,
+      "experiment_resumed": true,
+      "interrupted_run_recorded": true,
+      "metric_retrieved": true,
+      "param_retrieved": true,
+      "run_finished": true,
+      "start_failure_isolated": true,
+      "tag_retrieved": true
+    },
+    "failed_checks": [],
+    "database_sha256": "2b1ddb61a0e7d443385ca9101235ae4b0e4690f86db2f8ef5aa85a63056f69b6",
+    "mlflow_version": "3.18.1",
+    "historical_runs_modified": false,
+    "test_used": false
+  },
+  "runs": {
+    "M0": {
+      "model_name": "M0_MeanBaseline",
+      "model_key": "mean_baseline",
+      "run_id": "5e5bfd62a8b4432eaba8b047656ee783",
+      "proof_directory": "reports/kaggle/raw/p25_m0_v2",
+      "summary_path": "reports/kaggle/raw/p25_m0_v2/output/kaggle_m0_execution_summary.json",
+      "summary_sha256": "054780c3ddbc94ff2ffa5e23eeebf61183f4b7121792172ffdc0b912e56d611b",
+      "training_location": "local_cpu",
+      "publication": {
+        "verification_status": "VERIFIED",
+        "mlflow_status": "COMPLETED",
+        "stages": [
+          "TRAINING_COMPLETED",
+          "ARTIFACTS_WRITTEN",
+          "ARTIFACTS_VERIFIED",
+          "MLFLOW_LOGGED",
+          "PUBLICATION_COMPLETED"
+        ],
+        "statuses": {
+          "TRAINING_COMPLETED": "COMPLETED",
+          "ARTIFACTS_WRITTEN": "COMPLETED",
+          "ARTIFACTS_VERIFIED": "COMPLETED",
+          "MLFLOW_LOGGED": "COMPLETED",
+          "PUBLICATION_COMPLETED": "COMPLETED"
+        },
+        "mlflow_failure_count": 0,
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "verification_issues": []
+      },
+      "evaluation": {
+        "evaluation_ok": true,
+        "evaluation_schema": "coenergy_m0_evaluation_summary_v1",
+        "n_rows": 140000,
+        "n_metrics": 66,
+        "nan_metrics": [],
+        "test_used": false,
+        "test_batches_used": false,
+        "historical_29_34_used_for_selection": false,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "checkpoint_sha256": null,
+        "last_checkpoint_sha256": null,
+        "best_epoch": null,
+        "best_val_loss": null,
+        "epochs_run": null,
+        "epochs_configured": null,
+        "early_stopped": null,
+        "elapsed_seconds": 73.497765329,
+        "mean_epoch_seconds": null,
+        "device": "cpu",
+        "train_returncode": 0,
+        "execution_seconds": 100.22
+      },
+      "artifact_manifest": {
+        "model_key": "mean_baseline",
+        "run_id": "5e5bfd62a8b4432eaba8b047656ee783",
+        "split_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "test_used": false,
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "n_artifacts": 6,
+        "issues": []
+      },
+      "mlflow_sqlite": {
+        "path": "reports/kaggle/raw/p25_m0_v2/output/coenergy_runs/mlflow.db",
+        "size_bytes": 1056768,
+        "sha256": "46fea509f5ed73261334a5852ba44b56c0e78a87f3b1025096c0ef6030590cd7",
+        "sha256_matches_summary": true,
+        "integrity_check": "ok",
+        "table_count": 71,
+        "experiments": [
+          {
+            "experiment_id": 0,
+            "name": "Default"
+          },
+          {
+            "experiment_id": 1,
+            "name": "CoEnergy-M0-MeanBaseline"
+          }
+        ],
+        "runs": [
+          {
+            "run_uuid": "5e5bfd62a8b4432eaba8b047656ee783",
+            "name": "M0_MeanBaseline_internal_v001_seed42",
+            "status": "FINISHED",
+            "lifecycle_stage": "active",
+            "metrics_rows": 66,
+            "latest_metrics_count": 66,
+            "params_count": 24,
+            "tags_count": 36,
+            "test_used_tag": "false"
+          }
+        ]
+      },
+      "status": "VERIFIED"
+    },
+    "M1": {
+      "model_name": "M1_MLP",
+      "model_key": "mlp",
+      "run_id": "39d01d12caed4b8f98d56cd0841e1875",
+      "proof_directory": "reports/kaggle/raw/p28_m1_v2",
+      "summary_path": "reports/kaggle/raw/p28_m1_v2/output/kaggle_m1_execution_summary.json",
+      "summary_sha256": "85af99c6466039042047957c941012e1190a5451da30523a608a63a1a29c95e9",
+      "training_location": "local_cpu",
+      "publication": {
+        "verification_status": "VERIFIED",
+        "mlflow_status": "COMPLETED",
+        "stages": [
+          "TRAINING_COMPLETED",
+          "ARTIFACTS_WRITTEN",
+          "ARTIFACTS_VERIFIED",
+          "MLFLOW_LOGGED",
+          "PUBLICATION_COMPLETED"
+        ],
+        "statuses": {
+          "TRAINING_COMPLETED": "COMPLETED",
+          "ARTIFACTS_WRITTEN": "COMPLETED",
+          "ARTIFACTS_VERIFIED": "COMPLETED",
+          "MLFLOW_LOGGED": "COMPLETED",
+          "PUBLICATION_COMPLETED": "COMPLETED"
+        },
+        "mlflow_failure_count": 0,
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "verification_issues": []
+      },
+      "evaluation": {
+        "evaluation_ok": true,
+        "evaluation_schema": "coenergy_evaluation_summary_v1",
+        "n_rows": 140000,
+        "n_metrics": 66,
+        "nan_metrics": [],
+        "test_used": false,
+        "test_batches_used": false,
+        "historical_29_34_used_for_selection": false,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "normalization_hash": "12a1a29b0646bf0348c2faab82e9bd26a2f8684980f737ed3ed321006b1454de",
+        "checkpoint_sha256": "38a1ce69888b25a18e8eef639f345c83bd14c71323b4770eb78c5e81564d765c",
+        "last_checkpoint_sha256": "3338d6e7103e306ba61e8516133ecf4173acbc9b5d91f8fd11be748d185ef7e8",
+        "best_epoch": 100,
+        "best_val_loss": 1.2288085520608085,
+        "epochs_run": 100,
+        "epochs_configured": 100,
+        "early_stopped": false,
+        "elapsed_seconds": 883.4097174110001,
+        "mean_epoch_seconds": 8.823740878339999,
+        "device": "cpu",
+        "train_returncode": 0,
+        "execution_seconds": 1029.16
+      },
+      "artifact_manifest": {
+        "model_key": "mlp",
+        "run_id": "39d01d12caed4b8f98d56cd0841e1875",
+        "split_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "test_used": false,
+        "normalization_hash": "12a1a29b0646bf0348c2faab82e9bd26a2f8684980f737ed3ed321006b1454de",
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "n_artifacts": 15,
+        "issues": []
+      },
+      "mlflow_sqlite": {
+        "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/mlflow.db",
+        "size_bytes": 1843200,
+        "sha256": "4ed6043d37f281a92c4a90e77dbf9c36e077b4375e3641a0120b2a496efe0243",
+        "sha256_matches_summary": true,
+        "integrity_check": "ok",
+        "table_count": 71,
+        "experiments": [
+          {
+            "experiment_id": 0,
+            "name": "Default"
+          },
+          {
+            "experiment_id": 1,
+            "name": "CoEnergy-M1-MLP"
+          }
+        ],
+        "runs": [
+          {
+            "run_uuid": "39d01d12caed4b8f98d56cd0841e1875",
+            "name": "M1_MLP_internal_v001_seed42",
+            "status": "FINISHED",
+            "lifecycle_stage": "active",
+            "metrics_rows": 2679,
+            "latest_metrics_count": 105,
+            "params_count": 61,
+            "tags_count": 43,
+            "test_used_tag": "false"
+          }
+        ]
+      },
+      "status": "VERIFIED"
+    },
+    "M2": {
+      "model_name": "M2_CNN1D",
+      "model_key": "cnn1d",
+      "run_id": "229e22fcdfa246c2b6e0b52cab2a1cca",
+      "proof_directory": "reports/kaggle/raw/p27_m2_cnn1d_v1",
+      "summary_path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/kaggle_m2_execution_summary.json",
+      "summary_sha256": "908866f9776ad07314b567e27499338acae38a65758f74418be2ad4a05af2fb5",
+      "training_location": "kaggle_gpu",
+      "publication": {
+        "verification_status": "VERIFIED",
+        "mlflow_status": "COMPLETED",
+        "stages": [
+          "TRAINING_COMPLETED",
+          "ARTIFACTS_WRITTEN",
+          "ARTIFACTS_VERIFIED",
+          "MLFLOW_LOGGED",
+          "PUBLICATION_COMPLETED"
+        ],
+        "statuses": {
+          "TRAINING_COMPLETED": "COMPLETED",
+          "ARTIFACTS_WRITTEN": "COMPLETED",
+          "ARTIFACTS_VERIFIED": "COMPLETED",
+          "MLFLOW_LOGGED": "COMPLETED",
+          "PUBLICATION_COMPLETED": "COMPLETED"
+        },
+        "mlflow_failure_count": 0,
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "verification_issues": []
+      },
+      "evaluation": {
+        "evaluation_ok": true,
+        "evaluation_schema": "coenergy_evaluation_summary_v1",
+        "n_rows": 140000,
+        "n_metrics": 66,
+        "nan_metrics": [],
+        "test_used": false,
+        "test_batches_used": false,
+        "historical_29_34_used_for_selection": false,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "checkpoint_sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+        "last_checkpoint_sha256": "93c21c5f38a836e0eb6f92048555be83d9a4f7988ea739b4340ccaf154435442",
+        "best_epoch": 83,
+        "best_val_loss": 1.00758843194076,
+        "epochs_run": 95,
+        "epochs_configured": 100,
+        "early_stopped": true,
+        "elapsed_seconds": 7604.019563117,
+        "mean_epoch_seconds": 79.95850074819998,
+        "device": "cuda",
+        "train_returncode": 0,
+        "execution_seconds": null
+      },
+      "artifact_manifest": {
+        "model_key": "cnn1d",
+        "run_id": "229e22fcdfa246c2b6e0b52cab2a1cca",
+        "split_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "test_used": false,
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "n_artifacts": 13,
+        "issues": []
+      },
+      "mlflow_sqlite": {
+        "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/mlflow.db",
+        "size_bytes": 1810432,
+        "sha256": "a614a9cef18d01194de560a9a8aefb91177c1c89d8ef5d7bd681faf315a6060c",
+        "sha256_matches_summary": true,
+        "integrity_check": "ok",
+        "table_count": 71,
+        "experiments": [
+          {
+            "experiment_id": 0,
+            "name": "Default"
+          },
+          {
+            "experiment_id": 1,
+            "name": "CoEnergy-M2-CNN1D"
+          }
+        ],
+        "runs": [
+          {
+            "run_uuid": "229e22fcdfa246c2b6e0b52cab2a1cca",
+            "name": "M2_CNN1D_internal_v001_seed42",
+            "status": "FINISHED",
+            "lifecycle_stage": "active",
+            "metrics_rows": 2552,
+            "latest_metrics_count": 108,
+            "params_count": 63,
+            "tags_count": 46,
+            "test_used_tag": "false"
+          }
+        ]
+      },
+      "status": "VERIFIED"
+    },
+    "M3": {
+      "model_name": "M3_GRU",
+      "model_key": "gru",
+      "run_id": "6a1a98273fd647479506680ffdc408e9",
+      "proof_directory": "reports/kaggle/raw/p15_m3_v4_complete",
+      "summary_path": "reports/kaggle/raw/p15_m3_v4_complete/output/kaggle_m3_execution_summary.json",
+      "summary_sha256": "92ddf072cdca108fedd89034abd43f7fceaa08a6fd7b53aec79db17c9a9e50d8",
+      "training_location": "kaggle_gpu",
+      "publication": {
+        "verification_status": "VERIFIED",
+        "mlflow_status": "COMPLETED",
+        "stages": [
+          "TRAINING_COMPLETED",
+          "ARTIFACTS_WRITTEN",
+          "ARTIFACTS_VERIFIED",
+          "MLFLOW_LOGGED",
+          "PUBLICATION_COMPLETED"
+        ],
+        "statuses": {
+          "TRAINING_COMPLETED": "COMPLETED",
+          "ARTIFACTS_WRITTEN": "COMPLETED",
+          "ARTIFACTS_VERIFIED": "COMPLETED",
+          "MLFLOW_LOGGED": "COMPLETED",
+          "PUBLICATION_COMPLETED": "COMPLETED"
+        },
+        "mlflow_failure_count": 0,
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "verification_issues": []
+      },
+      "evaluation": {
+        "evaluation_ok": true,
+        "evaluation_schema": "coenergy_evaluation_summary_v1",
+        "n_rows": 140000,
+        "n_metrics": 66,
+        "nan_metrics": [],
+        "test_used": false,
+        "test_batches_used": false,
+        "historical_29_34_used_for_selection": false,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+        "last_checkpoint_sha256": "b7a1c3e0b80b5e2ac74b41344f6864b7cddc475f70f27c03e34204f6200226c9",
+        "best_epoch": 98,
+        "best_val_loss": 0.8031288111652647,
+        "epochs_run": 100,
+        "epochs_configured": 100,
+        "early_stopped": false,
+        "elapsed_seconds": 9395.935619740001,
+        "mean_epoch_seconds": 93.87097592184996,
+        "device": "cuda",
+        "train_returncode": 0,
+        "execution_seconds": null
+      },
+      "artifact_manifest": {
+        "model_key": "gru",
+        "run_id": "6a1a98273fd647479506680ffdc408e9",
+        "split_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "test_used": false,
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "n_artifacts": 14,
+        "issues": []
+      },
+      "mlflow_sqlite": {
+        "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/mlflow.db",
+        "size_bytes": 1851392,
+        "sha256": "629246b25212a6c239c17f229b3556b9e9a18a397b8eba918cb1c41b2cbd2b0d",
+        "sha256_matches_summary": true,
+        "integrity_check": "ok",
+        "table_count": 71,
+        "experiments": [
+          {
+            "experiment_id": 0,
+            "name": "Default"
+          },
+          {
+            "experiment_id": 1,
+            "name": "CoEnergy-M3-GRU"
+          }
+        ],
+        "runs": [
+          {
+            "run_uuid": "6a1a98273fd647479506680ffdc408e9",
+            "name": "M3_GRU_internal_v001_seed42",
+            "status": "FINISHED",
+            "lifecycle_stage": "active",
+            "metrics_rows": 2682,
+            "latest_metrics_count": 108,
+            "params_count": 63,
+            "tags_count": 46,
+            "test_used_tag": "false"
+          }
+        ]
+      },
+      "status": "VERIFIED"
+    },
+    "M4": {
+      "model_name": "M4_CNNGru",
+      "model_key": "cnn_gru",
+      "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+      "proof_directory": "reports/kaggle/raw/p16_m4_cnngru_v1",
+      "summary_path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/kaggle_m4_execution_summary.json",
+      "summary_sha256": "361aae6cf9e66b47b3b0ba4e8a257c574b76428939e0c42eff12544a4d0f766e",
+      "training_location": "kaggle_gpu",
+      "publication": {
+        "verification_status": "VERIFIED",
+        "mlflow_status": "COMPLETED",
+        "stages": [
+          "TRAINING_COMPLETED",
+          "ARTIFACTS_WRITTEN",
+          "ARTIFACTS_VERIFIED",
+          "MLFLOW_LOGGED",
+          "PUBLICATION_COMPLETED"
+        ],
+        "statuses": {
+          "TRAINING_COMPLETED": "COMPLETED",
+          "ARTIFACTS_WRITTEN": "COMPLETED",
+          "ARTIFACTS_VERIFIED": "COMPLETED",
+          "MLFLOW_LOGGED": "COMPLETED",
+          "PUBLICATION_COMPLETED": "COMPLETED"
+        },
+        "mlflow_failure_count": 0,
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "verification_issues": []
+      },
+      "evaluation": {
+        "evaluation_ok": true,
+        "evaluation_schema": "coenergy_evaluation_summary_v1",
+        "n_rows": 140000,
+        "n_metrics": 66,
+        "nan_metrics": [],
+        "test_used": false,
+        "test_batches_used": false,
+        "historical_29_34_used_for_selection": false,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+        "last_checkpoint_sha256": "0dd2ecbefcf2b361c55725249ee85323f5e84e506fee5b3b52dd9ac6c8a227a5",
+        "best_epoch": 95,
+        "best_val_loss": 0.7505161259446825,
+        "epochs_run": 100,
+        "epochs_configured": 100,
+        "early_stopped": false,
+        "elapsed_seconds": 10665.230401728,
+        "mean_epoch_seconds": 106.55920196524995,
+        "device": "cuda",
+        "train_returncode": 0,
+        "execution_seconds": null
+      },
+      "artifact_manifest": {
+        "model_key": "cnn_gru",
+        "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+        "split_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "test_used": false,
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "n_artifacts": 14,
+        "issues": []
+      },
+      "mlflow_sqlite": {
+        "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/mlflow.db",
+        "size_bytes": 1863680,
+        "sha256": "abd3532b7b73e6051c8233a11fe9005e4613e82c6be45dfddfbcc9446cf04995",
+        "sha256_matches_summary": true,
+        "integrity_check": "ok",
+        "table_count": 71,
+        "experiments": [
+          {
+            "experiment_id": 0,
+            "name": "Default"
+          },
+          {
+            "experiment_id": 1,
+            "name": "CoEnergy-M4-CNNGru"
+          }
+        ],
+        "runs": [
+          {
+            "run_uuid": "381c3194a2ab4888a0fabe1de1938e45",
+            "name": "M4_CNNGru_internal_v001_seed42",
+            "status": "FINISHED",
+            "lifecycle_stage": "active",
+            "metrics_rows": 2682,
+            "latest_metrics_count": 108,
+            "params_count": 63,
+            "tags_count": 46,
+            "test_used_tag": "false"
+          }
+        ]
+      },
+      "status": "VERIFIED"
+    },
+    "M5": {
+      "model_name": "M5_LSTM",
+      "model_key": "lstm",
+      "run_id": "d3cb2752452940199829214975909c57",
+      "proof_directory": "reports/kaggle/raw/p17_m5_lstm_v1",
+      "summary_path": "reports/kaggle/raw/p17_m5_lstm_v1/output/kaggle_m5_execution_summary.json",
+      "summary_sha256": "40172f9aa92ad0f1854873e803b1f240b767677bf98f6a7f6931e752dd40062a",
+      "training_location": "kaggle_gpu",
+      "publication": {
+        "verification_status": "VERIFIED",
+        "mlflow_status": "COMPLETED",
+        "stages": [
+          "TRAINING_COMPLETED",
+          "ARTIFACTS_WRITTEN",
+          "ARTIFACTS_VERIFIED",
+          "MLFLOW_LOGGED",
+          "PUBLICATION_COMPLETED"
+        ],
+        "statuses": {
+          "TRAINING_COMPLETED": "COMPLETED",
+          "ARTIFACTS_WRITTEN": "COMPLETED",
+          "ARTIFACTS_VERIFIED": "COMPLETED",
+          "MLFLOW_LOGGED": "COMPLETED",
+          "PUBLICATION_COMPLETED": "COMPLETED"
+        },
+        "mlflow_failure_count": 0,
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "verification_issues": []
+      },
+      "evaluation": {
+        "evaluation_ok": true,
+        "evaluation_schema": "coenergy_evaluation_summary_v1",
+        "n_rows": 140000,
+        "n_metrics": 66,
+        "nan_metrics": [],
+        "test_used": false,
+        "test_batches_used": false,
+        "historical_29_34_used_for_selection": false,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+        "last_checkpoint_sha256": "49ffdfc8f30519804cd54118b8ddd854a5a9d961537f4fff8fb7d351c581bb9d",
+        "best_epoch": 98,
+        "best_val_loss": 0.7841099004438945,
+        "epochs_run": 100,
+        "epochs_configured": 100,
+        "early_stopped": false,
+        "elapsed_seconds": 9544.107049101001,
+        "mean_epoch_seconds": 95.34992305403998,
+        "device": "cuda",
+        "train_returncode": 0,
+        "execution_seconds": null
+      },
+      "artifact_manifest": {
+        "model_key": "lstm",
+        "run_id": "d3cb2752452940199829214975909c57",
+        "split_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "test_used": false,
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "n_artifacts": 14,
+        "issues": []
+      },
+      "mlflow_sqlite": {
+        "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/mlflow.db",
+        "size_bytes": 1859584,
+        "sha256": "a5e5a8ae8c22cb36269d54cc4f8efb537e7c3068ea26ecbac7c81e638cd942b8",
+        "sha256_matches_summary": true,
+        "integrity_check": "ok",
+        "table_count": 71,
+        "experiments": [
+          {
+            "experiment_id": 0,
+            "name": "Default"
+          },
+          {
+            "experiment_id": 1,
+            "name": "CoEnergy-M5-LSTM"
+          }
+        ],
+        "runs": [
+          {
+            "run_uuid": "d3cb2752452940199829214975909c57",
+            "name": "M5_LSTM_internal_v001_seed42",
+            "status": "FINISHED",
+            "lifecycle_stage": "active",
+            "metrics_rows": 2682,
+            "latest_metrics_count": 108,
+            "params_count": 63,
+            "tags_count": 46,
+            "test_used_tag": "false"
+          }
+        ]
+      },
+      "status": "VERIFIED"
+    }
+  },
+  "historical_failures_documented": [
+    {
+      "phase": "p15_m3_v3",
+      "kernel": "boulbebabouchelliga/coenergy-m3-gru-kaggle-v2",
+      "version": 3,
+      "status": "COMPLETE",
+      "publication_status": "FAILED_MLFLOW_SQLITE_PUBLICATION",
+      "reason": "configuration MLflow introuvable (/tmp/coenergy_runtime/coenergy/configs/data.yaml) ; solution: bundle code v5+/v12+ avec configs/mlflow.yaml et runs repoussés v4",
+      "evidence": [
+        "reports/kaggle/raw/p15_m3_v3_missing_mlflow_config_running.log",
+        "reports/kaggle/raw/p15_m3_superseded_missing_mlflow_config_v3.log"
+      ],
+      "scientific_result_retained": false
+    },
+    {
+      "phase": "p24_m0_v1",
+      "kernel": "boulbebabouchelliga/coenergy-m0-mean-baseline-kaggle-v1",
+      "version": 1,
+      "status": "ERROR",
+      "publication_status": "PARTIALLY_VERIFIED / MLFLOW_LOGGED FAILED",
+      "reason": "échec MLflow non bloquant (start_model_run) pendant la publication ; run M0 v2 relancé avec bundle corrigé",
+      "evidence": [
+        "reports/kaggle/raw/p24_m0_v1/kernel.log",
+        "reports/kaggle/raw/p24_m0_v1/status.log"
+      ],
+      "scientific_result_retained": false
+    },
+    {
+      "phase": "p26_m1_v1",
+      "kernel": "boulbebabouchelliga/coenergy-m1-mlp-kaggle-v1",
+      "version": 1,
+      "status": "ERROR",
+      "publication_status": "TRAINING_FAILED_ARTIFACTS_CONTRACT",
+      "reason": "Artefact obligatoire absent : data_manifest.json.; feature_schema.json. (contrat M1 corrigé ensuite) ; M1 v2 relancé",
+      "evidence": [
+        "reports/kaggle/raw/p26_m1_v1/kernel.log",
+        "reports/kaggle/raw/p26_m1_v1/status.log"
+      ],
+      "scientific_result_retained": false
+    }
+  ],
+  "invariants": {
+    "backend": "sqlite",
+    "test_batches_accessed": false,
+    "historical_29_34_used_for_selection": false,
+    "historical_runs_modified": false,
+    "no_synthetic_metrics": true,
+    "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5"
+  },
+  "limits": [
+    "Aucun accès aux batches 35–40 ni au test final ; aucun batch 29–34 utilisé pour sélection, tuning ou calibration.",
+    "M0/M1 : entraînement CPU local (hors GPU), preuves archivées sous p25_m0_v2 / p28_m1_v2 ; M2–M5 : Kaggle GPU Tesla T4.",
+    "La validation vérifie les bases SQLite et les artefacts récupérés ; execution_count du notebook exécuté non récupérable via CLI Kaggle (exécution prouvée par logs, sorties, rapports et SQLite).",
+    "M2 conserve la coquille de boîtier `notebook=coenergy_m4_cnn1d_gru_kaggle` sans réécriture rétroactive."
+  ]
+}

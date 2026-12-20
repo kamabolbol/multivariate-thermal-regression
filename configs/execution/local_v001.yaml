@@ -1,0 +1,13 @@
+# Profil d'exécution local explicite (P15) — ne modifie aucun hyperparamètre.
+schema_version: coenergy_execution_profile_v1
+environment: local
+paths:
+  data_dir: Batchs
+  checkpoint_root: checkpoints/coenergy_runs
+  reports_root: reports/coenergy_runs
+  mlflow_tracking_uri: "sqlite:///mlflow.db"
+  mlflow_artifact_root: "mlartifacts"
+resources:
+  require_cuda: false
+  min_ram_gb: 0
+  check_only_no_parameter_change: true

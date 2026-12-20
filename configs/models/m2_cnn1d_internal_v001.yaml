@@ -1,0 +1,71 @@
+# ============================================================
+# CoEnergy — M2 CNN1D sur split interne 1–28 (campagne comparable M0–M5)
+# ============================================================
+# Chargeur : coenergy.config.load_series_config (même moteur que M3/M4/M5).
+# Layout modèle : NCT (B, 2, 240), aucune donnée de test 35–40.
+# Les hyperparamètres reprennent configs/models/m2_cnn1d.yaml (architecture
+# historique) avec le budget d'epochs et d'early stopping de M3/M4/M5.
+seed: 42
+
+model:
+  key: cnn1d
+  input_layout: NCT
+  input_channels: 2
+  sequence_length: 240
+  conv_channels: [32, 64, 128]
+  kernels: [7, 5, 3]
+  paddings: [3, 2, 1]
+  pool_sizes: [2, 2, null]
+  activation: relu
+  dropout: 0.0
+  output_dim: 6
+  hb_dim: 2
+  cdt_dim: 3
+  output_activation: softplus
+  hlc_reconstruction: "HLC = HLC_mit + HLC_ext"
+
+data:
+  dataset_id: boulbebabouchelliga/coenergy-development
+  dataset_version: "1"
+  split_name: "internal_v001_row_random_90-10_1-28"
+  split_manifest: configs/splits/internal_v001.json
+  test_batch_ids: [35, 36, 37, 38, 39, 40]
+  batch_size: 128
+
+training:
+  optimizer: AdamW
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 100
+  patience: 12
+  grad_clip: 1.0
+  scheduler: ReduceLROnPlateau
+  scheduler_factor: 0.5
+  scheduler_patience: 3
+  device: auto
+  deterministic: true
+
+loss:
+  name: smooth_l1
+  beta: 1.0
+  weights:
+    HLC: 1.0
+    Hb: 1.0
+    CDT: 2.0
+
+normalization:
+  method: standard
+  fit_on: train_only
+  ddof: 0
+  epsilon: 1.0e-8
+
+checkpointing:
+  root: checkpoints/M2_CNN1D_internal_v001_seed42
+  save_last: true
+
+mlflow:
+  experiment_name: "CoEnergy-M2-CNN1D"
+  run_name: "M2_CNN1D_internal_v001_seed42"
+
+execution:
+  environment: local

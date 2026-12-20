@@ -1,0 +1,1820 @@
+{
+  "artifacts": {
+    "attribution_summary_csv": "reports/attribution_summary.csv",
+    "plots": [
+      "plots/M3_GRU__HLC__temporal_channel.png",
+      "plots/M3_GRU__HLC_mit__temporal_channel.png",
+      "plots/M3_GRU__HLC_ext__temporal_channel.png",
+      "plots/M3_GRU__tau_b__temporal_channel.png",
+      "plots/M3_GRU__tau_n__temporal_channel.png",
+      "plots/M3_GRU__tau_inf__temporal_channel.png",
+      "plots/M3_GRU__HLC__distribution.png",
+      "plots/M4_CNNGru__HLC__temporal_channel.png",
+      "plots/M4_CNNGru__HLC_mit__temporal_channel.png",
+      "plots/M4_CNNGru__HLC_ext__temporal_channel.png",
+      "plots/M4_CNNGru__tau_b__temporal_channel.png",
+      "plots/M4_CNNGru__tau_n__temporal_channel.png",
+      "plots/M4_CNNGru__tau_inf__temporal_channel.png",
+      "plots/M4_CNNGru__HLC__distribution.png",
+      "plots/M5_LSTM__HLC__temporal_channel.png",
+      "plots/M5_LSTM__HLC_mit__temporal_channel.png",
+      "plots/M5_LSTM__HLC_ext__temporal_channel.png",
+      "plots/M5_LSTM__tau_b__temporal_channel.png",
+      "plots/M5_LSTM__tau_n__temporal_channel.png",
+      "plots/M5_LSTM__tau_inf__temporal_channel.png",
+      "plots/M5_LSTM__HLC__distribution.png"
+    ]
+  },
+  "attempts": [
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M3_GRU__input_gradients.yaml",
+      "config_sha256": "170a6b01541b322b1c6ba3dce48551430108d67b00e04d7edbbea9428aa52608",
+      "elapsed_seconds": 31.785,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 280, in _compute_series\n    return compute_input_gradients(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py\", line 116, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/adapters.py\", line 250, in compute_input_gradients\n    gradient = torch.autograd.grad(\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T20:58:57+00:00",
+      "method": "input_gradients",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__input_gradients",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T20:58:25+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__input_gradients",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M3_GRU__integrated_gradients.yaml",
+      "config_sha256": "4737487acac5e121a9db6eb39334fba3fc735dd7df30d545fcb4b3949810ecc8",
+      "elapsed_seconds": 25.46,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 288, in _compute_series\n    return explain_captum(\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/captum_adapter.py\", line 164, in explain_captum\n    attribution = algorithm.attribute(prepared, **kwargs)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/log/dummy_log.py\", line 39, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 289, in attribute\n    attributions = self._attribute(\n                   ^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 368, in _attribute\n    grads = self.gradient_func(\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/_utils/gradient.py\", line 139, in compute_gradients\n    grads = torch.autograd.grad(torch.unbind(outputs), inputs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T20:59:23+00:00",
+      "method": "integrated_gradients",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__integrated_gradients",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T20:58:57+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__integrated_gradients",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M3_GRU__occlusion.yaml",
+      "config_sha256": "0742a57256a958ae8027d2efd5cc0293a97e60587f6c5f1d545d8ea96014e886",
+      "elapsed_seconds": 28.103,
+      "error_tail": null,
+      "finished_at": "2026-12-18T20:59:51+00:00",
+      "method": "occlusion",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__occlusion",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T20:59:23+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__occlusion",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NTC",
+        "method": "occlusion",
+        "model_key": "gru",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__occlusion",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__occlusion",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M3_GRU__occlusion.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M3_GRU__feature_ablation.yaml",
+      "config_sha256": "41a1363fc2e325d916e77b8189fcddf8c58a148164b4a9c342fd075e1225718f",
+      "elapsed_seconds": 46.912,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:00:38+00:00",
+      "method": "feature_ablation",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__feature_ablation",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T20:59:51+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__feature_ablation",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NTC",
+        "method": "feature_ablation",
+        "model_key": "gru",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__feature_ablation",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__feature_ablation",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M3_GRU__feature_ablation.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M3_GRU__permutation.yaml",
+      "config_sha256": "19e7fda2a92a387a9af9ca7d45ad251f8c15790b80589be5e2bf02b23e9c7366",
+      "elapsed_seconds": 42.991,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:01:21+00:00",
+      "method": "permutation",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__permutation",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:00:38+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__permutation",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NTC",
+        "method": "permutation",
+        "model_key": "gru",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__permutation",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__permutation",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M3_GRU__permutation.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M3_GRU__shap_deep.yaml",
+      "config_sha256": "42f71026ca5c15c75c479aa124a36003bd713487513e49b8c1871b1dd1782c12",
+      "elapsed_seconds": 29.503,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 305, in _compute_series\n    return explain_shap(\n           ^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 187, in explain_shap\n    raise ExplanationContractError(\"background requis pour shap_deep.\")\ncoenergy.explainability.contracts.ExplanationContractError: background requis pour shap_deep.\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T21:01:50+00:00",
+      "method": "shap_deep",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__shap_deep",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:01:21+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__shap_deep",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M3_GRU__shap_gradient.yaml",
+      "config_sha256": "758a2cf12493f33b6b8b48910d51e5e362a9f35bea3f547a399ba6b4a317d5f6",
+      "elapsed_seconds": 27.165,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 202, in explain_shap\n    values = explainer.shap_values(\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 160, in shap_values\n    return self.explainer.shap_values(X, nsamples, ranked_outputs, output_rank_order, rseed, return_variances)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 613, in shap_values\n    grads.append(self.gradient(find, batch))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 495, in gradient\n    torch.autograd.grad(selected, x, retain_graph=True if idx + 1 < len(X) else None)[0].cpu().numpy()\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 305, in _compute_series\n    return explain_shap(\n           ^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 208, in explain_shap\n    raise ExplanationContractError(\ncoenergy.explainability.contracts.ExplanationContractError: Échec SHAP shap_gradient pour la cible HLC : cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T21:02:17+00:00",
+      "method": "shap_gradient",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__shap_gradient",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:01:50+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__shap_gradient",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M3_GRU__shap_permutation.yaml",
+      "config_sha256": "a8fdc41bcbe179ba652f5f9e51d56dd1a697f884f401bf3714d2fd981c4fd603",
+      "elapsed_seconds": 37.409,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:02:55+00:00",
+      "method": "shap_permutation",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__shap_permutation",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:02:17+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__shap_permutation",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NTC",
+        "method": "shap_permutation",
+        "model_key": "gru",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__shap_permutation",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__shap_permutation",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M3_GRU__shap_permutation.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M3_GRU__shap_kernel.yaml",
+      "config_sha256": "86ab14619627908e69c51669af66477c34d80af61e52cae58d04358122c133c6",
+      "elapsed_seconds": 33.293,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:03:28+00:00",
+      "method": "shap_kernel",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__shap_kernel",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:02:55+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__shap_kernel",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NTC",
+        "method": "shap_kernel",
+        "model_key": "gru",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__shap_kernel",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__shap_kernel",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M3_GRU__shap_kernel.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M4_CNNGru__input_gradients.yaml",
+      "config_sha256": "fbc0155cf28db2c09da801b0eedc864b9e1ed1a66d1cdf621aa38107386f5315",
+      "elapsed_seconds": 25.468,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 280, in _compute_series\n    return compute_input_gradients(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py\", line 116, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/adapters.py\", line 250, in compute_input_gradients\n    gradient = torch.autograd.grad(\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T21:03:53+00:00",
+      "method": "input_gradients",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__input_gradients",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:03:28+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__input_gradients",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M4_CNNGru__integrated_gradients.yaml",
+      "config_sha256": "5a1d8ed1e0f1ae9248fbaec598b767385b1ce93eea72fdd23cdfbeb154b01d43",
+      "elapsed_seconds": 25.728,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 288, in _compute_series\n    return explain_captum(\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/captum_adapter.py\", line 164, in explain_captum\n    attribution = algorithm.attribute(prepared, **kwargs)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/log/dummy_log.py\", line 39, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 289, in attribute\n    attributions = self._attribute(\n                   ^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 368, in _attribute\n    grads = self.gradient_func(\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/_utils/gradient.py\", line 139, in compute_gradients\n    grads = torch.autograd.grad(torch.unbind(outputs), inputs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T21:04:19+00:00",
+      "method": "integrated_gradients",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__integrated_gradients",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:03:53+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__integrated_gradients",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M4_CNNGru__occlusion.yaml",
+      "config_sha256": "c3e64c34d1992eb13960840b2de7f109949dc5cbd3c7301b71894ae761f8d96e",
+      "elapsed_seconds": 28.683,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:04:48+00:00",
+      "method": "occlusion",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__occlusion",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:04:19+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__occlusion",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NCT",
+        "method": "occlusion",
+        "model_key": "cnn_gru",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__occlusion",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__occlusion",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M4_CNNGru__occlusion.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M4_CNNGru__feature_ablation.yaml",
+      "config_sha256": "868e9e5fd343dd83087a2b829d4bbea2c938e9016fae7f3531005e1db990db8a",
+      "elapsed_seconds": 52.089,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:05:40+00:00",
+      "method": "feature_ablation",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__feature_ablation",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:04:48+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__feature_ablation",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NCT",
+        "method": "feature_ablation",
+        "model_key": "cnn_gru",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__feature_ablation",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__feature_ablation",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M4_CNNGru__feature_ablation.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M4_CNNGru__permutation.yaml",
+      "config_sha256": "b1c7419cbb001889b77b05f75d3615bc34716cf601c0426ee2349e4394459e78",
+      "elapsed_seconds": 45.622,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:06:25+00:00",
+      "method": "permutation",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__permutation",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:05:40+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__permutation",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NCT",
+        "method": "permutation",
+        "model_key": "cnn_gru",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__permutation",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__permutation",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M4_CNNGru__permutation.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_deep.yaml",
+      "config_sha256": "a4aebf1f28e3b8c610680813ddacfd2b76a5f9fad18c1c02118dad89bd6a5352",
+      "elapsed_seconds": 26.998,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 305, in _compute_series\n    return explain_shap(\n           ^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 187, in explain_shap\n    raise ExplanationContractError(\"background requis pour shap_deep.\")\ncoenergy.explainability.contracts.ExplanationContractError: background requis pour shap_deep.\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T21:06:52+00:00",
+      "method": "shap_deep",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_deep",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:06:25+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_deep",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_gradient.yaml",
+      "config_sha256": "9ad1c5044d01ef1bcebdc0a8e33a87cd732ca9ec78dcb9a91cb8e22a87aaa296",
+      "elapsed_seconds": 27.142,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 202, in explain_shap\n    values = explainer.shap_values(\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 160, in shap_values\n    return self.explainer.shap_values(X, nsamples, ranked_outputs, output_rank_order, rseed, return_variances)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 613, in shap_values\n    grads.append(self.gradient(find, batch))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 495, in gradient\n    torch.autograd.grad(selected, x, retain_graph=True if idx + 1 < len(X) else None)[0].cpu().numpy()\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 305, in _compute_series\n    return explain_shap(\n           ^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 208, in explain_shap\n    raise ExplanationContractError(\ncoenergy.explainability.contracts.ExplanationContractError: Échec SHAP shap_gradient pour la cible HLC : cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T21:07:20+00:00",
+      "method": "shap_gradient",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_gradient",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:06:52+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_gradient",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_permutation.yaml",
+      "config_sha256": "f9d8392d39c3e00275570bdc554a6ba06858b7489a584ed6c3b80983638f4327",
+      "elapsed_seconds": 36.957,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:07:57+00:00",
+      "method": "shap_permutation",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_permutation",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:07:20+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_permutation",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NCT",
+        "method": "shap_permutation",
+        "model_key": "cnn_gru",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_permutation",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_permutation",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M4_CNNGru__shap_permutation.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_kernel.yaml",
+      "config_sha256": "5f09d20e38db7447777e8f6a4095c116913f2dc941bcc33bd5f597968afda280",
+      "elapsed_seconds": 33.482,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:08:30+00:00",
+      "method": "shap_kernel",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_kernel",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:07:57+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_kernel",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NCT",
+        "method": "shap_kernel",
+        "model_key": "cnn_gru",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_kernel",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_kernel",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M4_CNNGru__shap_kernel.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M5_LSTM__input_gradients.yaml",
+      "config_sha256": "d8cde85d73fc69161841b3ace33c51fddce912081376e5091a742b646547b3dc",
+      "elapsed_seconds": 25.291,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 280, in _compute_series\n    return compute_input_gradients(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py\", line 116, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/adapters.py\", line 250, in compute_input_gradients\n    gradient = torch.autograd.grad(\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T21:08:55+00:00",
+      "method": "input_gradients",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__input_gradients",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:08:30+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__input_gradients",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M5_LSTM__integrated_gradients.yaml",
+      "config_sha256": "03528e32103dba61eb32f3bf4957864ae5191c16dfac1b16dfc0536bcc5b73e5",
+      "elapsed_seconds": 25.399,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 288, in _compute_series\n    return explain_captum(\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/captum_adapter.py\", line 164, in explain_captum\n    attribution = algorithm.attribute(prepared, **kwargs)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/log/dummy_log.py\", line 39, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 289, in attribute\n    attributions = self._attribute(\n                   ^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 368, in _attribute\n    grads = self.gradient_func(\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/_utils/gradient.py\", line 139, in compute_gradients\n    grads = torch.autograd.grad(torch.unbind(outputs), inputs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T21:09:21+00:00",
+      "method": "integrated_gradients",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__integrated_gradients",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:08:55+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__integrated_gradients",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M5_LSTM__occlusion.yaml",
+      "config_sha256": "37e09ec655be803e34b299e6b55dc45e214a40f4630779bd2b621dd53cf346c9",
+      "elapsed_seconds": 28.185,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:09:49+00:00",
+      "method": "occlusion",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__occlusion",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:09:21+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__occlusion",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NTC",
+        "method": "occlusion",
+        "model_key": "lstm",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__occlusion",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__occlusion",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M5_LSTM__occlusion.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M5_LSTM__feature_ablation.yaml",
+      "config_sha256": "3dcd5cc2a991b334fa3a3d5d02acf48439a85038f019c23ac195081017eb9910",
+      "elapsed_seconds": 46.93,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:10:36+00:00",
+      "method": "feature_ablation",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__feature_ablation",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:09:49+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__feature_ablation",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NTC",
+        "method": "feature_ablation",
+        "model_key": "lstm",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__feature_ablation",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__feature_ablation",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M5_LSTM__feature_ablation.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M5_LSTM__permutation.yaml",
+      "config_sha256": "ee26cab40b505737b461884fc6b3f3fca3fae0a90ad0593aa27ce3fb427a4373",
+      "elapsed_seconds": 43.808,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:11:20+00:00",
+      "method": "permutation",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__permutation",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:10:36+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__permutation",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NTC",
+        "method": "permutation",
+        "model_key": "lstm",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__permutation",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__permutation",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M5_LSTM__permutation.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_deep.yaml",
+      "config_sha256": "574a8a7ca5adab0afbfa16cfe41e0b67252d45fb490492d929b53fde8cbe110d",
+      "elapsed_seconds": 26.814,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 305, in _compute_series\n    return explain_shap(\n           ^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 187, in explain_shap\n    raise ExplanationContractError(\"background requis pour shap_deep.\")\ncoenergy.explainability.contracts.ExplanationContractError: background requis pour shap_deep.\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T21:11:47+00:00",
+      "method": "shap_deep",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_deep",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:11:20+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_deep",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_gradient.yaml",
+      "config_sha256": "1fbd50e1f71c86cb0539e1a505f68d80d498a99aed8022f0af63d7b892023f27",
+      "elapsed_seconds": 26.896,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 202, in explain_shap\n    values = explainer.shap_values(\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 160, in shap_values\n    return self.explainer.shap_values(X, nsamples, ranked_outputs, output_rank_order, rseed, return_variances)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 613, in shap_values\n    grads.append(self.gradient(find, batch))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 495, in gradient\n    torch.autograd.grad(selected, x, retain_graph=True if idx + 1 < len(X) else None)[0].cpu().numpy()\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 305, in _compute_series\n    return explain_shap(\n           ^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 208, in explain_shap\n    raise ExplanationContractError(\ncoenergy.explainability.contracts.ExplanationContractError: Échec SHAP shap_gradient pour la cible HLC : cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T21:12:13+00:00",
+      "method": "shap_gradient",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_gradient",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:11:47+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_gradient",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_permutation.yaml",
+      "config_sha256": "a245521bbec02943842f999b505f64e5e65acdd11e5ab8d8d5c54902e767608b",
+      "elapsed_seconds": 36.801,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:12:50+00:00",
+      "method": "shap_permutation",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_permutation",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:12:13+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_permutation",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NTC",
+        "method": "shap_permutation",
+        "model_key": "lstm",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_permutation",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_permutation",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M5_LSTM__shap_permutation.json",
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_kernel.yaml",
+      "config_sha256": "5ce576d0772ad68b24a27309a8ae8510f3e324b50a80c69634193781739afef3",
+      "elapsed_seconds": 33.264,
+      "error_tail": null,
+      "finished_at": "2026-12-18T21:13:23+00:00",
+      "method": "shap_kernel",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_kernel",
+      "run_kind": "primary",
+      "started_at": "2026-12-18T21:12:50+00:00",
+      "status": "SUCCEEDED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_kernel",
+      "summary": {
+        "causal_claim": false,
+        "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+        "computed": 48,
+        "hlc_note": "HLC est dérivée de Hb[:,0]+Hb[:,1] ; son attribution n'est pas indépendante.",
+        "layout": "NTC",
+        "method": "shap_kernel",
+        "model_key": "lstm",
+        "output_dir": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_kernel",
+        "resumed": 0,
+        "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_kernel",
+        "sample_size": 8,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "targets": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ]
+      },
+      "summary_path": "reports/method_summaries/M5_LSTM__shap_kernel.json",
+      "timed_out": false
+    }
+  ],
+  "campaign_id": "p5_real_models_m3_m4_m5_v001",
+  "constraints": {
+    "batches_allowed": "1–28 uniquement",
+    "causal_claim": false,
+    "historical_29_34_used_for_selection": false,
+    "hlc_note": "HLC = HLC_mit + HLC_ext ; l'attribution HLC est dérivée et non indépendante.",
+    "test_batches_accessed": false
+  },
+  "data_dir": "/kaggle/input/datasets/boulbebabouchelliga/coenergy-development",
+  "device": "cuda",
+  "environment": {
+    "machine": "x86_64",
+    "packages": {
+      "captum": "0.8.0",
+      "coenergy": "0.1.0",
+      "matplotlib": "3.11.2",
+      "numpy": "1.26.4",
+      "shap": "0.47.0",
+      "torch": "2.6.0+cu124"
+    },
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "generated_at": "2026-12-18T21:14:23+00:00",
+  "method_comparison_exploratory": {
+    "M3_GRU": {
+      "HLC": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 0.9999999999999999,
+            "occlusion": 0.9192420191708627,
+            "permutation": 0.9829926721286523,
+            "shap_kernel": 0.84793412548767,
+            "shap_permutation": 0.9117292323489955
+          },
+          "occlusion": {
+            "feature_ablation": 0.9192420191708627,
+            "occlusion": 0.9999999999999999,
+            "permutation": 0.9178017274295652,
+            "shap_kernel": 0.7985362341949429,
+            "shap_permutation": 0.8516410767969705
+          },
+          "permutation": {
+            "feature_ablation": 0.9829926721286523,
+            "occlusion": 0.9178017274295652,
+            "permutation": 1.0,
+            "shap_kernel": 0.8532136941712871,
+            "shap_permutation": 0.9360158452703311
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.84793412548767,
+            "occlusion": 0.7985362341949429,
+            "permutation": 0.8532136941712871,
+            "shap_kernel": 0.9999999999999998,
+            "shap_permutation": 0.8709037203419387
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.9117292323489955,
+            "occlusion": 0.8516410767969705,
+            "permutation": 0.9360158452703311,
+            "shap_kernel": 0.8709037203419387,
+            "shap_permutation": 0.9999999999999999
+          }
+        }
+      },
+      "HLC_ext": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 1.0,
+            "occlusion": 0.9353145726154759,
+            "permutation": 0.9799130753818652,
+            "shap_kernel": 0.7155604625625498,
+            "shap_permutation": 0.9244166427490218
+          },
+          "occlusion": {
+            "feature_ablation": 0.9353145726154759,
+            "occlusion": 1.0000000000000002,
+            "permutation": 0.9171356486917025,
+            "shap_kernel": 0.8126001194950505,
+            "shap_permutation": 0.8570213607599874
+          },
+          "permutation": {
+            "feature_ablation": 0.9799130753818652,
+            "occlusion": 0.9171356486917025,
+            "permutation": 1.0,
+            "shap_kernel": 0.6975455330626692,
+            "shap_permutation": 0.9234356131759504
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.7155604625625498,
+            "occlusion": 0.8126001194950505,
+            "permutation": 0.6975455330626692,
+            "shap_kernel": 1.0000000000000002,
+            "shap_permutation": 0.713099843521571
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.9244166427490218,
+            "occlusion": 0.8570213607599874,
+            "permutation": 0.9234356131759504,
+            "shap_kernel": 0.713099843521571,
+            "shap_permutation": 1.0
+          }
+        }
+      },
+      "HLC_mit": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 1.0,
+            "occlusion": 0.8527051681083161,
+            "permutation": 0.9861534948715993,
+            "shap_kernel": 0.8168758732959357,
+            "shap_permutation": 0.9088677828688696
+          },
+          "occlusion": {
+            "feature_ablation": 0.8527051681083161,
+            "occlusion": 1.0,
+            "permutation": 0.8712101725450235,
+            "shap_kernel": 0.8139338404592386,
+            "shap_permutation": 0.8389924629246248
+          },
+          "permutation": {
+            "feature_ablation": 0.9861534948715993,
+            "occlusion": 0.8712101725450235,
+            "permutation": 1.0,
+            "shap_kernel": 0.8402239181763718,
+            "shap_permutation": 0.9399644994809337
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.8168758732959357,
+            "occlusion": 0.8139338404592386,
+            "permutation": 0.8402239181763718,
+            "shap_kernel": 1.0,
+            "shap_permutation": 0.8163394084511386
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.9088677828688696,
+            "occlusion": 0.8389924629246248,
+            "permutation": 0.9399644994809337,
+            "shap_kernel": 0.8163394084511386,
+            "shap_permutation": 1.0000000000000002
+          }
+        }
+      },
+      "tau_b": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 0.9999999999999999,
+            "occlusion": 0.9313254354223575,
+            "permutation": 0.9842849453969899,
+            "shap_kernel": 0.575247777683448,
+            "shap_permutation": 0.8969090816586762
+          },
+          "occlusion": {
+            "feature_ablation": 0.9313254354223575,
+            "occlusion": 1.0000000000000002,
+            "permutation": 0.9384746542918548,
+            "shap_kernel": 0.6280429490577617,
+            "shap_permutation": 0.8443438052864145
+          },
+          "permutation": {
+            "feature_ablation": 0.9842849453969899,
+            "occlusion": 0.9384746542918548,
+            "permutation": 1.0,
+            "shap_kernel": 0.5907746663786237,
+            "shap_permutation": 0.9315287966012186
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.575247777683448,
+            "occlusion": 0.6280429490577617,
+            "permutation": 0.5907746663786237,
+            "shap_kernel": 1.0,
+            "shap_permutation": 0.5979805197036717
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.8969090816586762,
+            "occlusion": 0.8443438052864145,
+            "permutation": 0.9315287966012186,
+            "shap_kernel": 0.5979805197036717,
+            "shap_permutation": 1.0
+          }
+        }
+      },
+      "tau_inf": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 1.0,
+            "occlusion": 0.9315882784328231,
+            "permutation": 0.984408658400077,
+            "shap_kernel": 0.5839272218422109,
+            "shap_permutation": 0.8977445689273467
+          },
+          "occlusion": {
+            "feature_ablation": 0.9315882784328231,
+            "occlusion": 1.0,
+            "permutation": 0.93876195933595,
+            "shap_kernel": 0.6381242875079015,
+            "shap_permutation": 0.8446537661689006
+          },
+          "permutation": {
+            "feature_ablation": 0.984408658400077,
+            "occlusion": 0.93876195933595,
+            "permutation": 0.9999999999999999,
+            "shap_kernel": 0.6015570769631837,
+            "shap_permutation": 0.9318914482092201
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.5839272218422109,
+            "occlusion": 0.6381242875079015,
+            "permutation": 0.6015570769631837,
+            "shap_kernel": 1.0,
+            "shap_permutation": 0.6211994346036404
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.8977445689273467,
+            "occlusion": 0.8446537661689006,
+            "permutation": 0.9318914482092201,
+            "shap_kernel": 0.6211994346036404,
+            "shap_permutation": 0.9999999999999999
+          }
+        }
+      },
+      "tau_n": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 0.9999999999999998,
+            "occlusion": 0.9071862577671254,
+            "permutation": 0.9823307276094962,
+            "shap_kernel": 0.25689926877458136,
+            "shap_permutation": 0.9335580513491125
+          },
+          "occlusion": {
+            "feature_ablation": 0.9071862577671254,
+            "occlusion": 1.0,
+            "permutation": 0.8948435296271586,
+            "shap_kernel": 0.19378551340130068,
+            "shap_permutation": 0.8763262370065487
+          },
+          "permutation": {
+            "feature_ablation": 0.9823307276094962,
+            "occlusion": 0.8948435296271586,
+            "permutation": 1.0,
+            "shap_kernel": 0.3386807439337751,
+            "shap_permutation": 0.9354562998347102
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.25689926877458136,
+            "occlusion": 0.19378551340130068,
+            "permutation": 0.3386807439337751,
+            "shap_kernel": 0.9999999999999999,
+            "shap_permutation": 0.27960127107103483
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.9335580513491125,
+            "occlusion": 0.8763262370065487,
+            "permutation": 0.9354562998347102,
+            "shap_kernel": 0.27960127107103483,
+            "shap_permutation": 1.0
+          }
+        }
+      }
+    },
+    "M4_CNNGru": {
+      "HLC": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 1.0,
+            "occlusion": 0.9235078501375907,
+            "permutation": 0.9959766941632657,
+            "shap_kernel": 0.762038845510349,
+            "shap_permutation": 0.9427267855039038
+          },
+          "occlusion": {
+            "feature_ablation": 0.9235078501375907,
+            "occlusion": 0.9999999999999998,
+            "permutation": 0.9291523351288369,
+            "shap_kernel": 0.8494796014516569,
+            "shap_permutation": 0.9187637017882097
+          },
+          "permutation": {
+            "feature_ablation": 0.9959766941632657,
+            "occlusion": 0.9291523351288369,
+            "permutation": 1.0000000000000002,
+            "shap_kernel": 0.7617768780224261,
+            "shap_permutation": 0.934835603345036
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.762038845510349,
+            "occlusion": 0.8494796014516569,
+            "permutation": 0.7617768780224261,
+            "shap_kernel": 1.0000000000000002,
+            "shap_permutation": 0.7814220924893585
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.9427267855039038,
+            "occlusion": 0.9187637017882097,
+            "permutation": 0.934835603345036,
+            "shap_kernel": 0.7814220924893585,
+            "shap_permutation": 1.0000000000000002
+          }
+        }
+      },
+      "HLC_ext": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 0.9999999999999999,
+            "occlusion": 0.9293845598663167,
+            "permutation": 0.9915009508933621,
+            "shap_kernel": 0.6703290173138536,
+            "shap_permutation": 0.9363432400080289
+          },
+          "occlusion": {
+            "feature_ablation": 0.9293845598663167,
+            "occlusion": 0.9999999999999999,
+            "permutation": 0.9440641057450121,
+            "shap_kernel": 0.7720050833225097,
+            "shap_permutation": 0.8956453272168869
+          },
+          "permutation": {
+            "feature_ablation": 0.9915009508933621,
+            "occlusion": 0.9440641057450121,
+            "permutation": 1.0,
+            "shap_kernel": 0.6971657214834138,
+            "shap_permutation": 0.9119453919558874
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.6703290173138536,
+            "occlusion": 0.7720050833225097,
+            "permutation": 0.6971657214834138,
+            "shap_kernel": 1.0,
+            "shap_permutation": 0.6825448608470946
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.9363432400080289,
+            "occlusion": 0.8956453272168869,
+            "permutation": 0.9119453919558874,
+            "shap_kernel": 0.6825448608470946,
+            "shap_permutation": 1.0
+          }
+        }
+      },
+      "HLC_mit": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 0.9999999999999999,
+            "occlusion": 0.9393539304097341,
+            "permutation": 0.9918838722202786,
+            "shap_kernel": 0.755441678788108,
+            "shap_permutation": 0.9470329039173331
+          },
+          "occlusion": {
+            "feature_ablation": 0.9393539304097341,
+            "occlusion": 1.0,
+            "permutation": 0.9395522541365293,
+            "shap_kernel": 0.7420689453470498,
+            "shap_permutation": 0.9517918855540844
+          },
+          "permutation": {
+            "feature_ablation": 0.9918838722202786,
+            "occlusion": 0.9395522541365293,
+            "permutation": 1.0000000000000002,
+            "shap_kernel": 0.7345280608004998,
+            "shap_permutation": 0.9598003968421761
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.755441678788108,
+            "occlusion": 0.7420689453470498,
+            "permutation": 0.7345280608004998,
+            "shap_kernel": 0.9999999999999998,
+            "shap_permutation": 0.7206731038795406
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.9470329039173331,
+            "occlusion": 0.9517918855540844,
+            "permutation": 0.9598003968421761,
+            "shap_kernel": 0.7206731038795406,
+            "shap_permutation": 0.9999999999999999
+          }
+        }
+      },
+      "tau_b": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 0.9999999999999999,
+            "occlusion": 0.9629997586054846,
+            "permutation": 0.9924098373018768,
+            "shap_kernel": 0.8237897958393958,
+            "shap_permutation": 0.9378634286951177
+          },
+          "occlusion": {
+            "feature_ablation": 0.9629997586054846,
+            "occlusion": 1.0000000000000002,
+            "permutation": 0.9784022137956724,
+            "shap_kernel": 0.7707211622216178,
+            "shap_permutation": 0.907475926291456
+          },
+          "permutation": {
+            "feature_ablation": 0.9924098373018768,
+            "occlusion": 0.9784022137956724,
+            "permutation": 1.0,
+            "shap_kernel": 0.7884361853632214,
+            "shap_permutation": 0.9315822394249523
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.8237897958393958,
+            "occlusion": 0.7707211622216178,
+            "permutation": 0.7884361853632214,
+            "shap_kernel": 1.0,
+            "shap_permutation": 0.8316383470311369
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.9378634286951177,
+            "occlusion": 0.907475926291456,
+            "permutation": 0.9315822394249523,
+            "shap_kernel": 0.8316383470311369,
+            "shap_permutation": 0.9999999999999998
+          }
+        }
+      },
+      "tau_inf": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 1.0,
+            "occlusion": 0.9639981343105722,
+            "permutation": 0.9922552154546828,
+            "shap_kernel": 0.7390947635267398,
+            "shap_permutation": 0.93841937875698
+          },
+          "occlusion": {
+            "feature_ablation": 0.9639981343105722,
+            "occlusion": 1.0,
+            "permutation": 0.9795098902476166,
+            "shap_kernel": 0.7550571497657076,
+            "shap_permutation": 0.9083328281436124
+          },
+          "permutation": {
+            "feature_ablation": 0.9922552154546828,
+            "occlusion": 0.9795098902476166,
+            "permutation": 1.0,
+            "shap_kernel": 0.7284993033193254,
+            "shap_permutation": 0.9329899302305351
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.7390947635267398,
+            "occlusion": 0.7550571497657076,
+            "permutation": 0.7284993033193254,
+            "shap_kernel": 1.0,
+            "shap_permutation": 0.7006071523322979
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.93841937875698,
+            "occlusion": 0.9083328281436124,
+            "permutation": 0.9329899302305351,
+            "shap_kernel": 0.7006071523322979,
+            "shap_permutation": 0.9999999999999998
+          }
+        }
+      },
+      "tau_n": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 0.9999999999999998,
+            "occlusion": 0.9564165345654272,
+            "permutation": 0.9883666309236018,
+            "shap_kernel": 0.8364931430569812,
+            "shap_permutation": 0.9660884634724043
+          },
+          "occlusion": {
+            "feature_ablation": 0.9564165345654272,
+            "occlusion": 1.0,
+            "permutation": 0.9697163563696531,
+            "shap_kernel": 0.8598195041298855,
+            "shap_permutation": 0.9297010189082119
+          },
+          "permutation": {
+            "feature_ablation": 0.9883666309236018,
+            "occlusion": 0.9697163563696531,
+            "permutation": 1.0,
+            "shap_kernel": 0.8568404983286337,
+            "shap_permutation": 0.9658906856636719
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.8364931430569812,
+            "occlusion": 0.8598195041298855,
+            "permutation": 0.8568404983286337,
+            "shap_kernel": 1.0000000000000002,
+            "shap_permutation": 0.8309487092227082
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.9660884634724043,
+            "occlusion": 0.9297010189082119,
+            "permutation": 0.9658906856636719,
+            "shap_kernel": 0.8309487092227082,
+            "shap_permutation": 1.0
+          }
+        }
+      }
+    },
+    "M5_LSTM": {
+      "HLC": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 1.0,
+            "occlusion": 0.9200017026574152,
+            "permutation": 0.9820797955721999,
+            "shap_kernel": 0.6585492634558737,
+            "shap_permutation": 0.9098814396822752
+          },
+          "occlusion": {
+            "feature_ablation": 0.9200017026574152,
+            "occlusion": 1.0,
+            "permutation": 0.9481240991087828,
+            "shap_kernel": 0.6700507110790386,
+            "shap_permutation": 0.7931239275499565
+          },
+          "permutation": {
+            "feature_ablation": 0.9820797955721999,
+            "occlusion": 0.9481240991087828,
+            "permutation": 1.0000000000000002,
+            "shap_kernel": 0.6573076196342396,
+            "shap_permutation": 0.8615997411453313
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.6585492634558737,
+            "occlusion": 0.6700507110790386,
+            "permutation": 0.6573076196342396,
+            "shap_kernel": 1.0,
+            "shap_permutation": 0.5458379428489809
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.9098814396822752,
+            "occlusion": 0.7931239275499565,
+            "permutation": 0.8615997411453313,
+            "shap_kernel": 0.5458379428489809,
+            "shap_permutation": 1.0000000000000002
+          }
+        }
+      },
+      "HLC_ext": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 1.0,
+            "occlusion": 0.9376454623117396,
+            "permutation": 0.9786976900897097,
+            "shap_kernel": 0.777241260512296,
+            "shap_permutation": 0.9472049557099078
+          },
+          "occlusion": {
+            "feature_ablation": 0.9376454623117396,
+            "occlusion": 1.0000000000000002,
+            "permutation": 0.9546242631689793,
+            "shap_kernel": 0.7458854700480848,
+            "shap_permutation": 0.8828853230316409
+          },
+          "permutation": {
+            "feature_ablation": 0.9786976900897097,
+            "occlusion": 0.9546242631689793,
+            "permutation": 1.0000000000000002,
+            "shap_kernel": 0.7863154140974568,
+            "shap_permutation": 0.8992473397490942
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.777241260512296,
+            "occlusion": 0.7458854700480848,
+            "permutation": 0.7863154140974568,
+            "shap_kernel": 0.9999999999999998,
+            "shap_permutation": 0.7257700859832101
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.9472049557099078,
+            "occlusion": 0.8828853230316409,
+            "permutation": 0.8992473397490942,
+            "shap_kernel": 0.7257700859832101,
+            "shap_permutation": 1.0
+          }
+        }
+      },
+      "HLC_mit": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 1.0,
+            "occlusion": 0.9249824223312859,
+            "permutation": 0.9806999922703437,
+            "shap_kernel": 0.2904782879803016,
+            "shap_permutation": 0.8692993389168818
+          },
+          "occlusion": {
+            "feature_ablation": 0.9249824223312859,
+            "occlusion": 1.0,
+            "permutation": 0.9408583216814622,
+            "shap_kernel": 0.27114213061255626,
+            "shap_permutation": 0.7244966867522572
+          },
+          "permutation": {
+            "feature_ablation": 0.9806999922703437,
+            "occlusion": 0.9408583216814622,
+            "permutation": 1.0,
+            "shap_kernel": 0.2933713864577077,
+            "shap_permutation": 0.8509533555016937
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.2904782879803016,
+            "occlusion": 0.27114213061255626,
+            "permutation": 0.2933713864577077,
+            "shap_kernel": 1.0,
+            "shap_permutation": 0.15204290432234727
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.8692993389168818,
+            "occlusion": 0.7244966867522572,
+            "permutation": 0.8509533555016937,
+            "shap_kernel": 0.15204290432234727,
+            "shap_permutation": 1.0000000000000002
+          }
+        }
+      },
+      "tau_b": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 1.0,
+            "occlusion": 0.9608636935763188,
+            "permutation": 0.985126107814761,
+            "shap_kernel": 0.7709890828174643,
+            "shap_permutation": 0.916127952468985
+          },
+          "occlusion": {
+            "feature_ablation": 0.9608636935763188,
+            "occlusion": 0.9999999999999998,
+            "permutation": 0.9641960560703844,
+            "shap_kernel": 0.7751633233279894,
+            "shap_permutation": 0.8838804003184405
+          },
+          "permutation": {
+            "feature_ablation": 0.985126107814761,
+            "occlusion": 0.9641960560703844,
+            "permutation": 1.0,
+            "shap_kernel": 0.8074608530732811,
+            "shap_permutation": 0.8836424140692265
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.7709890828174643,
+            "occlusion": 0.7751633233279894,
+            "permutation": 0.8074608530732811,
+            "shap_kernel": 1.0000000000000002,
+            "shap_permutation": 0.6632374280729904
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.916127952468985,
+            "occlusion": 0.8838804003184405,
+            "permutation": 0.8836424140692265,
+            "shap_kernel": 0.6632374280729904,
+            "shap_permutation": 1.0000000000000002
+          }
+        }
+      },
+      "tau_inf": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 1.0000000000000002,
+            "occlusion": 0.9624585303399695,
+            "permutation": 0.984694107168144,
+            "shap_kernel": 0.7909487332174279,
+            "shap_permutation": 0.9153877288111271
+          },
+          "occlusion": {
+            "feature_ablation": 0.9624585303399695,
+            "occlusion": 1.0,
+            "permutation": 0.9645533884410178,
+            "shap_kernel": 0.7621854416878371,
+            "shap_permutation": 0.8863891482280019
+          },
+          "permutation": {
+            "feature_ablation": 0.984694107168144,
+            "occlusion": 0.9645533884410178,
+            "permutation": 1.0000000000000002,
+            "shap_kernel": 0.7996746239230134,
+            "shap_permutation": 0.8836201661277845
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.7909487332174279,
+            "occlusion": 0.7621854416878371,
+            "permutation": 0.7996746239230134,
+            "shap_kernel": 0.9999999999999998,
+            "shap_permutation": 0.7645732602048366
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.9153877288111271,
+            "occlusion": 0.8863891482280019,
+            "permutation": 0.8836201661277845,
+            "shap_kernel": 0.7645732602048366,
+            "shap_permutation": 0.9999999999999998
+          }
+        }
+      },
+      "tau_n": {
+        "cosine_similarity": {
+          "feature_ablation": {
+            "feature_ablation": 1.0,
+            "occlusion": 0.9477119688771917,
+            "permutation": 0.9853589838694987,
+            "shap_kernel": 0.8463576980027016,
+            "shap_permutation": 0.8869764366184261
+          },
+          "occlusion": {
+            "feature_ablation": 0.9477119688771917,
+            "occlusion": 0.9999999999999999,
+            "permutation": 0.951267586052016,
+            "shap_kernel": 0.7935419298483998,
+            "shap_permutation": 0.9188995072224322
+          },
+          "permutation": {
+            "feature_ablation": 0.9853589838694987,
+            "occlusion": 0.951267586052016,
+            "permutation": 1.0,
+            "shap_kernel": 0.8218726942226686,
+            "shap_permutation": 0.8598954023100843
+          },
+          "shap_kernel": {
+            "feature_ablation": 0.8463576980027016,
+            "occlusion": 0.7935419298483998,
+            "permutation": 0.8218726942226686,
+            "shap_kernel": 1.0000000000000002,
+            "shap_permutation": 0.7527631589510306
+          },
+          "shap_permutation": {
+            "feature_ablation": 0.8869764366184261,
+            "occlusion": 0.9188995072224322,
+            "permutation": 0.8598954023100843,
+            "shap_kernel": 0.7527631589510306,
+            "shap_permutation": 1.0
+          }
+        }
+      }
+    }
+  },
+  "methods_config": {
+    "feature_ablation": {},
+    "input_gradients": {},
+    "integrated_gradients": {
+      "n_steps": 50
+    },
+    "occlusion": {
+      "stride": 10,
+      "window_size": 10
+    },
+    "permutation": {
+      "batch_size": 8,
+      "n_samples": 3,
+      "seed": 0
+    },
+    "shap_deep": {},
+    "shap_gradient": {
+      "nsamples": 25,
+      "seed": 0
+    },
+    "shap_kernel": {
+      "background_size": 1,
+      "nsamples": 50,
+      "seed": 0
+    },
+    "shap_permutation": {
+      "max_evals": 961,
+      "max_samples": 1,
+      "seed": 0
+    }
+  },
+  "models": [
+    {
+      "checkpoint_path": "/kaggle/input/datasets/boulbebabouchelliga/coenergy-explainability-checkpoints-v1/M3_GRU/best_model.pt",
+      "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "label": "M3_GRU",
+      "methods_attempted": [
+        "input_gradients",
+        "integrated_gradients",
+        "occlusion",
+        "feature_ablation",
+        "permutation",
+        "shap_deep",
+        "shap_gradient",
+        "shap_permutation",
+        "shap_kernel"
+      ],
+      "model_key": "gru"
+    },
+    {
+      "checkpoint_path": "/kaggle/input/datasets/boulbebabouchelliga/coenergy-explainability-checkpoints-v1/M4_CNNGru/best_model.pt",
+      "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "label": "M4_CNNGru",
+      "methods_attempted": [
+        "input_gradients",
+        "integrated_gradients",
+        "occlusion",
+        "feature_ablation",
+        "permutation",
+        "shap_deep",
+        "shap_gradient",
+        "shap_permutation",
+        "shap_kernel"
+      ],
+      "model_key": "cnn_gru"
+    },
+    {
+      "checkpoint_path": "/kaggle/input/datasets/boulbebabouchelliga/coenergy-explainability-checkpoints-v1/M5_LSTM/best_model.pt",
+      "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "label": "M5_LSTM",
+      "methods_attempted": [
+        "input_gradients",
+        "integrated_gradients",
+        "occlusion",
+        "feature_ablation",
+        "permutation",
+        "shap_deep",
+        "shap_gradient",
+        "shap_permutation",
+        "shap_kernel"
+      ],
+      "model_key": "lstm"
+    }
+  ],
+  "n_attempts": 27,
+  "n_failed": 12,
+  "n_succeeded": 15,
+  "report_hashes": {
+    "reports/attribution_summary.csv": {
+      "sha256": "c6eb6eefaca15377f5b91d90df89f7366689bc966d69c51c038675be2aaf84cc",
+      "size_bytes": 140271
+    },
+    "reports/campaign_report.md": {
+      "sha256": "3dc37c65c5f4ee4872de9ba9da8e6f6bd98f3997e5cfe7fa1d426d984d6987ed",
+      "size_bytes": 14564
+    },
+    "reports/captum_report.json": {
+      "sha256": "9a2a29e6c61a44352af33d170f7853f54ec16823b055b9c4ecde2d33727b7839",
+      "size_bytes": 474256
+    },
+    "reports/captum_report.md": {
+      "sha256": "e399f438628d2d11d0b1b87c199c0a90e186ad58457792bf0ecbb167c86ab9d7",
+      "size_bytes": 8843
+    },
+    "reports/shap_report.json": {
+      "sha256": "280a1cab1611e157fb66c1ba83dada200c59a4215fe91839f75ccbe428d2fb53",
+      "size_bytes": 332073
+    },
+    "reports/shap_report.md": {
+      "sha256": "c42bf1eac30c64c945caced21e78df2fbe5bea26c1a9efbd62ad7ba9c5de99f3",
+      "size_bytes": 7232
+    }
+  },
+  "sample_size": 8,
+  "schema_version": "coenergy_explainability_campaign_report_v1",
+  "seed": 42,
+  "split_manifest_file_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+  "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+  "split_manifest_path": "/tmp/coenergy_runtime/coenergy/configs/splits/internal_v001.json",
+  "stability": [
+    {
+      "compared": false,
+      "method": "integrated_gradients",
+      "model_label": "M3_GRU",
+      "reason": "run principal ou run de stabilité indisponible",
+      "stability_status": "FAILED"
+    },
+    {
+      "compared": false,
+      "method": "integrated_gradients",
+      "model_label": "M5_LSTM",
+      "reason": "run principal ou run de stabilité indisponible",
+      "stability_status": "FAILED"
+    }
+  ],
+  "stability_attempts": [
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M3_GRU__integrated_gradients__stability.yaml",
+      "config_sha256": "5ca79e33ddb5121cd662764c9c5481b236e9b9221ea4028cd3603f2123ded505",
+      "elapsed_seconds": 25.416,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 288, in _compute_series\n    return explain_captum(\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/captum_adapter.py\", line 164, in explain_captum\n    attribution = algorithm.attribute(prepared, **kwargs)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/log/dummy_log.py\", line 39, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 289, in attribute\n    attributions = self._attribute(\n                   ^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 368, in _attribute\n    grads = self.gradient_func(\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/_utils/gradient.py\", line 139, in compute_gradients\n    grads = torch.autograd.grad(torch.unbind(outputs), inputs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T21:13:49+00:00",
+      "method": "integrated_gradients",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__integrated_gradients__stability",
+      "run_kind": "stability",
+      "started_at": "2026-12-18T21:13:23+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M3_GRU__integrated_gradients__stability",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "campaign_id": "p5_real_models_m3_m4_m5_v001",
+      "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "config_path": "/kaggle/working/explainability/configs/p5_real_models_m3_m4_m5_v001__M5_LSTM__integrated_gradients__stability.yaml",
+      "config_sha256": "593ba5799099a0d23eab01c8b1296370d7ec7d3982a54f7fe478fec126fbd4b6",
+      "elapsed_seconds": 25.468,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 288, in _compute_series\n    return explain_captum(\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/captum_adapter.py\", line 164, in explain_captum\n    attribution = algorithm.attribute(prepared, **kwargs)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/log/dummy_log.py\", line 39, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 289, in attribute\n    attributions = self._attribute(\n                   ^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 368, in _attribute\n    grads = self.gradient_func(\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/_utils/gradient.py\", line 139, in compute_gradients\n    grads = torch.autograd.grad(torch.unbind(outputs), inputs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "finished_at": "2026-12-18T21:14:14+00:00",
+      "method": "integrated_gradients",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__integrated_gradients__stability",
+      "run_kind": "stability",
+      "started_at": "2026-12-18T21:13:49+00:00",
+      "status": "FAILED",
+      "store_root": "/kaggle/working/explainability/stores/p5_real_models_m3_m4_m5_v001__M5_LSTM__integrated_gradients__stability",
+      "summary": null,
+      "timed_out": false
+    }
+  ],
+  "targets": [
+    "HLC",
+    "HLC_mit",
+    "HLC_ext",
+    "tau_b",
+    "tau_n",
+    "tau_inf"
+  ],
+  "window_size": 10
+}

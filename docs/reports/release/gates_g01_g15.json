@@ -1,0 +1,185 @@
+{
+  "schema_version": "coenergy_release_gates_g01_g15_v1",
+  "evaluated_at": "2026-12-20T09:44:00+00:00",
+  "release_id": "coenergy_m4_release_v001",
+  "hp_authorization": "PROJECT_OWNER_CONDITIONAL_AUTHORIZATION",
+  "authorization_triggered": false,
+  "authorization_decision": "NOT_GRANTED",
+  "decision_reason": "Toutes les conditions ne sont pas satisfaites: G05 PASS_WITH_WARNINGS (identité historique M4 confirmée avec avertissements; non PASS au sens strict, proposition de manifeste corrigé v002 non activée), G07 FAIL (mécanisme officiel de déverrouillage absent), G10 BLOCKED, G15 NOT_EXECUTED. Aucun statut non-PASS n'est converti artificiellement en PASS.",
+  "required_rule": "G01 PASS ou PASS_WITH_WARNINGS sans risque bloquant; G02–G15 PASS; tout FAIL/BLOCKED/NOT_EXECUTED/non vérifiable interdit l ouverture du test.",
+  "test_batches_accessed": false,
+  "release_status": "BLOCKED",
+  "report_integration_status": "REPORT_INTEGRATION_BLOCKED",
+  "gates": [
+    {
+      "id": "G01",
+      "condition": "Audit global, audit scientifique, inventaire nettoyage et audit GitHub documentés",
+      "status": "PASS",
+      "evidence": [
+        "docs/reports/finalization/global_project_audit.md",
+        "docs/reports/finalization/scientific_audit.md",
+        "docs/reports/maintenance/cleanup_inventory.md",
+        "docs/reports/finalization/github_publishability_audit.md"
+      ]
+    },
+    {
+      "id": "G02",
+      "condition": "Verrou initial intact et valide (SHA 7c4224b6…, ok=true, test_access_authorized=false, selected_candidate=null)",
+      "status": "PASS",
+      "evidence": [
+        "scripts/check_final_protocol.py",
+        "configs/final_protocol.lock.json"
+      ]
+    },
+    {
+      "id": "G03",
+      "condition": "Split interne et normalisation train-only intacts (SHA split f25df013…, hash canonique c3f6d56e…, normalisation db16ab5c…, fit batches 1–28)",
+      "status": "PASS",
+      "evidence": [
+        "configs/splits/internal_v001.json",
+        "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45/normalization.json"
+      ]
+    },
+    {
+      "id": "G04",
+      "condition": "Artefacts M4 gelés intacts et métriques internes recalculées (checkpoint 0b228228…, prédictions 72c73add…, écart recalcul 1.51e-12, 31 contrôles PASS)",
+      "status": "PASS",
+      "evidence": [
+        "src/coenergy/evaluation/release_m4.py",
+        "reports/release/coenergy_m4_release_v001/smoke_test.json"
+      ]
+    },
+    {
+      "id": "G05",
+      "condition": "Identité historique du candidat M4 réconciliée avec preuves convergentes (architecture mono-flux CNN1D-GRU, entrées séries brutes (2,240), ordre canonique des sorties) ; écart de libellé du protocole historique tracé et corrigé uniquement dans une proposition de manifeste non activée",
+      "status": "PASS_WITH_WARNINGS",
+      "evidence": [
+        "docs/reports/finalization/m4_identity_reconciliation.json",
+        "docs/reports/finalization/m4_identity_reconciliation.md",
+        "docs/reports/finalization/m4_architecture_verification.json",
+        "configs/releases/coenergy_m4_release_v002_proposed.json (NON ACTIVÉ)"
+      ]
+    },
+    {
+      "id": "G06",
+      "condition": "Aucun accès/listage/lecture/hash/stat des batches 35–40 ; garde par défaut refuse tout accès test",
+      "status": "PASS",
+      "evidence": [
+        "src/coenergy/evaluation/final_test_guard.py",
+        "tests/test_release_m4.py"
+      ]
+    },
+    {
+      "id": "G07",
+      "condition": "Mécanisme officiel de déverrouillage sûr disponible, distinct du garde d entraînement, revu et testé",
+      "status": "FAIL",
+      "evidence": [
+        "src/coenergy/evaluation/final_test_guard.py"
+      ]
+    },
+    {
+      "id": "G08",
+      "condition": "Aucune modification des fichiers verrouillés, résultats/manifestes historiques ni entraînement/recalibrage/seed/GPU/Optuna; mise à jour d'outillage Jupyter documentée sans toucher au verrou de protocole",
+      "status": "PASS",
+      "evidence": [
+        "docs/reports/finalization/global_project_audit.json",
+        "configs/final_protocol.lock.json",
+        "pyproject.toml"
+      ]
+    },
+    {
+      "id": "G09",
+      "condition": "Manifeste de gel release M4 complet et smoke test autorisé réussi (séries synthétiques déterministes, aucun batch 35–40)",
+      "status": "PASS",
+      "evidence": [
+        "configs/releases/coenergy_m4_release_v001.json",
+        "reports/release/coenergy_m4_release_v001/smoke_test.json"
+      ]
+    },
+    {
+      "id": "G10",
+      "condition": "Autorisation conditionnelle PROJECT_OWNER_CONDITIONAL_AUTHORIZATION valide (G01–G15 satisfaites, G02–G15 PASS)",
+      "status": "BLOCKED",
+      "evidence": [
+        "docs/reports/release/authorization_status.json"
+      ]
+    },
+    {
+      "id": "G11",
+      "condition": "Plan d évaluation final préspécifié et séparation stricte interne 1–28 / test indépendant 35–40 / Mission 2 finale",
+      "status": "PASS",
+      "evidence": [
+        "docs/reports/release/pre_release_audit.json",
+        "src/coenergy/evaluation/release_m4.py"
+      ]
+    },
+    {
+      "id": "G12",
+      "condition": "Environnement et outillage conformes : stack Jupyter réelle provisionnée dans l'environnement UV (groupe notebook), kernel python3 (ipykernel) disponible, notebooks exécutés avec un véritable kernel Jupyter",
+      "status": "PASS",
+      "evidence": [
+        "pyproject.toml",
+        "uv.lock",
+        "scripts/execute_notebook_kernel.py",
+        "scripts/verify_assessment_notebook.py",
+        "docs/reports/finalization/assessment_notebook_verification.json"
+      ]
+    },
+    {
+      "id": "G13",
+      "condition": "Notebook Kaggle de release M4 distinct, idempotent/protégé contre l écrasement, bloqué sans autorisation",
+      "status": "PASS",
+      "evidence": [
+        "notebooks/release/coenergy_m4_final_test_kaggle.ipynb",
+        "docs/reports/release/release_notebook_execution_report.json",
+        "reports/release/coenergy_m4_release_v001/kaggle_release_blocked_status.json"
+      ]
+    },
+    {
+      "id": "G14",
+      "condition": "Notebook d assessment final unique, 16 sections, exécuté réellement avec un véritable kernel Jupyter, imports depuis src/coenergy, séparation des 3 niveaux, aucun résultat inventé",
+      "status": "PASS",
+      "evidence": [
+        "notebooks/assessment_coenergy_final.ipynb",
+        "docs/reports/finalization/assessment_notebook_execution_report.json",
+        "docs/reports/finalization/assessment_notebook_verification.json"
+      ]
+    },
+    {
+      "id": "G15",
+      "condition": "Test indépendant 35–40 et Mission 2 finale exécutés avec métriques/contrôles/artefacts/manifeste et intégrés",
+      "status": "NOT_EXECUTED",
+      "evidence": [
+        "docs/reports/release/final_test_report_m4.md"
+      ]
+    }
+  ],
+  "counts": {
+    "PASS": 11,
+    "PASS_WITH_WARNINGS": 1,
+    "FAIL": 1,
+    "BLOCKED": 1,
+    "NOT_EXECUTED": 1
+  },
+  "environment_update": {
+    "status": "JUPYTER_STACK_PROVISIONED_IN_UV_ENV",
+    "authorization": "Exigence explicite de l'audit final : véritable kernel Jupyter dans l'environnement UV",
+    "uv_lock_executed": true,
+    "uv_sync_executed": true,
+    "packages_added": [
+      "ipykernel",
+      "nbclient",
+      "nbconvert",
+      "nbformat",
+      "jupyter-client",
+      "jupyter-core",
+      "ipython"
+    ],
+    "optional_extras_preserved": [
+      "explain-captum",
+      "explain-shap",
+      "tuning"
+    ],
+    "protocol_lock_modified": false
+  }
+}

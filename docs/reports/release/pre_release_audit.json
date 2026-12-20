@@ -1,0 +1,210 @@
+{
+  "schema_version": "coenergy_pre_release_audit_m4_v1",
+  "generated_at": "2026-12-20T09:44:00+00:00",
+  "release_id": "coenergy_m4_release_v001",
+  "status": "BLOCKED",
+  "gate_summary": {
+    "PASS": 11,
+    "PASS_WITH_WARNINGS": 1,
+    "FAIL": 1,
+    "BLOCKED": 1,
+    "NOT_EXECUTED": 1
+  },
+  "test_access_authorized": false,
+  "selected_candidate": null,
+  "release_status": "BLOCKED",
+  "candidate_frozen": "BLOCKED",
+  "integrity": {
+    "lock_ok": true,
+    "lock_sha256": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+    "split_file_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+    "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+    "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+    "m4_artifact_status": "PASS",
+    "m4_n_checks": 31,
+    "m4_recomputation_max_abs_delta": 1.5063505998114124e-12,
+    "smoke_status": "PASS"
+  },
+  "definition_conflicts": [
+    {
+      "code": "CANDIDATE_INPUT_MISMATCH",
+      "prompt": "features_30_v002, dimension d'entrée 30",
+      "actual": "séries brutes T_int/U (NCT, 2 x 240), normalisation train-only",
+      "blocking": true,
+      "blocking_in_active_v001": true,
+      "blocking_in_proposed_v002_not_activated": false,
+      "reconciliation_status": "RESOLVED_IN_PROPOSAL_NOT_ACTIVATED",
+      "still_blocks_strict_authorization_via_g05_pass_with_warnings": true
+    },
+    {
+      "code": "CANDIDATE_OUTPUT_ORDER_MISMATCH",
+      "prompt": [
+        "HLC",
+        "Hb_ext",
+        "Hb_mit",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "actual": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "blocking": true,
+      "blocking_in_active_v001": true,
+      "blocking_in_proposed_v002_not_activated": false,
+      "reconciliation_status": "RESOLVED_IN_PROPOSAL_NOT_ACTIVATED",
+      "still_blocks_strict_authorization_via_g05_pass_with_warnings": true
+    }
+  ],
+  "p14_guard": {
+    "p14_access_implemented": false,
+    "p14_status": "blocked_pending_explicit_human_authorization",
+    "require_test_access": "refuse toujours (FinalTestAccessError), même avec un payload d autorisation",
+    "note": "Le mécanisme officiel de déverrouillage est absent; aucun contournement n a été tenté."
+  },
+  "predefined_final_plan": {
+    "release_id": "coenergy_m4_release_v001",
+    "candidate_run_id": "381c3194a2ab4888a0fabe1de1938e45",
+    "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+    "targets_order": [
+      "HLC",
+      "HLC_mit",
+      "HLC_ext",
+      "tau_b",
+      "tau_n",
+      "tau_inf"
+    ],
+    "target_units": {
+      "HLC": "W/K",
+      "HLC_mit": "W/K",
+      "HLC_ext": "W/K",
+      "tau_b": "h",
+      "tau_n": "h",
+      "tau_inf": "h"
+    },
+    "test_batches": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "expected_rows_under_verification": 300000,
+    "metrics": [
+      "mae",
+      "rmse",
+      "r2",
+      "bias",
+      "nmbe",
+      "median_abs_error",
+      "p90_abs_error",
+      "p95_abs_error",
+      "p99_abs_error",
+      "max_abs_error",
+      "pearson_true_pred",
+      "std_ratio_pred_true"
+    ],
+    "scopes": [
+      "global",
+      "per_target",
+      "per_batch",
+      "per_batch_per_target"
+    ],
+    "physical_checks": [
+      "positivity_all_targets",
+      "hlc_identity_HLC_eq_HLC_mit_plus_HLC_ext",
+      "finite_values",
+      "row_coverage_and_unique_batch_row_keys",
+      "batch_coverage_35_40"
+    ],
+    "mission2": {
+      "analyses": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      "module": "coenergy.evaluation.mission2_complete",
+      "descriptive_only": true,
+      "causal_claim": false,
+      "multiple_testing_correction": "benjamini_hochberg",
+      "reuse_internal_definitions": true
+    },
+    "forbidden": [
+      "retraining",
+      "recalibration",
+      "hyperparameter_tuning",
+      "post_test_model_selection",
+      "merging_internal_and_final_rows_for_single_metric"
+    ],
+    "outputs_expected": {
+      "release_artifacts_dir": "reports/final_test/coenergy_m4_release_v001",
+      "mission2_dir": "reports/final_test/mission2_m4_v001",
+      "report": "docs/reports/release/final_test_report_m4.md"
+    }
+  },
+  "artifacts_created": [
+    "configs/releases/coenergy_m4_release_v001.json",
+    "reports/release/coenergy_m4_release_v001/smoke_test.json",
+    "reports/release/coenergy_m4_release_v001/manifest_sha256.txt",
+    "docs/reports/release/pre_release_audit.md",
+    "docs/reports/release/pre_release_audit.json",
+    "docs/reports/release/gates_g01_g15.md",
+    "docs/reports/release/gates_g01_g15.json",
+    "docs/reports/release/authorization_status.md",
+    "docs/reports/release/authorization_status.json",
+    "docs/reports/finalization/github_publishability_audit.md",
+    "notebooks/assessment_coenergy_final.ipynb",
+    "notebooks/release/coenergy_m4_final_test_kaggle.ipynb",
+    "reports/release/coenergy_m4_release_v001/kaggle_release_blocked_status.json",
+    "docs/reports/finalization/assessment_notebook_execution_report.json",
+    "docs/reports/finalization/assessment_notebook_verification.json",
+    "docs/reports/release/release_notebook_execution_report.json",
+    "docs/reports/finalization/m4_identity_reconciliation.md",
+    "docs/reports/finalization/m4_identity_reconciliation.json",
+    "docs/reports/finalization/m4_architecture_verification.md",
+    "docs/reports/finalization/m4_architecture_verification.json",
+    "configs/releases/coenergy_m4_release_v002_proposed.json",
+    "docs/reports/release/final_test_report_m4.md",
+    "docs/reports/release/final_test_report.md"
+  ],
+  "no_final_test_outputs_created": true,
+  "test_batches_accessed": false,
+  "actions_forbidden_respected": [
+    "Aucun listage/lecture/hash/stat de Batchs/ ou batches 35–40",
+    "Aucune modification du verrou, split, résultats ou manifestes historiques",
+    "Aucun entraînement, nouveau seed, GPU, Optuna; uv lock/uv sync limités à la stack Jupyter requise, sans pip install arbitraire",
+    "Aucun commit, push, reset, clean, add -A ou suppression"
+  ],
+  "g05_reevaluation": {
+    "gate_id": "G05",
+    "previous_status": "FAIL",
+    "new_status": "PASS_WITH_WARNINGS",
+    "identity_conclusion": "M4_IDENTITY_CONFIRMED_WITH_WARNINGS",
+    "report": "docs/reports/finalization/m4_identity_reconciliation.json",
+    "proposed_manifest": "configs/releases/coenergy_m4_release_v002_proposed.json",
+    "proposed_manifest_status": "PROPOSED_NOT_ACTIVATED",
+    "blocking_for_authorization": true,
+    "rationale": "Identité historique démontrée par code, checkpoint, artefacts, MLflow et tests ; avertissements sur provenance Git limitée et écart de libellé historique. La correction documentaire n'existe que dans une proposition non activée."
+  },
+  "environment_tooling": {
+    "jupyter_stack_provisioned_in_uv": true,
+    "kernel": "python3 (ipykernel 7.4.0)",
+    "assessment_notebook_sections": 16,
+    "assessment_notebook_real_kernel_executed": true,
+    "release_notebook_real_kernel_executed": true,
+    "python_backend_execution": ".venv/bin/python (Python 3.12.15)"
+  }
+}

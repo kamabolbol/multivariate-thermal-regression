@@ -1,0 +1,1576 @@
+{
+  "schema_version": "coenergy_kaggle_notebook_manifest_v1",
+  "generated_at": "2026-12-17T17:53:11.320331+00:00",
+  "mission": "Préparation des 15 notebooks Kaggle P0-P15 sans entraînement ni accès test",
+  "source_of_truth": "src/coenergy/ (interfaces réelles, aucun module réimplémenté)",
+  "constraints": {
+    "allowed_batches": "1-28 (entraînement/validation interne S1)",
+    "historical_batches_descriptive_only": "29-34",
+    "forbidden_test_batches": "35-40 (aucune lecture, listage, métadonnée)",
+    "training_launched": false,
+    "optuna_launched": false,
+    "captum_shap_computed": false,
+    "kernel_gpu_benchmark": false,
+    "dataset_full_loaded": false,
+    "data_publicly_uploaded": false,
+    "license_cc0_validated": false,
+    "protocol_lock_preserved": true
+  },
+  "locks": {
+    "final_protocol_lock": "configs/final_protocol.lock.json",
+    "test_access_authorized": false,
+    "selected_candidate": null,
+    "release_run_ids": []
+  },
+  "summary": {
+    "total_notebooks": 15,
+    "expected_notebooks": 15,
+    "valid_notebooks": 15,
+    "total_cells": 161,
+    "total_code_cells": 70,
+    "cell_kind_totals": {
+      "SAFE_TO_RUN": 58,
+      "REQUIRES_MODEL_ARTIFACT": 2,
+      "REQUIRES_DATA_ARTIFACT": 3,
+      "EXPENSIVE_EXECUTION": 6,
+      "NOT_EXECUTED": 1,
+      "FORBIDDEN_TEST_ACCESS": 0,
+      "MANUAL_CONFIGURATION": 0
+    },
+    "dangerous_pattern_hits": {
+      "fit_call": [],
+      "train_call": [],
+      "optuna_optimize": [],
+      "shap_values": [],
+      "attribute_call": [],
+      "torch_load": [],
+      "final_test_dataset": [],
+      "test_batch_literal": [],
+      "simple_run_flag": []
+    },
+    "secret_hits": []
+  },
+  "notebooks": [
+    {
+      "order": 0,
+      "identifier": "00_coenergy_kaggle_environment",
+      "filename": "00_coenergy_kaggle_environment.ipynb",
+      "path": "notebooks/kaggle_preparation/00_coenergy_kaggle_environment.ipynb",
+      "title": "Notebook 00 — Environnement Kaggle",
+      "objective": "préparer et contrôler l'environnement d'exécution local/Kaggle sans rien entraîner.",
+      "status": "`NOT_EXECUTED` — inspection statique uniquement.",
+      "dependencies": "`coenergy.config`, `coenergy.execution`, `coenergy.kaggle_integration`, `coenergy.data.schema`, `coenergy.tracking`, `torch` (version seulement).",
+      "inputs": "`configs/execution/{local,kaggle}_v001.yaml`, `configs/splits/internal_v001.json`, `configs/models/{m3_gru,m4_cnn_gru}.yaml`, `configs/final_protocol.lock.json`, `configs/mlflow.yaml`.",
+      "outputs": "existence et empreintes SHA-256 des fichiers, verrou P13, profils d'exécution, versions logicielles, restrictions.",
+      "prerequisites": "dépôt cloné ; environnement `.venv` disponible ; aucun dataset requis.",
+      "estimated_cost": "lecture de fichiers texte ; aucun calcul GPU.",
+      "restrictions": [
+        "Aucun chargement de dataset complet.",
+        "Aucun accès aux batches 35-40 (ni lecture, ni listage, ni métadonnées).",
+        "Aucun entraînement, aucune optimisation, aucune attribution.",
+        "Aucune modification de paramètre scientifique."
+      ],
+      "date": "2026-12-17",
+      "sha256": "2fc364b00ae4e9629d7b4ce0bfe3fdc3e056d6307fb98887b6f4e43dd74fd294",
+      "n_cells": 12,
+      "n_code_cells": 5,
+      "n_markdown_cells": 7,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 5
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 9,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 10,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 11,
+          "type": "markdown",
+          "kind": null
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/00_coenergy_kaggle_environment.ipynb",
+          "valid": true,
+          "n_code_cells": 5,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 1,
+      "identifier": "01_coenergy_data_audit_eda",
+      "filename": "01_coenergy_data_audit_eda.ipynb",
+      "path": "notebooks/kaggle_preparation/01_coenergy_data_audit_eda.ipynb",
+      "title": "Notebook 01 — Audit des données et EDA",
+      "objective": "documenter le schéma réel, les splits et le plan d'analyse exploratoire.",
+      "status": "`NOT_EXECUTED` — le schéma et les splits sont lus ; aucune donnée batch n'est chargée.",
+      "dependencies": "`coenergy.data.schema`, `coenergy.data.internal_splits`, `numpy`, `pandas` (plan seulement).",
+      "inputs": "`configs/splits/internal_v001.json`, constantes du schéma.",
+      "outputs": "inventaire du schéma, bornes des splits, plan EDA, restrictions.",
+      "prerequisites": "notebook 00 exécuté ; manifeste de split présent.",
+      "estimated_cost": "lecture de constantes et d'un manifeste JSON.",
+      "restrictions": [
+        "Uniquement batches 1-28 pour tout audit exploitable.",
+        "Batches 29-34 : descriptif historique seulement, jamais pour la sélection.",
+        "Batches 35-40 strictement interdits (pas de lecture, pas de listage, pas de métadonnées).",
+        "Aucune inférence causale à partir de corrélations."
+      ],
+      "date": "2026-12-17",
+      "sha256": "ef7fdec46480e345d0af5a7368dfb5a6614c40841a1ddd967ef00fd6594688c8",
+      "n_cells": 12,
+      "n_code_cells": 5,
+      "n_markdown_cells": 7,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 3,
+        "REQUIRES_DATA_ARTIFACT": 1,
+        "NOT_EXECUTED": 1
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "REQUIRES_DATA_ARTIFACT"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "code",
+          "kind": "NOT_EXECUTED"
+        },
+        {
+          "index": 9,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 10,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 11,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/01_coenergy_data_audit_eda.ipynb",
+          "valid": true,
+          "n_code_cells": 5,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 2,
+      "identifier": "02_coenergy_data_pipeline",
+      "filename": "02_coenergy_data_pipeline.ipynb",
+      "path": "notebooks/kaggle_preparation/02_coenergy_data_pipeline.ipynb",
+      "title": "Notebook 02 — Pipeline de données",
+      "objective": "documenter et valider le manifeste de split, la normalisation et le dataset lazy.",
+      "status": "`NOT_EXECUTED` — manifeste validé ; aucun batch chargé.",
+      "dependencies": "`coenergy.data.internal_splits`, `coenergy.data.series_normalization`, `coenergy.data.series_dataset`, `coenergy.data.schema`.",
+      "inputs": "`configs/splits/internal_v001.json`, normalizer éventuel (artefact).",
+      "outputs": "validation du manifeste, hash de liaison normalisation, plan de construction du dataset.",
+      "prerequisites": "notebook 01 exécuté ; manifeste présent.",
+      "estimated_cost": "lecture d'un manifeste JSON ; aucune désérialisation de batch.",
+      "restrictions": [
+        "Normalisation ajustée sur le train 1-28 uniquement.",
+        "Batches 29-34 jamais utilisés pour l'ajustement.",
+        "Batches 35-40 refusés avant tout accès disque par le dataset."
+      ],
+      "date": "2026-12-17",
+      "sha256": "7d33c0f7aa652cd7a68182aa353b8f55485586a1518e8ca490299d90ff540253",
+      "n_cells": 10,
+      "n_code_cells": 4,
+      "n_markdown_cells": 6,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 3,
+        "REQUIRES_DATA_ARTIFACT": 1
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "REQUIRES_DATA_ARTIFACT"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 9,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/02_coenergy_data_pipeline.ipynb",
+          "valid": true,
+          "n_code_cells": 4,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 3,
+      "identifier": "03_coenergy_gru_experiment",
+      "filename": "03_coenergy_gru_experiment.ipynb",
+      "path": "notebooks/kaggle_preparation/03_coenergy_gru_experiment.ipynb",
+      "title": "Notebook 03 — Expérience M3 GRU",
+      "objective": "décrire l'architecture GRU, la configuration et le protocole d'évaluation du run M3.",
+      "status": "`NOT_EXECUTED` — aucune cellule d'entraînement ; les cellules coûteuses sont verrouillées.",
+      "dependencies": "`coenergy.config`, `coenergy.models.gru`, `coenergy.models.factory`, `coenergy.data.schema`, `coenergy.training.series_experiment` (description seulement).",
+      "inputs": "`configs/models/m3_gru.yaml`, `configs/splits/internal_v001.json`.",
+      "outputs": "configuration effective, architecture, contrat HLC, plan d'évaluation.",
+      "prerequisites": "run M3 terminé côté Kaggle avant toute évaluation (vérification manuelle).",
+      "estimated_cost": "lecture de configuration ; aucun passage avant, aucun entraînement.",
+      "restrictions": [
+        "Split interne S1 exclusif (batches 1-28).",
+        "Jamais batches 35-40.",
+        "Normalisation train-only.",
+        "HLC = HLC_mit + HLC_ext (reconstruction dérivée, pas attribution indépendante).",
+        "Aucun `.fit()` / `model.train()` exécuté."
+      ],
+      "date": "2026-12-17",
+      "sha256": "43e8d54cf64f27bf4f417624dc8a2435bcf4eac515fa6638b511acfb28359694",
+      "n_cells": 14,
+      "n_code_cells": 6,
+      "n_markdown_cells": 8,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 5,
+        "EXPENSIVE_EXECUTION": 1
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 9,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 10,
+          "type": "code",
+          "kind": "EXPENSIVE_EXECUTION"
+        },
+        {
+          "index": 11,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 12,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 13,
+          "type": "markdown",
+          "kind": null
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/03_coenergy_gru_experiment.ipynb",
+          "valid": true,
+          "n_code_cells": 6,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 4,
+      "identifier": "04_coenergy_cnn1d_gru_experiment",
+      "filename": "04_coenergy_cnn1d_gru_experiment.ipynb",
+      "path": "notebooks/kaggle_preparation/04_coenergy_cnn1d_gru_experiment.ipynb",
+      "title": "Notebook 04 — Expérience M4 CNN1D-GRU",
+      "objective": "décrire l'architecture CNN1D-GRU, la configuration et le protocole d'évaluation du run M4.",
+      "status": "`NOT_EXECUTED` — aucune cellule d'entraînement.",
+      "dependencies": "`coenergy.config`, `coenergy.models.cnn_gru`, `coenergy.models.factory`, `coenergy.data.schema`.",
+      "inputs": "`configs/models/m4_cnn_gru.yaml`, `configs/splits/internal_v001.json`.",
+      "outputs": "configuration effective, architecture, contrat HLC, plan d'évaluation.",
+      "prerequisites": "notebook 03 exécuté ; run M4 terminé avant évaluation.",
+      "estimated_cost": "lecture de configuration ; aucun passage avant.",
+      "restrictions": [
+        "Split interne S1 exclusif (batches 1-28).",
+        "Jamais batches 35-40.",
+        "Normalisation train-only.",
+        "HLC = HLC_mit + HLC_ext (reconstruction dérivée).",
+        "Aucun `.fit()` / `model.train()` exécuté."
+      ],
+      "date": "2026-12-17",
+      "sha256": "c8fe9235a39cb9f0e0b0beb86a073b439289409c774c4616296dab7f7e9cf99f",
+      "n_cells": 12,
+      "n_code_cells": 5,
+      "n_markdown_cells": 7,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 4,
+        "EXPENSIVE_EXECUTION": 1
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "code",
+          "kind": "EXPENSIVE_EXECUTION"
+        },
+        {
+          "index": 9,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 10,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 11,
+          "type": "markdown",
+          "kind": null
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/04_coenergy_cnn1d_gru_experiment.ipynb",
+          "valid": true,
+          "n_code_cells": 5,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 5,
+      "identifier": "05_coenergy_model_evaluation",
+      "filename": "05_coenergy_model_evaluation.ipynb",
+      "path": "notebooks/kaggle_preparation/05_coenergy_model_evaluation.ipynb",
+      "title": "Notebook 05 — Évaluation des modèles",
+      "objective": "documenter les métriques, la convention de résidus et le protocole d'évaluation physique.",
+      "status": "`NOT_EXECUTED` — aucune prédiction calculée ; interfaces décrites.",
+      "dependencies": "`coenergy.evaluation.metrics`, `coenergy.evaluation.evaluator`, `coenergy.evaluation.residuals`, `coenergy.evaluation.comparison`, `coenergy.evaluation.calibration`.",
+      "inputs": "prédictions et vérités physiques (artefacts requis).",
+      "outputs": "convention de résidus, liste des métriques, plan d'évaluation, contrôles HLC.",
+      "prerequisites": "run terminé et prédictions exportées.",
+      "estimated_cost": "description d'interface ; aucun calcul sur données réelles.",
+      "restrictions": [
+        "Convention obligatoire : `r = ŷ - y` (prédiction - vérité).",
+        "`NMBE = 100 * Σ(y - ŷ) / Σ(y)` (positif = sous-estimation moyenne).",
+        "Batches 35-40 jamais évalués ici.",
+        "Pas de score global unique masquant les cibles."
+      ],
+      "date": "2026-12-17",
+      "sha256": "203eea4bf5a4a961fb7da71945335e338583e991f336ebf8cdc4922a5a208242",
+      "n_cells": 12,
+      "n_code_cells": 5,
+      "n_markdown_cells": 7,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 4,
+        "REQUIRES_MODEL_ARTIFACT": 1
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "REQUIRES_MODEL_ARTIFACT"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 9,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 10,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 11,
+          "type": "markdown",
+          "kind": null
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/05_coenergy_model_evaluation.ipynb",
+          "valid": true,
+          "n_code_cells": 5,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 6,
+      "identifier": "06_coenergy_identifiability_analysis",
+      "filename": "06_coenergy_identifiability_analysis.ipynb",
+      "path": "notebooks/kaggle_preparation/06_coenergy_identifiability_analysis.ipynb",
+      "title": "Notebook 06 — Identifiabilité et sollicitation thermique",
+      "objective": "étudier l'influence des paramètres de sollicitation sur la précision d'identification des indicateurs physiques.",
+      "status": "`NOT_EXECUTED` — analyse descriptive préparée, aucun modèle entraîné, aucune attribution causale.",
+      "dependencies": "`coenergy.data.schema`, `coenergy.evaluation.metrics`, `coenergy.evaluation.diagnostics`, `numpy`, `pandas`.",
+      "inputs": "champs de sollicitation et données autorisées batches 1–28.",
+      "outputs": "distributions, corrélations, erreurs conditionnelles par cible, recommandations opérationnelles.",
+      "prerequisites": "notebooks 00 et 01 exécutés ; prédictions et résultats d'évaluation disponibles (artefacts).",
+      "estimated_cost": "inspection statistique par batch ; pas d'entraînement.",
+      "restrictions": [
+        "Uniquement batches 1–28.",
+        "Batches 29–34 : descriptif historique seulement, jamais pour sélection.",
+        "Batches 35–40 strictement interdits.",
+        "Corrélation ≠ causalité.",
+        "Distinguer erreur prédictive / sensibilité statistique / identifiabilité physique / limites protocole."
+      ],
+      "date": "2026-12-17",
+      "sha256": "0b5a5fc7b0ed8948d911d1cf2caed9ab52544caea278d0c2755871f5e2fee67b",
+      "n_cells": 11,
+      "n_code_cells": 5,
+      "n_markdown_cells": 6,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 3,
+        "REQUIRES_DATA_ARTIFACT": 1,
+        "REQUIRES_MODEL_ARTIFACT": 1
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "REQUIRES_DATA_ARTIFACT"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "REQUIRES_MODEL_ARTIFACT"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 9,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 10,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/06_coenergy_identifiability_analysis.ipynb",
+          "valid": true,
+          "n_code_cells": 5,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 7,
+      "identifier": "07_coenergy_captum_explainability",
+      "filename": "07_coenergy_captum_explainability.ipynb",
+      "path": "notebooks/kaggle_preparation/07_coenergy_captum_explainability.ipynb",
+      "title": "Notebook 07 — Explicabilité Captum",
+      "objective": "préparer Integrated Gradients, Saliency, DeepLift (si compatible) pour M3 GRU et M4 CNN1D-GRU.",
+      "status": "`NOT_EXECUTED` — aucune attribution calculée pendant cette mission.",
+      "dependencies": "`coenergy.explainability.captum_adapter`, `coenergy.explainability.adapters`, `coenergy.explainability.sampling`, `captum` (extra `explain-captum`).",
+      "inputs": "checkpoint modèle terminé, échantillon déterministe de séries, baseline.",
+      "outputs": "infrastructure, contrôles de compatibilité, plan d'analyse temporelle.",
+      "prerequisites": "run M3/M4 terminé ; checkpoint finalisé ; extra `explain-captum` installé.",
+      "estimated_cost": "définition d'infrastructure ; aucun calcul d'attribution.",
+      "restrictions": [
+        "Aucune attribution calculée pendant cette mission.",
+        "Modèle chargé uniquement après finalisation du run.",
+        "Pas de conclusion causale."
+      ],
+      "date": "2026-12-17",
+      "sha256": "214e18395ba8f2e301d1b179dc799158eb14d9d0e05695e8f8c406a998354fdd",
+      "n_cells": 11,
+      "n_code_cells": 5,
+      "n_markdown_cells": 6,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 4,
+        "EXPENSIVE_EXECUTION": 1
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "code",
+          "kind": "EXPENSIVE_EXECUTION"
+        },
+        {
+          "index": 9,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 10,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/07_coenergy_captum_explainability.ipynb",
+          "valid": true,
+          "n_code_cells": 5,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 8,
+      "identifier": "08_coenergy_shap_explainability",
+      "filename": "08_coenergy_shap_explainability.ipynb",
+      "path": "notebooks/kaggle_preparation/08_coenergy_shap_explainability.ipynb",
+      "title": "Notebook 08 — Explicabilité SHAP",
+      "objective": "préparer l'audit de compatibilité PyTorch, le choix des explainers SHAP, le background dataset, l'échantillonnage déterministe.",
+      "status": "`NOT_EXECUTED` — aucun calcul SHAP réel pendant cette mission.",
+      "dependencies": "`coenergy.explainability.shap_adapter`, `coenergy.explainability.sampling`, `shap` (extra `explain-shap`).",
+      "inputs": "checkpoint modèle terminé, séries de validation autorisées, background dataset.",
+      "outputs": "audit de compatibilité, plan d'analyse locale/globale, limites théoriques.",
+      "prerequisites": "run M3/M4 terminé ; checkpoint finalisé ; extra `explain-shap` installé.",
+      "estimated_cost": "infrastructure ; aucun calcul SHAP.",
+      "restrictions": [
+        "Aucun calcul SHAP exécuté.",
+        "Tous les explainers ne supportent pas les architectures récurrentes.",
+        "Pas de conclusion causale."
+      ],
+      "date": "2026-12-17",
+      "sha256": "83e11e81ff6a5508ea68550392b9ce9a6f8c5fa4241699b96a4b52ca65b501d7",
+      "n_cells": 11,
+      "n_code_cells": 5,
+      "n_markdown_cells": 6,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 4,
+        "EXPENSIVE_EXECUTION": 1
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "code",
+          "kind": "EXPENSIVE_EXECUTION"
+        },
+        {
+          "index": 9,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 10,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/08_coenergy_shap_explainability.ipynb",
+          "valid": true,
+          "n_code_cells": 5,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 9,
+      "identifier": "09_coenergy_optuna_optimization",
+      "filename": "09_coenergy_optuna_optimization.ipynb",
+      "path": "notebooks/kaggle_preparation/09_coenergy_optuna_optimization.ipynb",
+      "title": "Notebook 09 — Optimisation Optuna",
+      "objective": "préparer les espaces de recherche officiels, études indépendantes, TPE, MedianPruner, reprise SQLite, suivi MLflow.",
+      "status": "`NOT_EXECUTED` — aucune étude lancée.",
+      "dependencies": "`coenergy.tuning.config`, `coenergy.tuning.spaces`, `coenergy.tuning.runner`, `coenergy.tuning.folds`, `optuna` (extra `tuning`).",
+      "inputs": "`configs/tuning/*.yaml`, manifeste `configs/splits/internal_v001.json`.",
+      "outputs": "espaces de recherche validés, plan d'études par cible, verrou d'exécution.",
+      "prerequisites": "manifeste de split interne validé ; extra `tuning` (optuna/sqlalchemy) installé ; autorisation humaine.",
+      "estimated_cost": "lecture de configuration ; aucun `study.optimize()`.",
+      "restrictions": [
+        "Split interne S1 exclusif (batches 1–28).",
+        "Batches 29–34 jamais utilisés pour l'optimisation.",
+        "Batches 35–40 strictement interdits.",
+        "Objectif scalaire par cible, jamais de score global unique."
+      ],
+      "date": "2026-12-17",
+      "sha256": "4aebbdd328fff80120f3ec757d5e56033beaab80cdf0ac20b9fccc0859d190f2",
+      "n_cells": 11,
+      "n_code_cells": 5,
+      "n_markdown_cells": 6,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 4,
+        "EXPENSIVE_EXECUTION": 1
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "code",
+          "kind": "EXPENSIVE_EXECUTION"
+        },
+        {
+          "index": 9,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 10,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/09_coenergy_optuna_optimization.ipynb",
+          "valid": true,
+          "n_code_cells": 5,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 10,
+      "identifier": "10_coenergy_multiseed_robustness",
+      "filename": "10_coenergy_multiseed_robustness.ipynb",
+      "path": "notebooks/kaggle_preparation/10_coenergy_multiseed_robustness.ipynb",
+      "title": "Notebook 10 — Multi-seeds et robustesse",
+      "objective": "comparer les runs par seeds, dispersion des métriques, intervalles de confiance, stabilité des classements.",
+      "status": "`NOT_EXECUTED` — chargement de runs existants seulement, aucun nouveau run.",
+      "dependencies": "`coenergy.evaluation.multiseed`, `numpy`, `pandas`.",
+      "inputs": "seeds du protocole multiseed, runs existants (non lancés ici).",
+      "outputs": "dispersion, moyenne/écart-type/IC, stabilité des classements.",
+      "prerequisites": "runs multi-seeds terminés (seeds 42, 43, 44) ; métriques exportées.",
+      "estimated_cost": "statistiques descriptives sur runs existants.",
+      "restrictions": [
+        "Seeds définis par le protocole, pas de nouveau seed.",
+        "Split interne S1 exclusif (batches 1–28).",
+        "Batches 35–40 interdits.",
+        "La dispersion inter-seeds est descriptive, pas une preuve définitive."
+      ],
+      "date": "2026-12-17",
+      "sha256": "ea7f2ad34b202573e50bab372526bf4b8107db3c004edd04c602477111c79f04",
+      "n_cells": 9,
+      "n_code_cells": 4,
+      "n_markdown_cells": 5,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 4
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/10_coenergy_multiseed_robustness.ipynb",
+          "valid": true,
+          "n_code_cells": 4,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 11,
+      "identifier": "11_coenergy_deep_ensembles_uncertainty",
+      "filename": "11_coenergy_deep_ensembles_uncertainty.ipynb",
+      "path": "notebooks/kaggle_preparation/11_coenergy_deep_ensembles_uncertainty.ipynb",
+      "title": "Notebook 11 — Deep Ensembles et incertitude",
+      "objective": "agréger les prédictions multi-seeds, mesurer la variance entre modèles, la couverture des intervalles.",
+      "status": "`NOT_EXECUTED` — agrégation de checkpoints multi-seeds existants, aucun entraînement.",
+      "dependencies": "`coenergy.uncertainty.ensembles`, `coenergy.evaluation.multiseed`, `numpy`.",
+      "inputs": "prédictions des membres (seeds du protocole), vérité validation 1–28.",
+      "outputs": "agrégation, variance inter-membres, couverture/largeur des intervalles, régions peu fiables.",
+      "prerequisites": "prédictions multi-seeds disponibles pour chaque membre.",
+      "estimated_cost": "agrégation d'artefacts existants.",
+      "restrictions": [
+        "Membres = seeds du protocole uniquement.",
+        "Split interne S1 exclusif (batches 1–28).",
+        "Batches 35–40 interdits.",
+        "Distinguer épistémique / aléatoire / empirique.",
+        "Aucun entraînement supplémentaire."
+      ],
+      "date": "2026-12-17",
+      "sha256": "0257520ec5ade9325b52a88ab90ad8a7e9806b5e2a89157ebc115964ec4ddf81",
+      "n_cells": 9,
+      "n_code_cells": 4,
+      "n_markdown_cells": 5,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 3,
+        "EXPENSIVE_EXECUTION": 1
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "EXPENSIVE_EXECUTION"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/11_coenergy_deep_ensembles_uncertainty.ipynb",
+          "valid": true,
+          "n_code_cells": 4,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 12,
+      "identifier": "12_coenergy_calibration_residuals",
+      "filename": "12_coenergy_calibration_residuals.ipynb",
+      "path": "notebooks/kaggle_preparation/12_coenergy_calibration_residuals.ipynb",
+      "title": "Notebook 12 — Calibration et résidus",
+      "objective": "biais, résidus, calibration par cible, hétéroscédasticité, comparaison avant/après calibration.",
+      "status": "`NOT_EXECUTED` — aucun calibrateur entraîné pendant cette mission.",
+      "dependencies": "`coenergy.evaluation.calibration`, `coenergy.evaluation.residuals`, `numpy`.",
+      "inputs": "prédictions et vérité validation, jeu d'ajustement distinct pour toute calibration future.",
+      "outputs": "biais, résidus, diagnostics de calibration, hétéroscédasticité.",
+      "prerequisites": "prédictions et vérités de validation disponibles.",
+      "estimated_cost": "calculs statistiques sur résidus existants.",
+      "restrictions": [
+        "Séparation stricte des données pour toute calibration.",
+        "Pas de calibrateur ajusté sur le jeu d'évaluation.",
+        "Uniquement batches 1–28 ; 35–40 interdits."
+      ],
+      "date": "2026-12-17",
+      "sha256": "e77f2b05a9947fc2640bc5ea6fb0c90d814cef8b410e661287d450f21a04b638",
+      "n_cells": 7,
+      "n_code_cells": 3,
+      "n_markdown_cells": 4,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 3
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/12_coenergy_calibration_residuals.ipynb",
+          "valid": true,
+          "n_code_cells": 3,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 13,
+      "identifier": "13_coenergy_final_comparison_report",
+      "filename": "13_coenergy_final_comparison_report.ipynb",
+      "path": "notebooks/kaggle_preparation/13_coenergy_final_comparison_report.ipynb",
+      "title": "Notebook 13 — Comparaison scientifique finale",
+      "objective": "comparer M2, M3 GRU, M4 CNN1D-GRU (métriques par cible, robustesse, calibration, explicabilité, identifiabilité, coûts).",
+      "status": "`NOT_EXECUTED` — tableau de décision multicritère préparé, aucun résultat fabriqué.",
+      "dependencies": "`coenergy.evaluation.final_comparison`, `coenergy.evaluation.comparison`.",
+      "inputs": "résultats expérimentaux consolidés (non produits ici).",
+      "outputs": "tableau de décision multicritère documenté, recommandations.",
+      "prerequisites": "résultats M2/M3/M4 consolidés ; verrou P13 lu en lecture seule.",
+      "estimated_cost": "structure de tableau ; aucun calcul sur données réelles.",
+      "restrictions": [
+        "Classement par cible (MAE primaire, puis RMSE, |NMBE|, R²), aucun score global unique.",
+        "Distinguer M2 historique de M3/M4 futurs.",
+        "Batches 29–34 descriptifs ; 35–40 interdits.",
+        "Ne pas sélectionner automatiquement le meilleur modèle."
+      ],
+      "date": "2026-12-17",
+      "sha256": "962d1a5f66735c6bb84197fd25b005e95ec7cd4d26bbf21ffcfc210a6a90fe7d",
+      "n_cells": 9,
+      "n_code_cells": 4,
+      "n_markdown_cells": 5,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 4
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/13_coenergy_final_comparison_report.ipynb",
+          "valid": true,
+          "n_code_cells": 4,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    },
+    {
+      "order": 14,
+      "identifier": "14_coenergy_reproducibility_submission",
+      "filename": "14_coenergy_reproducibility_submission.ipynb",
+      "path": "notebooks/kaggle_preparation/14_coenergy_reproducibility_submission.ipynb",
+      "title": "Notebook 14 — Reproductibilité et soumission",
+      "objective": "vérifier pyproject/uv.lock, inventaire modules et notebooks, empreintes, manifestes, artefacts, contrôle des livrables.",
+      "status": "`NOT_EXECUTED` — vérification d'inventaire, aucune installation ni exécution.",
+      "dependencies": "`coenergy.kaggle_integration`, `pyproject.toml`, `uv.lock`.",
+      "inputs": "état du dépôt, configs épinglées, notebooks préparés.",
+      "outputs": "inventaire, empreintes SHA-256, validation de manifestes, checklist des livrables.",
+      "prerequisites": "dépôt et notebooks préparés présents.",
+      "estimated_cost": "inspection statique des fichiers.",
+      "restrictions": [
+        "Ne jamais déverrouiller le test (`test_access_authorized` reste false).",
+        "Batches 35–40 jamais consultés.",
+        "Données privées uniquement, aucun upload Kaggle."
+      ],
+      "date": "2026-12-17",
+      "sha256": "03ee976e7c0308873c1a7214fa649cd83e6a6f293ca53ff7c85f5c6d625bb9b7",
+      "n_cells": 11,
+      "n_code_cells": 5,
+      "n_markdown_cells": 6,
+      "cell_kind_counts": {
+        "SAFE_TO_RUN": 5
+      },
+      "cells": [
+        {
+          "index": 0,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 1,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 2,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 3,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 4,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 5,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 6,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 7,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 8,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        },
+        {
+          "index": 9,
+          "type": "markdown",
+          "kind": null
+        },
+        {
+          "index": 10,
+          "type": "code",
+          "kind": "SAFE_TO_RUN"
+        }
+      ],
+      "has_embedded_outputs": false,
+      "validation": {
+        "json_valid": true,
+        "nbformat": 4,
+        "syntax_ok": true,
+        "validate_notebook": "VALID",
+        "validate_notebook_payload": {
+          "path": "notebooks/kaggle_preparation/14_coenergy_reproducibility_submission.ipynb",
+          "valid": true,
+          "n_code_cells": 5,
+          "has_embedded_outputs": false,
+          "test_batches_referenced": false,
+          "secrets_detected": false,
+          "execution_profile": "configs/execution/kaggle_v001.yaml"
+        }
+      },
+      "static_pattern_hits": []
+    }
+  ]
+}

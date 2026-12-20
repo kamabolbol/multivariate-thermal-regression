@@ -1,0 +1,9 @@
+# Conclusions scientifiques — CoEnergy (Phase G2/G3)
+
+1. **Ce que montrent réellement les expériences** : sur la validation interne 1–28 (140 000 lignes), les six modèles M0–M5 prédisent les six paramètres thermiques avec des performances variables ; M4 obtient les meilleures métriques descriptives internes sur les six cibles, sans aucune validation indépendante.
+2. **Cibles les plus difficiles** : HLC_mit (R² interne M4 ~0.208) et les constantes de temps ; HLC_ext est la mieux prédite (R² interne M4 ~0.913). La répartition interne/externe de HLC reste peu identifiable.
+3. **Différences entre architectures** : M0 est la baseline ; M1 MLP améliore ; les architectures séquentielles M2–M5 améliorent HLC ; M4 CNN1D-GRU présente le meilleur compromis descriptif interne (19 557 paramètres), sans sélection officielle.
+4. **Contraintes physiques** : positivité 100 % et identité `HLC = HLC_mit + HLC_ext` respectée par construction (écart max interne M4 ~1.53e-05 W/K pour tolérance 1e-3 W/K) ; cohérence physique ≠ précision prédictive.
+5. **Identifiabilité** : colinéarité forte des features de sollicitation, difficulté sur HLC_mit, corrélation historique tau_b/tau_inf, dépendance algébrique des erreurs HLC ; ces constats ne démontrent pas une impossible identification physique.
+6. **Explicabilité** : campagne p29 v2 archivée (27 tentatives, 24 succès, 3 échecs `shap_deep` background requis) ; attributions descriptives non causales, HLC dérivé ; aucun résultat manquant inventé.
+7. **Expériences nécessaires** : décision humaine G05, implémentation/test G07/P14, réévaluation des gates G01–G15, puis campagne indépendante séparée sur 35–40 selon le pré-enregistrement Phase G1, sans réentraînement ni sélection rétroactive. Aucune extrapolation aux batches 35–40 n'est possible aujourd'hui.

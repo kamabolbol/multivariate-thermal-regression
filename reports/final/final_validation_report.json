@@ -1,0 +1,1155 @@
+{
+  "schema_version": "coenergy_final_validation_report_v1",
+  "generated_at": "2026-12-19T08:04:42+00:00",
+  "scope": "Validation indépendante des artefacts et prédictions sur validation interne 1–28 (split internal_v001). Ne constitue pas un test final/externe.",
+  "protocol_lock": {
+    "path": "configs/final_protocol.lock.json",
+    "sha256": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d"
+  },
+  "split": {
+    "path": "configs/splits/internal_v001.json",
+    "sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+    "manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+    "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+    "test_batches_accessed": false
+  },
+  "runs": {
+    "M0": {
+      "tag": "M0",
+      "model_name": "M0_MeanBaseline",
+      "model_key": "mean_baseline",
+      "run_id": "5e5bfd62a8b4432eaba8b047656ee783",
+      "status": "VERIFIED",
+      "proof_directory": "reports/kaggle/raw/p25_m0_v2",
+      "kernel": "boulbebabouchelliga/coenergy-m0-mean-baseline-kaggle-v1",
+      "kernel_version": 2,
+      "config": "configs/models/m0_mean_baseline_internal_v001.yaml",
+      "notebook": "notebooks/coenergy_m0_baseline_kaggle.ipynb",
+      "summary_path": "reports/kaggle/raw/p25_m0_v2/output/kaggle_m0_execution_summary.json",
+      "summary_sha256": "054780c3ddbc94ff2ffa5e23eeebf61183f4b7121792172ffdc0b912e56d611b",
+      "evaluation_summary_sha256": "1a94b102124a86f0565495b7004506dc3e6c0ef2adce6ea7f2d18761f5c3f203",
+      "metrics_sha256": "ba7fb90289a2f0264457b44c65567d0e3d8cbd7259c02ad43aee93cc68646c54",
+      "artifact_manifest_sha256": "cb47ff2fb94346a8aac7d5934d8f421b4502c069368cfc993e5e45b525e1b0a6",
+      "publication_report_sha256": "bd80e9effff9b40586479e755973d516efc3d49f37daa928c613695f3131147e",
+      "validation_predictions_sha256": "15a8b6adc8b7da6bf7e5ce4f7c50ccf26d3270ae883b8bb5460db7ceba6922fb",
+      "validation_residuals_sha256": "56ad69d7ccb4d7acfd2ada2153fac08d54a923efb5c3b352e863f84cb2b05cdc",
+      "best_model_sha256": null,
+      "mlflow_sqlite": {
+        "path": "reports/kaggle/raw/p25_m0_v2/output/coenergy_runs/mlflow.db",
+        "size_bytes": 1056768,
+        "sha256": "46fea509f5ed73261334a5852ba44b56c0e78a87f3b1025096c0ef6030590cd7",
+        "integrity": "ok",
+        "runs": [
+          {
+            "run_uuid": "5e5bfd62a8b4432eaba8b047656ee783",
+            "status": "FINISHED",
+            "stage": "active"
+          }
+        ],
+        "metrics": 66,
+        "latest_metrics": 66,
+        "params": 24,
+        "tags": 36
+      },
+      "evaluation": {
+        "best_epoch": null,
+        "best_val_loss": null,
+        "epochs_run": null,
+        "elapsed_seconds": 73.497765329,
+        "mean_epoch_seconds": null,
+        "device": null,
+        "n_rows": 140000,
+        "n_metrics": 66,
+        "evaluation_ok": null,
+        "test_used": null,
+        "historical_29_34_used_for_selection": false,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "test_used_effective": false,
+        "evaluation_schema": "coenergy_m0_evaluation_summary_v1"
+      },
+      "training_context": {
+        "model_key": "mean_baseline",
+        "training_location": "local_cpu",
+        "classification_note": "M0/M1 : entraînement CPU sans GPU, classé local conformément à la consigne ; preuves archivées sous reports/kaggle/raw.",
+        "device": "cpu"
+      },
+      "checkpoint_notes": {
+        "kind": "none_expected_mean_baseline"
+      },
+      "publication": {
+        "verification_status": "VERIFIED",
+        "publication_status": "PUBLICATION_COMPLETED",
+        "mlflow_status": "COMPLETED",
+        "statuses": {
+          "TRAINING_COMPLETED": "COMPLETED",
+          "ARTIFACTS_WRITTEN": "COMPLETED",
+          "ARTIFACTS_VERIFIED": "COMPLETED",
+          "MLFLOW_LOGGED": "COMPLETED",
+          "PUBLICATION_COMPLETED": "COMPLETED"
+        },
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "verification_issues": [],
+        "mlflow_failure_count": 0
+      },
+      "metrics_highlights": {
+        "HLC": {
+          "mae": 35.198366553659405,
+          "rmse": 42.982688255222854,
+          "r2": -1.058609237825081e-06,
+          "nmbe": -0.020228394752921507,
+          "bias": 0.04422432203141639
+        },
+        "HLC_mit": {
+          "mae": 22.365549954871643,
+          "rmse": 27.24036093459483,
+          "r2": -9.198663031284582e-07,
+          "nmbe": 0.024634090318680996,
+          "bias": -0.026126125747434958
+        },
+        "HLC_ext": {
+          "mae": 28.629926582037136,
+          "rmse": 33.24576538471267,
+          "r2": -4.477782037159983e-06,
+          "nmbe": -0.06249585259838081,
+          "bias": 0.07035044328295505
+        },
+        "tau_b": {
+          "mae": 27.920022768710208,
+          "rmse": 35.537939749235136,
+          "r2": -2.2910649088991875e-07,
+          "nmbe": 0.011842531296663749,
+          "bias": -0.017010257727006536
+        },
+        "tau_n": {
+          "mae": 7.504835317610422,
+          "rmse": 9.504205812335409,
+          "r2": -8.561909847770721e-09,
+          "nmbe": -0.0020747479538547075,
+          "bias": 0.0008794297505945776
+        },
+        "tau_inf": {
+          "mae": 25.758130856894407,
+          "rmse": 32.80930580611444,
+          "r2": -4.743208781299302e-08,
+          "nmbe": 0.005491458102086873,
+          "bias": -0.007145508675338964
+        }
+      },
+      "recompute_max_abs_delta": 8.226948011724744e-10,
+      "physical_checks": {
+        "hlc_pred_max_abs_diff": 0.0,
+        "hlc_true_max_abs_diff": 2.2889000035775098e-05,
+        "min_pred": {
+          "pred_HLC": 218.669194675,
+          "pred_HLC_mit": 106.030665132,
+          "pred_HLC_ext": 112.638529543,
+          "pred_tau_b": 143.619998595,
+          "pred_tau_n": 42.388184787,
+          "pred_tau_inf": 130.113280478
+        },
+        "positivity_ok": true
+      },
+      "checks": {
+        "proof_dir_exists": true,
+        "summary_exists": true,
+        "run_dir_exists": true,
+        "train_returncode_zero": true,
+        "evaluation_ok": true,
+        "n_rows_140000": true,
+        "n_metrics_66": true,
+        "no_nan_metrics": true,
+        "test_used_false": true,
+        "historical_not_used": true,
+        "split_hash": true,
+        "normalization_hash": true,
+        "publication_verified": true,
+        "publication_mlflow_completed": true,
+        "publication_failure_count_zero": true,
+        "publication_stages_completed": true,
+        "manifest_verified": true,
+        "manifest_run_id": true,
+        "manifest_model_key": true,
+        "manifest_split_hash": true,
+        "manifest_test_used_false": true,
+        "manifest_norm_hash": true,
+        "manifest_training_completed": true,
+        "split_manifest_file_hash": true,
+        "manifest_artifacts_hashes": true,
+        "checkpoint_absent_for_baseline": true,
+        "pred_shape": true,
+        "pred_no_nan": true,
+        "pred_unique_keys": true,
+        "pred_batches_1_28_only": true,
+        "metrics_recomputed_from_predictions": true,
+        "hlc_pred_consistency": true,
+        "hlc_true_consistency": true,
+        "positivity_predictions": true,
+        "residuals_rows": true,
+        "residuals_no_nan": true,
+        "residuals_match_predictions": true,
+        "sqlite_integrity_ok": true,
+        "sqlite_expected_run_finished": true,
+        "kernel_log_exists": true,
+        "kernel_log_train_rc0": true
+      },
+      "failures": []
+    },
+    "M1": {
+      "tag": "M1",
+      "model_name": "M1_MLP",
+      "model_key": "mlp",
+      "run_id": "39d01d12caed4b8f98d56cd0841e1875",
+      "status": "VERIFIED",
+      "proof_directory": "reports/kaggle/raw/p28_m1_v2",
+      "kernel": "boulbebabouchelliga/coenergy-m1-mlp-kaggle-v1",
+      "kernel_version": 2,
+      "config": "configs/models/m1_mlp_internal_v001.yaml",
+      "notebook": "notebooks/coenergy_m1_mlp_kaggle.ipynb",
+      "summary_path": "reports/kaggle/raw/p28_m1_v2/output/kaggle_m1_execution_summary.json",
+      "summary_sha256": "85af99c6466039042047957c941012e1190a5451da30523a608a63a1a29c95e9",
+      "evaluation_summary_sha256": "6339e2a9167316b4898c9239f5b723ee9c5fd0d12089296a6653adfaae1e7e7b",
+      "metrics_sha256": "51bbd0f33f6e2281bb5e4f330a72a47554e24a2c4db9510ca4e16dce637d0497",
+      "artifact_manifest_sha256": "89eb58b0d3df046e9bb4f722ac8e068138742b9ee5f1b392dd0ab83970448a4a",
+      "publication_report_sha256": "676dba6470ff5475db60a894341b00e0cccb486e658d31240ca0cb7e39ccf6b7",
+      "validation_predictions_sha256": "3fa3592504520beba0d08d58d671844abea6b2aa9b44b42f414242e8ac212112",
+      "validation_residuals_sha256": "c3321ccd43fe3c92ac1f73b0f3345032c86dd0088cc5af477cb413bfda3608c5",
+      "best_model_sha256": "38a1ce69888b25a18e8eef639f345c83bd14c71323b4770eb78c5e81564d765c",
+      "mlflow_sqlite": {
+        "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/mlflow.db",
+        "size_bytes": 1843200,
+        "sha256": "4ed6043d37f281a92c4a90e77dbf9c36e077b4375e3641a0120b2a496efe0243",
+        "integrity": "ok",
+        "runs": [
+          {
+            "run_uuid": "39d01d12caed4b8f98d56cd0841e1875",
+            "status": "FINISHED",
+            "stage": "active"
+          }
+        ],
+        "metrics": 2679,
+        "latest_metrics": 105,
+        "params": 61,
+        "tags": 43
+      },
+      "evaluation": {
+        "best_epoch": 100,
+        "best_val_loss": 1.2288085520608085,
+        "epochs_run": 100,
+        "elapsed_seconds": 883.4097174110001,
+        "mean_epoch_seconds": 8.823740878339999,
+        "device": "cpu",
+        "n_rows": 140000,
+        "n_metrics": 66,
+        "evaluation_ok": true,
+        "test_used": false,
+        "historical_29_34_used_for_selection": false,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "normalization_hash": null,
+        "test_used_effective": false,
+        "evaluation_schema": "coenergy_evaluation_summary_v1"
+      },
+      "training_context": {
+        "model_key": "mlp",
+        "training_location": "local_cpu",
+        "classification_note": "M0/M1 : entraînement CPU sans GPU, classé local conformément à la consigne ; preuves archivées sous reports/kaggle/raw.",
+        "device": "cpu"
+      },
+      "checkpoint_notes": {
+        "kind": "neural",
+        "best_model_sha256": "38a1ce69888b25a18e8eef639f345c83bd14c71323b4770eb78c5e81564d765c"
+      },
+      "publication": {
+        "verification_status": "VERIFIED",
+        "publication_status": "PUBLICATION_COMPLETED",
+        "mlflow_status": "COMPLETED",
+        "statuses": {
+          "TRAINING_COMPLETED": "COMPLETED",
+          "ARTIFACTS_WRITTEN": "COMPLETED",
+          "ARTIFACTS_VERIFIED": "COMPLETED",
+          "MLFLOW_LOGGED": "COMPLETED",
+          "PUBLICATION_COMPLETED": "COMPLETED"
+        },
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "verification_issues": [],
+        "mlflow_failure_count": 0
+      },
+      "metrics_highlights": {
+        "HLC": {
+          "mae": 29.81792479891096,
+          "rmse": 37.0545802078503,
+          "r2": 0.2568147069233131,
+          "nmbe": 0.7503159484872343,
+          "bias": -1.6403780199323381
+        },
+        "HLC_mit": {
+          "mae": 21.43609413397653,
+          "rmse": 26.325866593342262,
+          "r2": 0.06601470954180177,
+          "nmbe": 1.1780711835718465,
+          "bias": -1.2494244960239955
+        },
+        "HLC_ext": {
+          "mae": 19.054541793795995,
+          "rmse": 24.341211500668148,
+          "r2": 0.46393969008544667,
+          "nmbe": 0.3473037643241716,
+          "bias": -0.3909535234451294
+        },
+        "tau_b": {
+          "mae": 21.895898698098318,
+          "rmse": 28.55093421424688,
+          "r2": 0.3545594408723477,
+          "nmbe": 1.1180988786966144,
+          "bias": -1.6060037853785925
+        },
+        "tau_n": {
+          "mae": 5.938690805639539,
+          "rmse": 7.761460054329641,
+          "r2": 0.3331084841720984,
+          "nmbe": 0.8603484783303497,
+          "bias": -0.36467853664670674
+        },
+        "tau_inf": {
+          "mae": 20.138603879955838,
+          "rmse": 26.258970869697176,
+          "r2": 0.35943775080388773,
+          "nmbe": 1.1073276425389313,
+          "bias": -1.4408594455446515
+        }
+      },
+      "recompute_max_abs_delta": 7.187281880760565e-10,
+      "physical_checks": {
+        "hlc_pred_max_abs_diff": 1.526000005469541e-05,
+        "hlc_true_max_abs_diff": 2.2889000035775098e-05,
+        "min_pred": {
+          "pred_HLC": 87.6147460938,
+          "pred_HLC_mit": 65.1045227051,
+          "pred_HLC_ext": 22.0511474609,
+          "pred_tau_b": 65.5294342041,
+          "pred_tau_n": 23.7778339386,
+          "pred_tau_inf": 57.3885345459
+        },
+        "positivity_ok": true
+      },
+      "checks": {
+        "proof_dir_exists": true,
+        "summary_exists": true,
+        "run_dir_exists": true,
+        "train_returncode_zero": true,
+        "evaluation_ok": true,
+        "n_rows_140000": true,
+        "n_metrics_66": true,
+        "no_nan_metrics": true,
+        "test_used_false": true,
+        "historical_not_used": true,
+        "split_hash": true,
+        "normalization_hash": true,
+        "publication_verified": true,
+        "publication_mlflow_completed": true,
+        "publication_failure_count_zero": true,
+        "publication_stages_completed": true,
+        "manifest_verified": true,
+        "manifest_run_id": true,
+        "manifest_model_key": true,
+        "manifest_split_hash": true,
+        "manifest_test_used_false": true,
+        "manifest_norm_hash": true,
+        "manifest_training_completed": true,
+        "split_manifest_file_hash": true,
+        "manifest_artifacts_hashes": true,
+        "checkpoint_sha_matches_eval": true,
+        "checkpoint_duplicate_same_hash": true,
+        "pred_shape": true,
+        "pred_no_nan": true,
+        "pred_unique_keys": true,
+        "pred_batches_1_28_only": true,
+        "metrics_recomputed_from_predictions": true,
+        "hlc_pred_consistency": true,
+        "hlc_true_consistency": true,
+        "positivity_predictions": true,
+        "residuals_rows": true,
+        "residuals_no_nan": true,
+        "residuals_match_predictions": true,
+        "sqlite_integrity_ok": true,
+        "sqlite_expected_run_finished": true,
+        "kernel_log_exists": true,
+        "kernel_log_train_rc0": true
+      },
+      "failures": []
+    },
+    "M2": {
+      "tag": "M2",
+      "model_name": "M2_CNN1D",
+      "model_key": "cnn1d",
+      "run_id": "229e22fcdfa246c2b6e0b52cab2a1cca",
+      "status": "VERIFIED",
+      "proof_directory": "reports/kaggle/raw/p27_m2_cnn1d_v1",
+      "kernel": "boulbebabouchelliga/coenergy-m2-cnn1d-kaggle-v1",
+      "kernel_version": 1,
+      "config": "configs/models/m2_cnn1d_internal_v001.yaml",
+      "notebook": "notebooks/coenergy_m2_cnn1d_kaggle.ipynb",
+      "summary_path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/kaggle_m2_execution_summary.json",
+      "summary_sha256": "908866f9776ad07314b567e27499338acae38a65758f74418be2ad4a05af2fb5",
+      "evaluation_summary_sha256": "5c4181869c8562af2842f17321e154e4858514838c99bcf0d5b46abd3f4e268f",
+      "metrics_sha256": "3ef6d793656651b565e4a6f114aa4b79b3bbbd124bee772ebe59525ae72596b3",
+      "artifact_manifest_sha256": "42b8f728229a46bbd5d9c7be2ae6841c61c43228a3665a61e5de54f72d19177d",
+      "publication_report_sha256": "a0c83be7de886925dfcc3d9bbe6db1a735cfb34a1947c959bad0e87ea9bc67f9",
+      "validation_predictions_sha256": "4e7cdbc8cf090e1e1f46b2028f01b8998b4336d53a4b1fae1bd08bc71e53284f",
+      "validation_residuals_sha256": "a1a7f1857dc88c5fc468ba0d54ca0c8b467f5e1f2c08a3e5b1cea96d71e05fa7",
+      "best_model_sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+      "mlflow_sqlite": {
+        "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/mlflow.db",
+        "size_bytes": 1810432,
+        "sha256": "a614a9cef18d01194de560a9a8aefb91177c1c89d8ef5d7bd681faf315a6060c",
+        "integrity": "ok",
+        "runs": [
+          {
+            "run_uuid": "229e22fcdfa246c2b6e0b52cab2a1cca",
+            "status": "FINISHED",
+            "stage": "active"
+          }
+        ],
+        "metrics": 2552,
+        "latest_metrics": 108,
+        "params": 63,
+        "tags": 46
+      },
+      "evaluation": {
+        "best_epoch": 83,
+        "best_val_loss": 1.00758843194076,
+        "epochs_run": 95,
+        "elapsed_seconds": 7604.019563117,
+        "mean_epoch_seconds": 79.95850074819998,
+        "device": "cuda",
+        "n_rows": 140000,
+        "n_metrics": 66,
+        "evaluation_ok": true,
+        "test_used": false,
+        "historical_29_34_used_for_selection": false,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "test_used_effective": false,
+        "evaluation_schema": "coenergy_evaluation_summary_v1"
+      },
+      "training_context": {
+        "model_key": "cnn1d",
+        "training_location": "kaggle_gpu",
+        "classification_note": "Entraînement Kaggle avec accélération GPU (Tesla T4) sur split interne 1–28.",
+        "device": "cuda"
+      },
+      "checkpoint_notes": {
+        "kind": "neural",
+        "best_model_sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549"
+      },
+      "publication": {
+        "verification_status": "VERIFIED",
+        "publication_status": "PUBLICATION_COMPLETED",
+        "mlflow_status": "COMPLETED",
+        "statuses": {
+          "TRAINING_COMPLETED": "COMPLETED",
+          "ARTIFACTS_WRITTEN": "COMPLETED",
+          "ARTIFACTS_VERIFIED": "COMPLETED",
+          "MLFLOW_LOGGED": "COMPLETED",
+          "PUBLICATION_COMPLETED": "COMPLETED"
+        },
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "verification_issues": [],
+        "mlflow_failure_count": 0
+      },
+      "metrics_highlights": {
+        "HLC": {
+          "mae": 25.83890787854876,
+          "rmse": 32.15176346730296,
+          "r2": 0.44047060374275626,
+          "nmbe": 0.6118381003414753,
+          "bias": -1.3376308654785156
+        },
+        "HLC_mit": {
+          "mae": 21.250949437686376,
+          "rmse": 26.11781107467261,
+          "r2": 0.08071910125716819,
+          "nmbe": 1.321571711978719,
+          "bias": -1.4016165518896921
+        },
+        "HLC_ext": {
+          "mae": 12.794460975466455,
+          "rmse": 17.04420450531438,
+          "r2": 0.7371652728032831,
+          "nmbe": -0.05684172402450772,
+          "bias": 0.06398569370337895
+        },
+        "tau_b": {
+          "mae": 19.967342663138254,
+          "rmse": 25.922664846031157,
+          "r2": 0.4679224980650981,
+          "nmbe": 0.7523439587312434,
+          "bias": -1.0806443586077008
+        },
+        "tau_n": {
+          "mae": 5.437475213977269,
+          "rmse": 7.04852328517363,
+          "r2": 0.44999755939993613,
+          "nmbe": 0.4996851473939794,
+          "bias": -0.21180306925092424
+        },
+        "tau_inf": {
+          "mae": 18.44303750149863,
+          "rmse": 23.930532880394928,
+          "r2": 0.46800117065877933,
+          "nmbe": 0.7390945020550748,
+          "bias": -0.9617129145213535
+        }
+      },
+      "recompute_max_abs_delta": 6.405969088518759e-10,
+      "physical_checks": {
+        "hlc_pred_max_abs_diff": 1.526000005469541e-05,
+        "hlc_true_max_abs_diff": 2.2889000035775098e-05,
+        "min_pred": {
+          "pred_HLC": 116.178649902,
+          "pred_HLC_mit": 61.0619316101,
+          "pred_HLC_ext": 2.15863275528,
+          "pred_tau_b": 57.0462799072,
+          "pred_tau_n": 18.3690261841,
+          "pred_tau_inf": 50.1711807251
+        },
+        "positivity_ok": true
+      },
+      "checks": {
+        "proof_dir_exists": true,
+        "summary_exists": true,
+        "run_dir_exists": true,
+        "train_returncode_zero": true,
+        "evaluation_ok": true,
+        "n_rows_140000": true,
+        "n_metrics_66": true,
+        "no_nan_metrics": true,
+        "test_used_false": true,
+        "historical_not_used": true,
+        "split_hash": true,
+        "normalization_hash": true,
+        "publication_verified": true,
+        "publication_mlflow_completed": true,
+        "publication_failure_count_zero": true,
+        "publication_stages_completed": true,
+        "manifest_verified": true,
+        "manifest_run_id": true,
+        "manifest_model_key": true,
+        "manifest_split_hash": true,
+        "manifest_test_used_false": true,
+        "manifest_norm_hash": true,
+        "manifest_training_completed": true,
+        "split_manifest_file_hash": true,
+        "manifest_artifacts_hashes": true,
+        "checkpoint_sha_matches_eval": true,
+        "checkpoint_duplicate_same_hash": true,
+        "pred_shape": true,
+        "pred_no_nan": true,
+        "pred_unique_keys": true,
+        "pred_batches_1_28_only": true,
+        "metrics_recomputed_from_predictions": true,
+        "hlc_pred_consistency": true,
+        "hlc_true_consistency": true,
+        "positivity_predictions": true,
+        "residuals_rows": true,
+        "residuals_no_nan": true,
+        "residuals_match_predictions": true,
+        "sqlite_integrity_ok": true,
+        "sqlite_expected_run_finished": true,
+        "kernel_log_exists": true,
+        "kernel_log_train_rc0": true
+      },
+      "failures": []
+    },
+    "M3": {
+      "tag": "M3",
+      "model_name": "M3_GRU",
+      "model_key": "gru",
+      "run_id": "6a1a98273fd647479506680ffdc408e9",
+      "status": "VERIFIED",
+      "proof_directory": "reports/kaggle/raw/p15_m3_v4_complete",
+      "kernel": "boulbebabouchelliga/coenergy-m3-gru-kaggle-v2",
+      "kernel_version": 4,
+      "config": "configs/models/m3_gru.yaml",
+      "notebook": "notebooks/coenergy_gru_kaggle.ipynb",
+      "summary_path": "reports/kaggle/raw/p15_m3_v4_complete/output/kaggle_m3_execution_summary.json",
+      "summary_sha256": "92ddf072cdca108fedd89034abd43f7fceaa08a6fd7b53aec79db17c9a9e50d8",
+      "evaluation_summary_sha256": "1deac293db6998dceddf82e3a3d942a760e11e01e6bb615b9efb515f52521f90",
+      "metrics_sha256": "adbf3b9baf7cb4c6362a042a188d00eb64518526a9bf554fd8dedd6b29f75b58",
+      "artifact_manifest_sha256": "d334377d837465866edd9510c03ac1e493f31b01a21d1b12272d987f661b66a1",
+      "publication_report_sha256": "9fc03b0d36f9eca9f601f35e8590046df22b45718b4bf98ec0824af02f597c4e",
+      "validation_predictions_sha256": "276ddfd95d49fb2402bef3ce6cf7e4174dbdca8c2d33c52ecb799d0a95450564",
+      "validation_residuals_sha256": "7bcb750c1b970f2efce64553d79da5d87d1fde90a51c6fd0e108dc11e3ced8e0",
+      "best_model_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "mlflow_sqlite": {
+        "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/mlflow.db",
+        "size_bytes": 1851392,
+        "sha256": "629246b25212a6c239c17f229b3556b9e9a18a397b8eba918cb1c41b2cbd2b0d",
+        "integrity": "ok",
+        "runs": [
+          {
+            "run_uuid": "6a1a98273fd647479506680ffdc408e9",
+            "status": "FINISHED",
+            "stage": "active"
+          }
+        ],
+        "metrics": 2682,
+        "latest_metrics": 108,
+        "params": 63,
+        "tags": 46
+      },
+      "evaluation": {
+        "best_epoch": 98,
+        "best_val_loss": 0.8031288111652647,
+        "epochs_run": 100,
+        "elapsed_seconds": 9395.935619740001,
+        "mean_epoch_seconds": 93.87097592184996,
+        "device": "cuda",
+        "n_rows": 140000,
+        "n_metrics": 66,
+        "evaluation_ok": true,
+        "test_used": false,
+        "historical_29_34_used_for_selection": false,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "test_used_effective": false,
+        "evaluation_schema": "coenergy_evaluation_summary_v1"
+      },
+      "training_context": {
+        "model_key": "gru",
+        "training_location": "kaggle_gpu",
+        "classification_note": "Entraînement Kaggle avec accélération GPU (Tesla T4) sur split interne 1–28.",
+        "device": "cuda"
+      },
+      "checkpoint_notes": {
+        "kind": "neural",
+        "best_model_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8"
+      },
+      "publication": {
+        "verification_status": "VERIFIED",
+        "publication_status": "PUBLICATION_COMPLETED",
+        "mlflow_status": "COMPLETED",
+        "statuses": {
+          "TRAINING_COMPLETED": "COMPLETED",
+          "ARTIFACTS_WRITTEN": "COMPLETED",
+          "ARTIFACTS_VERIFIED": "COMPLETED",
+          "MLFLOW_LOGGED": "COMPLETED",
+          "PUBLICATION_COMPLETED": "COMPLETED"
+        },
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "verification_issues": [],
+        "mlflow_failure_count": 0
+      },
+      "metrics_highlights": {
+        "HLC": {
+          "mae": 21.670460847854613,
+          "rmse": 27.161077639912353,
+          "r2": 0.6006926486479278,
+          "nmbe": 0.3838585985404371,
+          "bias": -0.8392107472555977
+        },
+        "HLC_mit": {
+          "mae": 19.99689768851144,
+          "rmse": 24.742091356376243,
+          "r2": 0.17501225662294562,
+          "nmbe": 0.9616859964700062,
+          "bias": -1.019933309827532
+        },
+        "HLC_ext": {
+          "mae": 8.875981460489546,
+          "rmse": 12.225374880251577,
+          "r2": 0.8647760419587516,
+          "nmbe": -0.16054496297259557,
+          "bias": 0.18072254145486014
+        },
+        "tau_b": {
+          "mae": 17.47979913319179,
+          "rmse": 22.954977516720632,
+          "r2": 0.5827759355438313,
+          "nmbe": 0.5016410279060163,
+          "bias": -0.7205421676635743
+        },
+        "tau_n": {
+          "mae": 4.942940899263109,
+          "rmse": 6.420120504433843,
+          "r2": 0.5436955558281222,
+          "nmbe": 0.4138833187288283,
+          "bias": -0.17543398613248554
+        },
+        "tau_inf": {
+          "mae": 16.220340772111076,
+          "rmse": 21.289079528867887,
+          "r2": 0.5789635392492098,
+          "nmbe": 0.5145071790726761,
+          "bias": -0.6694789331436157
+        }
+      },
+      "recompute_max_abs_delta": 7.890861297710217e-10,
+      "physical_checks": {
+        "hlc_pred_max_abs_diff": 1.526000005469541e-05,
+        "hlc_true_max_abs_diff": 2.2889000035775098e-05,
+        "min_pred": {
+          "pred_HLC": 117.727653503,
+          "pred_HLC_mit": 54.0194816589,
+          "pred_HLC_ext": 34.2789611816,
+          "pred_tau_b": 55.144821167,
+          "pred_tau_n": 21.9486103058,
+          "pred_tau_inf": 47.8316879272
+        },
+        "positivity_ok": true
+      },
+      "checks": {
+        "proof_dir_exists": true,
+        "summary_exists": true,
+        "run_dir_exists": true,
+        "train_returncode_zero": true,
+        "evaluation_ok": true,
+        "n_rows_140000": true,
+        "n_metrics_66": true,
+        "no_nan_metrics": true,
+        "test_used_false": true,
+        "historical_not_used": true,
+        "split_hash": true,
+        "normalization_hash": true,
+        "publication_verified": true,
+        "publication_mlflow_completed": true,
+        "publication_failure_count_zero": true,
+        "publication_stages_completed": true,
+        "manifest_verified": true,
+        "manifest_run_id": true,
+        "manifest_model_key": true,
+        "manifest_split_hash": true,
+        "manifest_test_used_false": true,
+        "manifest_norm_hash": true,
+        "manifest_training_completed": true,
+        "split_manifest_file_hash": true,
+        "manifest_artifacts_hashes": true,
+        "checkpoint_sha_matches_eval": true,
+        "checkpoint_duplicate_same_hash": true,
+        "pred_shape": true,
+        "pred_no_nan": true,
+        "pred_unique_keys": true,
+        "pred_batches_1_28_only": true,
+        "metrics_recomputed_from_predictions": true,
+        "hlc_pred_consistency": true,
+        "hlc_true_consistency": true,
+        "positivity_predictions": true,
+        "residuals_rows": true,
+        "residuals_no_nan": true,
+        "residuals_match_predictions": true,
+        "sqlite_integrity_ok": true,
+        "sqlite_expected_run_finished": true,
+        "kernel_log_exists": true,
+        "kernel_log_train_rc0": true
+      },
+      "failures": []
+    },
+    "M4": {
+      "tag": "M4",
+      "model_name": "M4_CNNGru",
+      "model_key": "cnn_gru",
+      "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+      "status": "VERIFIED",
+      "proof_directory": "reports/kaggle/raw/p16_m4_cnngru_v1",
+      "kernel": "boulbebabouchelliga/coenergy-m4-cnngru-kaggle-v1",
+      "kernel_version": 1,
+      "config": "configs/models/m4_cnn_gru.yaml",
+      "notebook": "notebooks/coenergy_cnn1d_gru_kaggle.ipynb",
+      "summary_path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/kaggle_m4_execution_summary.json",
+      "summary_sha256": "361aae6cf9e66b47b3b0ba4e8a257c574b76428939e0c42eff12544a4d0f766e",
+      "evaluation_summary_sha256": "4b15a30a40e5fff66fc35eb94875f5da12c363b10a706c8c3f5f31e2998258b0",
+      "metrics_sha256": "276b354d334e913280808988f6439330c08ecc4b83e006bc659944d29c6ebb54",
+      "artifact_manifest_sha256": "da823766a63cf568f18b84fc8f1762248423bf90617b52c783ea628b05ea38b9",
+      "publication_report_sha256": "812dbc868dbdd521a83f2fefce6ff27b45773f8a0fbf073d4a31a9f699b2a9b0",
+      "validation_predictions_sha256": "72c73add27e020b9c03070ccc4f361b5b204b90f5034cb051f6aa6bdb65ff37b",
+      "validation_residuals_sha256": "b206fdef9e61678532db13b50f26701a0304b251daf65c183680c6bfaf2ff13b",
+      "best_model_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "mlflow_sqlite": {
+        "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/mlflow.db",
+        "size_bytes": 1863680,
+        "sha256": "abd3532b7b73e6051c8233a11fe9005e4613e82c6be45dfddfbcc9446cf04995",
+        "integrity": "ok",
+        "runs": [
+          {
+            "run_uuid": "381c3194a2ab4888a0fabe1de1938e45",
+            "status": "FINISHED",
+            "stage": "active"
+          }
+        ],
+        "metrics": 2682,
+        "latest_metrics": 108,
+        "params": 63,
+        "tags": 46
+      },
+      "evaluation": {
+        "best_epoch": 95,
+        "best_val_loss": 0.7505161259446825,
+        "epochs_run": 100,
+        "elapsed_seconds": 10665.230401728,
+        "mean_epoch_seconds": 106.55920196524995,
+        "device": "cuda",
+        "n_rows": 140000,
+        "n_metrics": 66,
+        "evaluation_ok": true,
+        "test_used": false,
+        "historical_29_34_used_for_selection": false,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "test_used_effective": false,
+        "evaluation_schema": "coenergy_evaluation_summary_v1"
+      },
+      "training_context": {
+        "model_key": "cnn_gru",
+        "training_location": "kaggle_gpu",
+        "classification_note": "Entraînement Kaggle avec accélération GPU (Tesla T4) sur split interne 1–28.",
+        "device": "cuda"
+      },
+      "checkpoint_notes": {
+        "kind": "neural",
+        "best_model_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72"
+      },
+      "publication": {
+        "verification_status": "VERIFIED",
+        "publication_status": "PUBLICATION_COMPLETED",
+        "mlflow_status": "COMPLETED",
+        "statuses": {
+          "TRAINING_COMPLETED": "COMPLETED",
+          "ARTIFACTS_WRITTEN": "COMPLETED",
+          "ARTIFACTS_VERIFIED": "COMPLETED",
+          "MLFLOW_LOGGED": "COMPLETED",
+          "PUBLICATION_COMPLETED": "COMPLETED"
+        },
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "verification_issues": [],
+        "mlflow_failure_count": 0
+      },
+      "metrics_highlights": {
+        "HLC": {
+          "mae": 20.868941047286988,
+          "rmse": 26.078516001637546,
+          "r2": 0.6318887754648865,
+          "nmbe": 0.22924215548792065,
+          "bias": -0.5011805944715227
+        },
+        "HLC_mit": {
+          "mae": 19.529591044889177,
+          "rmse": 24.239274099248526,
+          "r2": 0.2082029057773721,
+          "nmbe": 0.7664184893735467,
+          "bias": -0.8128388574327742
+        },
+        "HLC_ext": {
+          "mae": 7.062870903532845,
+          "rmse": 9.803626455557165,
+          "r2": 0.913043353366571,
+          "nmbe": -0.27686176763853304,
+          "bias": 0.3116582504544939
+        },
+        "tau_b": {
+          "mae": 17.000866267558507,
+          "rmse": 22.332034251079786,
+          "r2": 0.6051136001728593,
+          "nmbe": 0.6372934270506919,
+          "bias": -0.9153892162322999
+        },
+        "tau_n": {
+          "mae": 4.768963221890586,
+          "rmse": 6.1954179170388395,
+          "r2": 0.5750776703482355,
+          "nmbe": 0.43680096322800227,
+          "bias": -0.1851481580870492
+        },
+        "tau_inf": {
+          "mae": 15.784036886950902,
+          "rmse": 20.718359843002997,
+          "r2": 0.6012353229327296,
+          "nmbe": 0.6476435024041202,
+          "bias": -0.8427164842060634
+        }
+      },
+      "recompute_max_abs_delta": 7.900666787463706e-10,
+      "physical_checks": {
+        "hlc_pred_max_abs_diff": 1.526000005469541e-05,
+        "hlc_true_max_abs_diff": 2.2889000035775098e-05,
+        "min_pred": {
+          "pred_HLC": 124.436096191,
+          "pred_HLC_mit": 64.2944488525,
+          "pred_HLC_ext": 45.3618087769,
+          "pred_tau_b": 62.3860397339,
+          "pred_tau_n": 24.4724769592,
+          "pred_tau_inf": 55.0288696289
+        },
+        "positivity_ok": true
+      },
+      "checks": {
+        "proof_dir_exists": true,
+        "summary_exists": true,
+        "run_dir_exists": true,
+        "train_returncode_zero": true,
+        "evaluation_ok": true,
+        "n_rows_140000": true,
+        "n_metrics_66": true,
+        "no_nan_metrics": true,
+        "test_used_false": true,
+        "historical_not_used": true,
+        "split_hash": true,
+        "normalization_hash": true,
+        "publication_verified": true,
+        "publication_mlflow_completed": true,
+        "publication_failure_count_zero": true,
+        "publication_stages_completed": true,
+        "manifest_verified": true,
+        "manifest_run_id": true,
+        "manifest_model_key": true,
+        "manifest_split_hash": true,
+        "manifest_test_used_false": true,
+        "manifest_norm_hash": true,
+        "manifest_training_completed": true,
+        "split_manifest_file_hash": true,
+        "manifest_artifacts_hashes": true,
+        "checkpoint_sha_matches_eval": true,
+        "checkpoint_duplicate_same_hash": true,
+        "pred_shape": true,
+        "pred_no_nan": true,
+        "pred_unique_keys": true,
+        "pred_batches_1_28_only": true,
+        "metrics_recomputed_from_predictions": true,
+        "hlc_pred_consistency": true,
+        "hlc_true_consistency": true,
+        "positivity_predictions": true,
+        "residuals_rows": true,
+        "residuals_no_nan": true,
+        "residuals_match_predictions": true,
+        "sqlite_integrity_ok": true,
+        "sqlite_expected_run_finished": true,
+        "kernel_log_exists": true,
+        "kernel_log_train_rc0": true
+      },
+      "failures": []
+    },
+    "M5": {
+      "tag": "M5",
+      "model_name": "M5_LSTM",
+      "model_key": "lstm",
+      "run_id": "d3cb2752452940199829214975909c57",
+      "status": "VERIFIED",
+      "proof_directory": "reports/kaggle/raw/p17_m5_lstm_v1",
+      "kernel": "boulbebabouchelliga/coenergy-m5-lstm-kaggle-v1",
+      "kernel_version": 1,
+      "config": "configs/models/m5_lstm.yaml",
+      "notebook": "notebooks/coenergy_lstm_kaggle.ipynb",
+      "summary_path": "reports/kaggle/raw/p17_m5_lstm_v1/output/kaggle_m5_execution_summary.json",
+      "summary_sha256": "40172f9aa92ad0f1854873e803b1f240b767677bf98f6a7f6931e752dd40062a",
+      "evaluation_summary_sha256": "ed4c045c447a053f5ac299d1ca900406cf8e3aa09a5702dfc2b23dbd93029f1e",
+      "metrics_sha256": "4f7f38b9cb10f21294bac13f46e723e22e28ebd08b9ab5927a4946da9b02f08c",
+      "artifact_manifest_sha256": "fdd9238846d8fb915e23271766857fa86253a46d8f06ecde0c249b6d88ffc3e2",
+      "publication_report_sha256": "1c7ba71fb9cf76697d8855158528668af997d03b2727b19f94053612c468726c",
+      "validation_predictions_sha256": "96ab0f2ed2fb95eafab7135ceb550d87548dd8df3a471c0989fe6499d01362e7",
+      "validation_residuals_sha256": "c14ac4e29759b5adc772922be6addd89264b67ab29e77cda93f1a3a92837fbf1",
+      "best_model_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "mlflow_sqlite": {
+        "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/mlflow.db",
+        "size_bytes": 1859584,
+        "sha256": "a5e5a8ae8c22cb36269d54cc4f8efb537e7c3068ea26ecbac7c81e638cd942b8",
+        "integrity": "ok",
+        "runs": [
+          {
+            "run_uuid": "d3cb2752452940199829214975909c57",
+            "status": "FINISHED",
+            "stage": "active"
+          }
+        ],
+        "metrics": 2682,
+        "latest_metrics": 108,
+        "params": 63,
+        "tags": 46
+      },
+      "evaluation": {
+        "best_epoch": 98,
+        "best_val_loss": 0.7841099004438945,
+        "epochs_run": 100,
+        "elapsed_seconds": 9544.107049101001,
+        "mean_epoch_seconds": 95.34992305403998,
+        "device": "cuda",
+        "n_rows": 140000,
+        "n_metrics": 66,
+        "evaluation_ok": true,
+        "test_used": false,
+        "historical_29_34_used_for_selection": false,
+        "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "test_used_effective": false,
+        "evaluation_schema": "coenergy_evaluation_summary_v1"
+      },
+      "training_context": {
+        "model_key": "lstm",
+        "training_location": "kaggle_gpu",
+        "classification_note": "Entraînement Kaggle avec accélération GPU (Tesla T4) sur split interne 1–28.",
+        "device": "cuda"
+      },
+      "checkpoint_notes": {
+        "kind": "neural",
+        "best_model_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370"
+      },
+      "publication": {
+        "verification_status": "VERIFIED",
+        "publication_status": "PUBLICATION_COMPLETED",
+        "mlflow_status": "COMPLETED",
+        "statuses": {
+          "TRAINING_COMPLETED": "COMPLETED",
+          "ARTIFACTS_WRITTEN": "COMPLETED",
+          "ARTIFACTS_VERIFIED": "COMPLETED",
+          "MLFLOW_LOGGED": "COMPLETED",
+          "PUBLICATION_COMPLETED": "COMPLETED"
+        },
+        "omissions": [
+          {
+            "path": "git_diff.patch",
+            "reason": "snapshot_manifest_without_git_history"
+          }
+        ],
+        "verification_issues": [],
+        "mlflow_failure_count": 0
+      },
+      "metrics_highlights": {
+        "HLC": {
+          "mae": 21.293691629246304,
+          "rmse": 26.62736484193703,
+          "r2": 0.6162311774672197,
+          "nmbe": 0.4667380190523356,
+          "bias": -1.0204058557782854
+        },
+        "HLC_mit": {
+          "mae": 19.94567261957441,
+          "rmse": 24.687401850485834,
+          "r2": 0.17865530418707054,
+          "nmbe": 1.0486648643654275,
+          "bias": -1.112180306189401
+        },
+        "HLC_ext": {
+          "mae": 8.04798672201974,
+          "rmse": 10.940767268497972,
+          "r2": 0.8917009036515181,
+          "nmbe": -0.08152786479921764,
+          "bias": 0.09177443286350795
+        },
+        "tau_b": {
+          "mae": 17.413516928645542,
+          "rmse": 22.83683949960178,
+          "r2": 0.587059380198742,
+          "nmbe": 0.37853114156858136,
+          "bias": -0.5437108093261719
+        },
+        "tau_n": {
+          "mae": 4.871350871263232,
+          "rmse": 6.3262773207696625,
+          "r2": 0.5569377069873358,
+          "nmbe": 0.41340213008865606,
+          "bias": -0.17523002323423112
+        },
+        "tau_inf": {
+          "mae": 16.169944816235134,
+          "rmse": 21.192257463198562,
+          "r2": 0.5827845517468978,
+          "nmbe": 0.40058555392523976,
+          "bias": -0.5212436292103358
+        }
+      },
+      "recompute_max_abs_delta": 7.830820436538488e-10,
+      "physical_checks": {
+        "hlc_pred_max_abs_diff": 1.526000005469541e-05,
+        "hlc_true_max_abs_diff": 2.2889000035775098e-05,
+        "min_pred": {
+          "pred_HLC": 116.487701416,
+          "pred_HLC_mit": 59.6208839417,
+          "pred_HLC_ext": 26.1158218384,
+          "pred_tau_b": 62.6843948364,
+          "pred_tau_n": 21.4334163666,
+          "pred_tau_inf": 54.8667449951
+        },
+        "positivity_ok": true
+      },
+      "checks": {
+        "proof_dir_exists": true,
+        "summary_exists": true,
+        "run_dir_exists": true,
+        "train_returncode_zero": true,
+        "evaluation_ok": true,
+        "n_rows_140000": true,
+        "n_metrics_66": true,
+        "no_nan_metrics": true,
+        "test_used_false": true,
+        "historical_not_used": true,
+        "split_hash": true,
+        "normalization_hash": true,
+        "publication_verified": true,
+        "publication_mlflow_completed": true,
+        "publication_failure_count_zero": true,
+        "publication_stages_completed": true,
+        "manifest_verified": true,
+        "manifest_run_id": true,
+        "manifest_model_key": true,
+        "manifest_split_hash": true,
+        "manifest_test_used_false": true,
+        "manifest_norm_hash": true,
+        "manifest_training_completed": true,
+        "split_manifest_file_hash": true,
+        "manifest_artifacts_hashes": true,
+        "checkpoint_sha_matches_eval": true,
+        "checkpoint_duplicate_same_hash": true,
+        "pred_shape": true,
+        "pred_no_nan": true,
+        "pred_unique_keys": true,
+        "pred_batches_1_28_only": true,
+        "metrics_recomputed_from_predictions": true,
+        "hlc_pred_consistency": true,
+        "hlc_true_consistency": true,
+        "positivity_predictions": true,
+        "residuals_rows": true,
+        "residuals_no_nan": true,
+        "residuals_match_predictions": true,
+        "sqlite_integrity_ok": true,
+        "sqlite_expected_run_finished": true,
+        "kernel_log_exists": true,
+        "kernel_log_train_rc0": true
+      },
+      "failures": []
+    }
+  },
+  "counts": {
+    "total": 6,
+    "VERIFIED": 6,
+    "PARTIALLY_VERIFIED": 0
+  },
+  "limits": [
+    "Aucun accès aux batches 35–40 ni au test final.",
+    "Batches 29–34 non utilisés pour ces validations.",
+    "Les métriques sont recalculées depuis validation_predictions.csv ; le recalage post-hoc reste désactivé.",
+    "Les seeds 43/44 multi-seeds sont suivis séparément dans les rapports multi-seeds."
+  ]
+}

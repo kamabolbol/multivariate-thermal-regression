@@ -182,6 +182,27 @@ def test_stored_hash_is_verified_on_reload(tmp_path: Path) -> None:
     assert loaded == payload
 
 
+def test_dataset_fingerprint_is_invariant_to_storage_layout(tmp_path: Path) -> None:
+    flat = _make_root(tmp_path)
+    layout = tmp_path / "kaggle_layout"
+    (layout / "train").mkdir(parents=True)
+    (layout / "validation").mkdir(parents=True)
+    for batch_id in (1, 2):
+        os.link(flat / f"batch_{batch_id}.pt", layout / "train" / f"batch_{batch_id}.pt")
+    os.link(flat / "batch_29.pt", layout / "validation" / "batch_29.pt")
+
+    assert dataset_fingerprint(flat, [1, 2]) == dataset_fingerprint(layout, [1, 2])
+    assert dataset_fingerprint(flat, [1, 2, 29]) == dataset_fingerprint(layout, [1, 2, 29])
+
+    flat_payload = fit_series_normalization(flat, [1, 2], max_rows_per_batch=3)
+    layout_payload = fit_series_normalization(layout, [1, 2], max_rows_per_batch=3)
+    assert flat_payload["metadata"]["source_layout"] == "flat"
+    assert layout_payload["metadata"]["source_layout"] == "train_validation"
+    assert flat_payload["hash"] == layout_payload["hash"]
+    assert flat_payload["inputs"] == layout_payload["inputs"]
+    assert flat_payload["targets"] == layout_payload["targets"]
+
+
 def test_load_or_fit_detects_dataset_content_change(tmp_path: Path) -> None:
     root = _make_root(tmp_path)
     path = tmp_path / "canonical" / "series_normalization.json"

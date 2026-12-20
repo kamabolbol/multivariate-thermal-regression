@@ -1,0 +1,63 @@
+{
+  "schema_version": "coenergy_kaggle_visualization_execution_report_v1",
+  "generated_at": "2026-12-20T12:17:44+00:00",
+  "script": "scripts/build_kaggle_visualizations.py",
+  "python": "3.12.15",
+  "n_figures": 38,
+  "n_errors": 0,
+  "errors": [],
+  "output_root": "reports/kaggle/figures",
+  "subdirs": [
+    "01_data_exploration",
+    "02_temporal_analysis",
+    "03_features",
+    "04_training",
+    "05_model_comparison",
+    "06_predictions_residuals",
+    "07_physical_consistency",
+    "08_mission2",
+    "09_explainability",
+    "10_global_dashboard"
+  ],
+  "sources_verified_only": true,
+  "batch_data_accessed": "batch_1 development only via coenergy.data.loader.load_batch(1, allow_test=False)",
+  "test_batches_35_40_accessed": false,
+  "training_performed": false,
+  "explainability_campaign_rerun": false,
+  "reused_mission2_validated_figures": [
+    "M2-M4-01",
+    "M2-M4-02",
+    "M2-M4-03",
+    "M2-M4-04",
+    "M2-M4-05",
+    "M2-M4-06",
+    "M2-M3V6-01",
+    "M2-M3V6-02",
+    "M2-M3V6-03",
+    "M2-M3V6-04",
+    "M2-M3V6-05",
+    "M2-M3V6-06"
+  ],
+  "not_generated": [
+    {
+      "id": "MISSING-M0-LOSS",
+      "reason": "Historique M0 indisponible (aucun training_history.csv ; métriques finales step=0)."
+    },
+    {
+      "id": "BLOCKED-SHAP-DEEP",
+      "reason": "3 échecs shap_deep archivés (background requis) ; aucun résultat fabriqué."
+    },
+    {
+      "id": "NOT_EXECUTED-OPTUNA",
+      "reason": "Aucune étude Optuna réelle ; BLOCKED_GPU_QUOTA_AND_BUDGET / ABANDONED_OUT_OF_SCOPE."
+    },
+    {
+      "id": "BLOCKED-FINAL-TEST",
+      "reason": "Batches 35–40 non ouverts ; campagne finale bloquée par les gates."
+    },
+    {
+      "id": "NOT_EXECUTED-M2-29-34-MERGE",
+      "reason": "Les figures m2_scientific_analysis 29–34 ne sont pas fusionnées avec le split interne 1–28."
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -83,8 +84,11 @@ def _batch_to_device(
     batch: dict[str, Any],
     device: torch.device,
     input_key: str = "features",
+    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
 ) -> tuple[torch.Tensor, dict]:
     features = batch[input_key].to(device, non_blocking=True)
+    if input_transform is not None:
+        features = input_transform(features)
     targets = {
         name: value.to(device, non_blocking=True) for name, value in batch["targets"].items()
     }
@@ -104,6 +108,7 @@ def train_one_epoch(
     grad_clip: float,
     generator: torch.Generator | None = None,
     input_key: str = "features",
+    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
 ) -> dict[str, float]:
     model.train()
     total_loss = 0.0
@@ -112,7 +117,7 @@ def train_one_epoch(
     learning_rate = float(optimizer.param_groups[0]["lr"])
 
     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=True, generator=generator):
-        features, targets = _batch_to_device(batch, device, input_key)
+        features, targets = _batch_to_device(batch, device, input_key, input_transform)
         optimizer.zero_grad(set_to_none=True)
         outputs = model(features)
         loss, _ = compute_loss(outputs, targets, statistics, weights, criterion)
@@ -148,12 +153,13 @@ def validate_loss(
     device: torch.device,
     batch_size: int,
     input_key: str = "features",
+    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
 ) -> float:
     model.eval()
     total_loss = 0.0
     total_rows = 0
     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=False):
-        features, targets = _batch_to_device(batch, device, input_key)
+        features, targets = _batch_to_device(batch, device, input_key, input_transform)
         outputs = model(features)
         loss, _ = compute_loss(outputs, targets, statistics, weights, criterion)
         if not torch.isfinite(loss):
@@ -182,26 +188,45 @@ def predict_physical(
     device: torch.device,
     batch_size: int,
     input_key: str = "features",
-) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
-    """Retourne prédictions et cibles en unités physiques."""
+    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
+    include_batch_metadata: bool = False,
+) -> Any:
+    """Retourne prédictions et cibles en unités physiques.
+
+    Si ``include_batch_metadata=True`` (nouveaux exports P9), retourne aussi le
+    tableau des ``batch_id`` (ou ``None`` si le dataset ne les expose pas).
+    Le schéma de retour historique (2-uplet) reste inchangé par défaut.
+    """
 
     model.eval()
     predictions: dict[str, list[np.ndarray]] = {name: [] for name in TARGET_LABELS}
     truths: dict[str, list[np.ndarray]] = {name: [] for name in TARGET_LABELS}
+    batch_id_parts: list[np.ndarray] = []
 
     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=False):
         features = batch[input_key].to(device, non_blocking=True)
+        if input_transform is not None:
+            features = input_transform(features)
         outputs = model(features)
         for target in TARGET_LABELS:
             predictions[target].append(
                 _target_output(outputs, target).detach().cpu().numpy().astype(np.float64)
             )
             truths[target].append(batch["targets_physical"][target].numpy().astype(np.float64))
+        if include_batch_metadata and "batch_id" in batch:
+            batch_id_parts.append(
+                np.asarray(batch["batch_id"]).reshape(-1).astype(np.int64, copy=False)
+            )
 
-    return (
-        {name: np.concatenate(parts) for name, parts in predictions.items()},
-        {name: np.concatenate(parts) for name, parts in truths.items()},
-    )
+    pred_np = {name: np.concatenate(parts) for name, parts in predictions.items()}
+    true_np = {name: np.concatenate(parts) for name, parts in truths.items()}
+    if not include_batch_metadata:
+        return pred_np, true_np
+    n_rows = int(next(iter(true_np.values())).size)
+    batch_ids = np.concatenate(batch_id_parts) if batch_id_parts else None
+    if batch_ids is not None and batch_ids.size != n_rows:
+        raise ValueError("batch_id de validation incohérent avec le nombre de prédictions.")
+    return pred_np, true_np, batch_ids
 
 
 @torch.no_grad()
@@ -215,6 +240,7 @@ def validate_epoch_with_metrics(
     device: torch.device,
     batch_size: int,
     input_key: str = "features",
+    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
 ) -> tuple[float, dict[str, float], dict[str, np.ndarray], dict[str, np.ndarray]]:
     """Évalue une epoch : perte de validation et MAE/RMSE/R² physiques par cible.
 
@@ -230,7 +256,7 @@ def validate_epoch_with_metrics(
     truths: dict[str, list[np.ndarray]] = {name: [] for name in TARGET_LABELS}
 
     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=False):
-        features, targets = _batch_to_device(batch, device, input_key)
+        features, targets = _batch_to_device(batch, device, input_key, input_transform)
         outputs = model(features)
         loss, _ = compute_loss(outputs, targets, statistics, weights, criterion)
         if not torch.isfinite(loss):
