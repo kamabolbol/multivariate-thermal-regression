@@ -44,15 +44,22 @@ notebook = [
 ]
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/coenergy"]
 
+# L'archive source ne doit contenir que le package et les métadonnées de build ;
+# les rapports scientifiques, notebooks, données et sorties expérimentales ne
+# sont pas des fichiers de distribution du package Python.
+[tool.hatch.build.targets.sdist]
+only-include = ["src/coenergy", "README.md", "pyproject.toml", "uv.lock"]
+
 [tool.uv]
 package = true
 default-groups = ["dev", "notebook"]
+build-constraint-dependencies = ["hatchling==1.33.0"]
 
 [[tool.uv.index]]
 name = "pytorch-cu124"
