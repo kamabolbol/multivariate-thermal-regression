@@ -1,0 +1,228 @@
+{
+  "environment": {
+    "captum_after_extras": "0.8.0",
+    "cuda_available": true,
+    "mlflow": "3.18.1",
+    "numpy": "1.26.4",
+    "optuna_after_extras": "4.2.0",
+    "pandas": "3.0.6",
+    "python": "3.12.15",
+    "shap_after_extras": "0.47.0",
+    "sklearn": "1.9.1",
+    "torch": "2.6.0+cu124"
+  },
+  "final_test_data_read_during_h9": false,
+  "generated_at_utc": "2026-12-20T14:56:33+00:00",
+  "git": {
+    "branch": "experiment/m2-cnn1d-kaggle",
+    "head": "bf6c7639e2a21b76572eb3235427cfd37c4d5c24",
+    "note": "Aucun staging préexistant ; modifications tracked préexistantes JOURNAL.md et fichiers campagne H5/H6 à préserver sélectivement.",
+    "parent": "49bc23e16032a81515e3f500a55b706c6e7ef25c",
+    "remote_matches_head": true,
+    "remote_ref": "bf6c7639e2a21b76572eb3235427cfd37c4d5c24\trefs/heads/experiment/m2-cnn1d-kaggle",
+    "staged": [],
+    "staged_count": 0,
+    "unstaged_tracked": [
+      "JOURNAL.md",
+      "src/coenergy/evaluation/final_test_guard.py",
+      "src/coenergy/evaluation/release_m4.py",
+      "tests/test_final_test_guard.py",
+      "tests/test_release_m4.py"
+    ],
+    "untracked_count": 433,
+    "working_tree_dirty": true
+  },
+  "historical_results_modified_during_h9": false,
+  "imports": {
+    "failed": [],
+    "ran": true,
+    "status": "PASS",
+    "tested": [
+      "coenergy.config",
+      "coenergy.data",
+      "coenergy.features",
+      "coenergy.models",
+      "coenergy.training",
+      "coenergy.evaluation",
+      "coenergy.quality",
+      "coenergy.evaluation.final_test_guard",
+      "coenergy.evaluation.final_test_campaign",
+      "coenergy.evaluation.release_m4",
+      "coenergy.data.schema",
+      "coenergy.models.factory"
+    ]
+  },
+  "makefile": {
+    "inspected": true,
+    "notes": "Makefile utilise uv run et uv sync --frozen --all-groups avec extras ; cibles notebook/audit existantes cohérentes. Aucune cible destructive exécutée.",
+    "targets_relevant": [
+      "help",
+      "install",
+      "sync",
+      "test",
+      "lint",
+      "check",
+      "ci",
+      "notebook",
+      "verify-notebook",
+      "protocol",
+      "audit"
+    ]
+  },
+  "quality": {
+    "formatting": "ruff format --check non activé en CI (dette historique documentée).",
+    "pytest_after_locked_sync_with_extras": {
+      "ran": true,
+      "status": "PASS",
+      "summary": "538 passed, 4 warnings in 490.51s",
+      "warnings": "3 PendingDeprecationWarning shap + 1 SADeprecationWarning sqlalchemy/mlflow ; aucun échec."
+    },
+    "pytest_after_plain_uv_sync_locked": {
+      "cause": "Extras optionnels captum/shap retirés par uv sync --locked sans extras ; tests d explicabilité synthétique nécessitent les extras.",
+      "ran": true,
+      "status": "FAIL",
+      "summary": "9 failed, 529 passed, 1 warning in 270.32s"
+    },
+    "ruff_check_dot": {
+      "output": "Found 365 errors (274 fixables), principalement notebooks historiques et scripts racine hors périmètre CI.",
+      "ran": true,
+      "status": "FAIL"
+    },
+    "ruff_check_src_tests_scripts": {
+      "output": "All checks passed!",
+      "ran": true,
+      "status": "PASS"
+    },
+    "security_tests": [
+      "P14/G07: refus par défaut, autorisation valide, refus altération, lease unique",
+      "Protection données: batches 35–40 refusés par défaut hors autorisation",
+      "Contrats sortie/positivité/identité HLC présents dans la suite"
+    ],
+    "tests_collected": 538
+  },
+  "schema_version": "coenergy_h9_reproducibility_audit_v1",
+  "uv": {
+    "commands": {
+      "uv_lock_check": {
+        "output": "Resolved 177 packages in 13ms",
+        "ran": true,
+        "status": "PASS"
+      },
+      "uv_pip_check": {
+        "output": "Checked 161 packages / All installed packages are compatible (après extras: 168 packages compatible)",
+        "ran": true,
+        "status": "PASS"
+      },
+      "uv_run_python_m_pip_check": {
+        "output": "No module named pip (environnement venv uv sans pip)",
+        "ran": true,
+        "status": "NOT_RUN"
+      },
+      "uv_run_python_version": {
+        "output": "Python 3.12.15",
+        "ran": true,
+        "status": "PASS"
+      },
+      "uv_sync_locked": {
+        "output": "Resolved 177 packages; 7 optional packages removed (captum/shap/optuna and dependencies) car extras non inclus.",
+        "ran": true,
+        "status": "PASS"
+      },
+      "uv_sync_locked_with_extras": {
+        "output": "Resolved 177 packages; installed captum 0.8.0, shap 0.47.0, optuna 4.2.0, numba, llvmlite, colorlog, slicer.",
+        "ran": true,
+        "status": "PASS"
+      }
+    },
+    "dependency_groups": {
+      "dev": [
+        "pytest>=8.0",
+        "ruff>=0.3"
+      ],
+      "notebook": [
+        "ipykernel>=6.29",
+        "nbclient>=0.10",
+        "nbformat>=5.10",
+        "nbconvert>=7.16"
+      ]
+    },
+    "lockfile_modified": false,
+    "main_dependencies": [
+      "numpy>=1.26",
+      "pandas>=2.1",
+      "pyarrow>=15.0,<19",
+      "scipy>=1.11",
+      "scikit-learn>=1.4",
+      "matplotlib>=3.8",
+      "seaborn>=0.13",
+      "mlflow>=2.10",
+      "tensorboard>=2.15",
+      "pyyaml>=6.0",
+      "tqdm>=4.66",
+      "torch==2.6.0"
+    ],
+    "optional_dependencies": {
+      "explain-captum": "captum==0.8.0",
+      "explain-shap": "shap==0.47.0",
+      "tuning": "optuna==4.2.0",
+      "viz": "streamlit>=1.30"
+    },
+    "package_layout": "src/coenergy (hatchling packages = [src/coenergy])",
+    "pyproject_toml_sha256": "d85cc7e39d77af8c71555c058827f9af2fbd2b61448836187618f1de70ad4fcd",
+    "python_version_file": "3.12",
+    "requires_python": "==3.12.*",
+    "uv_lock_sha256": "46d6bee77f21e1b02f477e83c548592bd520bc968c8221394c3d7efc98ab9a9e",
+    "uv_version": "0.13.4"
+  },
+  "verdict": "PASS_WITH_WARNINGS",
+  "warnings": [
+    "uv sync --locked seul retire les extras optionnels et fait échouer 9 tests d explicabilité ; installer les extras verrouillés pour la suite complète (comme la CI).",
+    "python -m pip check non exécutable car pip absent du venv uv ; uv pip check utilisé à la place et PASS.",
+    "ruff check . échoue sur 365 erreurs préexistantes (notebooks historiques/scripts racine) ; le gate CI ruff check src tests scripts passe.",
+    "CI GitHub Actions présente et inspectée mais aucun run distant vérifié avant push (gh absent, dépôt privé)."
+  ],
+  "workflows": {
+    "conclusion": "Workflows présents et inspectés ; exécution distante non vérifiée avant push.",
+    "executed_live_verified": false,
+    "inspected": true,
+    "live_ci_reason": "gh CLI absent et aucun jeton GitHub dans l environnement de session ; API GitHub privée non consultée.",
+    "live_ci_status": "NOT_VERIFIED",
+    "present": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/ml-validation.yml",
+      ".github/workflows/cd.yml"
+    ],
+    "security_review": {
+      "cd_yml": {
+        "force_historical_data_publish": false,
+        "manual_dispatch_only": true,
+        "permissions": "contents: read (package), contents: write (publish production only)",
+        "production_release_requires_environment_approval": true,
+        "requires_mlflow_secret": true,
+        "test_batches_access": false,
+        "upload_release_artifact": true
+      },
+      "ci_yml": {
+        "ci_checks_configs_imports_integrity": true,
+        "final_dataset_download": false,
+        "locked_uv_sync": true,
+        "p14_bypass": false,
+        "permissions": "contents: read",
+        "pytest_no_gpu_no_full_dataset": true,
+        "ruff_src_tests_scripts": true,
+        "secrets_required_for_ordinary_ci": false,
+        "test_batches_35_40_access": false,
+        "torch_cpu_install": true
+      },
+      "ml_validation_yml": {
+        "integrity_checks": true,
+        "locked_uv_sync": true,
+        "manifest_checks": true,
+        "mlflow_secret_optional": true,
+        "permissions": "contents: read",
+        "secret_absent_marks_not_run": true,
+        "test_batches_access": false
+      }
+    }
+  }
+}

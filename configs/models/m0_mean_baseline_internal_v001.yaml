@@ -1,0 +1,63 @@
+# ============================================================
+# CoEnergy — M0 Mean Baseline sur split interne 1–28
+# ============================================================
+# Baseline de comparaison : moyenne par cible apprise uniquement sur les lignes
+# train du split interne (row_random 90/10, batches 1–28).
+# HLC est reconstruit structurellement : HLC = HLC_mit + HLC_ext.
+# Aucun accès aux batches 29–34 (historique) ni 35–40 (test verrouillé).
+seed: 42
+
+model:
+  key: mean_baseline
+  input_layout: NCT
+  output_dim: 6
+  hb_dim: 2
+  cdt_dim: 3
+  output_activation: softplus
+  hlc_reconstruction: "HLC = HLC_mit + HLC_ext"
+
+data:
+  dataset_id: boulbebabouchelliga/coenergy-development
+  dataset_version: "1"
+  split_name: "internal_v001_row_random_90-10_1-28"
+  split_manifest: configs/splits/internal_v001.json
+  test_batch_ids: [35, 36, 37, 38, 39, 40]
+  batch_size: 128
+
+training:
+  optimizer: AdamW
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 1
+  patience: 0
+  grad_clip: 1.0
+  scheduler: none
+  scheduler_factor: 0.5
+  scheduler_patience: 0
+  device: cpu
+  deterministic: true
+
+loss:
+  name: smooth_l1
+  beta: 1.0
+  weights:
+    HLC: 1.0
+    Hb: 1.0
+    CDT: 2.0
+
+normalization:
+  method: standard
+  fit_on: train_only
+  ddof: 0
+  epsilon: 1.0e-8
+
+checkpointing:
+  root: checkpoints/M0_MeanBaseline_internal_v001_seed42
+  save_last: false
+
+mlflow:
+  experiment_name: "CoEnergy-M0-MeanBaseline"
+  run_name: "M0_MeanBaseline_internal_v001_seed42"
+
+execution:
+  environment: local

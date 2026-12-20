@@ -1,0 +1,441 @@
+{
+  "artifacts_inventory": {
+    "n_files": 851,
+    "path": "/kaggle/working/explainability_artifacts_inventory.json",
+    "sha256": "0c07f86550914fa9ca7fc6aa19624b508d1e5352ac020527722dbdf0cbd1aedf",
+    "size_bytes": 214980
+  },
+  "attempts": [
+    {
+      "elapsed_seconds": 31.785,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 280, in _compute_series\n    return compute_input_gradients(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py\", line 116, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/adapters.py\", line 250, in compute_input_gradients\n    gradient = torch.autograd.grad(\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "method": "input_gradients",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__input_gradients",
+      "status": "FAILED"
+    },
+    {
+      "elapsed_seconds": 25.46,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 288, in _compute_series\n    return explain_captum(\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/captum_adapter.py\", line 164, in explain_captum\n    attribution = algorithm.attribute(prepared, **kwargs)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/log/dummy_log.py\", line 39, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 289, in attribute\n    attributions = self._attribute(\n                   ^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 368, in _attribute\n    grads = self.gradient_func(\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/_utils/gradient.py\", line 139, in compute_gradients\n    grads = torch.autograd.grad(torch.unbind(outputs), inputs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "method": "integrated_gradients",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__integrated_gradients",
+      "status": "FAILED"
+    },
+    {
+      "elapsed_seconds": 28.103,
+      "error_tail": null,
+      "method": "occlusion",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__occlusion",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 46.912,
+      "error_tail": null,
+      "method": "feature_ablation",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__feature_ablation",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 42.991,
+      "error_tail": null,
+      "method": "permutation",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__permutation",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 29.503,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 305, in _compute_series\n    return explain_shap(\n           ^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 187, in explain_shap\n    raise ExplanationContractError(\"background requis pour shap_deep.\")\ncoenergy.explainability.contracts.ExplanationContractError: background requis pour shap_deep.\n\n--- STDOUT ---",
+      "method": "shap_deep",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__shap_deep",
+      "status": "FAILED"
+    },
+    {
+      "elapsed_seconds": 27.165,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 202, in explain_shap\n    values = explainer.shap_values(\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 160, in shap_values\n    return self.explainer.shap_values(X, nsamples, ranked_outputs, output_rank_order, rseed, return_variances)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 613, in shap_values\n    grads.append(self.gradient(find, batch))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 495, in gradient\n    torch.autograd.grad(selected, x, retain_graph=True if idx + 1 < len(X) else None)[0].cpu().numpy()\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 305, in _compute_series\n    return explain_shap(\n           ^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 208, in explain_shap\n    raise ExplanationContractError(\ncoenergy.explainability.contracts.ExplanationContractError: Échec SHAP shap_gradient pour la cible HLC : cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "method": "shap_gradient",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__shap_gradient",
+      "status": "FAILED"
+    },
+    {
+      "elapsed_seconds": 37.409,
+      "error_tail": null,
+      "method": "shap_permutation",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__shap_permutation",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 33.293,
+      "error_tail": null,
+      "method": "shap_kernel",
+      "model_key": "gru",
+      "model_label": "M3_GRU",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M3_GRU__shap_kernel",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 25.468,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 280, in _compute_series\n    return compute_input_gradients(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py\", line 116, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/adapters.py\", line 250, in compute_input_gradients\n    gradient = torch.autograd.grad(\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "method": "input_gradients",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__input_gradients",
+      "status": "FAILED"
+    },
+    {
+      "elapsed_seconds": 25.728,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 288, in _compute_series\n    return explain_captum(\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/captum_adapter.py\", line 164, in explain_captum\n    attribution = algorithm.attribute(prepared, **kwargs)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/log/dummy_log.py\", line 39, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 289, in attribute\n    attributions = self._attribute(\n                   ^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 368, in _attribute\n    grads = self.gradient_func(\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/_utils/gradient.py\", line 139, in compute_gradients\n    grads = torch.autograd.grad(torch.unbind(outputs), inputs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "method": "integrated_gradients",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__integrated_gradients",
+      "status": "FAILED"
+    },
+    {
+      "elapsed_seconds": 28.683,
+      "error_tail": null,
+      "method": "occlusion",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__occlusion",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 52.089,
+      "error_tail": null,
+      "method": "feature_ablation",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__feature_ablation",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 45.622,
+      "error_tail": null,
+      "method": "permutation",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__permutation",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 26.998,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 305, in _compute_series\n    return explain_shap(\n           ^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 187, in explain_shap\n    raise ExplanationContractError(\"background requis pour shap_deep.\")\ncoenergy.explainability.contracts.ExplanationContractError: background requis pour shap_deep.\n\n--- STDOUT ---",
+      "method": "shap_deep",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_deep",
+      "status": "FAILED"
+    },
+    {
+      "elapsed_seconds": 27.142,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 202, in explain_shap\n    values = explainer.shap_values(\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 160, in shap_values\n    return self.explainer.shap_values(X, nsamples, ranked_outputs, output_rank_order, rseed, return_variances)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 613, in shap_values\n    grads.append(self.gradient(find, batch))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 495, in gradient\n    torch.autograd.grad(selected, x, retain_graph=True if idx + 1 < len(X) else None)[0].cpu().numpy()\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 305, in _compute_series\n    return explain_shap(\n           ^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 208, in explain_shap\n    raise ExplanationContractError(\ncoenergy.explainability.contracts.ExplanationContractError: Échec SHAP shap_gradient pour la cible HLC : cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "method": "shap_gradient",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_gradient",
+      "status": "FAILED"
+    },
+    {
+      "elapsed_seconds": 36.957,
+      "error_tail": null,
+      "method": "shap_permutation",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_permutation",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 33.482,
+      "error_tail": null,
+      "method": "shap_kernel",
+      "model_key": "cnn_gru",
+      "model_label": "M4_CNNGru",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M4_CNNGru__shap_kernel",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 25.291,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 280, in _compute_series\n    return compute_input_gradients(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py\", line 116, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/adapters.py\", line 250, in compute_input_gradients\n    gradient = torch.autograd.grad(\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "method": "input_gradients",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__input_gradients",
+      "status": "FAILED"
+    },
+    {
+      "elapsed_seconds": 25.399,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 288, in _compute_series\n    return explain_captum(\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/captum_adapter.py\", line 164, in explain_captum\n    attribution = algorithm.attribute(prepared, **kwargs)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/log/dummy_log.py\", line 39, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 289, in attribute\n    attributions = self._attribute(\n                   ^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/attr/_core/integrated_gradients.py\", line 368, in _attribute\n    grads = self.gradient_func(\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/captum/_utils/gradient.py\", line 139, in compute_gradients\n    grads = torch.autograd.grad(torch.unbind(outputs), inputs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "method": "integrated_gradients",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__integrated_gradients",
+      "status": "FAILED"
+    },
+    {
+      "elapsed_seconds": 28.185,
+      "error_tail": null,
+      "method": "occlusion",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__occlusion",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 46.93,
+      "error_tail": null,
+      "method": "feature_ablation",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__feature_ablation",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 43.808,
+      "error_tail": null,
+      "method": "permutation",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__permutation",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 26.814,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 305, in _compute_series\n    return explain_shap(\n           ^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 187, in explain_shap\n    raise ExplanationContractError(\"background requis pour shap_deep.\")\ncoenergy.explainability.contracts.ExplanationContractError: background requis pour shap_deep.\n\n--- STDOUT ---",
+      "method": "shap_deep",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_deep",
+      "status": "FAILED"
+    },
+    {
+      "elapsed_seconds": 26.896,
+      "error_tail": "Traceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 202, in explain_shap\n    values = explainer.shap_values(\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 160, in shap_values\n    return self.explainer.shap_values(X, nsamples, ranked_outputs, output_rank_order, rseed, return_variances)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 613, in shap_values\n    grads.append(self.gradient(find, batch))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/shap/explainers/_gradient.py\", line 495, in gradient\n    torch.autograd.grad(selected, x, retain_graph=True if idx + 1 < len(X) else None)[0].cpu().numpy()\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 496, in grad\n    result = _engine_run_backward(\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/.venv/lib/python3.12/site-packages/torch/autograd/graph.py\", line 823, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cudnn RNN backward can only be called in training mode\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 459, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 453, in main\n    summary = execute_plan(config, device=args.device or str(config.get(\"device\", \"cpu\")))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 393, in execute_plan\n    attribution = _compute_series(series, target)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py\", line 305, in _compute_series\n    return explain_shap(\n           ^^^^^^^^^^^^^\n  File \"/tmp/coenergy_runtime/coenergy/src/coenergy/explainability/shap_adapter.py\", line 208, in explain_shap\n    raise ExplanationContractError(\ncoenergy.explainability.contracts.ExplanationContractError: Échec SHAP shap_gradient pour la cible HLC : cudnn RNN backward can only be called in training mode\n\n--- STDOUT ---",
+      "method": "shap_gradient",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 1,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_gradient",
+      "status": "FAILED"
+    },
+    {
+      "elapsed_seconds": 36.801,
+      "error_tail": null,
+      "method": "shap_permutation",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_permutation",
+      "status": "SUCCEEDED"
+    },
+    {
+      "elapsed_seconds": 33.264,
+      "error_tail": null,
+      "method": "shap_kernel",
+      "model_key": "lstm",
+      "model_label": "M5_LSTM",
+      "returncode": 0,
+      "run_id": "p5_real_models_m3_m4_m5_v001__M5_LSTM__shap_kernel",
+      "status": "SUCCEEDED"
+    }
+  ],
+  "checkpoint_hashes": {
+    "M3_GRU/best_model.pt": {
+      "path": "/kaggle/input/datasets/boulbebabouchelliga/coenergy-explainability-checkpoints-v1/M3_GRU/best_model.pt",
+      "sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "size_bytes": 239109
+    },
+    "M4_CNNGru/best_model.pt": {
+      "path": "/kaggle/input/datasets/boulbebabouchelliga/coenergy-explainability-checkpoints-v1/M4_CNNGru/best_model.pt",
+      "sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "size_bytes": 318014
+    },
+    "M5_LSTM/best_model.pt": {
+      "path": "/kaggle/input/datasets/boulbebabouchelliga/coenergy-explainability-checkpoints-v1/M5_LSTM/best_model.pt",
+      "sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "size_bytes": 291525
+    }
+  },
+  "constraints": {
+    "batches_allowed": "1–28 uniquement",
+    "causal_claim": false,
+    "historical_29_34_used_for_selection": false,
+    "hlc_note": "HLC = HLC_mit + HLC_ext ; l'attribution HLC est dérivée et non indépendante.",
+    "test_batches_accessed": false
+  },
+  "elapsed_seconds": 964.49,
+  "execution_started_at": "2026-12-18T20:58:19+00:00",
+  "generated_at": "2026-12-18T21:14:24+00:00",
+  "input_hashes": {
+    "config_campaign": {
+      "path": "/tmp/coenergy_runtime/coenergy/configs/explainability/p5_real_models_v001.yaml",
+      "sha256": "82417835b81726c445d1d9959e829b0cd056f85130bfab7d87a1415bfb736759"
+    },
+    "config_split": {
+      "path": "/tmp/coenergy_runtime/coenergy/configs/splits/internal_v001.json",
+      "sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6"
+    },
+    "run_explainability_campaign_script": {
+      "path": "/tmp/coenergy_runtime/coenergy/scripts/run_explainability_campaign.py",
+      "sha256": "94db1783f25113bf2bb18da55cf88bb4c3e647f2b9ee1bae816715d632e9317f"
+    },
+    "run_explainability_script": {
+      "path": "/tmp/coenergy_runtime/coenergy/scripts/run_explainability.py",
+      "sha256": "b2e93f87aef7e9d74feecf82171e7b0a3c48f6d55da8a3849752df94f1670311"
+    },
+    "snapshot_provenance": {
+      "exists": true,
+      "path": "/tmp/coenergy_runtime/SNAPSHOT_PROVENANCE.json",
+      "sha256": "57cb333123efb3b40f42a16cf3c58d56b6e0c9b132d372b805b43d4f8800c60b"
+    }
+  },
+  "kernel_environment": {
+    "captum_version": null,
+    "cpu_count": 4,
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "disk_free_bytes": 20940496896,
+    "disk_total_bytes": 20957446144,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_bytes": 15636037632,
+    "machine": "x86_64",
+    "matplotlib_version": "3.10.0",
+    "numpy_version": "2.1.3",
+    "optuna_version": "5.1.0",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python_version": "3.13.16",
+    "ram_available_bytes": 31915986944,
+    "ram_total_bytes": 33658155008,
+    "shap_version": "0.54.1",
+    "torch_version": "2.11.0+cu130"
+  },
+  "methods_config": {
+    "feature_ablation": {},
+    "input_gradients": {},
+    "integrated_gradients": {
+      "n_steps": 50
+    },
+    "occlusion": {
+      "stride": 10,
+      "window_size": 10
+    },
+    "permutation": {
+      "batch_size": 8,
+      "n_samples": 3,
+      "seed": 0
+    },
+    "shap_deep": {},
+    "shap_gradient": {
+      "nsamples": 25,
+      "seed": 0
+    },
+    "shap_kernel": {
+      "background_size": 1,
+      "nsamples": 50,
+      "seed": 0
+    },
+    "shap_permutation": {
+      "max_evals": 961,
+      "max_samples": 1,
+      "seed": 0
+    }
+  },
+  "n_attempts": 27,
+  "n_failed": 12,
+  "n_succeeded": 15,
+  "notebook": "coenergy_explainability_kaggle",
+  "report_hashes": {
+    "reports/attribution_summary.csv": {
+      "sha256": "c6eb6eefaca15377f5b91d90df89f7366689bc966d69c51c038675be2aaf84cc",
+      "size_bytes": 140271
+    },
+    "reports/campaign_report.md": {
+      "sha256": "3dc37c65c5f4ee4872de9ba9da8e6f6bd98f3997e5cfe7fa1d426d984d6987ed",
+      "size_bytes": 14564
+    },
+    "reports/captum_report.json": {
+      "sha256": "9a2a29e6c61a44352af33d170f7853f54ec16823b055b9c4ecde2d33727b7839",
+      "size_bytes": 474256
+    },
+    "reports/captum_report.md": {
+      "sha256": "e399f438628d2d11d0b1b87c199c0a90e186ad58457792bf0ecbb167c86ab9d7",
+      "size_bytes": 8843
+    },
+    "reports/shap_report.json": {
+      "sha256": "280a1cab1611e157fb66c1ba83dada200c59a4215fe91839f75ccbe428d2fb53",
+      "size_bytes": 332073
+    },
+    "reports/shap_report.md": {
+      "sha256": "c42bf1eac30c64c945caced21e78df2fbe5bea26c1a9efbd62ad7ba9c5de99f3",
+      "size_bytes": 7232
+    }
+  },
+  "sample_size": 8,
+  "schema_version": "coenergy_kaggle_explainability_execution_v1",
+  "seed": 42,
+  "split_manifest_file_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+  "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+  "stability": [
+    {
+      "compared": false,
+      "method": "integrated_gradients",
+      "model_label": "M3_GRU",
+      "reason": "run principal ou run de stabilité indisponible",
+      "stability_status": "FAILED"
+    },
+    {
+      "compared": false,
+      "method": "integrated_gradients",
+      "model_label": "M5_LSTM",
+      "reason": "run principal ou run de stabilité indisponible",
+      "stability_status": "FAILED"
+    }
+  ],
+  "targets": [
+    "HLC",
+    "HLC_mit",
+    "HLC_ext",
+    "tau_b",
+    "tau_n",
+    "tau_inf"
+  ],
+  "uv_sync_seconds": 34.18
+}

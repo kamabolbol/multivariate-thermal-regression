@@ -1,0 +1,14 @@
+M3 — M3_GRU
+
+ThermalGRU(
+  (gru): GRU(2, 64, batch_first=True)
+  (dropout_layer): Identity()
+  (hb_head): Linear(in_features=64, out_features=2, bias=True)
+  (cdt_head): Linear(in_features=64, out_features=3, bias=True)
+)
+
+Paramètres totaux       : 13,381
+Paramètres entraînables : 13,381
+
+HLC reconstruit : HLC = HLC_mit + HLC_ext
+Architecture : {'input_layout': 'NTC', 'input_channels': 2, 'sequence_length': 240, 'hidden_size': 64, 'num_layers': 1, 'dropout': 0.0, 'dropout_placement': 'after_gru_before_heads', 'gru_dropout': 0.0, 'hb_dim': 2, 'cdt_dim': 3, 'activations': {'hb': 'softplus', 'cdt': 'softplus'}, 'hlc_reconstruction': 'HLC = HLC_mit + HLC_ext'}

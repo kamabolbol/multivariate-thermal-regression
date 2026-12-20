@@ -1,0 +1,22 @@
+run_id: p5_real_models_m3_m4_m5_v001__M3_GRU__shap_gradient
+model_key: gru
+method: shap_gradient
+baseline: zeros
+params:
+  nsamples: 25
+  seed: 0
+targets:
+- HLC
+- HLC_mit
+- HLC_ext
+- tau_b
+- tau_n
+- tau_inf
+sample_size: 8
+seed: 42
+split_manifest: /tmp/coenergy_runtime/coenergy/configs/splits/internal_v001.json
+data_dir: /kaggle/input/datasets/boulbebabouchelliga/coenergy-development
+checkpoint: /kaggle/input/datasets/boulbebabouchelliga/coenergy-explainability-checkpoints-v1/M3_GRU/best_model.pt
+output_dir: /kaggle/working/explainability/stores
+causal_claim: false
+permutation_batch_size: 8

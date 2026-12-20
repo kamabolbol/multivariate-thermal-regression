@@ -7,8 +7,9 @@ responsabilités restent dans :mod:`coenergy.training.experiment`.
 
 from __future__ import annotations
 
+import shutil
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -25,6 +26,7 @@ from coenergy.training.loop import (
     LossWeights,
     predict_physical,
     train_one_epoch,
+    validate_epoch_with_metrics,
     validate_loss,
 )
 
@@ -60,6 +62,11 @@ class TrainingResult:
     elapsed_seconds: float
     checkpoint_path: Path | None
     n_parameters: int
+    last_checkpoint_path: Path | None = None
+    epochs_run: int = 0
+    stopped_early: bool = False
+    stop_reason: str = "max_epochs"
+    batch_ids: np.ndarray | None = None
 
     @property
     def metrics(self) -> dict[str, float]:
@@ -91,6 +98,12 @@ class Trainer:
         patience: int = 10,
         callbacks: Sequence[Callback] | None = None,
         logger: Any | None = None,
+        input_key: str = "features",
+        input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
+        feature_normalization: dict | None = None,
+        save_last: bool = True,
+        compute_epoch_metrics: bool = False,
+        resume_checkpoint: str | Path | None = None,
     ) -> None:
         self.model = model
         self.train_dataset = train_dataset
@@ -103,6 +116,13 @@ class Trainer:
         self.device = device
         self.checkpoint_dir = Path(checkpoint_dir)
         self.normalization = normalization
+        self.input_key = str(input_key)
+        self.input_transform = input_transform
+        self.feature_normalization = (
+            feature_normalization
+            if feature_normalization is not None
+            else normalization.get("features", {})
+        )
         self.seed = int(seed)
         self.git_commit = str(git_commit)
         self.batch_size = int(batch_size)
@@ -111,6 +131,11 @@ class Trainer:
         self.early_stopping = EarlyStopping(patience=int(patience))
         self.callbacks = list(callbacks or [])
         self.logger = logger
+        self.save_last = bool(save_last)
+        self.compute_epoch_metrics = bool(compute_epoch_metrics)
+        self.resume_checkpoint = (
+            Path(resume_checkpoint) if resume_checkpoint is not None else None
+        )
 
     # ------------------------------------------------------------------
     def fit(self, epochs: int, *, run_config: dict[str, Any] | None = None) -> TrainingResult:
@@ -119,13 +144,48 @@ class Trainer:
 
         self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
         best_checkpoint = self.checkpoint_dir / "best_model.pt"
-        last_checkpoint = self.checkpoint_dir / "last_model.pt"
+        last_checkpoint = self.checkpoint_dir / "last_model.pt" if self.save_last else None
         run_config = dict(run_config or {})
 
         history: list[dict[str, float]] = []
+        stop_reason = "max_epochs"
+        start_epoch = 1
+        if self.resume_checkpoint is not None:
+            resume_path = Path(self.resume_checkpoint)
+            checkpoint = load_checkpoint(resume_path, map_location=self.device)
+            if int(checkpoint.get("seed", self.seed)) != self.seed:
+                raise ValueError(
+                    "Seed du checkpoint de reprise incohérente avec la configuration "
+                    f"({checkpoint.get('seed')} ≠ {self.seed})."
+                )
+            self.model.load_state_dict(checkpoint["model_state_dict"])
+            self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
+            if self.scheduler is not None and checkpoint.get("scheduler_state_dict") is not None:
+                self.scheduler.load_state_dict(checkpoint["scheduler_state_dict"])
+            start_epoch = int(checkpoint.get("epoch", 0)) + 1
+            resume_state = checkpoint.get("resume_state")
+            if isinstance(resume_state, dict):
+                history = [dict(row) for row in resume_state.get("history", [])]
+                early_state = resume_state.get("early_stopping")
+                if isinstance(early_state, dict):
+                    self.early_stopping.best = float(early_state.get("best", float("inf")))
+                    self.early_stopping.best_epoch = int(early_state.get("best_epoch", -1))
+                    self.early_stopping.epochs_without_improvement = int(
+                        early_state.get("epochs_without_improvement", 0)
+                    )
+                    self.early_stopping.stopped_epoch = early_state.get("stopped_epoch")
+                else:
+                    self.early_stopping.best = float(checkpoint.get("best_val_loss", float("inf")))
+                    self.early_stopping.best_epoch = start_epoch - 1
+            else:
+                self.early_stopping.best = float(checkpoint.get("best_val_loss", float("inf")))
+                self.early_stopping.best_epoch = start_epoch - 1
+            if not best_checkpoint.is_file():
+                source_best = resume_path.with_name("best_model.pt")
+                shutil.copy2(source_best if source_best.is_file() else resume_path, best_checkpoint)
         started = time.perf_counter()
 
-        for epoch in range(1, int(epochs) + 1):
+        for epoch in range(start_epoch, int(epochs) + 1):
             epoch_started = time.perf_counter()
             train_metrics = train_one_epoch(
                 self.model,
@@ -137,18 +197,40 @@ class Trainer:
                 device=self.device,
                 batch_size=self.batch_size,
                 grad_clip=self.grad_clip,
+                input_key=self.input_key,
+                input_transform=self.input_transform,
             )
-            val_loss = validate_loss(
-                self.model,
-                self.val_dataset,
-                self.criterion,
-                self.statistics,
-                self.weights,
-                device=self.device,
-                batch_size=self.eval_batch_size,
-            )
+            epoch_metrics: dict[str, float] = {}
+            if self.compute_epoch_metrics:
+                val_loss, epoch_metrics, _, _ = validate_epoch_with_metrics(
+                    self.model,
+                    self.val_dataset,
+                    self.criterion,
+                    self.statistics,
+                    self.weights,
+                    device=self.device,
+                    batch_size=self.eval_batch_size,
+                    input_key=self.input_key,
+                    input_transform=self.input_transform,
+                )
+            else:
+                val_loss = validate_loss(
+                    self.model,
+                    self.val_dataset,
+                    self.criterion,
+                    self.statistics,
+                    self.weights,
+                    device=self.device,
+                    batch_size=self.eval_batch_size,
+                    input_key=self.input_key,
+                    input_transform=self.input_transform,
+                )
             if self.scheduler is not None:
                 self.scheduler.step(val_loss)
+
+            previous_best_epoch = self.early_stopping.best_epoch
+            continue_training = self.early_stopping.on_epoch_end(epoch, {"val_loss": val_loss})
+            improved = self.early_stopping.best_epoch != previous_best_epoch
 
             row = {
                 "epoch": epoch,
@@ -158,13 +240,25 @@ class Trainer:
                 "lr": float(self.optimizer.param_groups[0]["lr"]),
                 "epoch_seconds": float(time.perf_counter() - epoch_started),
                 "n_train_rows": int(train_metrics["n_rows"]),
+                "best_epoch": int(self.early_stopping.best_epoch),
+                "best_val_loss": float(self.early_stopping.best),
+                "patience_counter": int(self.early_stopping.epochs_without_improvement),
             }
+            row.update(epoch_metrics)
             history.append(row)
 
-            previous_best_epoch = self.early_stopping.best_epoch
-            continue_training = self.early_stopping.on_epoch_end(epoch, {"val_loss": val_loss})
-            improved = self.early_stopping.best_epoch != previous_best_epoch
-            if improved:
+            resume_state = {
+                "history": [dict(item) for item in history],
+                "early_stopping": {
+                    "best": float(self.early_stopping.best),
+                    "best_epoch": int(self.early_stopping.best_epoch),
+                    "epochs_without_improvement": int(
+                        self.early_stopping.epochs_without_improvement
+                    ),
+                    "stopped_epoch": self.early_stopping.stopped_epoch,
+                },
+            }
+            if improved or not best_checkpoint.is_file():
                 save_checkpoint(
                     best_checkpoint,
                     model=self.model,
@@ -173,33 +267,46 @@ class Trainer:
                     epoch=epoch,
                     config=run_config,
                     normalization=self.normalization,
-                    feature_normalization=self.normalization["features"],
+                    feature_normalization=self.feature_normalization,
                     seed=self.seed,
                     git_commit=self.git_commit,
                     best_val_loss=self.early_stopping.best,
+                    extra_state=resume_state,
                 )
-            save_checkpoint(
-                last_checkpoint,
-                model=self.model,
-                optimizer=self.optimizer,
-                scheduler=self.scheduler,
-                epoch=epoch,
-                config=run_config,
-                normalization=self.normalization,
-                feature_normalization=self.normalization["features"],
-                seed=self.seed,
-                git_commit=self.git_commit,
-                best_val_loss=self.early_stopping.best,
-            )
+            if last_checkpoint is not None:
+                save_checkpoint(
+                    last_checkpoint,
+                    model=self.model,
+                    optimizer=self.optimizer,
+                    scheduler=self.scheduler,
+                    epoch=epoch,
+                    config=run_config,
+                    normalization=self.normalization,
+                    feature_normalization=self.feature_normalization,
+                    seed=self.seed,
+                    git_commit=self.git_commit,
+                    best_val_loss=self.early_stopping.best,
+                    extra_state=resume_state,
+                )
 
             if self.logger is not None:
                 self.logger(epoch, row)
 
             stop = not continue_training
+            callback_stopped = False
             for callback in self.callbacks:
                 if callback.on_epoch_end(epoch, row) is False:
                     stop = True
+                    callback_stopped = True
             if stop:
+                if self.early_stopping.stopped_epoch == epoch:
+                    stop_reason = "early_stopping"
+                elif epoch >= int(epochs):
+                    stop_reason = "max_epochs"
+                elif callback_stopped:
+                    stop_reason = "callback"
+                else:
+                    stop_reason = "early_stopping"
                 break
 
         if self.early_stopping.best_epoch < 0 or not best_checkpoint.is_file():
@@ -209,8 +316,14 @@ class Trainer:
         self.model.load_state_dict(checkpoint["model_state_dict"])
         self.model.eval()
 
-        predictions, truths = predict_physical(
-            self.model, self.val_dataset, device=self.device, batch_size=self.eval_batch_size
+        predictions, truths, validation_batch_ids = predict_physical(
+            self.model,
+            self.val_dataset,
+            device=self.device,
+            batch_size=self.eval_batch_size,
+            input_key=self.input_key,
+            input_transform=self.input_transform,
+            include_batch_metadata=True,
         )
         evaluation = evaluate_predictions(truths, predictions)
         elapsed = time.perf_counter() - started
@@ -226,6 +339,15 @@ class Trainer:
             elapsed_seconds=elapsed,
             checkpoint_path=best_checkpoint,
             n_parameters=int(sum(parameter.numel() for parameter in self.model.parameters())),
+            last_checkpoint_path=(
+                last_checkpoint
+                if last_checkpoint is not None and last_checkpoint.is_file()
+                else None
+            ),
+            epochs_run=len(history),
+            stopped_early=bool(self.early_stopping.stopped_epoch is not None),
+            stop_reason=stop_reason,
+            batch_ids=validation_batch_ids,
         )
 
 

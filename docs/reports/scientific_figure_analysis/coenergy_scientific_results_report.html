@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>CoEnergy — Rapport scientifique illustré</title><style>
+@page {
+  size: A4;
+  margin: 20mm 17mm 18mm 17mm;
+  @top-center { content: "CoEnergy — Rapport scientifique illustré (Phase G2/G3)"; font-size: 8pt; color: #666; }
+  @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt; color: #666; }
+}
+@page :first { @top-center { content: none; } @bottom-center { content: none; } }
+html { font-family: "DejaVu Sans", Arial, sans-serif; }
+body { font-size: 9.3pt; line-height: 1.38; color: #1b1b1b; }
+h1 { font-size: 18pt; color: #12324f; border-bottom: 2px solid #2e6da4; padding-bottom: 4px; margin-top: 0; page-break-before: always; }
+h1:first-of-type { page-break-before: avoid; }
+h2 { font-size: 13pt; color: #12324f; margin-top: 14px; border-bottom: 1px solid #b8cde0; }
+h3 { font-size: 10.8pt; color: #173d5c; margin-top: 13px; margin-bottom: 4px; page-break-after: avoid; }
+p { margin: 4px 0 6px 0; text-align: justify; }
+ul, ol { margin: 4px 0 6px 18px; }
+li { margin: 2px 0; }
+code { background: #f2f5f8; padding: 1px 3px; border-radius: 2px; font-size: 8.4pt; }
+pre { background: #f5f7f9; padding: 8px; border-left: 3px solid #2e6da4; white-space: pre-wrap; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 10px 0; font-size: 8.2pt; page-break-inside: avoid; }
+th { background: #173d5c; color: white; text-align: left; padding: 4px 5px; border: 1px solid #9fb6c9; }
+td { padding: 3px 5px; border: 1px solid #c9d6e2; vertical-align: top; }
+tr:nth-child(even) td { background: #f7fafc; }
+img { display: block; max-width: 100%; max-height: 16.5cm; width: auto; height: auto; margin: 6px auto 4px auto; object-fit: contain; page-break-inside: avoid; }
+figure { margin: 8px 0; }
+blockquote { margin: 6px 0 8px 0; padding: 4px 8px; border-left: 3px solid #2e6da4; background: #f6f9fc; }
+.cover { page-break-after: always; padding-top: 35mm; text-align: center; }
+.cover-kicker { letter-spacing: 1.5px; color: #2e6da4; font-size: 11pt; text-transform: uppercase; }
+.cover-title { font-size: 23pt; color: #12324f; border: none; line-height: 1.25; margin: 18px 0 16px 0; page-break-before: avoid; }
+.cover-subtitle { font-size: 13pt; color: #244b68; margin-bottom: 28mm; }
+.cover-meta { font-size: 10pt; color: #444; line-height: 1.7; }
+.toc { font-size: 9pt; margin-bottom: 12px; }
+.toc ul { list-style: none; margin-left: 0; padding-left: 0; }
+.toc li { margin: 2px 0; }
+.toc a { color: #173d5c; text-decoration: none; }
+.toc a::after { content: " ....... " target-counter(attr(href), page); color: #555; }
+.toc-title { page-break-before: always; }
+</style></head>
+<body>
+<div class="cover">
+<p class="cover-kicker">CoEnergy — Mesurer pour mieux rénover</p>
+<h1 class="cover-title">Rapport scientifique illustré<br/>Identification de paramètres thermiques par séries temporelles et apprentissage profond</h1>
+<p class="cover-subtitle">Résultats internes vérifiés M0–M5, Mission 2, explicabilité Captum/SHAP et limites</p>
+<p class="cover-meta">Phase G2/G3 — 20 décembre 2026<br/>Dépôt CoEnergy — branche <code>experiment/m2-cnn1d-kaggle</code><br/>Document généré à partir des archives vérifiées — version préliminaire scientifique</p>
+</div>
+
+
+<h1 class="toc-title" id="table-des-matieres">Table des matières</h1>
+<div class="toc"><div class="toc">
+<ul>
+<li><a href="#resume-executif">Résumé exécutif</a></li>
+<li><a href="#chapitre-1-presentation-scientifique">Chapitre 1 — Présentation scientifique</a></li>
+<li><a href="#chapitre-2-donnees-et-protocoles">Chapitre 2 — Données et protocoles</a></li>
+<li><a href="#chapitre-3-exploration-des-donnees">Chapitre 3 — Exploration des données</a><ul>
+<li><a href="#figure-expl-01-distributions-des-six-cibles-validation-interne-128">Figure EXPL-01 — Distributions des six cibles (validation interne 1–28)</a></li>
+<li><a href="#figure-expl-02-boxplots-des-cibles-par-batch-interne-128">Figure EXPL-02 — Boxplots des cibles par batch (interne 1–28)</a></li>
+</ul>
+</li>
+<li><a href="#chapitre-4-analyse-temporelle">Chapitre 4 — Analyse temporelle</a><ul>
+<li><a href="#figure-temp-01-series-t_int-et-u-exemples-du-batch-de-developpement-1">Figure TEMP-01 — Séries T_int et U — exemples du batch de développement 1</a></li>
+<li><a href="#figure-temp-02-distribution-des-parametres-de-sollicitation-prbs-batch-1">Figure TEMP-02 — Distribution des paramètres de sollicitation PRBS — batch 1</a></li>
+<li><a href="#figure-temp-03-profils-de-chauffage-et-sequences-de-sollicitation-batch-1">Figure TEMP-03 — Profils de chauffage et séquences de sollicitation — batch 1</a></li>
+</ul>
+</li>
+<li><a href="#chapitre-5-features">Chapitre 5 — Features</a><ul>
+<li><a href="#figure-feat-01-distributions-standardisees-des-30-features-batch-1">Figure FEAT-01 — Distributions standardisées des 30 features — batch 1</a></li>
+<li><a href="#figure-feat-02-heatmap-de-correlation-des-30-features-batch-1">Figure FEAT-02 — Heatmap de corrélation des 30 features — batch 1</a></li>
+<li><a href="#figure-feat-03-correlations-features-cibles-batch-1">Figure FEAT-03 — Corrélations features × cibles — batch 1</a></li>
+</ul>
+</li>
+<li><a href="#chapitre-6-entrainement-et-convergence">Chapitre 6 — Entraînement et convergence</a><ul>
+<li><a href="#figure-train-01-courbes-trainval-loss-m1m5-m0-indisponible">Figure TRAIN-01 — Courbes train/val loss M1–M5 (M0 indisponible)</a></li>
+<li><a href="#figure-train-02-historique-de-mae-hlc-de-validation-par-epoque-m1m5">Figure TRAIN-02 — Historique de MAE HLC de validation par époque (M1–M5)</a></li>
+</ul>
+</li>
+<li><a href="#chapitre-7-comparaison-m0m5">Chapitre 7 — Comparaison M0–M5</a><ul>
+<li><a href="#mae-internes-par-cible-unites-wk-pour-hlc-h-pour-tau_">MAE internes par cible (unités : W/K pour HLC* ; h pour tau_*)</a></li>
+<li><a href="#r2-internes-par-cible">R² internes par cible</a></li>
+<li><a href="#figure-comp-01-mae-par-modele-et-cible-m0m5">Figure COMP-01 — MAE par modèle et cible (M0–M5)</a></li>
+<li><a href="#figure-comp-02-rmse-par-modele-et-cible-m0m5">Figure COMP-02 — RMSE par modèle et cible (M0–M5)</a></li>
+<li><a href="#figure-comp-03-r2-par-modele-et-cible-m0m5">Figure COMP-03 — R² par modèle et cible (M0–M5)</a></li>
+<li><a href="#figure-comp-04-nombre-de-parametres-des-architectures-m0m5">Figure COMP-04 — Nombre de paramètres des architectures M0–M5</a></li>
+<li><a href="#figure-comp-05-duree-dexecution-rapportee-m0m5">Figure COMP-05 — Durée d'exécution rapportée M0–M5</a></li>
+</ul>
+</li>
+<li><a href="#chapitre-8-predictions-et-residus">Chapitre 8 — Prédictions et résidus</a><ul>
+<li><a href="#figure-pred-01-reel-vs-predit-m4-validation-interne">Figure PRED-01 — Réel vs prédit — M4 (validation interne)</a></li>
+<li><a href="#figure-pred-02-distribution-des-residus-par-cible-m4">Figure PRED-02 — Distribution des résidus par cible — M4</a></li>
+<li><a href="#figure-pred-03-mae-hlc-par-batch-et-par-modele">Figure PRED-03 — MAE HLC par batch et par modèle</a></li>
+<li><a href="#figure-pred-04-biais-moyen-par-modele-et-cible">Figure PRED-04 — Biais moyen par modèle et cible</a></li>
+</ul>
+</li>
+<li><a href="#chapitre-9-coherence-physique">Chapitre 9 — Cohérence physique</a><ul>
+<li><a href="#figure-phys-01-identite-hlc-hlc_mit-hlc_ext-m4">Figure PHYS-01 — Identité HLC = HLC_mit + HLC_ext — M4</a></li>
+<li><a href="#figure-phys-02-distribution-des-ecarts-didentite-hlc-m4">Figure PHYS-02 — Distribution des écarts d'identité HLC — M4</a></li>
+<li><a href="#figure-phys-03-taux-de-predictions-positives-par-modele-et-cible">Figure PHYS-03 — Taux de prédictions positives par modèle et cible</a></li>
+</ul>
+</li>
+<li><a href="#chapitre-10-mission-2">Chapitre 10 — Mission 2</a><ul>
+<li><a href="#figure-m2-m4-01-mission-2-m4-fig_01_correlations_abs_error_spearman">Figure M2-M4-01 — Mission 2 (M4) — fig_01_correlations_abs_error_spearman</a></li>
+<li><a href="#figure-m2-m4-02-mission-2-m4-fig_02_error_matrices_6x6">Figure M2-M4-02 — Mission 2 (M4) — fig_02_error_matrices_6x6</a></li>
+<li><a href="#figure-m2-m4-03-mission-2-m4-fig_03_quintiles_t_int_mean">Figure M2-M4-03 — Mission 2 (M4) — fig_03_quintiles_T_int_mean</a></li>
+<li><a href="#figure-m2-m4-04-mission-2-m4-fig_04_batch_relative_mae">Figure M2-M4-04 — Mission 2 (M4) — fig_04_batch_relative_mae</a></li>
+<li><a href="#figure-m2-m4-05-mission-2-m4-fig_05_pareto_batches">Figure M2-M4-05 — Mission 2 (M4) — fig_05_pareto_batches</a></li>
+<li><a href="#figure-m2-m4-06-mission-2-m4-fig_06_identifiability_summary">Figure M2-M4-06 — Mission 2 (M4) — fig_06_identifiability_summary</a></li>
+<li><a href="#figure-m2-m3v6-01-mission-2-m3v6-fig_01_correlations_abs_error_spearman">Figure M2-M3V6-01 — Mission 2 (M3v6) — fig_01_correlations_abs_error_spearman</a></li>
+<li><a href="#figure-m2-m3v6-02-mission-2-m3v6-fig_02_error_matrices_6x6">Figure M2-M3V6-02 — Mission 2 (M3v6) — fig_02_error_matrices_6x6</a></li>
+<li><a href="#figure-m2-m3v6-03-mission-2-m3v6-fig_03_quintiles_t_int_mean">Figure M2-M3V6-03 — Mission 2 (M3v6) — fig_03_quintiles_T_int_mean</a></li>
+<li><a href="#figure-m2-m3v6-04-mission-2-m3v6-fig_04_batch_relative_mae">Figure M2-M3V6-04 — Mission 2 (M3v6) — fig_04_batch_relative_mae</a></li>
+<li><a href="#figure-m2-m3v6-05-mission-2-m3v6-fig_05_pareto_batches">Figure M2-M3V6-05 — Mission 2 (M3v6) — fig_05_pareto_batches</a></li>
+<li><a href="#figure-m2-m3v6-06-mission-2-m3v6-fig_06_identifiability_summary">Figure M2-M3V6-06 — Mission 2 (M3v6) — fig_06_identifiability_summary</a></li>
+</ul>
+</li>
+<li><a href="#chapitre-11-shap-et-captum">Chapitre 11 — SHAP et Captum</a><ul>
+<li><a href="#figure-explai-01-importance-globale-moyenne-par-methode-et-cible-p29-v2">Figure EXPLAI-01 — Importance globale moyenne par méthode et cible — p29 v2</a></li>
+<li><a href="#figure-explai-02-profils-temporels-integrated-gradients-hlc_mit">Figure EXPLAI-02 — Profils temporels Integrated Gradients (HLC_mit)</a></li>
+<li><a href="#figure-explai-03-couverture-des-methodes-dexplicabilite-p29-v2">Figure EXPLAI-03 — Couverture des méthodes d'explicabilité — p29 v2</a></li>
+</ul>
+</li>
+<li><a href="#chapitre-12-synthese-globale">Chapitre 12 — Synthèse globale</a><ul>
+<li><a href="#figure-dash-01-dashboard-global-interne-coenergy">Figure DASH-01 — Dashboard global interne CoEnergy</a></li>
+</ul>
+</li>
+<li><a href="#chapitre-13-limites-et-perspectives">Chapitre 13 — Limites et perspectives</a></li>
+<li><a href="#chapitre-14-conclusion-scientifique">Chapitre 14 — Conclusion scientifique</a></li>
+<li><a href="#glossaire">Glossaire</a></li>
+<li><a href="#annexe-a-inventaire-des-figures-et-couverture">Annexe A — Inventaire des figures et couverture</a></li>
+<li><a href="#annexe-b-sources-et-reproductibilite">Annexe B — Sources et reproductibilité</a></li>
+</ul>
+</div>
+</div>
+<h1 id="resume-executif">Résumé exécutif</h1>
+<p>Ce rapport rassemble et interprète <strong>38 figures scientifiques</strong> issues du dépôt CoEnergy : distributions, séries temporelles de développement, features, courbes d'entraînement M1–M5, comparaison descriptive M0–M5, prédictions/résidus, cohérence physique, Mission 2 (M4 et M3 v6), explicabilité p29 v2 et tableau de bord. <strong>Aucun résultat de test indépendant 35–40 n'a été ouvert, calculé ou utilisé.</strong></p>
+<ul>
+<li>Les six modèles M0–M5 sont <strong>implémentés, instanciables, entraînés et vérifiés</strong> sur le split interne <code>internal_v001</code> (batches 1–28, 140 000 lignes de validation interne ; 6/6 runs <code>VERIFIED</code>).</li>
+<li><strong>M4 CNNGru</strong> présente les meilleures valeurs descriptives internes sur les six cibles (ex. MAE HLC <code>20.869</code> W/K, R² HLC <code>0.632</code>), sans aucune sélection officielle : tous les candidats restent <code>eligible_for_selection=false</code>.</li>
+<li>Les contraintes physiques sont respectées sur la validation interne : positivité 100 %, identité <code>HLC = HLC_mit + HLC_ext</code> avec écart maximal M4 <code>1.526e-05 W/K</code> pour une tolérance de <code>1e-3 W/K</code>.</li>
+<li>Les cibles les plus difficiles sont <code>HLC_mit</code> (R² interne M4 <code>0.208</code>) et les constantes de temps ; <code>HLC_ext</code> est la mieux reconstruite (R² <code>0.913</code>).</li>
+<li><strong>Mission 2</strong> fournit des analyses descriptives A–J (140 000 lignes × 44 colonnes), avec <code>causal_claim=false</code> ; <strong>SHAP/Captum</strong> p29 v2 totalise 27 tentatives, 24 succès et 3 échecs <code>shap_deep</code> documentés ; <strong>Optuna</strong> n'a pas été exécuté (<code>BLOCKED_GPU_QUOTA_AND_BUDGET</code> / <code>Aucune étude Optuna réelle lancée : coût mesuré incompatible avec le quota GPU disponible ; aucun run partiel non conforme au protocole.</code>).</li>
+<li><strong>Limites majeures</strong> : historique M0 indisponible, test indépendant non exécuté (<code>NOT_EXECUTED_BLOCKED</code>), release M4 <code>BLOCKED</code>, autorisation <code>NOT_GRANTED</code>, divergence de provenance M0/M1, colinéarité des features, protocoles 1–28 / 29–34 / 35–40 strictement séparés.</li>
+</ul>
+<p><strong>Statut de lecture</strong> : résultats internes descriptifs uniquement ; aucune validation scientifique indépendante n'est établie.</p>
+<h1 id="chapitre-1-presentation-scientifique">Chapitre 1 — Présentation scientifique</h1>
+<p>CoEnergy vise à identifier des paramètres thermiques d'un bâtiment à partir de séries temporelles issues de simulations. Les entrées sont <code>indoor_temperature</code> (<code>T_int</code>, °C) et <code>indoor_U</code> (<code>U</code>, W), sur <strong>240 pas temporels</strong> de 120 s (fenêtre de 8 h). Les sorties sont six paramètres physiques : <code>HLC</code>, <code>HLC_mit</code>, <code>HLC_ext</code> (W/K) et <code>tau_b</code>, <code>tau_n</code>, <code>tau_inf</code> (constantes de temps, en <strong>heures</strong> selon la convention du dépôt).</p>
+<p>La contrainte structurelle est <code>HLC = HLC_mit + HLC_ext</code>, imposée par construction (reconstruction à partir des deux composantes). Les sorties doivent être positives : M1–M5 utilisent Softplus avec plancher numérique ; M0 (<code>MeanBaseline</code>) retourne des buffers de moyennes positives <strong>sans Softplus</strong>. Les unités et conventions ne sont jamais converties silencieusement.</p>
+<p><strong>Objectifs</strong> : comparer six architectures M0–M5 sur un protocole interne unique et vérifiable, analyser les erreurs et l'identifiabilité, distinguer cohérence physique et précision prédictive, et préparer une future campagne indépendante sans l'ouvrir.</p>
+<p><strong>Limites de l'identification à partir de simulations</strong> : les simulations ne sont pas des mesures réelles de bâtiments ; le split interne <code>row_random</code> ne garantit pas l'indépendance entre scénarios ; la colinéarité des sollicitations et la reconstruction algébrique de HLC limitent l'attribution individualisée des erreurs ; aucune conclusion causale n'est autorisée.</p>
+<h1 id="chapitre-2-donnees-et-protocoles">Chapitre 2 — Données et protocoles</h1>
+<table>
+<thead>
+<tr>
+<th>Protocole</th>
+<th>Batches</th>
+<th>Rôle</th>
+<th>Statut dans ce rapport</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Développement / interné</td>
+<td>1–28</td>
+<td>Entraînement et validation interne (<code>internal_v001</code>, seed 42, 1 260 000 train / 140 000 validation, normalisation train-only)</td>
+<td>Source principale des résultats internes</td>
+</tr>
+<tr>
+<td>Historique descriptif</td>
+<td>29–34</td>
+<td>Analyses historiques distinctes (ex. <code>reports/m2_scientific_analysis</code>, 300 000 lignes)</td>
+<td><strong>Non mélangé</strong> avec 1–28 ; signalé séparément</td>
+</tr>
+<tr>
+<td>Test indépendant</td>
+<td>35–40</td>
+<td>Test final verrouillé (<code>coenergy-final-test</code>)</td>
+<td><strong>Non ouvert, non exécuté, non calculé</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Le split interne est <code>configs/splits/internal_v001.json</code> (SHA <code>f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6</code>), hash manifeste <code>c3f6d56e…</code>, normalisation train-only <code>db16ab5c…</code> sur les batches 1–28. Les batches 29–34 ne sont jamais utilisés pour la sélection interne. Les batches 35–40 n'ont pas été listés, lus ou chargés.</p>
+<p><strong>Différences de protocole</strong> : <code>configs/data.yaml</code> conserve des ids historiques 29–34 ; le protocole de travail est <code>internal_v001</code> (1–28). Les analyses <code>reports/m2_scientific_analysis</code> portent sur 29–34 et ne sont <strong>pas</strong> fusionnées avec les résultats internes 1–28. La future campagne 35–40 fera l'objet d'un protocole distinct en Phase G1/H/I et n'est pas exécutée ici.</p>
+<h1 id="chapitre-3-exploration-des-donnees">Chapitre 3 — Exploration des données</h1>
+<p>Données de validation interne M4 (140 000 lignes, batches 1–28) :</p>
+<table>
+<thead>
+<tr>
+<th>Cible</th>
+<th>Unité</th>
+<th style="text-align: right;">Moyenne</th>
+<th style="text-align: right;">Écart-type</th>
+<th style="text-align: right;">Min</th>
+<th style="text-align: right;">Médiane</th>
+<th style="text-align: right;">Max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HLC</td>
+<td>W/K</td>
+<td style="text-align: right;">218.625</td>
+<td style="text-align: right;">42.9828</td>
+<td style="text-align: right;">93.4599</td>
+<td style="text-align: right;">218.3175</td>
+<td style="text-align: right;">365.8345</td>
+</tr>
+<tr>
+<td>HLC_mit</td>
+<td>W/K</td>
+<td style="text-align: right;">106.0568</td>
+<td style="text-align: right;">27.2404</td>
+<td style="text-align: right;">43.4919</td>
+<td style="text-align: right;">103.4093</td>
+<td style="text-align: right;">198.1557</td>
+</tr>
+<tr>
+<td>HLC_ext</td>
+<td>W/K</td>
+<td style="text-align: right;">112.5682</td>
+<td style="text-align: right;">33.2458</td>
+<td style="text-align: right;">37.0639</td>
+<td style="text-align: right;">112.5026</td>
+<td style="text-align: right;">185.4219</td>
+</tr>
+<tr>
+<td>tau_b</td>
+<td>h</td>
+<td style="text-align: right;">143.637</td>
+<td style="text-align: right;">35.5381</td>
+<td style="text-align: right;">59.0998</td>
+<td style="text-align: right;">137.9952</td>
+<td style="text-align: right;">369.2679</td>
+</tr>
+<tr>
+<td>tau_n</td>
+<td>h</td>
+<td style="text-align: right;">42.3873</td>
+<td style="text-align: right;">9.5042</td>
+<td style="text-align: right;">19.1017</td>
+<td style="text-align: right;">40.8377</td>
+<td style="text-align: right;">98.758</td>
+</tr>
+<tr>
+<td>tau_inf</td>
+<td>h</td>
+<td style="text-align: right;">130.1204</td>
+<td style="text-align: right;">32.8094</td>
+<td style="text-align: right;">53.9675</td>
+<td style="text-align: right;">124.9312</td>
+<td style="text-align: right;">347.4012</td>
+</tr>
+</tbody>
+</table>
+<h3 id="figure-expl-01-distributions-des-six-cibles-validation-interne-128">Figure EXPL-01 — Distributions des six cibles (validation interne 1–28)</h3>
+<p><img alt="Figure EXPL-01 — Distributions des six cibles (validation interne 1–28)" src="../../../reports/kaggle/figures/01_data_exploration/fig_01_target_distributions_internal.png" /></p>
+<p><strong>Question scientifique :</strong> Quelles sont les distributions et échelles des six paramètres thermiques cibles ?<br />
+<strong>Description :</strong> Six panneaux d'histogrammes/densités des cibles de validation interne M4 (HLC/HLC_mit/HLC_ext en W/K ; tau_b/tau_n/tau_inf en h), n=140 000 lignes, batches 1–28.<br />
+<strong>Observations :</strong> Les cibles sont réparties autour de leurs moyennes internes : HLC ≈ 218.625 W/K, HLC_mit ≈ 106.0568 W/K, HLC_ext ≈ 112.5682 W/K ; tau_b ≈ 143.637 h, tau_n ≈ 42.3873 h, tau_inf ≈ 130.1204 h. Les distributions sont unimodales, approximativement symétriques avec des queues.<br />
+<strong>Interprétation scientifique :</strong> Les cibles couvrent plusieurs ordres de grandeur ; HLC est la somme des composantes, tau_n est la plus concentrée.<br />
+<strong>Implications :</strong> Les métriques doivent être interprétées par cible et en unités physiques ; une standardisation globale masquerait les échelles très différentes entre HLC et tau_n.<br />
+<strong>Limites :</strong> Population de validation interne 1–28 uniquement ; aucune extrapolation à la distribution du test 35–40 non ouvert.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/01_data_exploration/fig_01_target_distributions_internal.png</code> — SHA-256 <code>022e7c0579e86806fe856336c78187a5d48d1c63e643b3578f35b5779f0f1f01</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28, split internal_v001, 140 000 lignes ; aucun accès 35–40.</p>
+<h3 id="figure-expl-02-boxplots-des-cibles-par-batch-interne-128">Figure EXPL-02 — Boxplots des cibles par batch (interne 1–28)</h3>
+<p><img alt="Figure EXPL-02 — Boxplots des cibles par batch (interne 1–28)" src="../../../reports/kaggle/figures/01_data_exploration/fig_02_target_boxplots_by_batch.png" /></p>
+<p><strong>Question scientifique :</strong> La distribution des cibles varie-t-elle entre les batches de validation interne ?<br />
+<strong>Description :</strong> Boxplots des six cibles par batch de validation interne (1–28), points extrêmes masqués pour la lisibilité.<br />
+<strong>Observations :</strong> Les médianes par batch restent proches de la médiane globale pour les six cibles ; les dispersions intra-batch dominent les écarts entre médianes.<br />
+<strong>Interprétation scientifique :</strong> Les médianes inter-batch sont proches ; les dispersions restent bornées sur le split interne.<br />
+<strong>Implications :</strong> Les comparaisons par batch futures devront tout de même rapporter moyenne et dispersion ; une faible variabilité interne ne garantit pas l'absence de décalage sur 35–40.<br />
+<strong>Limites :</strong> Les batches 29–34 (protocole historique distinct) et 35–40 ne sont pas représentés ; outliers masqués.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/01_data_exploration/fig_02_target_boxplots_by_batch.png</code> — SHA-256 <code>1e719f49ebd80a05c71177505be57ba28a62998b8e66a33fd288c8f537da62c5</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28.</p>
+<p>Les distributions sont unimodales et les médianes inter-batchs sont stables ; les queues et valeurs extrêmes justifient le suivi de quantiles p90/p95/p99 et de l'erreur maximale dans la future campagne. Ces constats sont <strong>descriptifs et internes</strong>.</p>
+<h1 id="chapitre-4-analyse-temporelle">Chapitre 4 — Analyse temporelle</h1>
+<h3 id="figure-temp-01-series-t_int-et-u-exemples-du-batch-de-developpement-1">Figure TEMP-01 — Séries T_int et U — exemples du batch de développement 1</h3>
+<p><img alt="Figure TEMP-01 — Séries T_int et U — exemples du batch de développement 1" src="../../../reports/kaggle/figures/02_temporal_analysis/fig_01_temporal_t_int_u_batch1.png" /></p>
+<p><strong>Question scientifique :</strong> À quoi ressemblent les séries temporelles d'entrée sur une fenêtre de 8 h ?<br />
+<strong>Description :</strong> Trois exemples de séries temporelles T_int (°C) et U (W) sur 240 pas de 120 s (8 h), batch de développement 1 (1–28).<br />
+<strong>Observations :</strong> Les séries présentent des variations continues de T_int et des épisodes de chauffage U avec des transitions marquées ; l'amplitude varie selon la simulation.<br />
+<strong>Interprétation scientifique :</strong> Les profils montrent des séries de 240 pas (8 h) avec des transitoires thermiques et des sollicitations de chauffage.<br />
+<strong>Implications :</strong> Les architectures séquentielles (M2–M5) exploitent directement cette dynamique ; les modèles tabulaires M1 la résument en 30 features.<br />
+<strong>Limites :</strong> Trois simulations illustratives du seul batch 1 ; ne démontre pas la diversité complète ni la généralisation.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/02_temporal_analysis/fig_01_temporal_t_int_u_batch1.png</code> — SHA-256 <code>03b5425befd1f66f6d99306b64b968f74fa98a58c246bb007efda98e37a9df6b</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Batch de développement 1 (1–28) ; aucun batch 29–34/35–40 chargé.</p>
+<h3 id="figure-temp-02-distribution-des-parametres-de-sollicitation-prbs-batch-1">Figure TEMP-02 — Distribution des paramètres de sollicitation PRBS — batch 1</h3>
+<p><img alt="Figure TEMP-02 — Distribution des paramètres de sollicitation PRBS — batch 1" src="../../../reports/kaggle/figures/02_temporal_analysis/fig_02_solicitation_prbs_parameters_batch1.png" /></p>
+<p><strong>Question scientifique :</strong> Comment varient les paramètres actifs de sollicitation (puissance max, durées PRBS, probabilité) ?<br />
+<strong>Description :</strong> Histogrammes des paramètres de sollicitation du batch 1 (max_power_wat, prbs_min_duration_hours, prbs_max_duration_hours, prbs_probability_on).<br />
+<strong>Observations :</strong> Les paramètres de sollicitation balaient plusieurs valeurs avec des distributions non triviales ; les durées PRBS et la probabilité d'activation varient entre simulations.<br />
+<strong>Interprétation scientifique :</strong> Les paramètres PRBS et de puissance balaient plusieurs régimes de sollicitation dans le batch de développement.<br />
+<strong>Implications :</strong> Les futures analyses de robustesse devront vérifier si les conclusions tiennent sur ces sous-régimes ; les paramètres de sollicitation peuvent expliquer une partie des erreurs.<br />
+<strong>Limites :</strong> Un seul batch de développement ; pas de statistiques sur les batches 29–34/35–40 ; descriptif.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/02_temporal_analysis/fig_02_solicitation_prbs_parameters_batch1.png</code> — SHA-256 <code>8efb69207fae5d200961555ef6c89f763cd81db6b2a584de3cf5ab04a90a461c</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Batch 1 (1–28) ; aucun accès test.</p>
+<h3 id="figure-temp-03-profils-de-chauffage-et-sequences-de-sollicitation-batch-1">Figure TEMP-03 — Profils de chauffage et séquences de sollicitation — batch 1</h3>
+<p><img alt="Figure TEMP-03 — Profils de chauffage et séquences de sollicitation — batch 1" src="../../../reports/kaggle/figures/02_temporal_analysis/fig_03_heating_profiles_batch1.png" /></p>
+<p><strong>Question scientifique :</strong> Comment se structurent les phases de chauffage dans les séquences de développement ?<br />
+<strong>Description :</strong> Quatre exemples de profils de chauffage U(t) du batch 1 avec phases actives colorées.<br />
+<strong>Observations :</strong> Les séquences alternent des phases actives et des arrêts, avec des durées et motifs variables cohérents avec une sollicitation de type PRBS.<br />
+<strong>Interprétation scientifique :</strong> Les séquences alternent phases actives et arrêts, cohérentes avec une sollicitation de type PRBS.<br />
+<strong>Implications :</strong> Une évaluation future par sous-populations de profils (activation, durées) serait pertinente si elle est pré-enregistrée avant le test.<br />
+<strong>Limites :</strong> Quatre exemples illustratifs ; aucune inférence statistique ni généralisation.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/02_temporal_analysis/fig_03_heating_profiles_batch1.png</code> — SHA-256 <code>20121b6d012462b28369c73f366526b6aea09de88758aeeec81c7cbb1b487705</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Batch 1 (1–28).</p>
+<p>Les exemples du <strong>batch de développement 1</strong> (1–28) illustrent des dynamiques thermiques variées et des séquences de chauffage de type PRBS. Ils ne démontrent aucune généralisation à l'ensemble des batches ni au test 35–40.</p>
+<h1 id="chapitre-5-features">Chapitre 5 — Features</h1>
+<p>Le contrat <code>features_30_v002</code> comporte <strong>30 features</strong> : <strong>A16</strong> statistiques (8 × 2 canaux), <strong>B8</strong> temporelles (4 × 2), <strong>C4</strong> chauffage, <strong>D2</strong> physiques. La normalisation est ajustée <strong>train-only</strong> sur les batches 1–28 (<code>data/processed/normalization.json</code>) ; les cibles ne sont pas normalisées.</p>
+<h3 id="figure-feat-01-distributions-standardisees-des-30-features-batch-1">Figure FEAT-01 — Distributions standardisées des 30 features — batch 1</h3>
+<p><img alt="Figure FEAT-01 — Distributions standardisées des 30 features — batch 1" src="../../../reports/kaggle/figures/03_features/fig_01_feature_distributions_standardized.png" /></p>
+<p><strong>Question scientifique :</strong> Les 30 features features_30_v002 ont-elles des distributions exploitables après normalisation train-only ?<br />
+<strong>Description :</strong> Distributions des 30 features features_30_v002 standardisées avec les statistiques train-only, batch 1 de développement.<br />
+<strong>Observations :</strong> Les features standardisées sont centrées autour de 0 ; certaines sont asymétriques ou discrètes (n_starts, activation_rate), d'autres présentent des queues.<br />
+<strong>Interprétation scientifique :</strong> Les features standardisées sont centrées/réduites ; certaines distributions sont asymétriques ou discrètes (n_starts, activation_rate).<br />
+<strong>Implications :</strong> M1 MLP reçoit ces 30 entrées ; les features discrètes/redondantes doivent être interprétées avec prudence dans les analyses d'importance.<br />
+<strong>Limites :</strong> Un seul batch de développement (1–28) ; ne remplace pas une EDA sur toute la population.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/03_features/fig_01_feature_distributions_standardized.png</code> — SHA-256 <code>7c8b6c7ed654f1752498b28ddf7beec788a7d974327d060dc736ad3d4d2d8b45</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Batch de développement 1 (1–28) ; normalisation train-only 1–28.</p>
+<h3 id="figure-feat-02-heatmap-de-correlation-des-30-features-batch-1">Figure FEAT-02 — Heatmap de corrélation des 30 features — batch 1</h3>
+<p><img alt="Figure FEAT-02 — Heatmap de corrélation des 30 features — batch 1" src="../../../reports/kaggle/figures/03_features/fig_02_feature_correlation_heatmap.png" /></p>
+<p><strong>Question scientifique :</strong> Quelles features sont colinéaires ou redondantes ?<br />
+<strong>Description :</strong> Matrice de corrélation de Pearson 30×30 des features standardisées, batch 1.<br />
+<strong>Observations :</strong> Des blocs de features sont fortement corrélés (statistiques de U, durées PRBS, features dérivées du même signal) ; certaines corrélations avoisinent 1.<br />
+<strong>Interprétation scientifique :</strong> Des blocs de features très corrélés apparaissent (statistiques de U, durées PRBS), cohérents avec la colinéarité déjà documentée (rang 14/18 sur les features de sollicitation).<br />
+<strong>Implications :</strong> Pour l'explicabilité et les modèles linéaires, il faut tenir compte de la redondance ; les modèles non linéaires peuvent exploiter ces corrélations sans identification causale.<br />
+<strong>Limites :</strong> Corrélation linéaire descriptive sur un batch ; la corrélation n'implique pas la causalité.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/03_features/fig_02_feature_correlation_heatmap.png</code> — SHA-256 <code>cb533f84c233513f727650c08e0a78b3b61213e6241a4cbbea1eae1325ba1500</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Batch 1 (1–28), corrélation descriptive.</p>
+<h3 id="figure-feat-03-correlations-features-cibles-batch-1">Figure FEAT-03 — Corrélations features × cibles — batch 1</h3>
+<p><img alt="Figure FEAT-03 — Corrélations features × cibles — batch 1" src="../../../reports/kaggle/figures/03_features/fig_03_feature_target_correlations.png" /></p>
+<p><strong>Question scientifique :</strong> Quelles features sont linéairement associées aux cibles thermiques sur le développement ?<br />
+<strong>Description :</strong> Heatmap des corrélations de Pearson entre les 30 features et les six cibles, batch 1.<br />
+<strong>Observations :</strong> Les corrélations linéaires features–cibles sont majoritairement faibles à modérées, avec des valeurs plus marquées pour certaines composantes/cibles.<br />
+<strong>Interprétation scientifique :</strong> Les corrélations linéaires sont globalement faibles à modérées, cohérentes avec la difficulté d'identification de HLC_mit.<br />
+<strong>Implications :</strong> Les features prises isolément ont un pouvoir explicatif limité ; l'interprétation doit rester descriptive et non causale.<br />
+<strong>Limites :</strong> Batch 1 uniquement ; corrélation linéaire ; ne capture pas les relations non linéaires.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/03_features/fig_03_feature_target_correlations.png</code> — SHA-256 <code>a8a3667f309dccfc87696a91e0102d88f8ed945ecb539f2d74b94a09f468d226</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Batch 1 (1–28), descriptif.</p>
+<p>La colinéarité observée entre features est une limite d'interprétation et d'attribution individualisée ; elle ne démontre pas une non-identifiabilité physique intrinsèque. Corrélation n'est pas causalité.</p>
+<h1 id="chapitre-6-entrainement-et-convergence">Chapitre 6 — Entraînement et convergence</h1>
+<p>Historiques disponibles M1–M5 (<code>training_history.csv</code>, 95–100 époques selon modèle) ; <strong>M0 : historique d'entraînement indisponible</strong> (66 métriques finales à step=0, aucune courbe reconstruite). Meilleures époques archivées : M1=100, M2=83 (95 époques exécutées), M3=98, M4=95, M5=98.</p>
+<h3 id="figure-train-01-courbes-trainval-loss-m1m5-m0-indisponible">Figure TRAIN-01 — Courbes train/val loss M1–M5 (M0 indisponible)</h3>
+<p><img alt="Figure TRAIN-01 — Courbes train/val loss M1–M5 (M0 indisponible)" src="../../../reports/kaggle/figures/04_training/fig_01_training_loss_m1_m5.png" /></p>
+<p><strong>Question scientifique :</strong> Comment les modèles M1–M5 convergent-ils sur le split interne 1–28 ?<br />
+<strong>Description :</strong> Courbes train_loss et val_loss par époque pour M1–M5 ; panneau M0 explicite « Historique indisponible ».<br />
+<strong>Observations :</strong> Pour M1–M5, la loss décroît puis se stabilise ; M1 et M3–M5 vont jusqu'à 100 époques, M2 s'arrête à 95 (best epoch 83) ; les meilleures époques archivées sont M1=100, M2=83, M3=98, M4=95, M5=98.<br />
+<strong>Interprétation scientifique :</strong> Les pertes diminuent puis se stabilisent ; les meilleures époques sont 100, 83, 98, 95 et 98 pour M1–M5.<br />
+<strong>Implications :</strong> M4 atteint la loss de validation la plus basse dans les archives ; cela reste un constat interne descriptif, pas une sélection.<br />
+<strong>Limites :</strong> M0 indisponible : aucune courbe M0 fabriquée ; une seule seed (42) ; pas de validation indépendante.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/04_training/fig_01_training_loss_m1_m5.png</code> — SHA-256 <code>0e7a51e24b918817eec7d6be59fb11b6ba5237f937984bb880122c85025cbd6a</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28 ; M0 : aucune courbe reconstruite.</p>
+<h3 id="figure-train-02-historique-de-mae-hlc-de-validation-par-epoque-m1m5">Figure TRAIN-02 — Historique de MAE HLC de validation par époque (M1–M5)</h3>
+<p><img alt="Figure TRAIN-02 — Historique de MAE HLC de validation par époque (M1–M5)" src="../../../reports/kaggle/figures/04_training/fig_02_validation_mae_hlc_history_m1_m5.png" /></p>
+<p><strong>Question scientifique :</strong> L'amélioration de la loss se traduit-elle par une baisse de la MAE HLC ?<br />
+<strong>Description :</strong> MAE HLC de validation par époque pour M1–M5 ; panneau M0 « Historique indisponible ».<br />
+<strong>Observations :</strong> La MAE HLC de validation diminue globalement avec les époques pour M1–M5, avec des fluctuations ; les valeurs finales se situent autour de 20–30 W/K selon le modèle.<br />
+<strong>Interprétation scientifique :</strong> La MAE HLC décroît globalement avec l'entraînement mais avec des fluctuations inter-époques.<br />
+<strong>Implications :</strong> Le suivi par époque justifie la sélection du checkpoint par val_loss, déjà archivée ; toute future campagne ne doit pas réentraîner.<br />
+<strong>Limites :</strong> M0 indisponible ; fluctuations inter-époques ; pas de test final.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/04_training/fig_02_validation_mae_hlc_history_m1_m5.png</code> — SHA-256 <code>2a3ab8aeb43bb8291a07852261f942774277f3391cadd19288bb714f7f3b7c8b</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28.</p>
+<p>Les courbes M1–M5 montrent une convergence globale sans divergence visible ; M4 atteint la loss de validation la plus basse dans les archives. <strong>M0 : Historique d'entraînement indisponible — aucune courbe M0 n'est produite.</strong> Une seule seed (42) est disponible ; le déterminisme GPU strict n'est pas garanti.</p>
+<h1 id="chapitre-7-comparaison-m0m5">Chapitre 7 — Comparaison M0–M5</h1>
+<table>
+<thead>
+<tr>
+<th>Modèle</th>
+<th>Nom</th>
+<th>Architecture</th>
+<th>Run ID</th>
+<th style="text-align: right;">Paramètres</th>
+<th>Historique</th>
+<th>Checkpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0</td>
+<td><code>M0_MeanBaseline</code></td>
+<td><code>MeanBaseline</code></td>
+<td><code>5e5bfd62a8b4432eaba8b047656ee783</code></td>
+<td style="text-align: right;">0</td>
+<td>non</td>
+<td>not_applicable</td>
+</tr>
+<tr>
+<td>M1</td>
+<td><code>M1_MLP</code></td>
+<td><code>ThermalModel</code></td>
+<td><code>39d01d12caed4b8f98d56cd0841e1875</code></td>
+<td style="text-align: right;">4229</td>
+<td>oui</td>
+<td>verified</td>
+</tr>
+<tr>
+<td>M2</td>
+<td><code>M2_CNN1D</code></td>
+<td><code>ThermalCNN1D</code></td>
+<td><code>229e22fcdfa246c2b6e0b52cab2a1cca</code></td>
+<td style="text-align: right;">36581</td>
+<td>oui</td>
+<td>verified</td>
+</tr>
+<tr>
+<td>M3</td>
+<td><code>M3_GRU</code></td>
+<td><code>ThermalGRU</code></td>
+<td><code>6a1a98273fd647479506680ffdc408e9</code></td>
+<td style="text-align: right;">13381</td>
+<td>oui</td>
+<td>verified</td>
+</tr>
+<tr>
+<td>M4</td>
+<td><code>M4_CNNGru</code></td>
+<td><code>ThermalCNNGru</code></td>
+<td><code>381c3194a2ab4888a0fabe1de1938e45</code></td>
+<td style="text-align: right;">19557</td>
+<td>oui</td>
+<td>verified</td>
+</tr>
+<tr>
+<td>M5</td>
+<td><code>M5_LSTM</code></td>
+<td><code>ThermalLSTM</code></td>
+<td><code>d3cb2752452940199829214975909c57</code></td>
+<td style="text-align: right;">17733</td>
+<td>oui</td>
+<td>verified</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mae-internes-par-cible-unites-wk-pour-hlc-h-pour-tau_">MAE internes par cible (unités : W/K pour HLC* ; h pour tau_*)</h3>
+<table>
+<thead>
+<tr>
+<th>Cible</th>
+<th style="text-align: right;">M0</th>
+<th style="text-align: right;">M1</th>
+<th style="text-align: right;">M2</th>
+<th style="text-align: right;">M3</th>
+<th style="text-align: right;">M4</th>
+<th style="text-align: right;">M5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HLC</td>
+<td style="text-align: right;">35.198</td>
+<td style="text-align: right;">29.818</td>
+<td style="text-align: right;">25.839</td>
+<td style="text-align: right;">21.670</td>
+<td style="text-align: right;">20.869</td>
+<td style="text-align: right;">21.294</td>
+</tr>
+<tr>
+<td>HLC_mit</td>
+<td style="text-align: right;">22.366</td>
+<td style="text-align: right;">21.436</td>
+<td style="text-align: right;">21.251</td>
+<td style="text-align: right;">19.997</td>
+<td style="text-align: right;">19.530</td>
+<td style="text-align: right;">19.946</td>
+</tr>
+<tr>
+<td>HLC_ext</td>
+<td style="text-align: right;">28.630</td>
+<td style="text-align: right;">19.055</td>
+<td style="text-align: right;">12.794</td>
+<td style="text-align: right;">8.876</td>
+<td style="text-align: right;">7.063</td>
+<td style="text-align: right;">8.048</td>
+</tr>
+<tr>
+<td>tau_b</td>
+<td style="text-align: right;">27.920</td>
+<td style="text-align: right;">21.896</td>
+<td style="text-align: right;">19.967</td>
+<td style="text-align: right;">17.480</td>
+<td style="text-align: right;">17.001</td>
+<td style="text-align: right;">17.414</td>
+</tr>
+<tr>
+<td>tau_n</td>
+<td style="text-align: right;">7.505</td>
+<td style="text-align: right;">5.939</td>
+<td style="text-align: right;">5.437</td>
+<td style="text-align: right;">4.943</td>
+<td style="text-align: right;">4.769</td>
+<td style="text-align: right;">4.871</td>
+</tr>
+<tr>
+<td>tau_inf</td>
+<td style="text-align: right;">25.758</td>
+<td style="text-align: right;">20.139</td>
+<td style="text-align: right;">18.443</td>
+<td style="text-align: right;">16.220</td>
+<td style="text-align: right;">15.784</td>
+<td style="text-align: right;">16.170</td>
+</tr>
+</tbody>
+</table>
+<h3 id="r2-internes-par-cible">R² internes par cible</h3>
+<table>
+<thead>
+<tr>
+<th>Cible</th>
+<th style="text-align: right;">M0</th>
+<th style="text-align: right;">M1</th>
+<th style="text-align: right;">M2</th>
+<th style="text-align: right;">M3</th>
+<th style="text-align: right;">M4</th>
+<th style="text-align: right;">M5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HLC</td>
+<td style="text-align: right;">-0.000</td>
+<td style="text-align: right;">0.257</td>
+<td style="text-align: right;">0.440</td>
+<td style="text-align: right;">0.601</td>
+<td style="text-align: right;">0.632</td>
+<td style="text-align: right;">0.616</td>
+</tr>
+<tr>
+<td>HLC_mit</td>
+<td style="text-align: right;">-0.000</td>
+<td style="text-align: right;">0.066</td>
+<td style="text-align: right;">0.081</td>
+<td style="text-align: right;">0.175</td>
+<td style="text-align: right;">0.208</td>
+<td style="text-align: right;">0.179</td>
+</tr>
+<tr>
+<td>HLC_ext</td>
+<td style="text-align: right;">-0.000</td>
+<td style="text-align: right;">0.464</td>
+<td style="text-align: right;">0.737</td>
+<td style="text-align: right;">0.865</td>
+<td style="text-align: right;">0.913</td>
+<td style="text-align: right;">0.892</td>
+</tr>
+<tr>
+<td>tau_b</td>
+<td style="text-align: right;">-0.000</td>
+<td style="text-align: right;">0.355</td>
+<td style="text-align: right;">0.468</td>
+<td style="text-align: right;">0.583</td>
+<td style="text-align: right;">0.605</td>
+<td style="text-align: right;">0.587</td>
+</tr>
+<tr>
+<td>tau_n</td>
+<td style="text-align: right;">-0.000</td>
+<td style="text-align: right;">0.333</td>
+<td style="text-align: right;">0.450</td>
+<td style="text-align: right;">0.544</td>
+<td style="text-align: right;">0.575</td>
+<td style="text-align: right;">0.557</td>
+</tr>
+<tr>
+<td>tau_inf</td>
+<td style="text-align: right;">-0.000</td>
+<td style="text-align: right;">0.359</td>
+<td style="text-align: right;">0.468</td>
+<td style="text-align: right;">0.579</td>
+<td style="text-align: right;">0.601</td>
+<td style="text-align: right;">0.583</td>
+</tr>
+</tbody>
+</table>
+<h3 id="figure-comp-01-mae-par-modele-et-cible-m0m5">Figure COMP-01 — MAE par modèle et cible (M0–M5)</h3>
+<p><img alt="Figure COMP-01 — MAE par modèle et cible (M0–M5)" src="../../../reports/kaggle/figures/05_model_comparison/fig_01_mae_heatmap.png" /></p>
+<p><strong>Question scientifique :</strong> Comment les six modèles se comparent-ils sur MAE par cible en validation interne ?<br />
+<strong>Description :</strong> Heatmap MAE par modèle M0–M5 et cible sur validation interne 1–28 (140 000 lignes).<br />
+<strong>Observations :</strong> M4 présente les MAE descriptives les plus basses sur les six cibles ; exemples HLC : M0 35.198, M1 29.818, M2 25.839, M3 21.670, M4 20.869, M5 21.294 W/K. HLC_ext est la cible la mieux prédite.<br />
+<strong>Interprétation scientifique :</strong> M4 présente les meilleures valeurs descriptives internes sur les 6 cibles ; aucune sélection officielle n'est prononcée.<br />
+<strong>Implications :</strong> Classement descriptif uniquement ; tous les candidats restent non éligibles à la sélection officielle et aucun vainqueur n'est proclamé.<br />
+<strong>Limites :</strong> Évaluation interne descriptive ; test 35–40 non exécuté ; protocoles d'environnement hérités variables (CPU/GPU).<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/05_model_comparison/fig_01_mae_heatmap.png</code> — SHA-256 <code>4bbfec35c00ec84671f954ebe4988624d39bc1b302fb67df6866b021b30c2163</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28, descriptif, tous candidats eligible_for_selection=false.</p>
+<h3 id="figure-comp-02-rmse-par-modele-et-cible-m0m5">Figure COMP-02 — RMSE par modèle et cible (M0–M5)</h3>
+<p><img alt="Figure COMP-02 — RMSE par modèle et cible (M0–M5)" src="../../../reports/kaggle/figures/05_model_comparison/fig_02_rmse_heatmap.png" /></p>
+<p><strong>Question scientifique :</strong> Comment les six modèles se comparent-ils sur RMSE par cible en validation interne ?<br />
+<strong>Description :</strong> Heatmap RMSE par modèle et cible sur validation interne 1–28.<br />
+<strong>Observations :</strong> Les RMSE suivent les tendances des MAE ; pour HLC : M4 26.079 W/K contre M0 42.983 W/K. Les queues d'erreur restent plus élevées pour HLC_mit et les constantes de temps.<br />
+<strong>Interprétation scientifique :</strong> M4 présente les meilleures valeurs descriptives internes sur les 6 cibles ; aucune sélection officielle n'est prononcée.<br />
+<strong>Implications :</strong> Une évaluation finale devra rapporter MAE et RMSE ensemble pour juger des erreurs extrêmes.<br />
+<strong>Limites :</strong> Interne 1–28 ; RMSE n'est pas une métrique de sélection officielle ; pas de test final.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/05_model_comparison/fig_02_rmse_heatmap.png</code> — SHA-256 <code>18125791a5d76286a53e496c2ae8ddf388ecbdc4500745dfbaec323ac752e8df</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28, descriptif, tous candidats eligible_for_selection=false.</p>
+<h3 id="figure-comp-03-r2-par-modele-et-cible-m0m5">Figure COMP-03 — R² par modèle et cible (M0–M5)</h3>
+<p><img alt="Figure COMP-03 — R² par modèle et cible (M0–M5)" src="../../../reports/kaggle/figures/05_model_comparison/fig_03_r2_heatmap.png" /></p>
+<p><strong>Question scientifique :</strong> Comment les six modèles se comparent-ils sur R2 par cible en validation interne ?<br />
+<strong>Description :</strong> Heatmap R² par modèle et cible sur validation interne 1–28 (échelle divergente centrée sur 0).<br />
+<strong>Observations :</strong> R² HLC : M0 -0.000, M1 0.257, M2 0.440, M3 0.601, M4 0.632, M5 0.616. HLC_ext atteint 0.913 pour M4, alors que HLC_mit reste difficile (0.208).<br />
+<strong>Interprétation scientifique :</strong> M4 présente les meilleures valeurs descriptives internes sur les 6 cibles ; aucune sélection officielle n'est prononcée.<br />
+<strong>Implications :</strong> Les futures analyses devront distinguer performance globale et identifiabilité des composantes ; ne pas conclure à une non-identifiabilité physique absolue.<br />
+<strong>Limites :</strong> R² interne descriptif ; le R² n'est pas un score global unique de sélection.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/05_model_comparison/fig_03_r2_heatmap.png</code> — SHA-256 <code>8b269f45554744196aea0333b80bd90d438341d86c7e9c0cfd61b341b157ba8b</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28, descriptif, tous candidats eligible_for_selection=false.</p>
+<h3 id="figure-comp-04-nombre-de-parametres-des-architectures-m0m5">Figure COMP-04 — Nombre de paramètres des architectures M0–M5</h3>
+<p><img alt="Figure COMP-04 — Nombre de paramètres des architectures M0–M5" src="../../../reports/kaggle/figures/05_model_comparison/fig_04_parameter_count.png" /></p>
+<p><strong>Question scientifique :</strong> Quelle est la complexité paramétrique relative des six modèles ?<br />
+<strong>Description :</strong> Diagramme du nombre de paramètres par architecture (M0–M5).<br />
+<strong>Observations :</strong> M0=0, M1=4 229, M2=36 581, M3=13 381, M4=19 557, M5=17 733 paramètres entraînables.<br />
+<strong>Interprétation scientifique :</strong> M0 a 0 paramètre ; M1 4 229 ; M2 36 581 ; M3 13 381 ; M4 19 557 ; M5 17 733 ; M2 est le plus lourd, M4 hybride compact.<br />
+<strong>Implications :</strong> Le compromis performance/complexité est favorable à M4 sur ce benchmark interne, sans préjuger du coût d'inférence réel.<br />
+<strong>Limites :</strong> Nombre de paramètres ≠ coût de calcul complet ni qualité de généralisation.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/05_model_comparison/fig_04_parameter_count.png</code> — SHA-256 <code>83f2b8dccfc51cecd04abcafcdd0df5a35afd075173b4dda857d3e2dadc441f1</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Architecture déclarée et vérifiée.</p>
+<h3 id="figure-comp-05-duree-dexecution-rapportee-m0m5">Figure COMP-05 — Durée d'exécution rapportée M0–M5</h3>
+<p><img alt="Figure COMP-05 — Durée d'exécution rapportée M0–M5" src="../../../reports/kaggle/figures/05_model_comparison/fig_05_training_duration_reported.png" /></p>
+<p><strong>Question scientifique :</strong> Quels sont les temps d'exécution archivés par modèle ?<br />
+<strong>Description :</strong> Durées d'exécution rapportées par modèle (execution_seconds pour M0/M1 ; train_seconds pour M2–M5).<br />
+<strong>Observations :</strong> M0/M1 s'exécutent en ~100 s et ~1 029 s sur CPU ; M2–M5 nécessitent ~7 721–10 795 s sur GPU Kaggle Tesla T4 archivé.<br />
+<strong>Interprétation scientifique :</strong> M0/M1 CPU sont plus rapides ; M2–M5 GPU Tesla T4 prennent ~2,1–3,0 h ; les champs sources diffèrent (execution vs train).<br />
+<strong>Implications :</strong> Toute campagne future doit enregistrer séparément temps d'inférence et matériel ; ne pas comparer directement CPU/GPU sans normalisation.<br />
+<strong>Limites :</strong> Sources hétérogènes (execution vs train ; CPU Kaggle vs GPU Tesla T4) ; comparaison purement indicative.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/05_model_comparison/fig_05_training_duration_reported.png</code> — SHA-256 <code>6d31e0aa7d2d4d78f3d68b8802da23dbc5fbfb5fbc1b496be4c2e98e850d4f98</code> — statut <code>GENERATED_ARCHIVE_SOURCE</code> — protocole : Archives Kaggle/CPU-GPU ; unités et environnements différents à considérer avec prudence.</p>
+<p><strong>Aucun vainqueur officiel n'est annoncé</strong> : M4 présente les meilleures valeurs descriptives internes sur les six cibles, mais tous les candidats sont <code>eligible_for_selection=false</code> (<code>declared_descriptive_only</code>). Les valeurs proviennent du recalcul vérifié des prédictions internes (<code>final_comparison.json</code>), distinct des métriques archivées mais cohérentes. Les environnements archivés diffèrent (M0/M1 archive Kaggle CPU vs M2–M5 Kaggle GPU Tesla T4) et doivent être considérés dans toute lecture du coût.</p>
+<h1 id="chapitre-8-predictions-et-residus">Chapitre 8 — Prédictions et résidus</h1>
+<h3 id="figure-pred-01-reel-vs-predit-m4-validation-interne">Figure PRED-01 — Réel vs prédit — M4 (validation interne)</h3>
+<p><img alt="Figure PRED-01 — Réel vs prédit — M4 (validation interne)" src="../../../reports/kaggle/figures/06_predictions_residuals/fig_01_true_vs_pred_m4.png" /></p>
+<p><strong>Question scientifique :</strong> Les prédictions M4 suivent-elles les valeurs réelles des six cibles ?<br />
+<strong>Description :</strong> Scatter réel vs prédit pour M4, six cibles, échantillon déterministe de 5 000 lignes sur 140 000 (validation interne 1–28).<br />
+<strong>Observations :</strong> Les points suivent globalement la diagonale, avec une dispersion plus large pour HLC_mit et les constantes de temps ; les extrêmes sont moins bien prédits.<br />
+<strong>Interprétation scientifique :</strong> Les nuages suivent la diagonale mais avec dispersion, notamment pour HLC_mit et les constantes de temps.<br />
+<strong>Implications :</strong> Une erreur moyenne faible ne signifie pas une prédiction fiable par simulation ; les intervalles/limites seront importants pour un usage réel.<br />
+<strong>Limites :</strong> Échantillon de 5 000 lignes, M4 seul, validation interne ; pas de test indépendant.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/06_predictions_residuals/fig_01_true_vs_pred_m4.png</code> — SHA-256 <code>a42be5c2dee3f1a71c891ae391bbf8cd859a4654a1213c99e5bbe74de6942cb0</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28.</p>
+<h3 id="figure-pred-02-distribution-des-residus-par-cible-m4">Figure PRED-02 — Distribution des résidus par cible — M4</h3>
+<p><img alt="Figure PRED-02 — Distribution des résidus par cible — M4" src="../../../reports/kaggle/figures/06_predictions_residuals/fig_02_residual_distributions_m4.png" /></p>
+<p><strong>Question scientifique :</strong> Les résidus M4 sont-ils centrés et quelle est leur dispersion par cible ?<br />
+<strong>Description :</strong> Histogrammes des résidus (prédit − réel) par cible pour M4, 140 000 lignes de validation interne.<br />
+<strong>Observations :</strong> Les résidus sont centrés autour de zéro avec des distributions approximativement symétriques et des queues ; les dispersions dépendent fortement de la cible.<br />
+<strong>Interprétation scientifique :</strong> Les distributions sont approximativement centrées avec des queues et des biais modestes selon les cibles.<br />
+<strong>Implications :</strong> Les analyses futures devront rapporter biais, quantiles et extrêmes par cible ; la moyenne seule masque les queues.<br />
+<strong>Limites :</strong> Résidus internes 1–28 ; normalité non garantie ; pas de conclusion causale.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/06_predictions_residuals/fig_02_residual_distributions_m4.png</code> — SHA-256 <code>0352615a04f969c8fd2c9ecc3cb4b407e3556c23d9e73dedc68526336e983dbb</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28 ; résidu = prédit − réel.</p>
+<h3 id="figure-pred-03-mae-hlc-par-batch-et-par-modele">Figure PRED-03 — MAE HLC par batch et par modèle</h3>
+<p><img alt="Figure PRED-03 — MAE HLC par batch et par modèle" src="../../../reports/kaggle/figures/06_predictions_residuals/fig_03_batch_mae_hlc_all_models.png" /></p>
+<p><strong>Question scientifique :</strong> La performance HLC est-elle stable entre les batches de validation interne ?<br />
+<strong>Description :</strong> Heatmap de la MAE HLC par batch 1–28 et par modèle M0–M5.<br />
+<strong>Observations :</strong> Les MAE HLC varient modérément entre batches pour chaque modèle ; la hiérarchie M4 &lt; M3 &lt; M5 &lt; M2 &lt; M1 &lt; M0 est globalement stable.<br />
+<strong>Interprétation scientifique :</strong> Les écarts inter-batchs restent limités sur le split interne ; M4/M3 dominent M0/M1 de manière cohérente.<br />
+<strong>Implications :</strong> Une future évaluation par batch est indispensable ; la stabilité interne ne garantit pas la généralisation à 35–40.<br />
+<strong>Limites :</strong> Moyenne globale et moyenne des batchs diffèrent ; aucun batch 29–34/35–40.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/06_predictions_residuals/fig_03_batch_mae_hlc_all_models.png</code> — SHA-256 <code>dd64eee11456994efce6702083c08eeddf195a7f8258ac78ffd5a1a744232008</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28 ; MAE recalculée par batch.</p>
+<h3 id="figure-pred-04-biais-moyen-par-modele-et-cible">Figure PRED-04 — Biais moyen par modèle et cible</h3>
+<p><img alt="Figure PRED-04 — Biais moyen par modèle et cible" src="../../../reports/kaggle/figures/06_predictions_residuals/fig_04_bias_by_target_and_model.png" /></p>
+<p><strong>Question scientifique :</strong> Quels modèles présentent un biais systématique par cible ?<br />
+<strong>Description :</strong> Heatmap du biais moyen (prédit − réel) par modèle et cible sur validation interne.<br />
+<strong>Observations :</strong> M0 a un biais quasi nul par construction de moyenne ; M1–M5 présentent des biais variables selon les cibles, notamment sur les constantes de temps et HLC_mit.<br />
+<strong>Interprétation scientifique :</strong> M0 a un biais quasi nul ; M1–M5 montrent des biais variables selon les cibles.<br />
+<strong>Implications :</strong> Toute comparaison future doit inclure biais et NMBE par cible ; un biais nul n'est pas synonyme de faible erreur.<br />
+<strong>Limites :</strong> Biais moyen global ; hétérogénéité et queues masquées ; interne 1–28.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/06_predictions_residuals/fig_04_bias_by_target_and_model.png</code> — SHA-256 <code>c6ca3d2c088450be9579912c4b834c3eaf90c8aa46916db67504f084d28e9fa0</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28, descriptif.</p>
+<p>Les résidus sont centrés autour de zéro avec des queues et des biais variables selon les cibles ; la convention est <code>r = prédit − réel</code>. Les MAE par batch sont stables sur 1–28 mais la moyenne globale et la moyenne des MAE par batch sont distinctes. Les extrêmes ne sont pas garantis couverts par la MAE moyenne.</p>
+<h1 id="chapitre-9-coherence-physique">Chapitre 9 — Cohérence physique</h1>
+<h3 id="figure-phys-01-identite-hlc-hlc_mit-hlc_ext-m4">Figure PHYS-01 — Identité HLC = HLC_mit + HLC_ext — M4</h3>
+<p><img alt="Figure PHYS-01 — Identité HLC = HLC_mit + HLC_ext — M4" src="../../../reports/kaggle/figures/07_physical_consistency/fig_01_hlc_identity_scatter_m4.png" /></p>
+<p><strong>Question scientifique :</strong> L'identité physique HLC est-elle satisfaite par construction sur les prédictions M4 ?<br />
+<strong>Description :</strong> Scatter HLC_pred vs HLC_mit_pred + HLC_ext_pred pour M4, échantillon 5 000, validation interne.<br />
+<strong>Observations :</strong> Les points sont alignés sur la diagonale avec une précision numérique très élevée ; l'identité est construite par le modèle.<br />
+<strong>Interprétation scientifique :</strong> Les points sont alignés sur la diagonale ; l'identité est structurelle et vérifiée à la tolérance du contrat.<br />
+<strong>Implications :</strong> La cohérence physique ne doit pas être confondue avec la précision : un modèle peut être cohérent et imprécis sur une cible.<br />
+<strong>Limites :</strong> Contrôle numérique sur prédictions internes ; ne garantit pas la qualité prédictive.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/07_physical_consistency/fig_01_hlc_identity_scatter_m4.png</code> — SHA-256 <code>1dabfcf6c0833e3172a0a7a569aeceedba79d077eba3e4df02a599adadcad93b</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28.</p>
+<h3 id="figure-phys-02-distribution-des-ecarts-didentite-hlc-m4">Figure PHYS-02 — Distribution des écarts d'identité HLC — M4</h3>
+<p><img alt="Figure PHYS-02 — Distribution des écarts d'identité HLC — M4" src="../../../reports/kaggle/figures/07_physical_consistency/fig_02_hlc_identity_error_distribution_m4.png" /></p>
+<p><strong>Question scientifique :</strong> Quelle est l'amplitude des écarts numériques à l'identité HLC ?<br />
+<strong>Description :</strong> Distribution des écarts absolus |HLC_pred − (HLC_mit_pred + HLC_ext_pred)| pour M4, échelle log, tolérance 1e-3 W/K.<br />
+<strong>Observations :</strong> Les écarts sont très concentrés vers zéro, très inférieurs à la tolérance 1e-3 W/K ; l'écart maximal rapporté pour M4 est ~1.53e-05 W/K.<br />
+<strong>Interprétation scientifique :</strong> Les écarts restent très inférieurs à la tolérance du contrat (écart maximal rapporté ~1.53e-05 W/K).<br />
+<strong>Implications :</strong> La contrainte physique est prête pour la future campagne ; un contrôle de fréquence de violation sera maintenu.<br />
+<strong>Limites :</strong> Précision numérique ; ne mesure pas l'erreur de prédiction.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/07_physical_consistency/fig_02_hlc_identity_error_distribution_m4.png</code> — SHA-256 <code>7f02fd8c5f24f18a88056f62ab77156d3435df33ff2229d1ae330d2433d09a4f</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28 ; tolérance contrat 1e-3 W/K.</p>
+<h3 id="figure-phys-03-taux-de-predictions-positives-par-modele-et-cible">Figure PHYS-03 — Taux de prédictions positives par modèle et cible</h3>
+<p><img alt="Figure PHYS-03 — Taux de prédictions positives par modèle et cible" src="../../../reports/kaggle/figures/07_physical_consistency/fig_03_positivity_rates_all_models.png" /></p>
+<p><strong>Question scientifique :</strong> Les contraintes de positivité des six cibles sont-elles respectées ?<br />
+<strong>Description :</strong> Heatmap des taux de prédictions positives (%) par modèle et cible, validation interne 1–28.<br />
+<strong>Observations :</strong> Tous les modèles et toutes les cibles présentent 100 % de prédictions positives sur la validation interne.<br />
+<strong>Interprétation scientifique :</strong> 100 % des prédictions sont positives pour tous les modèles et cibles sur la validation interne.<br />
+<strong>Implications :</strong> La contrainte de positivité est respectée sur la population interne ; une surveillance reste nécessaire hors distribution.<br />
+<strong>Limites :</strong> Validation interne uniquement ; ne garantit pas la positivité sur 35–40 ou des données réelles.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/07_physical_consistency/fig_03_positivity_rates_all_models.png</code> — SHA-256 <code>0abd8e5a31ddf26d00f18af2122e58aaf94070d8498ad15cb1319c1498debec0</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28.</p>
+<p>La positivité est de <strong>100 %</strong> sur les prédictions internes M0–M5. L'identité <code>HLC = HLC_mit + HLC_ext</code> est respectée par construction avec un écart maximal interne M4 d'environ <code>1.526e-05 W/K</code> pour une tolérance de <code>1e-3 W/K</code>. La cohérence physique ne signifie pas précision prédictive. La forte corrélation historique entre <code>tau_b</code> et <code>tau_inf</code> observée dans les analyses Mission 2 limite l'attribution individualisée mais ne démontre pas une impossibilité physique d'identification.</p>
+<h1 id="chapitre-10-mission-2">Chapitre 10 — Mission 2</h1>
+<p>Mission 2 regroupe les analyses descriptives A–J sur la table analytique interne (140 000 lignes × 44 colonnes) : <strong>M3 GRU v6</strong> et <strong>M4 CNNGru</strong>. Les 12 figures sont réutilisées telles quelles depuis les campagnes validées (copies sans modification). L'analyse <code>reports/m2_scientific_analysis</code> sur les batches <strong>29–34</strong> est un protocole historique distinct et n'est pas fusionnée ici.</p>
+<h3 id="figure-m2-m4-01-mission-2-m4-fig_01_correlations_abs_error_spearman">Figure M2-M4-01 — Mission 2 (M4) — fig_01_correlations_abs_error_spearman</h3>
+<p><img alt="Figure M2-M4-01 — Mission 2 (M4) — fig_01_correlations_abs_error_spearman" src="../../../reports/kaggle/figures/08_mission2/m4_fig_01_correlations_abs_error_spearman.png" /></p>
+<p><strong>Question scientifique :</strong> Relations entre features de sollicitation et erreurs absolues (corrélations de Spearman, tests BH).<br />
+<strong>Description :</strong> Mission 2 (M4) — fig_01_correlations_abs_error_spearman — Mission 2 M4, validation interne 1–28, analyses descriptives A–J.<br />
+<strong>Observations :</strong> Les corrélations significatives restent faibles à modérées ; des features énergétiques/temporelles ressortent pour certaines cibles, avec multiplicité contrôlée par BH. Pour M4 : 648 tests de corrélation, 106 significatifs après BH.<br />
+<strong>Interprétation scientifique :</strong> Les features de sollicitation peuvent moduler l'erreur, sans démontrer de causalité ; laForce des associations varie selon le modèle et la cible.<br />
+<strong>Implications :</strong> À exploiter comme pistes descriptives de sous-populations, pas comme règles causales.<br />
+<strong>Limites :</strong> Analyse descriptive sur 140 000 lignes internes 1–28 ; tests multiples ; 8 figures par modèle archivées. Figure réutilisée telle quelle depuis un manifeste validé.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/08_mission2/m4_fig_01_correlations_abs_error_spearman.png</code> — SHA-256 <code>043adc4e4ed51cb590f000813aeb817e317525790eb7a5915658e67e27c35694</code> — statut <code>REUSED_VALIDATED</code> — protocole : Mission 2 interne split 1–28, descriptif, causal_claim=false.</p>
+<h3 id="figure-m2-m4-02-mission-2-m4-fig_02_error_matrices_6x6">Figure M2-M4-02 — Mission 2 (M4) — fig_02_error_matrices_6x6</h3>
+<p><img alt="Figure M2-M4-02 — Mission 2 (M4) — fig_02_error_matrices_6x6" src="../../../reports/kaggle/figures/08_mission2/m4_fig_02_error_matrices_6x6.png" /></p>
+<p><strong>Question scientifique :</strong> Relations entre features de sollicitation et erreurs absolues (corrélations de Spearman, tests BH).<br />
+<strong>Description :</strong> Mission 2 (M4) — fig_02_error_matrices_6x6 — Mission 2 M4, validation interne 1–28, analyses descriptives A–J.<br />
+<strong>Observations :</strong> Les corrélations significatives restent faibles à modérées ; des features énergétiques/temporelles ressortent pour certaines cibles, avec multiplicité contrôlée par BH. Pour M4 : 648 tests de corrélation, 106 significatifs après BH.<br />
+<strong>Interprétation scientifique :</strong> Les features de sollicitation peuvent moduler l'erreur, sans démontrer de causalité ; laForce des associations varie selon le modèle et la cible.<br />
+<strong>Implications :</strong> À exploiter comme pistes descriptives de sous-populations, pas comme règles causales.<br />
+<strong>Limites :</strong> Analyse descriptive sur 140 000 lignes internes 1–28 ; tests multiples ; 8 figures par modèle archivées. Figure réutilisée telle quelle depuis un manifeste validé.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/08_mission2/m4_fig_02_error_matrices_6x6.png</code> — SHA-256 <code>7bc7a5d740962de53c0111d395f9bccc2f3a00a8b9aa3b78ebb593011b93211d</code> — statut <code>REUSED_VALIDATED</code> — protocole : Mission 2 interne split 1–28, descriptif, causal_claim=false.</p>
+<h3 id="figure-m2-m4-03-mission-2-m4-fig_03_quintiles_t_int_mean">Figure M2-M4-03 — Mission 2 (M4) — fig_03_quintiles_T_int_mean</h3>
+<p><img alt="Figure M2-M4-03 — Mission 2 (M4) — fig_03_quintiles_T_int_mean" src="../../../reports/kaggle/figures/08_mission2/m4_fig_03_quintiles_T_int_mean.png" /></p>
+<p><strong>Question scientifique :</strong> Relations entre features de sollicitation et erreurs absolues (corrélations de Spearman, tests BH).<br />
+<strong>Description :</strong> Mission 2 (M4) — fig_03_quintiles_T_int_mean — Mission 2 M4, validation interne 1–28, analyses descriptives A–J.<br />
+<strong>Observations :</strong> Les corrélations significatives restent faibles à modérées ; des features énergétiques/temporelles ressortent pour certaines cibles, avec multiplicité contrôlée par BH. Pour M4 : 648 tests de corrélation, 106 significatifs après BH.<br />
+<strong>Interprétation scientifique :</strong> Les features de sollicitation peuvent moduler l'erreur, sans démontrer de causalité ; laForce des associations varie selon le modèle et la cible.<br />
+<strong>Implications :</strong> À exploiter comme pistes descriptives de sous-populations, pas comme règles causales.<br />
+<strong>Limites :</strong> Analyse descriptive sur 140 000 lignes internes 1–28 ; tests multiples ; 8 figures par modèle archivées. Figure réutilisée telle quelle depuis un manifeste validé.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/08_mission2/m4_fig_03_quintiles_T_int_mean.png</code> — SHA-256 <code>c0ceb0ccf33790ecb1317c762704978f4878fbd057481e9f0907014f3a63454d</code> — statut <code>REUSED_VALIDATED</code> — protocole : Mission 2 interne split 1–28, descriptif, causal_claim=false.</p>
+<h3 id="figure-m2-m4-04-mission-2-m4-fig_04_batch_relative_mae">Figure M2-M4-04 — Mission 2 (M4) — fig_04_batch_relative_mae</h3>
+<p><img alt="Figure M2-M4-04 — Mission 2 (M4) — fig_04_batch_relative_mae" src="../../../reports/kaggle/figures/08_mission2/m4_fig_04_batch_relative_mae.png" /></p>
+<p><strong>Question scientifique :</strong> Relations entre features de sollicitation et erreurs absolues (corrélations de Spearman, tests BH).<br />
+<strong>Description :</strong> Mission 2 (M4) — fig_04_batch_relative_mae — Mission 2 M4, validation interne 1–28, analyses descriptives A–J.<br />
+<strong>Observations :</strong> Les corrélations significatives restent faibles à modérées ; des features énergétiques/temporelles ressortent pour certaines cibles, avec multiplicité contrôlée par BH. Pour M4 : 648 tests de corrélation, 106 significatifs après BH.<br />
+<strong>Interprétation scientifique :</strong> Les features de sollicitation peuvent moduler l'erreur, sans démontrer de causalité ; laForce des associations varie selon le modèle et la cible.<br />
+<strong>Implications :</strong> À exploiter comme pistes descriptives de sous-populations, pas comme règles causales.<br />
+<strong>Limites :</strong> Analyse descriptive sur 140 000 lignes internes 1–28 ; tests multiples ; 8 figures par modèle archivées. Figure réutilisée telle quelle depuis un manifeste validé.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/08_mission2/m4_fig_04_batch_relative_mae.png</code> — SHA-256 <code>990c94102c7f1f853078bbe889c4f51ea86be6b01ff31a4dc5cce7ed8c07d643</code> — statut <code>REUSED_VALIDATED</code> — protocole : Mission 2 interne split 1–28, descriptif, causal_claim=false.</p>
+<h3 id="figure-m2-m4-05-mission-2-m4-fig_05_pareto_batches">Figure M2-M4-05 — Mission 2 (M4) — fig_05_pareto_batches</h3>
+<p><img alt="Figure M2-M4-05 — Mission 2 (M4) — fig_05_pareto_batches" src="../../../reports/kaggle/figures/08_mission2/m4_fig_05_pareto_batches.png" /></p>
+<p><strong>Question scientifique :</strong> Relations entre features de sollicitation et erreurs absolues (corrélations de Spearman, tests BH).<br />
+<strong>Description :</strong> Mission 2 (M4) — fig_05_pareto_batches — Mission 2 M4, validation interne 1–28, analyses descriptives A–J.<br />
+<strong>Observations :</strong> Les corrélations significatives restent faibles à modérées ; des features énergétiques/temporelles ressortent pour certaines cibles, avec multiplicité contrôlée par BH. Pour M4 : 648 tests de corrélation, 106 significatifs après BH.<br />
+<strong>Interprétation scientifique :</strong> Les features de sollicitation peuvent moduler l'erreur, sans démontrer de causalité ; laForce des associations varie selon le modèle et la cible.<br />
+<strong>Implications :</strong> À exploiter comme pistes descriptives de sous-populations, pas comme règles causales.<br />
+<strong>Limites :</strong> Analyse descriptive sur 140 000 lignes internes 1–28 ; tests multiples ; 8 figures par modèle archivées. Figure réutilisée telle quelle depuis un manifeste validé.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/08_mission2/m4_fig_05_pareto_batches.png</code> — SHA-256 <code>f9b42dca4b00568a7f469582cbae0ddc995cde5d88cf9c0acf0e7e33c3667c60</code> — statut <code>REUSED_VALIDATED</code> — protocole : Mission 2 interne split 1–28, descriptif, causal_claim=false.</p>
+<h3 id="figure-m2-m4-06-mission-2-m4-fig_06_identifiability_summary">Figure M2-M4-06 — Mission 2 (M4) — fig_06_identifiability_summary</h3>
+<p><img alt="Figure M2-M4-06 — Mission 2 (M4) — fig_06_identifiability_summary" src="../../../reports/kaggle/figures/08_mission2/m4_fig_06_identifiability_summary.png" /></p>
+<p><strong>Question scientifique :</strong> Relations entre features de sollicitation et erreurs absolues (corrélations de Spearman, tests BH).<br />
+<strong>Description :</strong> Mission 2 (M4) — fig_06_identifiability_summary — Mission 2 M4, validation interne 1–28, analyses descriptives A–J.<br />
+<strong>Observations :</strong> Les corrélations significatives restent faibles à modérées ; des features énergétiques/temporelles ressortent pour certaines cibles, avec multiplicité contrôlée par BH. Pour M4 : 648 tests de corrélation, 106 significatifs après BH.<br />
+<strong>Interprétation scientifique :</strong> Les features de sollicitation peuvent moduler l'erreur, sans démontrer de causalité ; laForce des associations varie selon le modèle et la cible.<br />
+<strong>Implications :</strong> À exploiter comme pistes descriptives de sous-populations, pas comme règles causales.<br />
+<strong>Limites :</strong> Analyse descriptive sur 140 000 lignes internes 1–28 ; tests multiples ; 8 figures par modèle archivées. Figure réutilisée telle quelle depuis un manifeste validé.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/08_mission2/m4_fig_06_identifiability_summary.png</code> — SHA-256 <code>6c622f0d02ae3fc7cfff4da8a0e77aaf88ea257c59bea4d1efbd80ff18774f45</code> — statut <code>REUSED_VALIDATED</code> — protocole : Mission 2 interne split 1–28, descriptif, causal_claim=false.</p>
+<h3 id="figure-m2-m3v6-01-mission-2-m3v6-fig_01_correlations_abs_error_spearman">Figure M2-M3V6-01 — Mission 2 (M3v6) — fig_01_correlations_abs_error_spearman</h3>
+<p><img alt="Figure M2-M3V6-01 — Mission 2 (M3v6) — fig_01_correlations_abs_error_spearman" src="../../../reports/kaggle/figures/08_mission2/m3v6_fig_01_correlations_abs_error_spearman.png" /></p>
+<p><strong>Question scientifique :</strong> Relations entre features de sollicitation et erreurs absolues (corrélations de Spearman, tests BH).<br />
+<strong>Description :</strong> Mission 2 (M3v6) — fig_01_correlations_abs_error_spearman — Mission 2 M3v6, validation interne 1–28, analyses descriptives A–J.<br />
+<strong>Observations :</strong> Les corrélations significatives restent faibles à modérées ; des features énergétiques/temporelles ressortent pour certaines cibles, avec multiplicité contrôlée par BH. Pour M3v6 : 648 tests de corrélation, 104 significatifs après BH.<br />
+<strong>Interprétation scientifique :</strong> Les features de sollicitation peuvent moduler l'erreur, sans démontrer de causalité ; laForce des associations varie selon le modèle et la cible.<br />
+<strong>Implications :</strong> À exploiter comme pistes descriptives de sous-populations, pas comme règles causales.<br />
+<strong>Limites :</strong> Analyse descriptive sur 140 000 lignes internes 1–28 ; tests multiples ; 8 figures par modèle archivées. Figure réutilisée telle quelle depuis un manifeste validé.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/08_mission2/m3v6_fig_01_correlations_abs_error_spearman.png</code> — SHA-256 <code>8164b71ecad1160bf1f5b0d132b8cd5b5eb7276637c2ea5a63cbaef7693945a7</code> — statut <code>REUSED_VALIDATED</code> — protocole : Mission 2 interne split 1–28, descriptif, causal_claim=false.</p>
+<h3 id="figure-m2-m3v6-02-mission-2-m3v6-fig_02_error_matrices_6x6">Figure M2-M3V6-02 — Mission 2 (M3v6) — fig_02_error_matrices_6x6</h3>
+<p><img alt="Figure M2-M3V6-02 — Mission 2 (M3v6) — fig_02_error_matrices_6x6" src="../../../reports/kaggle/figures/08_mission2/m3v6_fig_02_error_matrices_6x6.png" /></p>
+<p><strong>Question scientifique :</strong> Relations entre features de sollicitation et erreurs absolues (corrélations de Spearman, tests BH).<br />
+<strong>Description :</strong> Mission 2 (M3v6) — fig_02_error_matrices_6x6 — Mission 2 M3v6, validation interne 1–28, analyses descriptives A–J.<br />
+<strong>Observations :</strong> Les corrélations significatives restent faibles à modérées ; des features énergétiques/temporelles ressortent pour certaines cibles, avec multiplicité contrôlée par BH. Pour M3v6 : 648 tests de corrélation, 104 significatifs après BH.<br />
+<strong>Interprétation scientifique :</strong> Les features de sollicitation peuvent moduler l'erreur, sans démontrer de causalité ; laForce des associations varie selon le modèle et la cible.<br />
+<strong>Implications :</strong> À exploiter comme pistes descriptives de sous-populations, pas comme règles causales.<br />
+<strong>Limites :</strong> Analyse descriptive sur 140 000 lignes internes 1–28 ; tests multiples ; 8 figures par modèle archivées. Figure réutilisée telle quelle depuis un manifeste validé.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/08_mission2/m3v6_fig_02_error_matrices_6x6.png</code> — SHA-256 <code>5cc8efcae5d5e3d36a26e465589e89a28b4f6b07732ef05fc4883d22eca33239</code> — statut <code>REUSED_VALIDATED</code> — protocole : Mission 2 interne split 1–28, descriptif, causal_claim=false.</p>
+<h3 id="figure-m2-m3v6-03-mission-2-m3v6-fig_03_quintiles_t_int_mean">Figure M2-M3V6-03 — Mission 2 (M3v6) — fig_03_quintiles_T_int_mean</h3>
+<p><img alt="Figure M2-M3V6-03 — Mission 2 (M3v6) — fig_03_quintiles_T_int_mean" src="../../../reports/kaggle/figures/08_mission2/m3v6_fig_03_quintiles_T_int_mean.png" /></p>
+<p><strong>Question scientifique :</strong> Relations entre features de sollicitation et erreurs absolues (corrélations de Spearman, tests BH).<br />
+<strong>Description :</strong> Mission 2 (M3v6) — fig_03_quintiles_T_int_mean — Mission 2 M3v6, validation interne 1–28, analyses descriptives A–J.<br />
+<strong>Observations :</strong> Les corrélations significatives restent faibles à modérées ; des features énergétiques/temporelles ressortent pour certaines cibles, avec multiplicité contrôlée par BH. Pour M3v6 : 648 tests de corrélation, 104 significatifs après BH.<br />
+<strong>Interprétation scientifique :</strong> Les features de sollicitation peuvent moduler l'erreur, sans démontrer de causalité ; laForce des associations varie selon le modèle et la cible.<br />
+<strong>Implications :</strong> À exploiter comme pistes descriptives de sous-populations, pas comme règles causales.<br />
+<strong>Limites :</strong> Analyse descriptive sur 140 000 lignes internes 1–28 ; tests multiples ; 8 figures par modèle archivées. Figure réutilisée telle quelle depuis un manifeste validé.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/08_mission2/m3v6_fig_03_quintiles_T_int_mean.png</code> — SHA-256 <code>ad3cdfaecaa8e090a67237f91117d3dd84886028920d9f8a10a380fa54045330</code> — statut <code>REUSED_VALIDATED</code> — protocole : Mission 2 interne split 1–28, descriptif, causal_claim=false.</p>
+<h3 id="figure-m2-m3v6-04-mission-2-m3v6-fig_04_batch_relative_mae">Figure M2-M3V6-04 — Mission 2 (M3v6) — fig_04_batch_relative_mae</h3>
+<p><img alt="Figure M2-M3V6-04 — Mission 2 (M3v6) — fig_04_batch_relative_mae" src="../../../reports/kaggle/figures/08_mission2/m3v6_fig_04_batch_relative_mae.png" /></p>
+<p><strong>Question scientifique :</strong> Relations entre features de sollicitation et erreurs absolues (corrélations de Spearman, tests BH).<br />
+<strong>Description :</strong> Mission 2 (M3v6) — fig_04_batch_relative_mae — Mission 2 M3v6, validation interne 1–28, analyses descriptives A–J.<br />
+<strong>Observations :</strong> Les corrélations significatives restent faibles à modérées ; des features énergétiques/temporelles ressortent pour certaines cibles, avec multiplicité contrôlée par BH. Pour M3v6 : 648 tests de corrélation, 104 significatifs après BH.<br />
+<strong>Interprétation scientifique :</strong> Les features de sollicitation peuvent moduler l'erreur, sans démontrer de causalité ; laForce des associations varie selon le modèle et la cible.<br />
+<strong>Implications :</strong> À exploiter comme pistes descriptives de sous-populations, pas comme règles causales.<br />
+<strong>Limites :</strong> Analyse descriptive sur 140 000 lignes internes 1–28 ; tests multiples ; 8 figures par modèle archivées. Figure réutilisée telle quelle depuis un manifeste validé.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/08_mission2/m3v6_fig_04_batch_relative_mae.png</code> — SHA-256 <code>3a204dfceebe7f4c481670c8dfa8f3184d4d78b7595f496468f589a931bfc134</code> — statut <code>REUSED_VALIDATED</code> — protocole : Mission 2 interne split 1–28, descriptif, causal_claim=false.</p>
+<h3 id="figure-m2-m3v6-05-mission-2-m3v6-fig_05_pareto_batches">Figure M2-M3V6-05 — Mission 2 (M3v6) — fig_05_pareto_batches</h3>
+<p><img alt="Figure M2-M3V6-05 — Mission 2 (M3v6) — fig_05_pareto_batches" src="../../../reports/kaggle/figures/08_mission2/m3v6_fig_05_pareto_batches.png" /></p>
+<p><strong>Question scientifique :</strong> Relations entre features de sollicitation et erreurs absolues (corrélations de Spearman, tests BH).<br />
+<strong>Description :</strong> Mission 2 (M3v6) — fig_05_pareto_batches — Mission 2 M3v6, validation interne 1–28, analyses descriptives A–J.<br />
+<strong>Observations :</strong> Les corrélations significatives restent faibles à modérées ; des features énergétiques/temporelles ressortent pour certaines cibles, avec multiplicité contrôlée par BH. Pour M3v6 : 648 tests de corrélation, 104 significatifs après BH.<br />
+<strong>Interprétation scientifique :</strong> Les features de sollicitation peuvent moduler l'erreur, sans démontrer de causalité ; laForce des associations varie selon le modèle et la cible.<br />
+<strong>Implications :</strong> À exploiter comme pistes descriptives de sous-populations, pas comme règles causales.<br />
+<strong>Limites :</strong> Analyse descriptive sur 140 000 lignes internes 1–28 ; tests multiples ; 8 figures par modèle archivées. Figure réutilisée telle quelle depuis un manifeste validé.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/08_mission2/m3v6_fig_05_pareto_batches.png</code> — SHA-256 <code>678eab5e847b89db7a0998c91cf3d8f0c9205db6c932d4ee3732fe374e41c1c3</code> — statut <code>REUSED_VALIDATED</code> — protocole : Mission 2 interne split 1–28, descriptif, causal_claim=false.</p>
+<h3 id="figure-m2-m3v6-06-mission-2-m3v6-fig_06_identifiability_summary">Figure M2-M3V6-06 — Mission 2 (M3v6) — fig_06_identifiability_summary</h3>
+<p><img alt="Figure M2-M3V6-06 — Mission 2 (M3v6) — fig_06_identifiability_summary" src="../../../reports/kaggle/figures/08_mission2/m3v6_fig_06_identifiability_summary.png" /></p>
+<p><strong>Question scientifique :</strong> Relations entre features de sollicitation et erreurs absolues (corrélations de Spearman, tests BH).<br />
+<strong>Description :</strong> Mission 2 (M3v6) — fig_06_identifiability_summary — Mission 2 M3v6, validation interne 1–28, analyses descriptives A–J.<br />
+<strong>Observations :</strong> Les corrélations significatives restent faibles à modérées ; des features énergétiques/temporelles ressortent pour certaines cibles, avec multiplicité contrôlée par BH. Pour M3v6 : 648 tests de corrélation, 104 significatifs après BH.<br />
+<strong>Interprétation scientifique :</strong> Les features de sollicitation peuvent moduler l'erreur, sans démontrer de causalité ; laForce des associations varie selon le modèle et la cible.<br />
+<strong>Implications :</strong> À exploiter comme pistes descriptives de sous-populations, pas comme règles causales.<br />
+<strong>Limites :</strong> Analyse descriptive sur 140 000 lignes internes 1–28 ; tests multiples ; 8 figures par modèle archivées. Figure réutilisée telle quelle depuis un manifeste validé.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/08_mission2/m3v6_fig_06_identifiability_summary.png</code> — SHA-256 <code>0c44cc84a40a127a5f7bd7e1ee4ee385697a20222678a8c6576eb6c97628818e</code> — statut <code>REUSED_VALIDATED</code> — protocole : Mission 2 interne split 1–28, descriptif, causal_claim=false.</p>
+<p>Synthèse : 648 tests de corrélation |erreur| pour M3 v6 (<code>104</code> significatifs après BH) et analyses analogues M4 ; les associations restent descriptives et faibles à modérées. Les figures de quintiles, Pareto, stabilité par batch et identifiabilité documentent la variabilité interne, sans preuve causale. <code>causal_claim=false</code>, <code>test_batches_accessed=false</code>.</p>
+<h1 id="chapitre-11-shap-et-captum">Chapitre 11 — SHAP et Captum</h1>
+<p>Campagne archivée <strong>p29 v2</strong> : <code>27</code> tentatives, <strong><code>24</code> succès</strong>, <strong><code>3</code> échecs</strong> <code>shap_deep</code> (M3/M4/M5) pour cause de <code>background requis pour shap_deep</code>, <code>device=cpu</code>, <code>sample_size=8</code>, <code>seed=42</code>, <code>window_size=10</code>. La campagne p29 v1 (15 succès / 27, échecs multiples) est historique et distincte. Aucune nouvelle campagne n'a été exécutée.</p>
+<h3 id="figure-explai-01-importance-globale-moyenne-par-methode-et-cible-p29-v2">Figure EXPLAI-01 — Importance globale moyenne par méthode et cible — p29 v2</h3>
+<p><img alt="Figure EXPLAI-01 — Importance globale moyenne par méthode et cible — p29 v2" src="../../../reports/kaggle/figures/09_explainability/fig_01_global_importance_method_target.png" /></p>
+<p><strong>Question scientifique :</strong> Quelles méthodes d'attribution produisent les plus fortes amplitudes moyennes par modèle et cible ?<br />
+<strong>Description :</strong> Heatmaps de l'importance moyenne <code>mean_abs</code> par méthode, modèle (M3/M4/M5) et cible à partir de p29 v2 (8 échantillons).<br />
+<strong>Observations :</strong> Les amplitudes varient fortement selon la méthode et la cible ; <code>shap_deep</code> est absent car 3 tentatives ont échoué ; les autres méthodes Captum/SHAP sont représentées.<br />
+<strong>Interprétation scientifique :</strong> Les amplitudes varient fortement selon méthode/cible ; <code>shap_deep</code> est absent car 3 échecs (background requis).<br />
+<strong>Implications :</strong> L'explicabilité doit être présentée par méthode et par cible, comme analyse descriptive de sensibilité ; elle ne doit pas être utilisée comme preuve causale.<br />
+<strong>Limites :</strong> 8 échantillons, device CPU, échecs shap_deep non contournés ; attribution HLC dérivée et non indépendante.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/09_explainability/fig_01_global_importance_method_target.png</code> — SHA-256 <code>8afdc348cd91335759f5e41555f9fc6c6e7cf65e4f8fed368e465556f401baaf</code> — statut <code>GENERATED_ARCHIVE_SOURCE</code> — protocole : Campagne p29 v2 archivée, device=cpu, sample_size=8, seed=42 ; aucune nouvelle inférence.</p>
+<h3 id="figure-explai-02-profils-temporels-integrated-gradients-hlc_mit">Figure EXPLAI-02 — Profils temporels Integrated Gradients (HLC_mit)</h3>
+<p><img alt="Figure EXPLAI-02 — Profils temporels Integrated Gradients (HLC_mit)" src="../../../reports/kaggle/figures/09_explainability/fig_02_integrated_gradients_temporal_profiles.png" /></p>
+<p><strong>Question scientifique :</strong> Où les attributions Integrated Gradients se concentrent-elles dans la fenêtre temporelle pour HLC_mit ?<br />
+<strong>Description :</strong> Profils temporels moyens |attribution| Integrated Gradients pour la cible HLC_mit, canaux T_int/U, modèles M3/M4/M5.<br />
+<strong>Observations :</strong> Les profils montrent une concentration temporelle variable selon le modèle et le canal ; les amplitudes sont plus marquées sur certaines portions de la fenêtre de 8 h.<br />
+<strong>Interprétation scientifique :</strong> Les profils montrent la localisation temporelle des attributions ; les amplitudes restent dépendantes de l'échelle et de l'échantillon.<br />
+<strong>Implications :</strong> Une analyse de stabilité et de dépendance temporelle pourrait guider l'ingénierie de features, sans conclure causalement.<br />
+<strong>Limites :</strong> Méthode unique (IG), 8 échantillons, photos d'archives p29 v2 ; aucune nouvelle exécution.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/09_explainability/fig_02_integrated_gradients_temporal_profiles.png</code> — SHA-256 <code>ff9c7e91245bcf748b3c377d583510373860ed93163a90d68baac8ce60c2acf0</code> — statut <code>GENERATED_ARCHIVE_SOURCE</code> — protocole : p29 v2 archivé, device=cpu, seed=42 ; agrégation illustrative.</p>
+<h3 id="figure-explai-03-couverture-des-methodes-dexplicabilite-p29-v2">Figure EXPLAI-03 — Couverture des méthodes d'explicabilité — p29 v2</h3>
+<p><img alt="Figure EXPLAI-03 — Couverture des méthodes d'explicabilité — p29 v2" src="../../../reports/kaggle/figures/09_explainability/fig_03_campaign_method_coverage_status.png" /></p>
+<p><strong>Question scientifique :</strong> Quelles méthodes ont réellement réussi lors de la campagne p29 v2 archivée ?<br />
+<strong>Description :</strong> Barres de couverture des méthodes d'explicabilité p29 v2 : succès et échecs par méthode.<br />
+<strong>Observations :</strong> 27 tentatives au total : 24 succès et 3 échecs, tous concentrés sur <code>shap_deep</code> pour M3/M4/M5 (<code>background requis</code>).<br />
+<strong>Interprétation scientifique :</strong> Toutes les méthodes réussissent sauf <code>shap_deep</code> (3 échecs M3/M4/M5 dus à l'absence de background).<br />
+<strong>Implications :</strong> Toute comparaison SHAP future devra fournir un background ou rester limitée aux méthodes disponibles ; aucune imputation de résultats manquants.<br />
+<strong>Limites :</strong> Archives uniquement ; pas de nouvelles exécutions ; HLC dérivé ; pas de causalité.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/09_explainability/fig_03_campaign_method_coverage_status.png</code> — SHA-256 <code>5c1d0c1b3f9f122cd880684d15325a1db5a12222cac5e9c2fdac7595cab6816e</code> — statut <code>GENERATED_ARCHIVE_SOURCE</code> — protocole : Campagne archivée : 27 tentatives, 24 succès, 3 échecs shap_deep.</p>
+<p>Les attributions sont des sensibilités descriptives : l'attribution de <code>HLC</code> est dérivée de <code>HLC_mit + HLC_ext</code> et non indépendante ; les échelles entre méthodes ne sont pas directement comparables ; aucune preuve causale ne peut être tirée. Les échecs <code>shap_deep</code> ne sont ni masqués ni imputés.</p>
+<h1 id="chapitre-12-synthese-globale">Chapitre 12 — Synthèse globale</h1>
+<h3 id="figure-dash-01-dashboard-global-interne-coenergy">Figure DASH-01 — Dashboard global interne CoEnergy</h3>
+<p><img alt="Figure DASH-01 — Dashboard global interne CoEnergy" src="../../../reports/kaggle/figures/10_global_dashboard/fig_01_global_dashboard_internal.png" /></p>
+<p><strong>Question scientifique :</strong> Quel est l'état synthétique vérifié des modèles, de la physique, de la Mission 2 et des limites ?<br />
+<strong>Description :</strong> Dashboard de synthèse interne : MAE/R² HLC M0–M5, complexité, statut des runs/gates et limites.<br />
+<strong>Observations :</strong> M4 est le meilleur descriptif interne (MAE HLC 20.87 W/K, R² 0.632) ; M0 est la baseline ; les gates de release sont bloquées et le test final n'est pas exécuté.<br />
+<strong>Interprétation scientifique :</strong> M4 est le meilleur descriptif interne (MAE HLC 20.87 W/K, R² 0.632) sans sélection officielle ; la validation indépendante reste bloquée.<br />
+<strong>Implications :</strong> Le dashboard sert de synthèse pédagogique et non de preuve de généralisation ; les prochaines étapes sont la décision G05, P14/G07 et la campagne finale.<br />
+<strong>Limites :</strong> Synthèse interne 1–28 ; M0 sans historique ; Optuna/SHAP Deep/final absents.<br />
+<strong>Provenance :</strong> <code>reports/kaggle/figures/10_global_dashboard/fig_01_global_dashboard_internal.png</code> — SHA-256 <code>d4b1f5adc9c09646a8057744c8f841160eb64761e0c36d96ac68d6f12a37ffb2</code> — statut <code>GENERATED_VALIDATED</code> — protocole : Validation interne 1–28 uniquement ; aucun test final 35–40.</p>
+<p>Synthèse transversale : six modèles entraînés et vérifiés, évaluation interne descriptive sur 140 000 lignes, M4 meilleur descriptif interne sans sélection officielle, contraintes physiques respectées, explicabilité partielle et Mission 2 descriptive. <strong>Toutes les conclusions restent internes</strong> : le test 35–40 n'est pas exécuté et la release reste <code>BLOCKED</code> (G05 <code>PASS_WITH_WARNINGS</code>, G07 <code>FAIL</code>, G10 <code>BLOCKED</code>, G15 <code>NOT_EXECUTED</code> ; autorisation <code>NOT_GRANTED</code>).</p>
+<h1 id="chapitre-13-limites-et-perspectives">Chapitre 13 — Limites et perspectives</h1>
+<p><strong>Limites scientifiques</strong> :</p>
+<ul>
+<li>Validation interne uniquement (split <code>row_random</code> 1–28) ; aucune généralisation indépendante établie ; le test 35–40 reste verrouillé (<code>NOT_EXECUTED_BLOCKED</code>).</li>
+<li>Identifiabilité : <code>HLC_mit</code> difficile à prédire seul (R² interne M4 <code>0.208</code>), colinéarité forte des features de sollicitation (18 features, rang 14 dans l'analyse historique), <code>tau_b</code>/<code>tau_inf</code> corrélés ; pas de preuve de non-identifiabilité physique absolue.</li>
+<li>Biais et dispersion : biais variables selon les cibles ; queues d'erreur et extrêmes imparfaitement couverts par les métriques moyennes.</li>
+<li>Mission 2 et explicabilité descriptives, sans causalité ; 3 échecs <code>shap_deep</code> non contournés.</li>
+<li>Divergence de procédure : M0/M1 libellés <code>local_cpu</code> mais archives Kaggle CPU (Python 3.13.18/torch 2.11.0+cpu) ; M2 coquille de boîtier historique ; G05 <code>PASS_WITH_WARNINGS</code> sur l'identité historique M4 ; proposition v002 non activée.</li>
+</ul>
+<p><strong>Limites techniques</strong> :</p>
+<ul>
+<li>Historique d'entraînement M0 indisponible (aucune courbe M0 fabriquée) ; une seule seed 42 ; déterminisme GPU non garanti.</li>
+<li>Optuna non exécuté (<code>BLOCKED_GPU_QUOTA_AND_BUDGET</code>, <code>ABANDONED_OUT_OF_SCOPE</code>) ; multi-seeds/Deep Ensemble non exécutés ; exécution Kaggle réelle du notebook final non réalisée.</li>
+<li>107 figures historiques non vérifiées par hash de figure (inventoriées et exclues du rapport) ; 12 figures Mission 2 réutilisées depuis manifestes validés ; doublons exacts conservés sans suppression.</li>
+<li>Aucune donnée 35–40 ni dataset final accédé ; aucune sélection officielle de release prononcée.</li>
+</ul>
+<p><strong>Perspectives</strong> : décision humaine sur G05, implémentation/test G07/P14, réévaluation complète G01–G15, puis campagne indépendante séparée selon <code>docs/reports/phase_g_preregistration/future_campaign_execution_plan.md</code> ; aucune modification des critères après observation.</p>
+<h1 id="chapitre-14-conclusion-scientifique">Chapitre 14 — Conclusion scientifique</h1>
+<ol>
+<li><strong>Ce que montrent réellement les expériences</strong> : sur la validation interne 1–28, les six modèles prédisent les paramètres thermiques avec des performances variables ; M4 obtient les meilleures métriques descriptives mais aucune validation indépendante n'existe.</li>
+<li><strong>Cibles les plus difficiles</strong> : <code>HLC_mit</code> (R² interne M4 <code>0.208</code>) et les constantes de temps, en particulier la répartition interne/externe de HLC ; <code>HLC_ext</code> est la mieux prédite (R² <code>0.913</code>).</li>
+<li><strong>Différences entre architectures</strong> : M0 baseline est la plus faible ; M1 MLP améliore mais reste en retrait ; les architectures séquentielles M2–M5 améliorent HLC ; M4 CNN1D-GRU offre le meilleur compromis descriptif interne avec 19 557 paramètres.</li>
+<li><strong>Contraintes physiques</strong> : positivité 100 % et identité <code>HLC = HLC_mit + HLC_ext</code> respectée à la tolérance, par construction ; ce n'est pas une preuve de précision.</li>
+<li><strong>Limites d'identifiabilité</strong> : colinéarité forte des features, difficulté sur <code>HLC_mit</code>, corrélation <code>tau_b</code>/<code>tau_inf</code>, dépendance algébrique des erreurs HLC — limites descriptives et non preuves d'impossibilité.</li>
+<li><strong>Explicabilité</strong> : p29 v2 montre des différences d'attributions selon méthodes/modèles/cibles ; <code>shap_deep</code> indisponible (3 échecs) ; HLC dérivé ; aucune causalité.</li>
+<li><strong>Expériences nécessaires</strong> : décision humaine G05, mécanisme officiel P14/G07, réévaluation des gates, puis campagne indépendante M0–M5 pré-enregistrée sur 35–40 sans réentraînement ni sélection rétroactive ; aucune extrapolation n'est possible aujourd'hui.</li>
+</ol>
+<h1 id="glossaire">Glossaire</h1>
+<ul>
+<li><strong>HLC</strong> : coefficient global de déperdition thermique (W/K), reconstruit comme <code>HLC_mit + HLC_ext</code>.</li>
+<li><strong>HLC_mit / HLC_ext</strong> : composantes interne/externe de HLC (W/K).</li>
+<li><strong>tau_b, tau_n, tau_inf</strong> : constantes de temps (heures dans le dépôt).</li>
+<li><strong>internal_v001</strong> : split interne row_random 90/10 seed 42 sur batches 1–28 (1 260 000 train / 140 000 validation).</li>
+<li><strong>features_30_v002</strong> : contrat de 30 features (16 statistiques, 8 temporelles, 4 chauffage, 2 physiques).</li>
+<li><strong>MAE / RMSE / R² / NMBE / biais</strong> : métriques internes définies dans <code>docs/reports/phase_g_preregistration/metric_definitions.json</code>.</li>
+<li><strong>Gates G01–G15</strong> : conditions de release ; état actuel <code>{'PASS': 11, 'PASS_WITH_WARNINGS': 1, 'FAIL': 1, 'BLOCKED': 1, 'NOT_EXECUTED': 1}</code> ; release <code>BLOCKED</code>.</li>
+<li><strong>P14</strong> : garde d'accès test ; <code>P14_ACCESS_IMPLEMENTED=false</code>, aucun accès 35–40.</li>
+<li><strong>Mission 2</strong> : analyses descriptives A–J sur table analytique interne ; <code>causal_claim=false</code>.</li>
+<li><strong>p29 v2</strong> : campagne d'explicabilité Captum/SHAP archivée (27 tentatives, 24 succès, 3 échecs shap_deep).</li>
+</ul>
+<h1 id="annexe-a-inventaire-des-figures-et-couverture">Annexe A — Inventaire des figures et couverture</h1>
+<ul>
+<li><strong>Figures primaires inventoriées</strong> (tous répertoires <code>figures/</code>, <code>reports/</code>, <code>docs/</code> hors rapports Phase G) : <strong>173</strong> ; SHA uniques : <strong>132</strong> ; groupes de doublons exacts : <strong>40</strong> (dont copies Mission 2 et courbes individuelles ; originaux conservés).</li>
+<li><strong>Figures éligibles</strong> : <strong>38</strong> ; <strong>intégrées</strong> : <strong>38</strong> ; <strong>exclues</strong> : <strong>135</strong> ; <strong>interprétées</strong> : <strong>38</strong> ; <strong>sans interprétation parmi les intégrées</strong> : 0.</li>
+<li><strong>Statuts d'inventaire</strong> :</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Statut</th>
+<th style="text-align: right;">Nombre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EXCLUDED</code></td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td><code>EXISTING_UNVERIFIED</code></td>
+<td style="text-align: right;">84</td>
+</tr>
+<tr>
+<td><code>GENERATED_ARCHIVE_SOURCE</code></td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>GENERATED_VALIDATED</code></td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td><code>REUSED_VALIDATED</code></td>
+<td style="text-align: right;">12</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>PDF compagnons</strong> : 10 exports vectoriels associés aux PNG (même figure, non recomptés).</li>
+<li><strong>Éléments manquants/bloqués</strong> : historique M0 <code>MISSING</code> ; <code>shap_deep</code> <code>BLOCKED</code> ; figures 35–40 <code>BLOCKED</code> ; Optuna <code>BLOCKED</code>.</li>
+<li>
+<p><strong>Doublons exacts (extrait)</strong> :</p>
+</li>
+<li>
+<p><code>eaef88a52043…</code> : <code>reports/5d0dcf596daa48939b758095a3f1da72/training_curves.png</code>, <code>reports/ac2d5593d7b344c6a21a2081424ad625/training_curves.png</code></p>
+</li>
+<li><code>cf0db45092f7…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__HLC__distribution.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__HLC__distribution.png</code></li>
+<li><code>74a8ae78f343…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__HLC__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__HLC__temporal_channel.png</code></li>
+<li><code>883df86482eb…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__HLC_ext__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__HLC_ext__temporal_channel.png</code></li>
+<li><code>715cb1af3538…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__HLC_mit__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__HLC_mit__temporal_channel.png</code></li>
+<li><code>312dfabe1f69…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__tau_b__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__tau_b__temporal_channel.png</code></li>
+<li><code>186dabcc8424…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__tau_inf__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__tau_inf__temporal_channel.png</code></li>
+<li><code>3b5219527d75…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__tau_n__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__tau_n__temporal_channel.png</code></li>
+<li><code>9a32c3eb869d…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__HLC__distribution.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__HLC__distribution.png</code></li>
+<li><code>89abd217286e…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__HLC__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__HLC__temporal_channel.png</code></li>
+<li><code>44b369726e12…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__HLC_ext__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__HLC_ext__temporal_channel.png</code></li>
+<li><code>05da3f349093…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__HLC_mit__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__HLC_mit__temporal_channel.png</code></li>
+<li><code>9ebfc5776962…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__tau_b__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__tau_b__temporal_channel.png</code></li>
+<li><code>76f1aade55fe…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__tau_inf__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__tau_inf__temporal_channel.png</code></li>
+<li><code>2f597122aa64…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__tau_n__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__tau_n__temporal_channel.png</code></li>
+<li><code>df4cc234af07…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__HLC__distribution.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__HLC__distribution.png</code></li>
+<li><code>21b30e374ce5…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__HLC__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__HLC__temporal_channel.png</code></li>
+<li><code>ec4fe6bd79a7…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__HLC_ext__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__HLC_ext__temporal_channel.png</code></li>
+<li><code>dc9752a50211…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__HLC_mit__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__HLC_mit__temporal_channel.png</code></li>
+<li><code>1dc88ccba29e…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__tau_b__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__tau_b__temporal_channel.png</code></li>
+<li><code>650c31517412…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__tau_inf__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__tau_inf__temporal_channel.png</code></li>
+<li><code>c1a6fc28a6b0…</code> : <code>reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__tau_n__temporal_channel.png</code>, <code>reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__tau_n__temporal_channel.png</code></li>
+<li><code>8164b71ecad1…</code> : <code>reports/kaggle/figures/08_mission2/m3v6_fig_01_correlations_abs_error_spearman.png</code>, <code>reports/kaggle/raw/p23_mission2_v6/output/mission2_complete_v001/figures/fig_01_correlations_abs_error_spearman.png</code></li>
+<li><code>5cc8efcae5d5…</code> : <code>reports/kaggle/figures/08_mission2/m3v6_fig_02_error_matrices_6x6.png</code>, <code>reports/kaggle/raw/p23_mission2_v6/output/mission2_complete_v001/figures/fig_02_error_matrices_6x6.png</code></li>
+<li><code>ad3cdfaecaa8…</code> : <code>reports/kaggle/figures/08_mission2/m3v6_fig_03_quintiles_T_int_mean.png</code>, <code>reports/kaggle/raw/p23_mission2_v6/output/mission2_complete_v001/figures/fig_03_quintiles_T_int_mean.png</code></li>
+</ul>
+<p><em>(15 autres groupes de doublons exacts dans <code>figure_inventory.json</code>.)</em></p>
+<ul>
+<li>Inventaire détaillé et interprétations : <code>docs/reports/scientific_figure_analysis/figure_inventory.json</code>, <code>figure_interpretation_catalog.json</code>.</li>
+<li><strong>Aucune figure n'a été supprimée, déplacée ou modifiée.</strong></li>
+</ul>
+<h1 id="annexe-b-sources-et-reproductibilite">Annexe B — Sources et reproductibilité</h1>
+<ul>
+<li>Source éditable : <code>docs/reports/scientific_figure_analysis/coenergy_scientific_results_report.md</code> ; PDF : <code>coenergy_scientific_results_report.pdf</code>.</li>
+<li>Script reproductible : <code>scripts/build_scientific_results_report.py</code>.</li>
+<li>Sources internes vérifiées : <code>reports/final/final_validation_report.json</code>, <code>reports/final_comparison/final_comparison.json</code>, <code>reports/final/mlflow_sqlite_validation_report.json</code>, <code>reports/kaggle/figures/figure_catalog.json</code>, <code>notebook_summary_tables.json</code>, Mission 2 M3 v6/M4, p29 v2, <code>configs/releases/coenergy_m4_release_v001.json</code>.</li>
+<li>Protocole de future campagne : <code>docs/reports/phase_g_preregistration/preregistration_protocol.md</code> et fichiers associés.</li>
+<li><strong>Aucun accès 35–40, aucun entraînement, aucune Optuna, aucune nouvelle campagne SHAP/Captum.</strong></li>
+</ul>
+</body></html>

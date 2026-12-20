@@ -1,0 +1,179 @@
+{
+ "schema_version": "coenergy_assessment_notebook_verification_v2",
+ "generated_at": "2026-12-20T11:42:59+00:00",
+ "engine": "nbclient + ipykernel (véritable kernel Jupyter via environnement UV)",
+ "jupyter_stack_available": true,
+ "jupyter_packages": [
+  "ipykernel",
+  "nbclient",
+  "nbconvert",
+  "nbformat",
+  "jupyter-client",
+  "jupyter-core"
+ ],
+ "assessment": {
+  "path": "notebooks/assessment_coenergy_final.ipynb",
+  "sha256": "187b2b3e64af28ed716933004b749b8c2a42ae3f511db7ca8d86f6479dc67983",
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "n_cells": 34,
+  "n_markdown_cells": 18,
+  "n_code_cells": 16,
+  "n_executed_ok": 16,
+  "n_errors": 0,
+  "all_code_cells_have_outputs": true,
+  "section_numbers": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16"
+  ],
+  "n_sections": 16,
+  "expected_sections": 16,
+  "imports_coenergy": [
+   "from coenergy.data.schema import INPUT_LABELS, TARGET_LABELS, CONSTRAINT_TOLERANCE",
+   "from coenergy.evaluation import release_m4 as rm4",
+   "from coenergy.evaluation.final_comparison import check_protocol_lock",
+   "from coenergy.evaluation.final_test_guard import (",
+   "from coenergy.features.schema import FEATURE_COUNT, FEATURE_NAMES, FEATURE_VERSION, FEATURE_SPECS",
+   "from coenergy.models.base import OUTPUT_KEYS, validate_model_output",
+   "from coenergy.models.baseline import MeanBaseline",
+   "from coenergy.models.cnn1d import ThermalCNN1D",
+   "from coenergy.models.cnn_gru import ThermalCNNGru",
+   "from coenergy.models.gru import ThermalGRU",
+   "from coenergy.models.lstm import ThermalLSTM",
+   "from coenergy.models.mlp import ThermalModel"
+  ],
+  "absolute_path_in_source": false,
+  "absolute_path_in_notebook_json": false,
+  "contains_todo": false,
+  "contains_run_id_to_fill": false,
+  "execution_metadata": {
+   "engine": "nbclient + ipykernel (véritable kernel Jupyter via environnement UV)",
+   "executable": ".venv/bin/python",
+   "executed_at": "2026-12-20T09:44:47+00:00",
+   "kernel_name": "python3",
+   "n_code_cells": 16,
+   "n_errors": 0,
+   "n_executed_ok": 16,
+   "python": "3.12.15",
+   "status": "COMPLETED"
+  },
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "real_jupyter_kernel": true,
+  "figures": [
+   {
+    "path": "reports/finalization/assessment_figures/fig_01_m4_internal_errors.png",
+    "bytes": 35116,
+    "sha256": "e2cab62725c59b7398341dd9ef89f8830dfbf68d2a27e31b10263fe17a407981"
+   },
+   {
+    "path": "reports/finalization/assessment_figures/fig_02_model_mae_internal.png",
+    "bytes": 80620,
+    "sha256": "c641b3d27bcb1efef51aef9a9d2e5d4e33cb7af1ac22dd78eb68d2172a3e973a"
+   },
+   {
+    "path": "reports/finalization/assessment_figures/fig_03_batch_robustness.png",
+    "bytes": 36846,
+    "sha256": "a5e08c71ceb64f5ba28c2d128374dfc9319cf4a6fcebdda4148e946bf50da5f1"
+   },
+   {
+    "path": "reports/finalization/assessment_figures/fig_04_family_error_shares.png",
+    "bytes": 22199,
+    "sha256": "e8181252f364239140026edb1c2fe931b8afcd279329d03e693ea451a6ff9c0c"
+   },
+   {
+    "path": "reports/finalization/assessment_figures/fig_05_feature_collinearity.png",
+    "bytes": 35239,
+    "sha256": "741ffee3f3e04bd0bfe948782bf81a47bac5da3d45a92ac24b1ec319633784b8"
+   },
+   {
+    "path": "reports/finalization/assessment_figures/fig_06_gates_status.png",
+    "bytes": 22074,
+    "sha256": "d12d5dc26aadad17b087f7818c862d3c7611e7c196f6a3bb1f3c2e7c387eb12a"
+   }
+  ]
+ },
+ "release_kaggle": {
+  "path": "notebooks/release/coenergy_m4_final_test_kaggle.ipynb",
+  "sha256": "9e61456b788062e012710a340c19de44ff4a78707a86cc0a47210122d55639fe",
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "n_cells": 13,
+  "n_markdown_cells": 7,
+  "n_code_cells": 6,
+  "n_executed_ok": 6,
+  "n_errors": 0,
+  "all_code_cells_have_outputs": true,
+  "section_numbers": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "n_sections": 6,
+  "expected_sections": 6,
+  "imports_coenergy": [
+   "from coenergy.evaluation import release_m4 as rm4",
+   "from coenergy.evaluation.final_test_guard import (",
+   "from coenergy.evaluation.metrics import evaluate_all"
+  ],
+  "absolute_path_in_source": false,
+  "absolute_path_in_notebook_json": false,
+  "contains_todo": false,
+  "contains_run_id_to_fill": false,
+  "execution_metadata": {
+   "engine": "nbclient + ipykernel (véritable kernel Jupyter via environnement UV)",
+   "executable": ".venv/bin/python",
+   "executed_at": "2026-12-20T09:37:30+00:00",
+   "kernel_name": "python3",
+   "n_code_cells": 6,
+   "n_errors": 0,
+   "n_executed_ok": 6,
+   "python": "3.12.15",
+   "status": "COMPLETED"
+  },
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "real_jupyter_kernel": true
+ },
+ "checks": {
+  "assessment_16_sections": true,
+  "assessment_real_jupyter_kernel": true,
+  "assessment_no_errors": true,
+  "assessment_all_outputs": true,
+  "assessment_coenergy_imports": true,
+  "assessment_no_absolute_paths": true,
+  "assessment_no_todo": true,
+  "assessment_no_run_id_placeholder": true,
+  "assessment_6_figures": true,
+  "release_real_jupyter_kernel": true,
+  "release_no_errors": true,
+  "release_all_outputs": true,
+  "release_no_absolute_paths": true,
+  "release_no_todo": true
+ },
+ "overall_status": "PASS",
+ "failures": []
+}

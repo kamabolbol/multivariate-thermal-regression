@@ -1,0 +1,43 @@
+{
+  "addendum_id": "coenergy_final_protocol_h6_kaggle_addendum_v1",
+  "authorization_id": "coenergy_final_test_m0_m5_kaggle_v001",
+  "base_protocol_lock_sha256": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+  "base_protocol_version": "coenergy_final_v001",
+  "batches": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "code_dataset_id": "boulbebabouchelliga/coenergy-h6-code-m0-m5-v1",
+  "dataset_id": "boulbebabouchelliga/coenergy-final-test",
+  "generated_at_utc": "2026-12-20T14:30:31+00:00",
+  "local_authorization_id": "coenergy_final_test_m0_m5_v001",
+  "local_history_immutable": true,
+  "local_journal_sha256": "b05061bda2332edec8d5a18d78cfefb8d9d2b4131fe0baae6ead603ecc4287b9",
+  "local_lease_sha256": "c56eff27459e10271655d59f40206e36da1d0839c6c6a1f613b1b616e01db14a",
+  "local_lease_state_preserved": "CONSUMED_SINGLE_PASS",
+  "markdown_path": "docs/protocols/h6_kaggle_protocol_addendum.md",
+  "markdown_sha256": "a4db6064040f59138ec92b16a0ac7189bca662aa8035b2e398cd31fb7dec6d92",
+  "models": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5"
+  ],
+  "no_raw_test_publication": true,
+  "no_selection": true,
+  "no_training": true,
+  "no_tuning": true,
+  "notebook_path": "notebooks/release/coenergy_h6_kaggle_final_campaign_m0_m5.ipynb",
+  "remote_journal_path": "/kaggle/working/coenergy_final_test_campaign_kaggle_h6/access_journal.jsonl",
+  "remote_lease_path": "/kaggle/working/coenergy_final_test_campaign_kaggle_h6/access_lease.json",
+  "remote_output_dir": "/kaggle/working/coenergy_final_test_campaign_kaggle_h6",
+  "schema_version": "coenergy_h6_protocol_addendum_v1",
+  "single_remote_pass": true,
+  "status": "APPROVED_AND_RECORDED_FOR_SINGLE_REMOTE_PASS"
+}

@@ -1,0 +1,191 @@
+{
+  "checks": {
+    "M0": {
+      "batch_coverage_ok": true,
+      "batches": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "columns_ok": true,
+      "csv_columns_ok": true,
+      "csv_parquet_max_abs_delta": 4.999947122996673e-10,
+      "csv_rows_ok": true,
+      "duplicates_batch_row": 0,
+      "hlc_identity_max_abs": 0.0,
+      "hlc_identity_ok": true,
+      "n_rows": 300000,
+      "non_finite_count": 0,
+      "positivity_fraction_pct": {
+        "HLC": 100.0,
+        "HLC_ext": 100.0,
+        "HLC_mit": 100.0,
+        "tau_b": 100.0,
+        "tau_inf": 100.0,
+        "tau_n": 100.0
+      },
+      "positivity_ok": true,
+      "rows_ok": true
+    },
+    "M1": {
+      "batch_coverage_ok": true,
+      "batches": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "columns_ok": true,
+      "csv_columns_ok": true,
+      "csv_parquet_max_abs_delta": 4.999947122996673e-10,
+      "csv_rows_ok": true,
+      "duplicates_batch_row": 0,
+      "hlc_identity_max_abs": 1.52587890625e-05,
+      "hlc_identity_ok": true,
+      "n_rows": 300000,
+      "non_finite_count": 0,
+      "positivity_fraction_pct": {
+        "HLC": 100.0,
+        "HLC_ext": 100.0,
+        "HLC_mit": 100.0,
+        "tau_b": 100.0,
+        "tau_inf": 100.0,
+        "tau_n": 100.0
+      },
+      "positivity_ok": true,
+      "rows_ok": true
+    },
+    "M2": {
+      "batch_coverage_ok": true,
+      "batches": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "columns_ok": true,
+      "csv_columns_ok": true,
+      "csv_parquet_max_abs_delta": 4.999947122996673e-10,
+      "csv_rows_ok": true,
+      "duplicates_batch_row": 0,
+      "hlc_identity_max_abs": 1.52587890625e-05,
+      "hlc_identity_ok": true,
+      "n_rows": 300000,
+      "non_finite_count": 0,
+      "positivity_fraction_pct": {
+        "HLC": 100.0,
+        "HLC_ext": 100.0,
+        "HLC_mit": 100.0,
+        "tau_b": 100.0,
+        "tau_inf": 100.0,
+        "tau_n": 100.0
+      },
+      "positivity_ok": true,
+      "rows_ok": true
+    },
+    "M3": {
+      "batch_coverage_ok": true,
+      "batches": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "columns_ok": true,
+      "csv_columns_ok": true,
+      "csv_parquet_max_abs_delta": 4.999947122996673e-10,
+      "csv_rows_ok": true,
+      "duplicates_batch_row": 0,
+      "hlc_identity_max_abs": 1.52587890625e-05,
+      "hlc_identity_ok": true,
+      "n_rows": 300000,
+      "non_finite_count": 0,
+      "positivity_fraction_pct": {
+        "HLC": 100.0,
+        "HLC_ext": 100.0,
+        "HLC_mit": 100.0,
+        "tau_b": 100.0,
+        "tau_inf": 100.0,
+        "tau_n": 100.0
+      },
+      "positivity_ok": true,
+      "rows_ok": true
+    },
+    "M4": {
+      "batch_coverage_ok": true,
+      "batches": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "columns_ok": true,
+      "csv_columns_ok": true,
+      "csv_parquet_max_abs_delta": 4.999947122996673e-10,
+      "csv_rows_ok": true,
+      "duplicates_batch_row": 0,
+      "hlc_identity_max_abs": 1.52587890625e-05,
+      "hlc_identity_ok": true,
+      "n_rows": 300000,
+      "non_finite_count": 0,
+      "positivity_fraction_pct": {
+        "HLC": 100.0,
+        "HLC_ext": 100.0,
+        "HLC_mit": 100.0,
+        "tau_b": 100.0,
+        "tau_inf": 100.0,
+        "tau_n": 100.0
+      },
+      "positivity_ok": true,
+      "rows_ok": true
+    },
+    "M5": {
+      "batch_coverage_ok": true,
+      "batches": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "columns_ok": true,
+      "csv_columns_ok": true,
+      "csv_parquet_max_abs_delta": 4.999947122996673e-10,
+      "csv_rows_ok": true,
+      "duplicates_batch_row": 0,
+      "hlc_identity_max_abs": 1.52587890625e-05,
+      "hlc_identity_ok": true,
+      "n_rows": 300000,
+      "non_finite_count": 0,
+      "positivity_fraction_pct": {
+        "HLC": 100.0,
+        "HLC_ext": 100.0,
+        "HLC_mit": 100.0,
+        "tau_b": 100.0,
+        "tau_inf": 100.0,
+        "tau_n": 100.0
+      },
+      "positivity_ok": true,
+      "rows_ok": true
+    }
+  },
+  "failures": [],
+  "generated_at_utc": "2026-12-20T14:20:58+00:00",
+  "max_csv_parquet_abs_delta": 4.999947122996673e-10,
+  "max_metric_abs_delta_from_saved_predictions": 0.0,
+  "schema_version": "coenergy_campaign_independent_verification_v1",
+  "source": "fichiers predictions CSV/Parquet sauvegardés relus après inférence",
+  "status": "PASS"
+}

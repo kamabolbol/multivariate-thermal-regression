@@ -1,0 +1,641 @@
+{
+  "schema_version": "coenergy_cleanup_inventory_v1",
+  "generated_at": "2026-12-20T08:44:37+00:00",
+  "scope": "Inventaire en lecture seule des fichiers/dossiers du dépôt. Exclusions absolues: Batchs/ et batches 35–40 (jamais listés/lus/hashés). Aucune suppression ni déplacement effectué.",
+  "excluded_paths": [
+    "Batchs/ (interdit)",
+    "batches 35–40 (interdits)",
+    ".git/"
+  ],
+  "categories_allowed": [
+    "KEEP_CRITICAL",
+    "KEEP_SCIENTIFIC",
+    "KEEP_HISTORICAL",
+    "KEEP_SOURCE",
+    "ARCHIVE_CANDIDATE",
+    "DELETE_SAFE",
+    "REVIEW_REQUIRED"
+  ],
+  "counts_by_category": {
+    "ARCHIVE_CANDIDATE": 1,
+    "DELETE_SAFE": 19,
+    "KEEP_CRITICAL": 7,
+    "KEEP_HISTORICAL": 28,
+    "KEEP_SCIENTIFIC": 12,
+    "KEEP_SOURCE": 7,
+    "REVIEW_REQUIRED": 1
+  },
+  "total_bytes_by_category": {
+    "ARCHIVE_CANDIDATE": 1365385495,
+    "DELETE_SAFE": 4082526,
+    "KEEP_CRITICAL": 6582600968,
+    "KEEP_HISTORICAL": 345931145,
+    "KEEP_SCIENTIFIC": 775464701,
+    "KEEP_SOURCE": 7308536,
+    "REVIEW_REQUIRED": 579031164
+  },
+  "items": [
+    {
+      "path": ".venv_py314_backup",
+      "category": "ARCHIVE_CANDIDATE",
+      "reason": "Sauvegarde d environnement Python 3.14 (1,3 Go); ARCHIVE_CANDIDATE après validation humaine",
+      "size_bytes": 1365385495,
+      "n_files": 31304,
+      "sha256": null
+    },
+    {
+      "path": ".pytest_cache",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 42752,
+      "n_files": 5,
+      "sha256": null
+    },
+    {
+      "path": ".ruff_cache",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 23014,
+      "n_files": 38,
+      "sha256": null
+    },
+    {
+      "path": "__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 14738,
+      "n_files": 2,
+      "sha256": null
+    },
+    {
+      "path": "reports/m2_scientific_analysis/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 82434,
+      "n_files": 1,
+      "sha256": null
+    },
+    {
+      "path": "scripts/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 381117,
+      "n_files": 23,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 152979,
+      "n_files": 8,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy/data/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 202714,
+      "n_files": 16,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy/evaluation/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 414257,
+      "n_files": 22,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy/explainability/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 87418,
+      "n_files": 8,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy/features/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 53808,
+      "n_files": 5,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy/models/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 77380,
+      "n_files": 10,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy/quality/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 110927,
+      "n_files": 9,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy/quality/inspectors/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 200967,
+      "n_files": 10,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy/quality/integrations/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 5787,
+      "n_files": 3,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy/training/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 212351,
+      "n_files": 14,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy/tuning/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 47332,
+      "n_files": 5,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy/uncertainty/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 11307,
+      "n_files": 2,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy/utils/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 6037,
+      "n_files": 3,
+      "sha256": null
+    },
+    {
+      "path": "tests/__pycache__",
+      "category": "DELETE_SAFE",
+      "reason": "Cache régénérable (__pycache__/.pytest_cache/.ruff_cache); aucune suppression effectuée",
+      "size_bytes": 1955207,
+      "n_files": 77,
+      "sha256": null
+    },
+    {
+      "path": ".venv",
+      "category": "KEEP_CRITICAL",
+      "reason": "Environnement virtuel actif; indispensable pour tests/exécution",
+      "size_bytes": 6501652593,
+      "n_files": 35654,
+      "sha256": null
+    },
+    {
+      "path": "configs/final_protocol.lock.json",
+      "category": "KEEP_CRITICAL",
+      "reason": "Verrou de protocole P13 immuable",
+      "size_bytes": 5446,
+      "n_files": 1,
+      "sha256": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d"
+    },
+    {
+      "path": "configs/model_registry.toml",
+      "category": "KEEP_CRITICAL",
+      "reason": "Registre de modèles verrouillé",
+      "size_bytes": 2262,
+      "n_files": 1,
+      "sha256": "81cd6e8000e087edc7c28cc37659d893df008b44d41c67921cc6c958e94e6fda"
+    },
+    {
+      "path": "configs/models/m4_cnn_gru.yaml",
+      "category": "KEEP_CRITICAL",
+      "reason": "Configuration historique M4 verrouillée",
+      "size_bytes": 1632,
+      "n_files": 1,
+      "sha256": "ba9a52e1df211d4fd077b1d0fe6c754fd0cfddbf0a5a07819c2e1a31dc2e33e6"
+    },
+    {
+      "path": "configs/releases/coenergy_m4_release_v001.json",
+      "category": "KEEP_CRITICAL",
+      "reason": "Manifeste de gel release M4",
+      "size_bytes": 16253,
+      "n_files": 1,
+      "sha256": "337d276217a18f9d399f0b8e3dcf54292a295a6cafe4d086b4febe23aa051894"
+    },
+    {
+      "path": "configs/splits/internal_v001.json",
+      "category": "KEEP_CRITICAL",
+      "reason": "Split interne 1–28 verrouillé",
+      "size_bytes": 2133,
+      "n_files": 1,
+      "sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6"
+    },
+    {
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1",
+      "category": "KEEP_CRITICAL",
+      "reason": "Artefacts gelés du run M4 (checkpoint, normalizer, prédictions internes, manifeste)",
+      "size_bytes": 80920649,
+      "n_files": 49,
+      "sha256": null
+    },
+    {
+      "path": "JOURNAL.md",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 26856,
+      "n_files": 1,
+      "sha256": "18086bd8f5e958e21374da9a33d16f430ff5048ffd95373b0806b3ea24019600"
+    },
+    {
+      "path": "NoteJour1",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 33839,
+      "n_files": 1,
+      "sha256": "ececf482d44e87ce823e6d92c3dc4f88e70d25b14d3a84efb902ffb24858e65a"
+    },
+    {
+      "path": "artifacts",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 0,
+      "n_files": 0,
+      "sha256": null
+    },
+    {
+      "path": "audit_all.py",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 5106,
+      "n_files": 1,
+      "sha256": "5f0981cc5c965e950d45ab37c1174d9e33d10b6db9b4ef83a858f5dbc3992b5e"
+    },
+    {
+      "path": "audit_results.json",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 29023,
+      "n_files": 1,
+      "sha256": "b60eecad059812d525b6b263ec829693b35fba5cd508b1f1003a24e68e07069f"
+    },
+    {
+      "path": "best_epochs_per_target.py",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 922,
+      "n_files": 1,
+      "sha256": "8429dd0a97aaaa1582a96714d950ac23d4000074eefcff0cc17fcdbcfb7e953d"
+    },
+    {
+      "path": "checkpoints",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 933912,
+      "n_files": 10,
+      "sha256": null
+    },
+    {
+      "path": "compare_models.py",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 3648,
+      "n_files": 1,
+      "sha256": "bb29854450d39d34293d4612a2b2a80b05003bdc13bcd9f68ffc9d7aba2d3750"
+    },
+    {
+      "path": "explore.py",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 7964,
+      "n_files": 1,
+      "sha256": "bc7bd936faa16eea17a3c860eb2c2219ee949a2d6b6383399efa4ad57d1d39d6"
+    },
+    {
+      "path": "explore_base.py",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 6631,
+      "n_files": 1,
+      "sha256": "c6aa7c75d366c834f8e424d23f2039e6163a62736b15be4c0ee6e6ca100e139d"
+    },
+    {
+      "path": "figures",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 2109659,
+      "n_files": 6,
+      "sha256": null
+    },
+    {
+      "path": "import_kaggle_to_sqlite.py",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 3486,
+      "n_files": 1,
+      "sha256": "262bf0916d9e6f2dab1f8f6d95b24102030eecaaf4f16f37393ca58967ec45ef"
+    },
+    {
+      "path": "mine_all_results.py",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 2567,
+      "n_files": 1,
+      "sha256": "1a62b99d2e13100e4a87dcb15ab50b874fd52b5a62f70d63fbc3695fd62db577"
+    },
+    {
+      "path": "mine_v2.py",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 1743,
+      "n_files": 1,
+      "sha256": "9911ec381de16ab2ba84058c26eb15a28e5fb6bcfe81971a7a83f4be46ec40ba"
+    },
+    {
+      "path": "mlflow.db",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Tracking MLflow historique; à archiver éventuellement après validation humaine",
+      "size_bytes": 1351680,
+      "n_files": 1,
+      "sha256": "09e91a701d27305c020e9bb151c6904b50f06a07ff8380383846a0c098bce2b2"
+    },
+    {
+      "path": "mlruns",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Tracking MLflow historique; à archiver éventuellement après validation humaine",
+      "size_bytes": 147780368,
+      "n_files": 2041,
+      "sha256": null
+    },
+    {
+      "path": "mlruns_backup_20261210_164115",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Tracking MLflow historique; à archiver éventuellement après validation humaine",
+      "size_bytes": 777953,
+      "n_files": 322,
+      "sha256": null
+    },
+    {
+      "path": "plannn",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 70478,
+      "n_files": 1,
+      "sha256": "e93e8438d590a6892d43145e3c1e4fb4f034e9c1283f560e6d06671c6e6e6ad6"
+    },
+    {
+      "path": "reports/1975f37cf7d9436094384bb64c8a1010",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Répertoire de run historique racine reports",
+      "size_bytes": 15046,
+      "n_files": 6,
+      "sha256": null
+    },
+    {
+      "path": "reports/5d0dcf596daa48939b758095a3f1da72",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Répertoire de run historique racine reports",
+      "size_bytes": 48490192,
+      "n_files": 16,
+      "sha256": null
+    },
+    {
+      "path": "reports/84ff412507cd4ec9836f2f520a1b647c",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Répertoire de run historique racine reports",
+      "size_bytes": 48547090,
+      "n_files": 16,
+      "sha256": null
+    },
+    {
+      "path": "reports/a99872cca87944c090d661ce1650e31f",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Répertoire de run historique racine reports",
+      "size_bytes": 566266,
+      "n_files": 13,
+      "sha256": null
+    },
+    {
+      "path": "reports/ac2d5593d7b344c6a21a2081424ad625",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Répertoire de run historique racine reports",
+      "size_bytes": 48399535,
+      "n_files": 14,
+      "sha256": null
+    },
+    {
+      "path": "reports/ceea1b75f7ce4581a685dd4b1851a98f",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Répertoire de run historique racine reports",
+      "size_bytes": 10990,
+      "n_files": 5,
+      "sha256": null
+    },
+    {
+      "path": "startégieGlobal",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 21666,
+      "n_files": 1,
+      "sha256": "db93d98f34290b25c5d3b3d3567d7a22867e1b28acdbf34ab3e4a2a7e7bfebb1"
+    },
+    {
+      "path": "sys",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 46724018,
+      "n_files": 1,
+      "sha256": null
+    },
+    {
+      "path": "util_assessement.py",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 5029,
+      "n_files": 1,
+      "sha256": "5fbb4abeb9e76b67b16f5465163ebbea6f152658e81fc1ba9fab982099858ece"
+    },
+    {
+      "path": "verify_all_runs.py",
+      "category": "KEEP_HISTORICAL",
+      "reason": "Élément historique/exploration préexistant; préserver sans suppression",
+      "size_bytes": 5478,
+      "n_files": 1,
+      "sha256": "f0cb262f2b0a9a208f5ec3b9b2681a93a90fd362af5bec98deebf3f4e08fe27c"
+    },
+    {
+      "path": "data/manifests",
+      "category": "KEEP_SCIENTIFIC",
+      "reason": "Manifeste SHA-256 des batchs (métadonnées, pas les batchs)",
+      "size_bytes": 82029,
+      "n_files": 1,
+      "sha256": null
+    },
+    {
+      "path": "reports/analysis",
+      "category": "KEEP_SCIENTIFIC",
+      "reason": "Analyses scientifiques internes",
+      "size_bytes": 71068,
+      "n_files": 4,
+      "sha256": null
+    },
+    {
+      "path": "reports/audits",
+      "category": "KEEP_SCIENTIFIC",
+      "reason": "Audits préparation/reproductibilité",
+      "size_bytes": 309045,
+      "n_files": 11,
+      "sha256": null
+    },
+    {
+      "path": "reports/experiments",
+      "category": "KEEP_SCIENTIFIC",
+      "reason": "Inventaires d expériences",
+      "size_bytes": 17241,
+      "n_files": 4,
+      "sha256": null
+    },
+    {
+      "path": "reports/explainability",
+      "category": "KEEP_SCIENTIFIC",
+      "reason": "Campagnes d explicabilité internes",
+      "size_bytes": 4123601,
+      "n_files": 75,
+      "sha256": null
+    },
+    {
+      "path": "reports/final",
+      "category": "KEEP_SCIENTIFIC",
+      "reason": "Rapports de validation interne des runs",
+      "size_bytes": 3896204,
+      "n_files": 43,
+      "sha256": null
+    },
+    {
+      "path": "reports/final_comparison",
+      "category": "KEEP_SCIENTIFIC",
+      "reason": "Comparaison descriptive M0–M5",
+      "size_bytes": 43841,
+      "n_files": 3,
+      "sha256": null
+    },
+    {
+      "path": "reports/global_audit",
+      "category": "KEEP_SCIENTIFIC",
+      "reason": "Audit global antérieur (historique)",
+      "size_bytes": 72130,
+      "n_files": 9,
+      "sha256": null
+    },
+    {
+      "path": "reports/kaggle/raw",
+      "category": "KEEP_SCIENTIFIC",
+      "reason": "Artefacts bruts et vérifiés des campagnes Kaggle (ne pas déplacer/supprimer)",
+      "size_bytes": 760339597,
+      "n_files": 2823,
+      "sha256": null
+    },
+    {
+      "path": "reports/m2_pipeline",
+      "category": "KEEP_SCIENTIFIC",
+      "reason": "Rapports pipeline M2",
+      "size_bytes": 131189,
+      "n_files": 6,
+      "sha256": null
+    },
+    {
+      "path": "reports/m2_scientific_analysis",
+      "category": "KEEP_SCIENTIFIC",
+      "reason": "Analyses scientifiques M2",
+      "size_bytes": 6333183,
+      "n_files": 38,
+      "sha256": null
+    },
+    {
+      "path": "reports/mission2",
+      "category": "KEEP_SCIENTIFIC",
+      "reason": "Livrables Mission 2 internes",
+      "size_bytes": 45573,
+      "n_files": 4,
+      "sha256": null
+    },
+    {
+      "path": ".github",
+      "category": "KEEP_SOURCE",
+      "reason": "Code source, configuration, tests, documentation et notebooks du projet",
+      "size_bytes": 8655,
+      "n_files": 3,
+      "sha256": null
+    },
+    {
+      "path": "configs",
+      "category": "KEEP_SOURCE",
+      "reason": "Code source, configuration, tests, documentation et notebooks du projet",
+      "size_bytes": 73717,
+      "n_files": 33,
+      "sha256": null
+    },
+    {
+      "path": "docs",
+      "category": "KEEP_SOURCE",
+      "reason": "Code source, configuration, tests, documentation et notebooks du projet",
+      "size_bytes": 784964,
+      "n_files": 41,
+      "sha256": null
+    },
+    {
+      "path": "notebooks",
+      "category": "KEEP_SOURCE",
+      "reason": "Code source, configuration, tests, documentation et notebooks du projet",
+      "size_bytes": 436234,
+      "n_files": 23,
+      "sha256": null
+    },
+    {
+      "path": "scripts",
+      "category": "KEEP_SOURCE",
+      "reason": "Code source, configuration, tests, documentation et notebooks du projet",
+      "size_bytes": 847840,
+      "n_files": 67,
+      "sha256": null
+    },
+    {
+      "path": "src/coenergy",
+      "category": "KEEP_SOURCE",
+      "reason": "Code source, configuration, tests, documentation et notebooks du projet",
+      "size_bytes": 2776921,
+      "n_files": 219,
+      "sha256": null
+    },
+    {
+      "path": "tests",
+      "category": "KEEP_SOURCE",
+      "reason": "Code source, configuration, tests, documentation et notebooks du projet",
+      "size_bytes": 2380205,
+      "n_files": 150,
+      "sha256": null
+    },
+    {
+      "path": "data/processed",
+      "category": "REVIEW_REQUIRED",
+      "reason": "Données dérivées 553 Mo; reproductibles via make dataset; ne pas supprimer sans validation",
+      "size_bytes": 579031164,
+      "n_files": 153,
+      "sha256": null
+    }
+  ],
+  "deletions_performed": false,
+  "requires_human_approval_for_any_cleanup": true
+}

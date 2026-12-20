@@ -1,4 +1,9 @@
-tracking_uri: "mlruns"
+# Backend MLflow centralisé (source unique de vérité).
+# SQLite est le backend par défaut : métadonnées persistantes et interrogeables
+# sans dépendre du FileStore legacy (et sans dépendre de MLFLOW_ALLOW_FILE_STORE).
+# Les artefacts restent sur disque sous mlartifacts/ (séparés du tracking).
+tracking_uri: "sqlite:///mlflow.db"
+artifact_root: "mlartifacts"
 experiments:
   sprint1_baselines: "CoEnergy_Sprint1_Baselines"
   sprint1_mlp: "CoEnergy_Sprint1_MLP"

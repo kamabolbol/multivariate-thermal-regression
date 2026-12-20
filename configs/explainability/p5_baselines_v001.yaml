@@ -1,0 +1,33 @@
+# P5 — campagne d'explicabilité des baselines (avant Optuna)
+# Exécution réelle seulement après installation/approbation des extras et
+# disponibilité des checkpoints ; --dry-run est le mode par défaut.
+run_id: p5_baselines_m3_gru_v001
+model_key: gru
+method: integrated_gradients
+baseline: zeros
+params:
+  n_steps: 50
+targets: [HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf]
+sample_size: 200
+seed: 42
+split_manifest: configs/splits/internal_v001.json
+data_dir: Batchs
+checkpoint: checkpoints/M3_GRU_seed42/RUN_ID_TO_FILL/best_model.pt
+output_dir: reports/explainability/p5_baselines/m3_gru
+dry_run: true
+causal_claim: false
+
+protocol:
+  protocol_version: explainability_protocol_v001
+  split_manifest: configs/splits/internal_v001.json
+  sample_size: 200
+  sample_seed: 42
+  targets: [HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf]
+  baseline: zeros
+  methods: [input_gradients, integrated_gradients, occlusion, feature_ablation, permutation]
+  params:
+    input_gradients: {}
+    integrated_gradients: {n_steps: 50}
+    occlusion: {window_size: 10, stride: 10}
+    feature_ablation: {}
+    permutation: {n_samples: 5}

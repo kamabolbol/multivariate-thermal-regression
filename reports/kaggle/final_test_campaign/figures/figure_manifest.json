@@ -1,0 +1,234 @@
+{
+  "count": 25,
+  "figures": {
+    "fig01_mae_by_model_target": {
+      "pdf": "fig01_mae_by_model_target.pdf",
+      "pdf_bytes": 25415,
+      "pdf_sha256": "0a630ccbdb6046d5af275046899cc2d32e74470548a3119c71062d30034854fe",
+      "png": "fig01_mae_by_model_target.png",
+      "png_bytes": 143409,
+      "png_sha256": "6f5e38d7a3835618e0caecef78a6c9a50dcb21d7549fbe96c6864b4088895cca",
+      "title": "MAE par modèle et cible"
+    },
+    "fig02_rmse_by_model_target": {
+      "pdf": "fig02_rmse_by_model_target.pdf",
+      "pdf_bytes": 25969,
+      "pdf_sha256": "a3c07d85c7a600f3311c007778c08dec6e74dda9b41ec9bd596522c4de774bdd",
+      "png": "fig02_rmse_by_model_target.png",
+      "png_bytes": 147823,
+      "png_sha256": "ac077da97cbd98ccecff0234d5658c06dae550c2055cc9892f29fb533aed95f0",
+      "title": "RMSE par modèle et cible"
+    },
+    "fig03_r2_by_model_target": {
+      "pdf": "fig03_r2_by_model_target.pdf",
+      "pdf_bytes": 25766,
+      "pdf_sha256": "a37db7bf892beb4a973b7a0a8a13a004a80182c1dd86cfdf7e5436e53f2d7881",
+      "png": "fig03_r2_by_model_target.png",
+      "png_bytes": 167065,
+      "png_sha256": "54600c0d634d6e3b644ce07a7507d0529923c0fa79f04c8cb8940a3baf1808d9",
+      "title": "R² par modèle et cible"
+    },
+    "fig04_bias_by_model_target": {
+      "pdf": "fig04_bias_by_model_target.pdf",
+      "pdf_bytes": 27044,
+      "pdf_sha256": "b402bcad8e85684e04add2e89a000379e317aaee73e8c52e45da43ee2a870ef7",
+      "png": "fig04_bias_by_model_target.png",
+      "png_bytes": 218598,
+      "png_sha256": "2c78a2e08a6f0cf5b1a5ce2fac2ba19dc0eef6d2348418d26fa391b9d20a6bab",
+      "title": "Biais moyen par modèle et cible"
+    },
+    "fig05_mae_by_batch_target": {
+      "pdf": "fig05_mae_by_batch_target.pdf",
+      "pdf_bytes": 46381,
+      "pdf_sha256": "f63c3b01eafff2265a671f618172a3f46feeda6c8d85df7ab0174b9a596e07e4",
+      "png": "fig05_mae_by_batch_target.png",
+      "png_bytes": 278380,
+      "png_sha256": "d87c7d2ba5ffc2d7a2adba2046233605022167140fe77bc6e2a7e8d53a9e7bb9",
+      "title": "MAE par batch et cible"
+    },
+    "fig05b_r2_by_batch_target": {
+      "pdf": "fig05b_r2_by_batch_target.pdf",
+      "pdf_bytes": 46245,
+      "pdf_sha256": "71a157fb50ca34c71a4d40c3da07dea435774611910add77406bff8bad79a101",
+      "png": "fig05b_r2_by_batch_target.png",
+      "png_bytes": 264622,
+      "png_sha256": "3cade6e7eabc9489bdb9ea46b15fe976f6ed6fdc50fd33fe5669bab107d9842f",
+      "title": "R² par batch et cible"
+    },
+    "fig07_abs_error_distribution_by_target": {
+      "pdf": "fig07_abs_error_distribution_by_target.pdf",
+      "pdf_bytes": 27878,
+      "pdf_sha256": "0ce32ffe318959b2836ba20108c7ce38cb46b005cc276148a12985a82e42223d",
+      "png": "fig07_abs_error_distribution_by_target.png",
+      "png_bytes": 164014,
+      "png_sha256": "ae65fd28ca99ff821645f5304bbc069d6c6c968a97d0fe6329a18a4f1497dc18",
+      "title": "Distribution des erreurs absolues par cible"
+    },
+    "fig08_true_vs_pred_HLC": {
+      "pdf": "fig08_true_vs_pred_HLC.pdf",
+      "pdf_bytes": 454844,
+      "pdf_sha256": "077f7bb9b2f7242e866b9ae946de09abd5c9bfeb03529b547fd3fa9aab13a888",
+      "png": "fig08_true_vs_pred_HLC.png",
+      "png_bytes": 712327,
+      "png_sha256": "7640aa5502084d75a391afabae0001cf48b150f33705de9d109aecf221b23624",
+      "title": "Réel vs prédit — HLC"
+    },
+    "fig08_true_vs_pred_HLC_ext": {
+      "pdf": "fig08_true_vs_pred_HLC_ext.pdf",
+      "pdf_bytes": 453793,
+      "pdf_sha256": "b525f1796e34c5cd387f0472caba3da9e0d26d324505c9398036cce789a534b8",
+      "png": "fig08_true_vs_pred_HLC_ext.png",
+      "png_bytes": 510160,
+      "png_sha256": "dada4ab0449b0f48579a349ddb8027dad014df36462312f26073a6f1c39219c7",
+      "title": "Réel vs prédit — HLC_ext"
+    },
+    "fig08_true_vs_pred_HLC_mit": {
+      "pdf": "fig08_true_vs_pred_HLC_mit.pdf",
+      "pdf_bytes": 454370,
+      "pdf_sha256": "574c013e2f62d711e0ca323d14babb9205ed8684d8da616abd37819233021e8e",
+      "png": "fig08_true_vs_pred_HLC_mit.png",
+      "png_bytes": 671559,
+      "png_sha256": "dbb4bcc3f7f520d82a61b10de9a2d7a07ef6e8c2c61e7b53bd82b581e4d57fa8",
+      "title": "Réel vs prédit — HLC_mit"
+    },
+    "fig08_true_vs_pred_tau_b": {
+      "pdf": "fig08_true_vs_pred_tau_b.pdf",
+      "pdf_bytes": 449228,
+      "pdf_sha256": "ff932d399f684b21a38b8cecd18be676367c91223cf2604be1b6148d995a0720",
+      "png": "fig08_true_vs_pred_tau_b.png",
+      "png_bytes": 525796,
+      "png_sha256": "db503725c9d52b959c90a8d9902106ac56051bf2c4ab26abe9f2a02c4a050236",
+      "title": "Réel vs prédit — tau_b"
+    },
+    "fig08_true_vs_pred_tau_inf": {
+      "pdf": "fig08_true_vs_pred_tau_inf.pdf",
+      "pdf_bytes": 447975,
+      "pdf_sha256": "ec91ab3781d7eb590887565799a35de7b91a31bdb39e149a2228d76430155fea",
+      "png": "fig08_true_vs_pred_tau_inf.png",
+      "png_bytes": 501892,
+      "png_sha256": "5bbdfb23b1df1595aaa7dafe278429d3f84d7b2e24fc779f5a6e3f1e28eda7d5",
+      "title": "Réel vs prédit — tau_inf"
+    },
+    "fig08_true_vs_pred_tau_n": {
+      "pdf": "fig08_true_vs_pred_tau_n.pdf",
+      "pdf_bytes": 451512,
+      "pdf_sha256": "4540095282b4b8ecfa8db32bb4a2a559856ce0ba8064729d4e7de3ad0b2d39b7",
+      "png": "fig08_true_vs_pred_tau_n.png",
+      "png_bytes": 531875,
+      "png_sha256": "d019e80fda8c2c59d496ce13478184722e161fe38967c819a0887aacddcce489",
+      "title": "Réel vs prédit — tau_n"
+    },
+    "fig09_residuals_HLC": {
+      "pdf": "fig09_residuals_HLC.pdf",
+      "pdf_bytes": 457552,
+      "pdf_sha256": "40ba76928eb65b9fdd17740c5481ff7762ee4c1dcd2a9bca92b0d7b1d506f26f",
+      "png": "fig09_residuals_HLC.png",
+      "png_bytes": 886467,
+      "png_sha256": "77a434089324cedb7991e986ff0e17ca296658e109be2aa03e0195f7eca47d75",
+      "title": "Résidus vs prédit — HLC"
+    },
+    "fig09_residuals_HLC_ext": {
+      "pdf": "fig09_residuals_HLC_ext.pdf",
+      "pdf_bytes": 457738,
+      "pdf_sha256": "bd920b02188070790839789ee3ec5425ffffa956ff1e0bb47db09a8c308eeca9",
+      "png": "fig09_residuals_HLC_ext.png",
+      "png_bytes": 748242,
+      "png_sha256": "9cc70ed133849ec52483c68c8c5bb387d8b94c3133740f837bfbada91ccf3351",
+      "title": "Résidus vs prédit — HLC_ext"
+    },
+    "fig09_residuals_HLC_mit": {
+      "pdf": "fig09_residuals_HLC_mit.pdf",
+      "pdf_bytes": 457294,
+      "pdf_sha256": "d1d99c6c40160c52f84e066f8df11c04e8fc9d96f3e2516f920814d7deca705e",
+      "png": "fig09_residuals_HLC_mit.png",
+      "png_bytes": 876657,
+      "png_sha256": "be6e5c8ae369bfa4d32b4c4cf5b12450486491bf0e7ec72ebd651b99bcf333d4",
+      "title": "Résidus vs prédit — HLC_mit"
+    },
+    "fig09_residuals_tau_b": {
+      "pdf": "fig09_residuals_tau_b.pdf",
+      "pdf_bytes": 454028,
+      "pdf_sha256": "4a9ecd9fa0c431968b4bd09d51fda719e2f85ea753a041a1ed1c3c92990f9caf",
+      "png": "fig09_residuals_tau_b.png",
+      "png_bytes": 737297,
+      "png_sha256": "0a23d0dbddf1eb3dde4910192480be088cb20eb305bc0bdbecb680e5e56ea448",
+      "title": "Résidus vs prédit — tau_b"
+    },
+    "fig09_residuals_tau_inf": {
+      "pdf": "fig09_residuals_tau_inf.pdf",
+      "pdf_bytes": 453527,
+      "pdf_sha256": "a1844b403313dd14ff8d838f18f8a78ae53e9528b3754dc40ac58b2098a55ae0",
+      "png": "fig09_residuals_tau_inf.png",
+      "png_bytes": 714222,
+      "png_sha256": "daad57c1ad94591c89a0c45f8359075c3fffb0b387cd74b350ef2d33927b4481",
+      "title": "Résidus vs prédit — tau_inf"
+    },
+    "fig09_residuals_tau_n": {
+      "pdf": "fig09_residuals_tau_n.pdf",
+      "pdf_bytes": 454146,
+      "pdf_sha256": "ee908491ffb242a184718c20223be67bf8be0fffe73f81a37e4eaaf493414a9e",
+      "png": "fig09_residuals_tau_n.png",
+      "png_bytes": 761458,
+      "png_sha256": "ba766545a20f0732737f707cf05f1070d016fadbe8624d9d703c5170d4f80a0a",
+      "title": "Résidus vs prédit — tau_n"
+    },
+    "fig10_positivity_by_model_target": {
+      "pdf": "fig10_positivity_by_model_target.pdf",
+      "pdf_bytes": 24285,
+      "pdf_sha256": "b10daa81580c59ef9fea1573e143716286eaf26ca67a5305982436b3fdff7d55",
+      "png": "fig10_positivity_by_model_target.png",
+      "png_bytes": 186709,
+      "png_sha256": "1540b6ac4854b407cdc7993c0f19a24e371e48ef25685adb4edb842e65fdc453",
+      "title": "Positivité des prédictions"
+    },
+    "fig11_hlc_identity_check": {
+      "pdf": "fig11_hlc_identity_check.pdf",
+      "pdf_bytes": 23671,
+      "pdf_sha256": "4196676126121ea298693102e368da9a687b5d2910f73e8e9a4a745a06e4c262",
+      "png": "fig11_hlc_identity_check.png",
+      "png_bytes": 74395,
+      "png_sha256": "6a826c530f6be77de028faa930284e8441338044e0849804b8c389edad079653",
+      "title": "Identité HLC"
+    },
+    "fig12_performance_vs_parameters": {
+      "pdf": "fig12_performance_vs_parameters.pdf",
+      "pdf_bytes": 27495,
+      "pdf_sha256": "40c36cd7ec9ec9f1554b2300d91c682ae918bb1d363ac8cd55bd57087c1a6338",
+      "png": "fig12_performance_vs_parameters.png",
+      "png_bytes": 203370,
+      "png_sha256": "58ff5669b072766512f371681f15a1dcf51aca6eb57b2a9e1d5749ea48777ba9",
+      "title": "Performance vs nombre de paramètres"
+    },
+    "fig13_inference_resources": {
+      "pdf": "fig13_inference_resources.pdf",
+      "pdf_bytes": 22764,
+      "pdf_sha256": "1b45e592c281adef8668908fa526b1fb4f77fbeba027062b1c4a9bc205af6bc1",
+      "png": "fig13_inference_resources.png",
+      "png_bytes": 75307,
+      "png_sha256": "bd4c4fc64f5cdf9b8088a6fb4691a333f56852751918844b4532d559cbff1b08",
+      "title": "Ressources d'inférence"
+    },
+    "fig14_interbatch_variability_mae_cv": {
+      "pdf": "fig14_interbatch_variability_mae_cv.pdf",
+      "pdf_bytes": 27326,
+      "pdf_sha256": "e85be7285a3018de2392efbf165afca921f33d9a6a17ff9fc7978ea934a7543e",
+      "png": "fig14_interbatch_variability_mae_cv.png",
+      "png_bytes": 221701,
+      "png_sha256": "c4f984dc21b3191a6b4a09a1bea411dbeea11f7834de9a9ea7be1c879a1a0350",
+      "title": "Variabilité inter-batch"
+    },
+    "fig15_global_dashboard": {
+      "pdf": "fig15_global_dashboard.pdf",
+      "pdf_bytes": 40712,
+      "pdf_sha256": "04a7caf7f96f2b8b994b0f43959890c2556f98e9b384edd5fe08412366c0939c",
+      "png": "fig15_global_dashboard.png",
+      "png_bytes": 256741,
+      "png_sha256": "955f3c9a47679ceac175c938ba5e0e8e8d874184afad2e2dd12e0c3ca904f03d",
+      "title": "Synthèse globale descriptive"
+    }
+  },
+  "generated_at_utc": "2026-12-20T14:20:05+00:00",
+  "protocol_reference": "coenergy_final_v001",
+  "schema_version": "coenergy_campaign_figure_manifest_v1",
+  "source_data": "predictions par modèle calculées sur batches 35–40 (aucune figure simulée)"
+}

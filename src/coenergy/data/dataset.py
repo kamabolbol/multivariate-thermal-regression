@@ -74,7 +74,11 @@ def write_partition(
     }
     for key, value in (extra_metadata or {}).items():
         metadata[str(key).encode()] = str(value).encode()
-    table = table.replace_schema_metadata(metadata)
+    # Conserver les métadonnées pandas produites par from_pandas : elles
+    # permettent à to_pandas() de restaurer les dtypes (ex. StringDtype).
+    schema_metadata = dict(table.schema.metadata or {})
+    schema_metadata.update(metadata)
+    table = table.replace_schema_metadata(schema_metadata)
 
     _write_table_atomic(table, destination)
 

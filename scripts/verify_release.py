@@ -8,7 +8,10 @@ Règles de publication :
 
 - M0/M1 doivent porter ``reference=baseline_v001`` (références gelées) ;
 - tout autre modèle (M2+) doit porter ``release_approved=true``, posé
-  manuellement après validation ; sans ce tag, la publication est refusée ;
+  manuellement après validation, ET être autorisé par le verrou de protocole
+  final P13 (``configs/final_protocol.lock.json`` par défaut) ; sans ce tag ou
+  sans verrou valide contenant le ``run_id`` dans ``release_run_ids``, la
+  publication est refusée ;
 - ``test_used=false`` et ``artifact_status=complete`` sont obligatoires.
 
 Usage :
@@ -34,6 +37,10 @@ os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
 from mlflow.tracking import MlflowClient
 
 from coenergy.config import PROJECT_ROOT
+from coenergy.evaluation.final_comparison import (
+    FinalProtocolError,
+    validate_release_authorization,
+)
 
 MANIFEST_PATH = PROJECT_ROOT / "configs" / "baseline_reference.json"
 EXPECTED_N_METRICS = 66
@@ -67,6 +74,12 @@ def main(argv: list[str] | None = None) -> int:
         default=os.environ.get("MLFLOW_TRACKING_URI", ""),
         help="URI MLflow en lecture seule. Défaut : MLFLOW_TRACKING_URI.",
     )
+    parser.add_argument(
+        "--protocol-lock",
+        type=Path,
+        default=PROJECT_ROOT / "configs" / "final_protocol.lock.json",
+        help="Verrou de protocole final P13 requis pour M2+.",
+    )
     args = parser.parse_args(argv)
 
     if not args.tracking_uri:
@@ -92,11 +105,16 @@ def main(argv: list[str] | None = None) -> int:
     if args.model in BASELINE_MODELS:
         if tags.get("reference") != "baseline_v001":
             fail(f"{args.model} n'est pas tagué reference=baseline_v001")
-    elif tags.get("release_approved") != "true":
-        fail(
-            f"{args.model} n'est pas approuvé pour publication "
-            "(tag release_approved=true requis après validation)"
-        )
+    else:
+        if tags.get("release_approved") != "true":
+            fail(
+                f"{args.model} n'est pas approuvé pour publication "
+                "(tag release_approved=true requis après validation)"
+            )
+        try:
+            validate_release_authorization(args.model, args.run_id, args.protocol_lock)
+        except (FinalProtocolError, OSError, ValueError) as exc:
+            fail(f"{args.model} : publication bloquée par le gel P13 — {exc}")
 
     output = args.output_dir
     output.mkdir(parents=True, exist_ok=True)

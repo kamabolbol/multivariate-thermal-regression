@@ -28,6 +28,7 @@ def save_checkpoint(
     seed: int,
     git_commit: str,
     best_val_loss: float,
+    extra_state: dict[str, Any] | None = None,
 ) -> Path:
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -46,6 +47,8 @@ def save_checkpoint(
         "git_commit": str(git_commit),
         "best_val_loss": float(best_val_loss),
     }
+    if extra_state is not None:
+        payload["resume_state"] = dict(extra_state)
     temporary = destination.with_suffix(destination.suffix + ".tmp")
     torch.save(payload, temporary)
     os.replace(temporary, destination)

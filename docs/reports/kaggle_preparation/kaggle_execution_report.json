@@ -1,0 +1,235 @@
+{
+  "schema_version": "coenergy_notebook_execution_report_v2",
+  "status": "COMPLETED",
+  "notebook_input": "notebooks/coenergy_kaggle_final.ipynb",
+  "notebook_output": "notebooks/coenergy_kaggle_final.ipynb",
+  "sha256_before": "56a0b1d7279c4b1de035497675d01c3c074c81faf2d8af9b8fda1bd799f5ceb5",
+  "sha256_after": "078bd964d322c2a0e0fa1aacc45626c30fc59a404730965bb34c626dc9400743",
+  "executed_at": "2026-12-20T12:18:33+00:00",
+  "elapsed_seconds": 2.971,
+  "n_cells": 43,
+  "n_code_cells": 21,
+  "n_executed_ok": 21,
+  "n_errors": 0,
+  "errors": [],
+  "cell_reports": [
+    {
+      "cell_index": 2,
+      "execution_count": 1,
+      "status": "OK",
+      "n_outputs": 2,
+      "source_chars": 3140
+    },
+    {
+      "cell_index": 4,
+      "execution_count": 2,
+      "status": "OK",
+      "n_outputs": 1,
+      "source_chars": 724
+    },
+    {
+      "cell_index": 6,
+      "execution_count": 3,
+      "status": "OK",
+      "n_outputs": 2,
+      "source_chars": 1377
+    },
+    {
+      "cell_index": 8,
+      "execution_count": 4,
+      "status": "OK",
+      "n_outputs": 2,
+      "source_chars": 1441
+    },
+    {
+      "cell_index": 10,
+      "execution_count": 5,
+      "status": "OK",
+      "n_outputs": 6,
+      "source_chars": 341
+    },
+    {
+      "cell_index": 12,
+      "execution_count": 6,
+      "status": "OK",
+      "n_outputs": 7,
+      "source_chars": 298
+    },
+    {
+      "cell_index": 14,
+      "execution_count": 7,
+      "status": "OK",
+      "n_outputs": 7,
+      "source_chars": 445
+    },
+    {
+      "cell_index": 16,
+      "execution_count": 8,
+      "status": "OK",
+      "n_outputs": 4,
+      "source_chars": 788
+    },
+    {
+      "cell_index": 18,
+      "execution_count": 9,
+      "status": "OK",
+      "n_outputs": 2,
+      "source_chars": 1056
+    },
+    {
+      "cell_index": 20,
+      "execution_count": 10,
+      "status": "OK",
+      "n_outputs": 6,
+      "source_chars": 821
+    },
+    {
+      "cell_index": 22,
+      "execution_count": 11,
+      "status": "OK",
+      "n_outputs": 12,
+      "source_chars": 747
+    },
+    {
+      "cell_index": 24,
+      "execution_count": 12,
+      "status": "OK",
+      "n_outputs": 3,
+      "source_chars": 336
+    },
+    {
+      "cell_index": 26,
+      "execution_count": 13,
+      "status": "OK",
+      "n_outputs": 8,
+      "source_chars": 371
+    },
+    {
+      "cell_index": 28,
+      "execution_count": 14,
+      "status": "OK",
+      "n_outputs": 13,
+      "source_chars": 881
+    },
+    {
+      "cell_index": 30,
+      "execution_count": 15,
+      "status": "OK",
+      "n_outputs": 7,
+      "source_chars": 514
+    },
+    {
+      "cell_index": 32,
+      "execution_count": 16,
+      "status": "OK",
+      "n_outputs": 7,
+      "source_chars": 713
+    },
+    {
+      "cell_index": 34,
+      "execution_count": 17,
+      "status": "OK",
+      "n_outputs": 1,
+      "source_chars": 409
+    },
+    {
+      "cell_index": 36,
+      "execution_count": 18,
+      "status": "OK",
+      "n_outputs": 3,
+      "source_chars": 442
+    },
+    {
+      "cell_index": 38,
+      "execution_count": 19,
+      "status": "OK",
+      "n_outputs": 1,
+      "source_chars": 357
+    },
+    {
+      "cell_index": 40,
+      "execution_count": 20,
+      "status": "OK",
+      "n_outputs": 2,
+      "source_chars": 784
+    },
+    {
+      "cell_index": 42,
+      "execution_count": 21,
+      "status": "OK",
+      "n_outputs": 1,
+      "source_chars": 903
+    }
+  ],
+  "mechanism": "Notebook exécuté de haut en bas par nbclient avec un véritable kernel ipykernel (kernel_name=python3) lancé depuis l'environnement UV .venv.",
+  "kernel": {
+    "implementation": "ipykernel",
+    "kernel_name": "python3",
+    "python": "3.12.15",
+    "executable": ".venv/bin/python",
+    "jupyter_spec": {
+      "display_name": "Python 3 (ipykernel)",
+      "language": "python",
+      "argv_executable": "python"
+    }
+  },
+  "constraints": {
+    "real_jupyter_kernel": true,
+    "no_test_batches_accessed_by_runner": true,
+    "in_place_output": true
+  },
+  "local_execution_only": true,
+  "kaggle_execution": "NOT_EXECUTED",
+  "validation": {
+    "schema_version": "coenergy_kaggle_final_notebook_validation_v1",
+    "generated_at": "2026-12-20T12:21:15+00:00",
+    "notebook": "notebooks/coenergy_kaggle_final.ipynb",
+    "sha256": "078bd964d322c2a0e0fa1aacc45626c30fc59a404730965bb34c626dc9400743",
+    "size_bytes": 7792162,
+    "nbformat": 4,
+    "n_cells": 43,
+    "n_markdown_cells": 22,
+    "n_code_cells": 21,
+    "n_sections": 21,
+    "expected_sections": 21,
+    "sections": [
+      "1. Présentation du projet",
+      "2. Objectifs scientifiques",
+      "3. Environnement et reproductibilité",
+      "4. Chargement sécurisé des données de développement",
+      "5. Exploration statistique",
+      "6. Analyse temporelle et thermique",
+      "7. Feature engineering",
+      "8. Normalisation",
+      "9. Architectures M0–M5",
+      "10. Historiques d'entraînement",
+      "11. Comparaison des modèles",
+      "12. Analyse des prédictions",
+      "13. Analyse des résidus",
+      "14. Mission 2",
+      "15. Cohérence physique",
+      "16. Explainability SHAP/Captum",
+      "17. Optuna et optimisation",
+      "18. Dashboard global",
+      "19. Limites et perspectives",
+      "20. Conclusions",
+      "21. Manifeste des figures et livrables"
+    ],
+    "n_executed_code_cells": 21,
+    "n_errors": 0,
+    "n_cells_without_outputs": 0,
+    "n_coenergy_imports": 7,
+    "absolute_path_in_source_or_outputs": false,
+    "final_dataset_referenced_in_code": false,
+    "test_batch_reference_in_code": false,
+    "secrets_detected": false,
+    "real_jupyter_kernel": true,
+    "kernel": "python3",
+    "overall_status": "PASS",
+    "failures": []
+  },
+  "test_batches_accessed": false,
+  "secrets_accessed": false,
+  "batch_data_used_by_notebook": "Aucun Batchs chargé par le notebook ; figures temporelles préparées en Phase E depuis batch 1 développement.",
+  "bundle_isolated_test": "COMPLETED 21/21, 0 erreur (test local du bundle avec COENERGY_CODE_ROOT ; pas une exécution Kaggle)"
+}

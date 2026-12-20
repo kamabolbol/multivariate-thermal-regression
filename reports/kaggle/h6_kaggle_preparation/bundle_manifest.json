@@ -1,0 +1,1162 @@
+{
+  "authorization": {
+    "addendum_json_sha256": "1c613a59f25209ba862303cb7d0381cd105fc586c85e99c21f56654dddae69c1",
+    "addendum_path": "docs/protocols/h6_kaggle_protocol_addendum.md",
+    "addendum_sha256": "a4db6064040f59138ec92b16a0ac7189bca662aa8035b2e398cd31fb7dec6d92",
+    "authorization_id": "coenergy_final_test_m0_m5_kaggle_v001",
+    "checksum": "9a0ef3c5244559f5b5dfa83abd3186d501d90c12fa2acd6b6831462681010754",
+    "record_path": "configs/authorizations/final_test_campaign_m0_m5_kaggle_v001.json",
+    "record_sha256": "ca0496ba02980a73afa87eabba495534e5c06fa0d55c7eda5f665aa6acb4e2f6",
+    "state": "RECORDED_ACTIVE_SINGLE_PASS"
+  },
+  "bundle_id": "coenergy_h6_code_m0_m5_v1_authorized",
+  "contains_local_historical_lease": false,
+  "contains_raw_test_data": false,
+  "dataset_metadata": {
+    "description": "Bundle privé de code CoEnergy et artefacts M0-M5 vérifiés pour la campagne indépendante H6 ; aucune donnée brute de test incluse.",
+    "id": "boulbebabouchelliga/coenergy-h6-code-m0-m5-v1",
+    "isPrivate": true,
+    "keywords": [],
+    "licenses": [
+      {
+        "name": "CC0-1.0"
+      }
+    ],
+    "subtitle": "Code, configs, checkpoints et normalizers vérifiés pour campagne H6 Kaggle",
+    "title": "CoEnergy H6 code M0-M5 v1"
+  },
+  "files": [
+    {
+      "path": "configs/authorizations/README_H6_AUTHORIZED.md",
+      "sha256": "ff51b1ecac7758b3a0aac2ccb06112b35ae07fe61b64edb533c772005ca45f40",
+      "size_bytes": 213
+    },
+    {
+      "path": "configs/authorizations/final_test_campaign_m0_m5_kaggle_v001.json",
+      "sha256": "ca0496ba02980a73afa87eabba495534e5c06fa0d55c7eda5f665aa6acb4e2f6",
+      "size_bytes": 15319
+    },
+    {
+      "path": "configs/baseline_reference.json",
+      "sha256": "2db02a494b6e686b5a429b288a5783fdc446d82871fc8da086e1882fd87f1a22",
+      "size_bytes": 2540
+    },
+    {
+      "path": "configs/data.yaml",
+      "sha256": "9fb56ee6485e01ceb579ac089f6ed4d0fc03581f374eaae01e3353c894174b5f",
+      "size_bytes": 1134
+    },
+    {
+      "path": "configs/execution/kaggle_v001.yaml",
+      "sha256": "2391162c604e97f11eee3966fef19d5cf2e683efa10de22603e32945d159777b",
+      "size_bytes": 1058
+    },
+    {
+      "path": "configs/execution/local_v001.yaml",
+      "sha256": "f10172d6898e64d7367c227f97aff3640654affbdaeab55094a112c41a82f437",
+      "size_bytes": 427
+    },
+    {
+      "path": "configs/experiment.yaml",
+      "sha256": "94e3337bd72da131d09e4af2ab56db16c08a77e192a19507648cacde2c2890b3",
+      "size_bytes": 1015
+    },
+    {
+      "path": "configs/explainability/p5_baselines_v001.yaml",
+      "sha256": "ad55bd8f294f9d9c88e9c24ff5eccd8b1bae6ef13d83ce42ec0d2fb5c8cb9eef",
+      "size_bytes": 1125
+    },
+    {
+      "path": "configs/explainability/p5_real_models_v001.yaml",
+      "sha256": "82417835b81726c445d1d9959e829b0cd056f85130bfab7d87a1415bfb736759",
+      "size_bytes": 2243
+    },
+    {
+      "path": "configs/explainability/p8_optimized_v001.yaml",
+      "sha256": "3196bd0dbcc7f7524d988a8187eac2d5b1f1e85e7fc830762af93967efc510b9",
+      "size_bytes": 988
+    },
+    {
+      "path": "configs/features.yaml",
+      "sha256": "ccf8b3bcd04ba53fc93f7842753e3ce4c47989e38008433551e713d9ae943bb0",
+      "size_bytes": 1781
+    },
+    {
+      "path": "configs/final_protocol.lock.json",
+      "sha256": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+      "size_bytes": 5446
+    },
+    {
+      "path": "configs/mlflow.yaml",
+      "sha256": "d47508fd6e11dbf8d6ec07b7a69cdadae94c6aa3ed58b16da91f1481e1187784",
+      "size_bytes": 626
+    },
+    {
+      "path": "configs/model.yaml",
+      "sha256": "eae7d003b6a0e996a5617f693091b0d483e582889995a0c21935fd7323857937",
+      "size_bytes": 379
+    },
+    {
+      "path": "configs/model_registry.toml",
+      "sha256": "81cd6e8000e087edc7c28cc37659d893df008b44d41c67921cc6c958e94e6fda",
+      "size_bytes": 2262
+    },
+    {
+      "path": "configs/model_registry_extensions/m5_lstm.toml",
+      "sha256": "f65fe7f406c5690876ae328a8be30816a73a9617072936d63a214d6333bc29d6",
+      "size_bytes": 541
+    },
+    {
+      "path": "configs/models/m0_mean_baseline_internal_v001.yaml",
+      "sha256": "8f7a519ba2dc27300d09aa6086dc503544250c27d97b08f0729724164c3bd3d5",
+      "size_bytes": 1507
+    },
+    {
+      "path": "configs/models/m1_mlp_internal_v001.yaml",
+      "sha256": "2ba465bcad5954d14556561ebdc0c8ec27ed91cfef85ce9c560f3220d0d76ee1",
+      "size_bytes": 1716
+    },
+    {
+      "path": "configs/models/m2_cnn1d.yaml",
+      "sha256": "6e648e51af291c541c767bf0f391d7143dcdad0c3c161eba5f096c1bbe266edb",
+      "size_bytes": 1720
+    },
+    {
+      "path": "configs/models/m2_cnn1d_100e.yaml",
+      "sha256": "49d42c09b877197ff291d5455884a7c710c45005fc17bd57101143b4dcb74180",
+      "size_bytes": 2174
+    },
+    {
+      "path": "configs/models/m2_cnn1d_internal_v001.yaml",
+      "sha256": "829fcbd0adc31b8a75952d25cbe23340f79a9a8a2dfac3f7d502060acbf5962f",
+      "size_bytes": 1701
+    },
+    {
+      "path": "configs/models/m3_gru.yaml",
+      "sha256": "070e683e59846bbcb6dbbabee6b201ee42b186f860aced214f9f87a4fe9c0b89",
+      "size_bytes": 1459
+    },
+    {
+      "path": "configs/models/m4_cnn_gru.yaml",
+      "sha256": "ba9a52e1df211d4fd077b1d0fe6c754fd0cfddbf0a5a07819c2e1a31dc2e33e6",
+      "size_bytes": 1632
+    },
+    {
+      "path": "configs/models/m5_lstm.yaml",
+      "sha256": "2b00fb2b239f338fa4ae1ffc16b7f644274439692bddd32c33b645e57d4fcaf6",
+      "size_bytes": 1487
+    },
+    {
+      "path": "configs/protocols/deep_ensemble_v001.yaml",
+      "sha256": "4c4f0dd9acec90b3d1b55b496b08dbd08b9455bb784183db0150a9ee14f45344",
+      "size_bytes": 911
+    },
+    {
+      "path": "configs/protocols/hypotheses_v001.yaml",
+      "sha256": "2796cae290a19addfe92fedd58dce6dae1b3c45c7e9c0b810e7ee11d49c1b646",
+      "size_bytes": 4449
+    },
+    {
+      "path": "configs/protocols/multiseed_v001.yaml",
+      "sha256": "632392289e3281843abcf49e5de29e98e65df4ecd2c0f5767664c513bb978ac6",
+      "size_bytes": 782
+    },
+    {
+      "path": "configs/protocols/physics_informed_v001.yaml",
+      "sha256": "b7667da7f6adffc0fc5ca235172cd6d337f26989dd339268935457756f6fdf0d",
+      "size_bytes": 613
+    },
+    {
+      "path": "configs/provenance_status.json",
+      "sha256": "16fcba0f5bc9109f9e0185582e583156eb76b74effc398dd500131e6e4f0f6cf",
+      "size_bytes": 4161
+    },
+    {
+      "path": "configs/quality.yaml",
+      "sha256": "363e7f4e7a0d49125ca170747d4ed25c04704d5e67006a3ec8971bc01256dcae",
+      "size_bytes": 5733
+    },
+    {
+      "path": "configs/releases/coenergy_m4_release_v001.json",
+      "sha256": "337d276217a18f9d399f0b8e3dcf54292a295a6cafe4d086b4febe23aa051894",
+      "size_bytes": 16253
+    },
+    {
+      "path": "configs/releases/coenergy_m4_release_v002_proposed.json",
+      "sha256": "a55bf639fa59ad6242e53716f5ce9f9264bf94fb3508eb0f8088d38a53a86923",
+      "size_bytes": 23656
+    },
+    {
+      "path": "configs/splits/internal_v001.json",
+      "sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+      "size_bytes": 2133
+    },
+    {
+      "path": "configs/training.yaml",
+      "sha256": "b350ed6cfea9a86d058f2247e787f9ef26b77bd43c46c722ecc6d2f77531dc38",
+      "size_bytes": 867
+    },
+    {
+      "path": "configs/tuning/cnn_gru_v001.yaml",
+      "sha256": "c9015af15601f2038aaa79e4c834d9fa806c9f7619dd0949830f27a6e287ef0b",
+      "size_bytes": 1478
+    },
+    {
+      "path": "configs/tuning/gru_v001.yaml",
+      "sha256": "0b8be74bf0a2bab13524744b79491cc10a2918a8328e22183058ef5d954c8b83",
+      "size_bytes": 1376
+    },
+    {
+      "path": "dataset-metadata.json",
+      "sha256": "a3f99a00611607a5675c904a2e23aee3baf697b2cd22c25debd8abb6e766bfdf",
+      "size_bytes": 445
+    },
+    {
+      "path": "docs/decisions/physics_informed_decision_v001.md",
+      "sha256": "f1dc557cb93b2739fc4f6991b36593f9fb9033a4a380fd3f3835c8069a2d271b",
+      "size_bytes": 1330
+    },
+    {
+      "path": "docs/protocols/coenergy_final_protocol.md",
+      "sha256": "bb8c1dbb775cf73218dc942ba9518677a1d5b5f494ef378e0de6be2b8d3aeb41",
+      "size_bytes": 5240
+    },
+    {
+      "path": "docs/protocols/h6_kaggle_protocol_addendum.json",
+      "sha256": "1c613a59f25209ba862303cb7d0381cd105fc586c85e99c21f56654dddae69c1",
+      "size_bytes": 1722
+    },
+    {
+      "path": "docs/protocols/h6_kaggle_protocol_addendum.md",
+      "sha256": "a4db6064040f59138ec92b16a0ac7189bca662aa8035b2e398cd31fb7dec6d92",
+      "size_bytes": 3367
+    },
+    {
+      "path": "docs/reports/h6_kaggle_execution/h6_human_decision.json",
+      "sha256": "8d9abf00696a509dbaf8033b8d18442ec8775b28f5ac70f71c130d8891359fc0",
+      "size_bytes": 2731
+    },
+    {
+      "path": "docs/reports/h6_kaggle_execution/h6_human_decision.md",
+      "sha256": "3c4113ba5ddd4e7b677f00ca4ba69167453eabfb4e19a99c1f353bce99ae7409",
+      "size_bytes": 1643
+    },
+    {
+      "path": "docs/reports/h6_kaggle_execution/h6_kaggle_authorization_request.json",
+      "sha256": "90e51a3957fae736ae7a11e54faf2af076c037c25b872a43444f9f614987975c",
+      "size_bytes": 8782
+    },
+    {
+      "path": "docs/reports/phase_g_preregistration/data_protocol_manifest.json",
+      "sha256": "3c1c50b7d70ecef6d8ec3065d44b6208c7af8926a87af41d17b32201c1406c28",
+      "size_bytes": 5598
+    },
+    {
+      "path": "docs/reports/phase_g_preregistration/future_campaign_execution_plan.md",
+      "sha256": "6b748f052674be46203f62096893c4abeff7c006d915a54601ac7a06f4a42195",
+      "size_bytes": 4390
+    },
+    {
+      "path": "docs/reports/phase_g_preregistration/metric_comparison_protocol.md",
+      "sha256": "2f9dcde21ae0d5465863317322397b27bad1d33979548348cf8ccc9d343c0c7e",
+      "size_bytes": 4677
+    },
+    {
+      "path": "docs/reports/phase_g_preregistration/metric_definitions.json",
+      "sha256": "22a9c02aceaf6b64254aab9ec57c1df1aa0d294fc6db89a30f3c66733fbaee88",
+      "size_bytes": 10823
+    },
+    {
+      "path": "docs/reports/phase_g_preregistration/model_checkpoint_audit.json",
+      "sha256": "4ea81d4dbced19b8feb43c0ba32bb3608230d445697b86c003643e4925226318",
+      "size_bytes": 7307
+    },
+    {
+      "path": "docs/reports/phase_g_preregistration/model_cohort_manifest.json",
+      "sha256": "e3994a31f4f1cee6a1f4d2bf94ac9b4858d3e0aeefdf73086f240a815c362f7d",
+      "size_bytes": 32514
+    },
+    {
+      "path": "docs/reports/phase_g_preregistration/preregistration_protocol.md",
+      "sha256": "400169f1a1158a4b0250818c9a7e05187c8d4aabb597fd7d961ddae699048a19",
+      "size_bytes": 7564
+    },
+    {
+      "path": "docs/reports/phase_g_preregistration/preregistration_validation.json",
+      "sha256": "341223f11d428b42b432474f1d4f90956c8b1b8c0dade7cca34598fecb0579a0",
+      "size_bytes": 4631
+    },
+    {
+      "path": "docs/reports/release/authorization_status.json",
+      "sha256": "7cbe25ff61e6f84345744abed22edea21165e40de5e20896c93d5388f6854227",
+      "size_bytes": 6165
+    },
+    {
+      "path": "docs/reports/release/gates_g01_g15.json",
+      "sha256": "b64d7622006ddfd56760dd35da87999acf5ce46f25ef41a9d5b7429923037180",
+      "size_bytes": 7658
+    },
+    {
+      "path": "reference/local_reference_metrics.json",
+      "sha256": "97234c9fa0af67e9d9a104765d19e1cd0812ac277eec924d9b4e7ec5414f7e32",
+      "size_bytes": 364231
+    },
+    {
+      "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/checkpoints/6a1a98273fd647479506680ffdc408e9/best_model.pt",
+      "sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "size_bytes": 239109
+    },
+    {
+      "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/mlartifacts/6a1a98273fd647479506680ffdc408e9/artifacts/checkpoint/best_model.pt",
+      "sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "size_bytes": 239109
+    },
+    {
+      "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/reports/6a1a98273fd647479506680ffdc408e9/artifact_manifest.json",
+      "sha256": "d334377d837465866edd9510c03ac1e493f31b01a21d1b12272d987f661b66a1",
+      "size_bytes": 3847
+    },
+    {
+      "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/reports/6a1a98273fd647479506680ffdc408e9/best_model.pt",
+      "sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "size_bytes": 239109
+    },
+    {
+      "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/reports/6a1a98273fd647479506680ffdc408e9/config.yaml",
+      "sha256": "a10c028364326469d1ec10033207e07c411dd1ca5610829e825bdf95fd596992",
+      "size_bytes": 4132
+    },
+    {
+      "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/reports/6a1a98273fd647479506680ffdc408e9/evaluation_summary.json",
+      "sha256": "1deac293db6998dceddf82e3a3d942a760e11e01e6bb615b9efb515f52521f90",
+      "size_bytes": 37606
+    },
+    {
+      "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/reports/6a1a98273fd647479506680ffdc408e9/lineage.json",
+      "sha256": "929582984c88698e8256c03273832820211b5736026fbffeb4758901f8a452b3",
+      "size_bytes": 470
+    },
+    {
+      "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/reports/6a1a98273fd647479506680ffdc408e9/metrics.json",
+      "sha256": "adbf3b9baf7cb4c6362a042a188d00eb64518526a9bf554fd8dedd6b29f75b58",
+      "size_bytes": 2952
+    },
+    {
+      "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/reports/6a1a98273fd647479506680ffdc408e9/model_summary.txt",
+      "sha256": "08dbc088f6f475a64523f65b60f24a437788000b1905621f46136bbcb083fecc",
+      "size_bytes": 670
+    },
+    {
+      "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/reports/6a1a98273fd647479506680ffdc408e9/normalization.json",
+      "sha256": "81d0030b50a04fb491014349f78111ea5358855b59100269932fe5120f37883c",
+      "size_bytes": 1857
+    },
+    {
+      "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/reports/6a1a98273fd647479506680ffdc408e9/split_manifest.json",
+      "sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+      "size_bytes": 2133
+    },
+    {
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/checkpoints/381c3194a2ab4888a0fabe1de1938e45/best_model.pt",
+      "sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "size_bytes": 318014
+    },
+    {
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/mlartifacts/381c3194a2ab4888a0fabe1de1938e45/artifacts/checkpoint/best_model.pt",
+      "sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "size_bytes": 318014
+    },
+    {
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45/artifact_manifest.json",
+      "sha256": "da823766a63cf568f18b84fc8f1762248423bf90617b52c783ea628b05ea38b9",
+      "size_bytes": 3852
+    },
+    {
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45/best_model.pt",
+      "sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "size_bytes": 318014
+    },
+    {
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45/config.yaml",
+      "sha256": "8765ac790624e7df8a72fe2f8f2173b7e89cebc2d1dc2400edb6530905a5d71c",
+      "size_bytes": 4615
+    },
+    {
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45/evaluation_summary.json",
+      "sha256": "4b15a30a40e5fff66fc35eb94875f5da12c363b10a706c8c3f5f31e2998258b0",
+      "size_bytes": 37581
+    },
+    {
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45/lineage.json",
+      "sha256": "929582984c88698e8256c03273832820211b5736026fbffeb4758901f8a452b3",
+      "size_bytes": 470
+    },
+    {
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45/metrics.json",
+      "sha256": "276b354d334e913280808988f6439330c08ecc4b83e006bc659944d29c6ebb54",
+      "size_bytes": 2935
+    },
+    {
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45/model_summary.txt",
+      "sha256": "69fc8745ca58979451287caa721449583cdc8f81705c69792fe364852291c4c8",
+      "size_bytes": 1260
+    },
+    {
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45/normalization.json",
+      "sha256": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029",
+      "size_bytes": 1857
+    },
+    {
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45/split_manifest.json",
+      "sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+      "size_bytes": 2133
+    },
+    {
+      "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/checkpoints/d3cb2752452940199829214975909c57/best_model.pt",
+      "sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "size_bytes": 291525
+    },
+    {
+      "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/mlartifacts/d3cb2752452940199829214975909c57/artifacts/checkpoint/best_model.pt",
+      "sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "size_bytes": 291525
+    },
+    {
+      "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/reports/d3cb2752452940199829214975909c57/artifact_manifest.json",
+      "sha256": "fdd9238846d8fb915e23271766857fa86253a46d8f06ecde0c249b6d88ffc3e2",
+      "size_bytes": 3848
+    },
+    {
+      "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/reports/d3cb2752452940199829214975909c57/best_model.pt",
+      "sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "size_bytes": 291525
+    },
+    {
+      "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/reports/d3cb2752452940199829214975909c57/config.yaml",
+      "sha256": "423ddfded947b70c8c5dda2c7ac778897385f254e7441dbff933549913cc7919",
+      "size_bytes": 4241
+    },
+    {
+      "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/reports/d3cb2752452940199829214975909c57/evaluation_summary.json",
+      "sha256": "ed4c045c447a053f5ac299d1ca900406cf8e3aa09a5702dfc2b23dbd93029f1e",
+      "size_bytes": 37600
+    },
+    {
+      "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/reports/d3cb2752452940199829214975909c57/lineage.json",
+      "sha256": "929582984c88698e8256c03273832820211b5736026fbffeb4758901f8a452b3",
+      "size_bytes": 470
+    },
+    {
+      "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/reports/d3cb2752452940199829214975909c57/metrics.json",
+      "sha256": "4f7f38b9cb10f21294bac13f46e723e22e28ebd08b9ab5927a4946da9b02f08c",
+      "size_bytes": 2948
+    },
+    {
+      "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/reports/d3cb2752452940199829214975909c57/model_summary.txt",
+      "sha256": "7243261a19db76a162c01edc82979764510fe9b4abecb2a5e70d312ceb52be23",
+      "size_bytes": 752
+    },
+    {
+      "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/reports/d3cb2752452940199829214975909c57/normalization.json",
+      "sha256": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029",
+      "size_bytes": 1857
+    },
+    {
+      "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/reports/d3cb2752452940199829214975909c57/split_manifest.json",
+      "sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+      "size_bytes": 2133
+    },
+    {
+      "path": "reports/kaggle/raw/p25_m0_v2/output/coenergy_runs/reports/5e5bfd62a8b4432eaba8b047656ee783/artifact_manifest.json",
+      "sha256": "cb47ff2fb94346a8aac7d5934d8f421b4502c069368cfc993e5e45b525e1b0a6",
+      "size_bytes": 2100
+    },
+    {
+      "path": "reports/kaggle/raw/p25_m0_v2/output/coenergy_runs/reports/5e5bfd62a8b4432eaba8b047656ee783/config.yaml",
+      "sha256": "1f5fd23b4ed282206b96c4db58db92053089458b35caab3a995d10f43660162e",
+      "size_bytes": 2356
+    },
+    {
+      "path": "reports/kaggle/raw/p25_m0_v2/output/coenergy_runs/reports/5e5bfd62a8b4432eaba8b047656ee783/evaluation_summary.json",
+      "sha256": "1a94b102124a86f0565495b7004506dc3e6c0ef2adce6ea7f2d18761f5c3f203",
+      "size_bytes": 4807
+    },
+    {
+      "path": "reports/kaggle/raw/p25_m0_v2/output/coenergy_runs/reports/5e5bfd62a8b4432eaba8b047656ee783/lineage.json",
+      "sha256": "929582984c88698e8256c03273832820211b5736026fbffeb4758901f8a452b3",
+      "size_bytes": 470
+    },
+    {
+      "path": "reports/kaggle/raw/p25_m0_v2/output/coenergy_runs/reports/5e5bfd62a8b4432eaba8b047656ee783/metrics.json",
+      "sha256": "ba7fb90289a2f0264457b44c65567d0e3d8cbd7259c02ad43aee93cc68646c54",
+      "size_bytes": 2711
+    },
+    {
+      "path": "reports/kaggle/raw/p25_m0_v2/output/coenergy_runs/reports/5e5bfd62a8b4432eaba8b047656ee783/model_summary.txt",
+      "sha256": "8a61c256ee774fb0cefb5d519d43fdb751fa19f5c4f36cc7ff4c149f5cdc2c1a",
+      "size_bytes": 412
+    },
+    {
+      "path": "reports/kaggle/raw/p25_m0_v2/output/coenergy_runs/reports/5e5bfd62a8b4432eaba8b047656ee783/normalization.json",
+      "sha256": "cddb4fe291578a14617bd6740141f542638b4a235fa4c4f23a2c22008be300a5",
+      "size_bytes": 1857
+    },
+    {
+      "path": "reports/kaggle/raw/p25_m0_v2/output/coenergy_runs/reports/5e5bfd62a8b4432eaba8b047656ee783/split_manifest.json",
+      "sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+      "size_bytes": 2133
+    },
+    {
+      "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/checkpoints/229e22fcdfa246c2b6e0b52cab2a1cca/best_model.pt",
+      "sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+      "size_bytes": 523529
+    },
+    {
+      "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/mlartifacts/229e22fcdfa246c2b6e0b52cab2a1cca/artifacts/checkpoint/best_model.pt",
+      "sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+      "size_bytes": 523529
+    },
+    {
+      "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/reports/229e22fcdfa246c2b6e0b52cab2a1cca/artifact_manifest.json",
+      "sha256": "42b8f728229a46bbd5d9c7be2ae6841c61c43228a3665a61e5de54f72d19177d",
+      "size_bytes": 3632
+    },
+    {
+      "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/reports/229e22fcdfa246c2b6e0b52cab2a1cca/best_model.pt",
+      "sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+      "size_bytes": 523529
+    },
+    {
+      "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/reports/229e22fcdfa246c2b6e0b52cab2a1cca/config.yaml",
+      "sha256": "1e0f94f76c68c139c5a6f438a81e4ff20fda5d35a6bd507a663870a167dbffb3",
+      "size_bytes": 4419
+    },
+    {
+      "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/reports/229e22fcdfa246c2b6e0b52cab2a1cca/evaluation_summary.json",
+      "sha256": "5c4181869c8562af2842f17321e154e4858514838c99bcf0d5b46abd3f4e268f",
+      "size_bytes": 37519
+    },
+    {
+      "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/reports/229e22fcdfa246c2b6e0b52cab2a1cca/lineage.json",
+      "sha256": "929582984c88698e8256c03273832820211b5736026fbffeb4758901f8a452b3",
+      "size_bytes": 470
+    },
+    {
+      "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/reports/229e22fcdfa246c2b6e0b52cab2a1cca/metrics.json",
+      "sha256": "3ef6d793656651b565e4a6f114aa4b79b3bbbd124bee772ebe59525ae72596b3",
+      "size_bytes": 2950
+    },
+    {
+      "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/reports/229e22fcdfa246c2b6e0b52cab2a1cca/model_summary.txt",
+      "sha256": "d4bef43ec15b18c6b0ef11a8013c2f87eff3e67e651943b278fed8f037b0a4ff",
+      "size_bytes": 1582
+    },
+    {
+      "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/reports/229e22fcdfa246c2b6e0b52cab2a1cca/normalization.json",
+      "sha256": "f53bd8ccb0403f61257b0cdbd4e6cc64b900181127a249de35aec9365355ece5",
+      "size_bytes": 1857
+    },
+    {
+      "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/reports/229e22fcdfa246c2b6e0b52cab2a1cca/split_manifest.json",
+      "sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+      "size_bytes": 2133
+    },
+    {
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/mlartifacts/39d01d12caed4b8f98d56cd0841e1875/artifacts/checkpoint/best_model.pt",
+      "sha256": "38a1ce69888b25a18e8eef639f345c83bd14c71323b4770eb78c5e81564d765c",
+      "size_bytes": 131278
+    },
+    {
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/artifact_manifest.json",
+      "sha256": "89eb58b0d3df046e9bb4f722ac8e068138742b9ee5f1b392dd0ab83970448a4a",
+      "size_bytes": 4067
+    },
+    {
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/best_model.pt",
+      "sha256": "38a1ce69888b25a18e8eef639f345c83bd14c71323b4770eb78c5e81564d765c",
+      "size_bytes": 131278
+    },
+    {
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/config.yaml",
+      "sha256": "f5c7a39fac14b78a8ee2b800a8d371a3bf3bbafd9093c8f0f8a46fd7e3dd5c0d",
+      "size_bytes": 8508
+    },
+    {
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/data_manifest.json",
+      "sha256": "ee68c6c3dba751e2eac7b450d4ae6fa11c96d85dacbf35b7ee1ee1a20dacf623",
+      "size_bytes": 1671
+    },
+    {
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/evaluation_summary.json",
+      "sha256": "6339e2a9167316b4898c9239f5b723ee9c5fd0d12089296a6653adfaae1e7e7b",
+      "size_bytes": 5714
+    },
+    {
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/feature_schema.json",
+      "sha256": "34328b7db42525e5e2938f4c1d36f7977e6966d93101b3f53b5c22ca2dcd9d17",
+      "size_bytes": 9043
+    },
+    {
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/lineage.json",
+      "sha256": "929582984c88698e8256c03273832820211b5736026fbffeb4758901f8a452b3",
+      "size_bytes": 470
+    },
+    {
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/metrics.json",
+      "sha256": "51bbd0f33f6e2281bb5e4f330a72a47554e24a2c4db9510ca4e16dce637d0497",
+      "size_bytes": 2940
+    },
+    {
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/model_summary.txt",
+      "sha256": "f3efb53b62de59cf41844a79e95104f3df2a57f26170bff86e32e1d91a5b779f",
+      "size_bytes": 748
+    },
+    {
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/normalization.json",
+      "sha256": "76d01fc0fced977edf379773a8f802ccdc834f1e21152d2c7d89c6202b5ef00d",
+      "size_bytes": 4304
+    },
+    {
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/split_manifest.json",
+      "sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+      "size_bytes": 2133
+    },
+    {
+      "path": "src/coenergy/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "src/coenergy/analysis/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "src/coenergy/config.py",
+      "sha256": "a52ea24bdabc37deb59b9c07c42f79a0ea063f83634c4b9564439b0130cedd56",
+      "size_bytes": 40607
+    },
+    {
+      "path": "src/coenergy/data/__init__.py",
+      "sha256": "ce90d13d0bbbd12e5f6dd72e8a4707dc3aae2d611572dbebb4dcbe0e62c62a1f",
+      "size_bytes": 793
+    },
+    {
+      "path": "src/coenergy/data/dataset.py",
+      "sha256": "be6e78f8e6dc2f1231e60bc70272d9e72ae0732dd3d55d740096d0f5c699a489",
+      "size_bytes": 5757
+    },
+    {
+      "path": "src/coenergy/data/internal_splits.py",
+      "sha256": "9cd96118aa8172aeb15364928d8bdc6d2f84de8cb1b4a9c4a14e4301b74e26c9",
+      "size_bytes": 32742
+    },
+    {
+      "path": "src/coenergy/data/loader.py",
+      "sha256": "1f5068ab467f137a85f6376874ffd266e7cc736712e111430f8e54ddcc10996e",
+      "size_bytes": 7786
+    },
+    {
+      "path": "src/coenergy/data/manifest.py",
+      "sha256": "f98de30b9a9dfc2781a46171e6bb41069da136b85c0a8e670356c7396891c53b",
+      "size_bytes": 10753
+    },
+    {
+      "path": "src/coenergy/data/normalization.py",
+      "sha256": "f11b9ea25f8292fb6217fcdd355b11055b55362f100005bfaeb7e2b5b617c231",
+      "size_bytes": 7245
+    },
+    {
+      "path": "src/coenergy/data/paths.py",
+      "sha256": "0b6fb3d3f31bb4e6832bd7a9d2903bd3d88b31857e555028c64d71d7eeadb736",
+      "size_bytes": 3100
+    },
+    {
+      "path": "src/coenergy/data/schema.py",
+      "sha256": "9b5ebecb68d38719367340a9e3b6628f8e4970693e5f8c7986a2545c25b4dcc1",
+      "size_bytes": 4399
+    },
+    {
+      "path": "src/coenergy/data/series_dataset.py",
+      "sha256": "0a630f2d9d406ac42af6a823ff2e27103e8c8e09b6852bbd9098729372014ef3",
+      "size_bytes": 21719
+    },
+    {
+      "path": "src/coenergy/data/series_normalization.py",
+      "sha256": "0ac9347897a3a2becd8b0756755c48250a179dad593f6daf926f4f7dceab2930",
+      "size_bytes": 28980
+    },
+    {
+      "path": "src/coenergy/data/splits.py",
+      "sha256": "5d74049c50ed6d408d9392513f3e00332fd54e67eb747d26aeddf77c70432ab8",
+      "size_bytes": 3940
+    },
+    {
+      "path": "src/coenergy/data/torch_dataset.py",
+      "sha256": "b2f231efe2075ed2698550e09992c74fddc80e4dfd24f440f27fa0bec4ae9e28",
+      "size_bytes": 18936
+    },
+    {
+      "path": "src/coenergy/data/validation.py",
+      "sha256": "23605d469a2334930cc1e744ba9d4881504ebe8a09dab794395f9a763877c934",
+      "size_bytes": 10020
+    },
+    {
+      "path": "src/coenergy/evaluation/__init__.py",
+      "sha256": "1a6cbd05be33b7e83937b636bdd6e6aef774285ed10db93b4c038713f1088681",
+      "size_bytes": 931
+    },
+    {
+      "path": "src/coenergy/evaluation/calibration.py",
+      "sha256": "c5ab7aa589daa66d6e43a3f5e393b766c131fd102d2d5ebb210cd7ad00c830fd",
+      "size_bytes": 6093
+    },
+    {
+      "path": "src/coenergy/evaluation/comparison.py",
+      "sha256": "db521399494f5473791c2260fb520a466e1a14a0536c173b402909593974d48c",
+      "size_bytes": 3092
+    },
+    {
+      "path": "src/coenergy/evaluation/diagnostics.py",
+      "sha256": "38a0329d9701b5ad009253d777430e8cb77df7ea426475d4d3da767d7fba99a7",
+      "size_bytes": 12770
+    },
+    {
+      "path": "src/coenergy/evaluation/evaluator.py",
+      "sha256": "49e2228a0f1bd6304274b4340685b5b27fb604e678cdd91d3dc53c2b077f06ff",
+      "size_bytes": 3309
+    },
+    {
+      "path": "src/coenergy/evaluation/final_comparison.py",
+      "sha256": "83b8d17784e54562596da5eb9d0ab448efd2b3d7bf92d7ffbb80361065994893",
+      "size_bytes": 26621
+    },
+    {
+      "path": "src/coenergy/evaluation/final_test_campaign.py",
+      "sha256": "cd6f0f6a56861ae95cf3f2862140483feb7130afb762faa41c8b4987038c243e",
+      "size_bytes": 117301
+    },
+    {
+      "path": "src/coenergy/evaluation/final_test_guard.py",
+      "sha256": "fb7717aa0a99644dececb28441fbce5ca40ad7635fd6457a72980c37e0796626",
+      "size_bytes": 29737
+    },
+    {
+      "path": "src/coenergy/evaluation/metrics.py",
+      "sha256": "c46e46a9e50318becd9449a89e92052308c2420ef27758e8874d49402a6e587f",
+      "size_bytes": 6389
+    },
+    {
+      "path": "src/coenergy/evaluation/mission2.py",
+      "sha256": "f3af9003265c3aec8d80180f6d6cb4b76f4ed877cb1a4aa6ad598953fd998b97",
+      "size_bytes": 18651
+    },
+    {
+      "path": "src/coenergy/evaluation/mission2_complete.py",
+      "sha256": "dc244a831216401be62ccdfe0a366d977a29980191f46fd02ddf83947ace9f66",
+      "size_bytes": 114353
+    },
+    {
+      "path": "src/coenergy/evaluation/mission2_models.py",
+      "sha256": "f630fb2d7bfb48fce6ffa61ff282544518283dd9202133f7b1959c43d9c5158b",
+      "size_bytes": 67164
+    },
+    {
+      "path": "src/coenergy/evaluation/multiseed.py",
+      "sha256": "155bdaa721f63d6c889245693760ed0442f7f57f465f07909a2c8d30496c244a",
+      "size_bytes": 5418
+    },
+    {
+      "path": "src/coenergy/evaluation/predictions.py",
+      "sha256": "d505eadae42c9e68c5cc0d339a51619dea9be648d763d3f9544679386a0b7488",
+      "size_bytes": 2887
+    },
+    {
+      "path": "src/coenergy/evaluation/release_m4.py",
+      "sha256": "93a062ccfdf4a5a9b418b2061617832e153301dc1f9edc95cd23fbbdc3ccf6e2",
+      "size_bytes": 30866
+    },
+    {
+      "path": "src/coenergy/evaluation/residuals.py",
+      "sha256": "e1001be4b5e7a466d4d087d55fab771f200f3900d96c957d8a8114a9cf96b4ed",
+      "size_bytes": 5823
+    },
+    {
+      "path": "src/coenergy/evaluation/science.py",
+      "sha256": "9813921c2f6063e1b08ff02a0b14b194b0cd0b85085023efbacc0df779cbd2d7",
+      "size_bytes": 6658
+    },
+    {
+      "path": "src/coenergy/execution.py",
+      "sha256": "4e1a1785675c6fd5960f5d4f9274d9abcf168c8d571d4c42708271e36e1d24df",
+      "size_bytes": 10712
+    },
+    {
+      "path": "src/coenergy/explainability/__init__.py",
+      "sha256": "0ad63c8b8752b919958c840b66cf5ce46f2a91ddab4a9ac0ae6f067136efef83",
+      "size_bytes": 2197
+    },
+    {
+      "path": "src/coenergy/explainability/adapters.py",
+      "sha256": "4767c6ec3855cd9bf5d22b55f89270a7e68187d096661d0d895c1fa3832b0e30",
+      "size_bytes": 10691
+    },
+    {
+      "path": "src/coenergy/explainability/campaign.py",
+      "sha256": "071bc8f57521cbf97f2c798884e165c7b8b500f46ed1d9f45f2c760a3fcb73c0",
+      "size_bytes": 7864
+    },
+    {
+      "path": "src/coenergy/explainability/captum_adapter.py",
+      "sha256": "c2b0c7cd781f486b587d55c91d7303ee4af1d12d224d8557d22be77b975d5caf",
+      "size_bytes": 8069
+    },
+    {
+      "path": "src/coenergy/explainability/contracts.py",
+      "sha256": "4226e21ef8cd5a027e9508021fff9df4bebdfe082a0c2032d16d0018e7cb9ee8",
+      "size_bytes": 9733
+    },
+    {
+      "path": "src/coenergy/explainability/sampling.py",
+      "sha256": "3d7b944c80e175dc6bb214b05a9cae9527f262c50228133a038fb6d09c3bbf10",
+      "size_bytes": 5375
+    },
+    {
+      "path": "src/coenergy/explainability/shap_adapter.py",
+      "sha256": "28f02e2b4a47fe338879468fce23fdc2491655328893e32f514cb7115064e6bb",
+      "size_bytes": 11928
+    },
+    {
+      "path": "src/coenergy/explainability/storage.py",
+      "sha256": "580cad9c9890b017980000e6393f2c938b0cf2f00a9d47e1d2f1db5db7d7ea3a",
+      "size_bytes": 8419
+    },
+    {
+      "path": "src/coenergy/features/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "src/coenergy/features/extraction.py",
+      "sha256": "9710a7b86ae3b5cc97278c94f95ae58c4a6b7800cf43f592fa04cf8e58006ccc",
+      "size_bytes": 7805
+    },
+    {
+      "path": "src/coenergy/features/pipeline.py",
+      "sha256": "f5d9bdb27cdf37173e58f07f3059000ad6c485756621c2ebbcd549c81b7b420c",
+      "size_bytes": 4768
+    },
+    {
+      "path": "src/coenergy/features/quality.py",
+      "sha256": "b36ad9c19056cbd7a3471d02a9ef8e89c0ad5d282cc35672e58062fcd774f45f",
+      "size_bytes": 16223
+    },
+    {
+      "path": "src/coenergy/features/schema.py",
+      "sha256": "9018732dbe11be1be160c67f0d28a72298360b84340c424ed29606856fb42113",
+      "size_bytes": 6556
+    },
+    {
+      "path": "src/coenergy/kaggle_integration.py",
+      "sha256": "6df8fd5c37d2a4ad0bfb53a3f5d336c7a41809f8e29fede08cdad96d5fe0451a",
+      "size_bytes": 23911
+    },
+    {
+      "path": "src/coenergy/lineage.py",
+      "sha256": "47ef75da18a45461fd22c607a98041ace8ce39628759147b4a5fcd1d48d9dae0",
+      "size_bytes": 18064
+    },
+    {
+      "path": "src/coenergy/models/__init__.py",
+      "sha256": "930ff91138335a6520e4ce2e65f5f85e23365f7b40f1805f536e3d9a1e8fc55c",
+      "size_bytes": 851
+    },
+    {
+      "path": "src/coenergy/models/base.py",
+      "sha256": "189555776202638ac19afca499df0f6a5b88898d9fc0c4abbbfc88c6355d5ed8",
+      "size_bytes": 3396
+    },
+    {
+      "path": "src/coenergy/models/baseline.py",
+      "sha256": "24be4618167124eb82beefe67e59775bf63a4ed05a7e03ab27f75112ec7ff643",
+      "size_bytes": 1902
+    },
+    {
+      "path": "src/coenergy/models/cnn1d.py",
+      "sha256": "64daf0b0deeda4ec9ec0831908b7c27f671ada8a502123b989b2ef9ffb0c82b0",
+      "size_bytes": 9985
+    },
+    {
+      "path": "src/coenergy/models/cnn_gru.py",
+      "sha256": "2c204b08d997f073af5c3c10e33c092177281282dbdb293be750a8b8fdecddeb",
+      "size_bytes": 10879
+    },
+    {
+      "path": "src/coenergy/models/factory.py",
+      "sha256": "e4b68364c2699a03a5ce2bf1e4a608e430f790a13badff014206ad47b7dd2149",
+      "size_bytes": 5579
+    },
+    {
+      "path": "src/coenergy/models/gru.py",
+      "sha256": "505fcbd6068c8a1a9d34f4899daf04bc26aed1bc9959828b7fc147141b25b5e7",
+      "size_bytes": 5426
+    },
+    {
+      "path": "src/coenergy/models/lstm.py",
+      "sha256": "85a025eac3c7fe9a7ee19e247f02f7f4ee91901598cafa8905765547121e1b3a",
+      "size_bytes": 6089
+    },
+    {
+      "path": "src/coenergy/models/mlp.py",
+      "sha256": "59bcb354566ff506f4d4c9c1f198f09674bdd5c28db92cb73976c1cb74607876",
+      "size_bytes": 4589
+    },
+    {
+      "path": "src/coenergy/models/registry.py",
+      "sha256": "5423d3427a0a73260778de7e17ddd65928788dfcb60a32af0ce4d2c80f283d74",
+      "size_bytes": 4870
+    },
+    {
+      "path": "src/coenergy/quality/__init__.py",
+      "sha256": "dccc037ceff065b4d2ff17a375e01c62501e73a2f7f1d16b00cfaf554a44e05c",
+      "size_bytes": 1000
+    },
+    {
+      "path": "src/coenergy/quality/__main__.py",
+      "sha256": "7de3debccd3d8e252f6454a4620279cf66ea3878a57c025d7a270aa24ed9835a",
+      "size_bytes": 144
+    },
+    {
+      "path": "src/coenergy/quality/cli.py",
+      "sha256": "3cd60207ee37aeacb704164b614bc99e9fafc46cf3898f91983ce79a7e9a520d",
+      "size_bytes": 13250
+    },
+    {
+      "path": "src/coenergy/quality/config.py",
+      "sha256": "9e606cf95c22f18e4937755a4eda1402306b68b8443164600cd1dc89925b1173",
+      "size_bytes": 5602
+    },
+    {
+      "path": "src/coenergy/quality/engine.py",
+      "sha256": "84414e99898e9d6a41bd87f2380c9c943f79e5acd34aa435bf7c03f435caa110",
+      "size_bytes": 9432
+    },
+    {
+      "path": "src/coenergy/quality/inspectors/__init__.py",
+      "sha256": "20d90976a6b5ec55d02cf6d216531b17da9ddc7f58dd9c91a34209c34c3f26d1",
+      "size_bytes": 888
+    },
+    {
+      "path": "src/coenergy/quality/inspectors/base.py",
+      "sha256": "12c37f8566075d56ea2e1a96870b956b4d288ecb662b841988f3d9983bef2a06",
+      "size_bytes": 5727
+    },
+    {
+      "path": "src/coenergy/quality/inspectors/data.py",
+      "sha256": "8a29cc8d88885d2ada847259fd6fe4804509e7071169b287c2b2fc3858be9e9a",
+      "size_bytes": 21304
+    },
+    {
+      "path": "src/coenergy/quality/inspectors/dataset.py",
+      "sha256": "2eb66c194348095b12c8ce43edea60c033f1e50c9eb3e2809bc50ea9fdf159b9",
+      "size_bytes": 22376
+    },
+    {
+      "path": "src/coenergy/quality/inspectors/features.py",
+      "sha256": "f44d1ce7174629a5743554ad8314240931fe15dc1fc8413030bda86e9d9a60a4",
+      "size_bytes": 19064
+    },
+    {
+      "path": "src/coenergy/quality/inspectors/infrastructure.py",
+      "sha256": "125cd6c599a801c7c5eb8eb5c5a80506581053e54b09e381f56935c3731d72a3",
+      "size_bytes": 13236
+    },
+    {
+      "path": "src/coenergy/quality/inspectors/mlflow.py",
+      "sha256": "5dcf45d0b1f753a0e604baa937480aa855e8b5ddecae0679b49d57d287151b87",
+      "size_bytes": 25028
+    },
+    {
+      "path": "src/coenergy/quality/inspectors/model.py",
+      "sha256": "ee763c738b07605fd0021f252d6d3748ac9a57f80c1318578b744d41fc37976a",
+      "size_bytes": 23586
+    },
+    {
+      "path": "src/coenergy/quality/inspectors/preprocessing.py",
+      "sha256": "fd944dec18b489f37fc540bc61968fc13b07080811fdf5c23d55ce31e926cde0",
+      "size_bytes": 18017
+    },
+    {
+      "path": "src/coenergy/quality/integrations/__init__.py",
+      "sha256": "fd1b88fe73ace8b1a0ad0b75b38f6c7ae20cfad88d955555a0cd323006b47e40",
+      "size_bytes": 454
+    },
+    {
+      "path": "src/coenergy/quality/integrations/airflow.py",
+      "sha256": "e7f13f71da547465802588123f02ed3f657b376f09f6ce05d806fbae491557f1",
+      "size_bytes": 1671
+    },
+    {
+      "path": "src/coenergy/quality/integrations/streamlit.py",
+      "sha256": "7484f4f3d4ac2e6024319404036bf7128bab876f0ab2950fc84a8ee9743ec5a7",
+      "size_bytes": 1934
+    },
+    {
+      "path": "src/coenergy/quality/registry.py",
+      "sha256": "47cb547ebeb513717a69b74c5ae91cfceec4e5df5c3523aeec09e8c01c078c3a",
+      "size_bytes": 4661
+    },
+    {
+      "path": "src/coenergy/quality/reporting.py",
+      "sha256": "719dfcdb634b544cf02e715e33288721eec0130cf591ef03a58a23d18ddbb769",
+      "size_bytes": 11874
+    },
+    {
+      "path": "src/coenergy/quality/rules.py",
+      "sha256": "4501415dd552d4515bd87eb2423383e32551fc1bc811f3538ab22103015e9b55",
+      "size_bytes": 26211
+    },
+    {
+      "path": "src/coenergy/quality/types.py",
+      "sha256": "00847f987692f318e0ad8330d5c3db2ed09dabec18e6ba569dd3825afba73d25",
+      "size_bytes": 11080
+    },
+    {
+      "path": "src/coenergy/tracking.py",
+      "sha256": "53cf200d7874c34e8d4d60222b4ae44b7c08b7c9cb562b4c835561e80b5ccaae",
+      "size_bytes": 16416
+    },
+    {
+      "path": "src/coenergy/training/__init__.py",
+      "sha256": "c2671f99b89692c0dd6ed1518c6e98888c864910821555b0d2111e354e669201",
+      "size_bytes": 932
+    },
+    {
+      "path": "src/coenergy/training/artifact_contract.py",
+      "sha256": "55709c63982ed3a5c86bd9c507d34046277a9881b4a4c29e0417c9cc38758b29",
+      "size_bytes": 31526
+    },
+    {
+      "path": "src/coenergy/training/artifacts.py",
+      "sha256": "7963af8a1d79485a8c8e1b245199a2995e763e13f9d81d43bd272f3db675c5d6",
+      "size_bytes": 8912
+    },
+    {
+      "path": "src/coenergy/training/callbacks.py",
+      "sha256": "df8fdc4f53c4ce2ffc0daef54f4fbe9af831d48c9201c4a6074bd16ba45dc0d6",
+      "size_bytes": 1616
+    },
+    {
+      "path": "src/coenergy/training/checkpoint.py",
+      "sha256": "b70055d1bb342d20d2ca41adc6f963eeeb529bfee49f7c761f597078e2e3c134",
+      "size_bytes": 2027
+    },
+    {
+      "path": "src/coenergy/training/cnn_experiment.py",
+      "sha256": "bf02523c3151ce15edc389a13244cec655810fbafc48248aaee8a21f84e39918",
+      "size_bytes": 30540
+    },
+    {
+      "path": "src/coenergy/training/experiment.py",
+      "sha256": "83f34883c9691646025b0fbdb7578b32177e12273665c5b4bc767dc125dee035",
+      "size_bytes": 16459
+    },
+    {
+      "path": "src/coenergy/training/loop.py",
+      "sha256": "03436578a62de7e8c4f55e6d8630002f1c2cfedfe93e01f91e8b48b19e85e7f7",
+      "size_bytes": 12211
+    },
+    {
+      "path": "src/coenergy/training/metrics.py",
+      "sha256": "3e0efb1de33b03e9fe7e306c6e79c4a56a292b762151293bb52668ea1f72b341",
+      "size_bytes": 877
+    },
+    {
+      "path": "src/coenergy/training/physics_regularizers.py",
+      "sha256": "b6fa2640f5be4298f4c03a3d55196f3f6002020ec1374bea6347b2ad1fbcf6c1",
+      "size_bytes": 1348
+    },
+    {
+      "path": "src/coenergy/training/publication.py",
+      "sha256": "e511eb691487c0b7314a6fcdf7e9b3c8959261d55ab5f16f178baba6386062d6",
+      "size_bytes": 16170
+    },
+    {
+      "path": "src/coenergy/training/seeding.py",
+      "sha256": "2060def30e4dda6709096c1142b6e0332b062deeb3b137d9f9c2d6cb546a42de",
+      "size_bytes": 2076
+    },
+    {
+      "path": "src/coenergy/training/series_experiment.py",
+      "sha256": "98987ed57e12448ce2dc4c328a1e9ddfb78ca0cfa57c8702e58cd107be6a848a",
+      "size_bytes": 38444
+    },
+    {
+      "path": "src/coenergy/training/trainer.py",
+      "sha256": "877750ed6b060614bb918f78f804b43769da13e478c7b8e1d461f0bb387908d2",
+      "size_bytes": 14159
+    },
+    {
+      "path": "src/coenergy/tuning/__init__.py",
+      "sha256": "4a98a8dbf7272c447e02b62482b99dd4a18783efcbafb5e7b682523a9ef2d2e0",
+      "size_bytes": 890
+    },
+    {
+      "path": "src/coenergy/tuning/config.py",
+      "sha256": "7eff42656cedd88807ef722db0ab7cfa853489e2d833b4277cd96bdc565168cf",
+      "size_bytes": 6407
+    },
+    {
+      "path": "src/coenergy/tuning/folds.py",
+      "sha256": "add0545df64acf5a3fd788aba45215842ca31ac1ff647ad22e66976a2b2c72f4",
+      "size_bytes": 9562
+    },
+    {
+      "path": "src/coenergy/tuning/runner.py",
+      "sha256": "b05559cbdda799241721eef53ac4bbff521ee76dd4ea140c3e0136c87d0d8da0",
+      "size_bytes": 12583
+    },
+    {
+      "path": "src/coenergy/tuning/spaces.py",
+      "sha256": "c6c4e4050d88504916050d7e2b5a531a2d8c37b579b6bbe63706c215279b88de",
+      "size_bytes": 7434
+    },
+    {
+      "path": "src/coenergy/uncertainty/__init__.py",
+      "sha256": "e6458619a60c156a5b64857f2a23445e9f2f03782d0c5d1c233198110c4be6f6",
+      "size_bytes": 334
+    },
+    {
+      "path": "src/coenergy/uncertainty/ensembles.py",
+      "sha256": "8a64cfe6c1e532aff06f72817d915612a9543af968272994696ec33ea93fe0b2",
+      "size_bytes": 8117
+    },
+    {
+      "path": "src/coenergy/utils/__init__.py",
+      "sha256": "7c2fc01f37e2afd3db697d70d9e292733818227a0227d85154720c453acca534",
+      "size_bytes": 56
+    },
+    {
+      "path": "src/coenergy/utils/environment.py",
+      "sha256": "eeff55c2fcbf85ef2324cff12757404b39d959d334801a8cbfbb7d1dfeafc6ba",
+      "size_bytes": 1837
+    },
+    {
+      "path": "src/coenergy/utils/serialization.py",
+      "sha256": "151dcde6a643d8995a9ec348d5534629f37c5dee1cb76eec79581ff8ae5296f3",
+      "size_bytes": 1637
+    }
+  ],
+  "generated_at_utc": "2026-12-20T14:31:03+00:00",
+  "git_branch": "experiment/m2-cnn1d-kaggle",
+  "git_commit_head": "bf6c7639e2a21b76572eb3235427cfd37c4d5c24",
+  "git_working_tree_dirty": true,
+  "n_files": 224,
+  "note": "Bundle H6 autorisé pour une unique passe distante Kaggle ; aucune donnée brute de test incluse.",
+  "reference_local_report": {
+    "path": "reference/local_reference_metrics.json",
+    "sha256": "97234c9fa0af67e9d9a104765d19e1cd0812ac277eec924d9b4e7ec5414f7e32"
+  },
+  "schema_version": "coenergy_h6_kaggle_code_bundle_v1",
+  "self_excluded": "bundle_manifest.json"
+}

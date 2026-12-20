@@ -1,0 +1,28 @@
+{
+  "candidate_run_ids": [],
+  "checksum": "405a454c2b05e6b1dcf2d921854b09e9325eb6d3574d4c79497245d1cc3a5817",
+  "lock_path": "configs/final_protocol.lock.json",
+  "mlflow_accessed": false,
+  "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+  "ok": true,
+  "protocol_version": "coenergy_final_v001",
+  "release_run_ids": [],
+  "schema_version": "coenergy_final_protocol_lock_v1",
+  "selected_candidate": null,
+  "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+  "test_access_authorized": false,
+  "verified_files": [
+    "configs/model_registry.toml",
+    "configs/models/m2_cnn1d.yaml",
+    "configs/models/m2_cnn1d_100e.yaml",
+    "configs/models/m3_gru.yaml",
+    "configs/models/m4_cnn_gru.yaml",
+    "configs/protocols/deep_ensemble_v001.yaml",
+    "configs/protocols/hypotheses_v001.yaml",
+    "configs/protocols/multiseed_v001.yaml",
+    "configs/protocols/physics_informed_v001.yaml",
+    "configs/splits/internal_v001.json",
+    "docs/decisions/physics_informed_decision_v001.md",
+    "docs/protocols/coenergy_final_protocol.md"
+  ]
+}

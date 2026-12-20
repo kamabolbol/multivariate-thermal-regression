@@ -1,0 +1,67 @@
+# ============================================================
+# CoEnergy — M5 LSTM sur séries temporelles brutes (T_int, U)
+# ============================================================
+# Split : validation interne 1–28 (manifeste hashé configs/splits/internal_v001.json).
+# Layout modèle : NTC (B, 240, 2), adaptation explicite depuis le batch canonique.
+seed: 42
+
+model:
+  key: lstm
+  input_layout: NTC
+  input_channels: 2
+  sequence_length: 240
+  hidden_size: 64
+  num_layers: 1
+  dropout: 0.0
+  bidirectional: false
+  output_dim: 6
+  hb_dim: 2
+  cdt_dim: 3
+  output_activation: softplus
+  hlc_reconstruction: "HLC = HLC_mit + HLC_ext"
+
+data:
+  dataset_id: boulbebabouchelliga/coenergy-development
+  dataset_version: "1"
+  split_name: "internal_v001_row_random_90-10_1-28"
+  split_manifest: configs/splits/internal_v001.json
+  test_batch_ids: [35, 36, 37, 38, 39, 40]
+  batch_size: 128
+
+training:
+  optimizer: AdamW
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 100
+  patience: 12
+  grad_clip: 1.0
+  scheduler: ReduceLROnPlateau
+  scheduler_factor: 0.5
+  scheduler_patience: 3
+  device: auto
+  deterministic: true
+
+loss:
+  name: smooth_l1
+  beta: 1.0
+  weights:
+    HLC: 1.0
+    Hb: 1.0
+    CDT: 2.0
+
+normalization:
+  method: standard
+  fit_on: train_only
+  ddof: 0
+  epsilon: 1.0e-8
+
+checkpointing:
+  root: checkpoints/M5_LSTM_seed42
+  save_last: true
+
+mlflow:
+  experiment_name: "CoEnergy-M5-LSTM"
+  run_name: "M5_LSTM_internal_v001_seed42"
+
+execution:
+  environment: local

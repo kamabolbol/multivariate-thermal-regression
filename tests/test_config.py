@@ -32,7 +32,8 @@ def test_configuration_complete_chargee():
     assert config.features.feature_count == 30
     assert config.model.input_dim == 30
     assert config.training.seed == DEFAULT_SEED
-    assert config.tracking.tracking_uri.startswith("file:///")
+    assert config.tracking.tracking_uri.startswith("sqlite:///")
+    assert config.tracking.artifact_root.startswith("file:///")
 
 
 def test_splits_identiques_au_contrat():
@@ -65,11 +66,13 @@ def test_features_et_modele_alignes():
     assert config.model.input_dim == features.feature_count
 
 
-def test_uri_tracking_absolu_et_file_store():
+def test_uri_tracking_absolu_et_backend_sqlite():
     config = load_project_config()
     uri = config.tracking.tracking_uri
-    assert uri.startswith("file:///")
+    assert uri.startswith("sqlite:////")
     assert uri != "file:./mlruns"
+    assert config.tracking.artifact_root.startswith("file:///")
+    assert not config.tracking.artifact_root.startswith("file:./")
 
 
 def test_traduction_cle_experience():

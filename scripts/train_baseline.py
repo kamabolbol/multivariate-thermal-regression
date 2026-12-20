@@ -16,7 +16,6 @@ import argparse
 import math
 import time
 
-import mlflow
 import numpy as np
 
 from coenergy.config import load_project_config
@@ -26,8 +25,17 @@ from coenergy.data.schema import TARGET_LABELS, TEST_BATCHES, TRAIN_BATCHES, VAL
 from coenergy.data.torch_dataset import ThermalSimulationDataset
 from coenergy.evaluation.evaluator import evaluate_predictions
 from coenergy.lineage import git_snapshot
-from coenergy.tracking import start_model_run
+from coenergy.tracking import get_env_tags, start_model_run
+from coenergy.training.artifact_contract import (
+    canonical_git_dirty,
+    compute_split_hash,
+    sha256_file,
+)
 from coenergy.training.artifacts import ArtifactWriter
+from coenergy.training.publication import (
+    ResilientModelRun,
+    finalize_run_publication,
+)
 from coenergy.utils.environment import collect_environment
 from coenergy.utils.serialization import utc_now
 
@@ -99,8 +107,31 @@ def run_baseline(run_name: str) -> int:
     if not evaluation.hlc_consistency["ok"]:
         raise RuntimeError("La reconstruction HLC de la baseline est incohérente.")
 
-    env = collect_environment()
-    with start_model_run(
+    lineage_snapshot = git_snapshot()
+    env = collect_environment(
+        tags=get_env_tags(lineage_snapshot=lineage_snapshot)
+    )
+    provenance_source = str(lineage_snapshot["provenance_source"])
+    git_available = bool(lineage_snapshot["git_available"])
+    git_history_included = bool(lineage_snapshot["git_history_included"])
+    parent_verification = str(lineage_snapshot["parent_verification"])
+    source_tree_clean = bool(lineage_snapshot["source_tree_clean"])
+    git_commit = str(lineage_snapshot["commit"])
+    git_parent_commit = str(lineage_snapshot["parent_commit"])
+    git_branch = str(lineage_snapshot["branch"])
+    normalization_digest = normalization.get("hash")
+    if not isinstance(normalization_digest, str) or len(normalization_digest) != 64:
+        normalization_digest = sha256_file(NORMALIZATION_PATH)
+    split_version = config.data.split_version
+    split_hash = compute_split_hash(
+        split_version=split_version,
+        dataset_id=config.data.project,
+        dataset_version=config.data.dataset_version,
+        train_batch_ids=TRAIN_BATCHES,
+        val_batch_ids=VAL_BATCHES,
+    )
+
+    tracker = ResilientModelRun(
         MODEL_KEY,
         experiment_key=EXPERIMENT_KEY,
         run_name=run_name,
@@ -113,9 +144,15 @@ def run_baseline(run_name: str) -> int:
             "dataset_hash": normalization["metadata"]["dataset_hash"],
             "feature_version": normalization["features"]["feature_version"],
         },
-    ) as run:
+        experiment_name=config.tracking.experiment_name(EXPERIMENT_KEY),
+        start_fn=start_model_run,
+    )
+    with tracker as run:
         run_id = run.info.run_id
-        writer = ArtifactWriter(REPORTS_DIR / run_id, mandatory=MANDATORY_ARTIFACTS)
+        run_dir = REPORTS_DIR / run_id
+        writer = ArtifactWriter(
+            run_dir, mandatory=MANDATORY_ARTIFACTS, contract=MODEL_KEY
+        )
 
         writer.write_config(
             {
@@ -127,6 +164,15 @@ def run_baseline(run_name: str) -> int:
                 "normalization": "train_only",
                 "prediction": "mean_train_per_target; HLC = mean(HLC_mit) + mean(HLC_ext)",
                 "test_batches_used": False,
+                "git_commit": git_commit,
+                "git_parent_commit": git_parent_commit,
+                "git_branch": git_branch,
+                "git_dirty": str(env["tags"]["git_dirty"]),
+                "provenance_source": provenance_source,
+                "git_available": git_available,
+                "git_history_included": git_history_included,
+                "parent_verification": parent_verification,
+                "source_tree_clean": source_tree_clean,
                 "command": "uv run python scripts/train_baseline.py",
             }
         )
@@ -156,9 +202,23 @@ def run_baseline(run_name: str) -> int:
             "evaluation_summary.json",
         )
         writer.write_json(env, "environment.json")
-        writer.write_json(git_snapshot(), "lineage.json")
+        writer.write_json(lineage_snapshot, "lineage.json")
+        writer.write_git_diff(lineage_snapshot)
+        writer.assert_complete()
+        manifest = writer.write_manifest(
+            run_id=run_id,
+            model_key=MODEL_KEY,
+            git_commit=git_commit,
+            git_dirty=canonical_git_dirty(lineage_snapshot),
+            split_version=split_version,
+            split_hash=split_hash,
+            normalization_hash=normalization_digest,
+            seed=config.training.seed,
+            training_completed=True,
+            test_used=False,
+        )
 
-        mlflow.log_params(
+        tracker.log_params(
             {
                 "model_id": "M0",
                 "model_name": run_name,
@@ -176,18 +236,25 @@ def run_baseline(run_name: str) -> int:
                 "hlc_prediction": "HLC_mit_mean + HLC_ext_mean",
             }
         )
-        mlflow.log_metrics(
+        tracker.log_metrics(
             {
                 f"val_{name}": value
                 for name, value in evaluation.metrics.items()
                 if math.isfinite(value)
             }
         )
-
-        writer.assert_complete()
-        mlflow.set_tag("artifact_status", "complete")
+        tracker.set_tag("artifact_status", "complete")
         for name in writer.files():
-            mlflow.log_artifact(str(writer.path(name)), artifact_path="reports")
+            tracker.log_artifact(str(writer.path(name)), artifact_path="reports")
+
+    finalize_run_publication(
+        run_dir,
+        contract=MODEL_KEY,
+        manifest=manifest,
+        tracker=tracker,
+        training_completed=True,
+        artifacts_written=True,
+    )
 
     print(f"Run ID      : {run_id}")
     print(f"Répertoire  : {writer.run_dir}")

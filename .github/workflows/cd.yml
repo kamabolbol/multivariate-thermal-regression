@@ -56,7 +56,7 @@ jobs:
             echo "::error::Le secret MLFLOW_TRACKING_URI n'est pas configuré : publication impossible."
             exit 2
           fi
-          uv run python scripts/verify_release.py \
+          uv run --no-sync python scripts/verify_release.py \
             --run-id "${{ inputs.run_id }}" \
             --model "${{ inputs.model }}" \
             --output-dir release

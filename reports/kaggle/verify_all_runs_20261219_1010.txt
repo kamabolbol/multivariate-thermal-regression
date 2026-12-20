@@ -1,0 +1,71 @@
+Trouvé 7 runs (manifestes uniques).
+
+==========================================================================================
+ VÉRIFICATION PAR MODÈLE
+==========================================================================================
+
+── cnn1d  (1 run(s)) ──
+  p27_m2_cnn1d_v1/229e22fcdfa2                  1 FAIL: git_dirty bool
+
+── cnn_gru  (1 run(s)) ──
+  p16_m4_cnngru_v1/381c3194a2ab                 1 FAIL: git_dirty bool
+
+── gru  (1 run(s)) ──
+  p15_m3_v4_complete/6a1a98273fd6               1 FAIL: git_dirty bool
+
+── lstm  (1 run(s)) ──
+  p17_m5_lstm_v1/d3cb27524529                   1 FAIL: git_dirty bool
+
+── mean_baseline  (2 run(s)) ──
+  p24_m0_v1/4f631c69f522                        4 FAIL: git_dirty bool, 5 statuses COMPLETED, publication VERIFIED, pct_positive=100%
+  p25_m0_v2/5e5bfd62a8b4                        2 FAIL: git_dirty bool, pct_positive=100%
+
+── mlp  (1 run(s)) ──
+  p28_m1_v2/39d01d12caed                        2 FAIL: norm_hash OK, git_dirty bool
+
+==========================================================================================
+ COHERENCE INTER-MODELES
+==========================================================================================
+OK  split_hash: 1 valeur(s) distincte(s) - OK
+FAIL normalization_hash: 2 valeur(s) distincte(s) - {'db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28', '12a1a29b0646bf0348c2faab82e9bd26a2f8684980f737ed3ed321006b1454de'}
+OK  git_commit: 1 valeur(s) distincte(s) - OK
+OK  seed: {42}
+OK  test_used: {False}
+FAIL git_dirty: {'unknown'}
+
+==========================================================================================
+ VERSIONS MULTIPLES / DOUBLONS
+==========================================================================================
+WARN mean_baseline: 2 runs
+     - p24_m0_v1/4f631c69f5224467b84918b522ff1e2d
+     - p25_m0_v2/5e5bfd62a8b4432eaba8b047656ee783
+
+==========================================================================================
+ RESULTAT GLOBAL : PROBLEMES DETECTES
+==========================================================================================
+
+12 probleme(s) :
+  - p27_m2_cnn1d_v1/229e22fcdfa2: git_dirty bool FAIL
+  - p16_m4_cnngru_v1/381c3194a2ab: git_dirty bool FAIL
+  - p15_m3_v4_complete/6a1a98273fd6: git_dirty bool FAIL
+  - p17_m5_lstm_v1/d3cb27524529: git_dirty bool FAIL
+  - p24_m0_v1/4f631c69f522: git_dirty bool FAIL
+  - p24_m0_v1/4f631c69f522: 5 statuses COMPLETED FAIL
+  - p24_m0_v1/4f631c69f522: publication VERIFIED FAIL
+  - p24_m0_v1/4f631c69f522: pct_positive=100% FAIL
+  - p25_m0_v2/5e5bfd62a8b4: git_dirty bool FAIL
+  - p25_m0_v2/5e5bfd62a8b4: pct_positive=100% FAIL
+  - p28_m1_v2/39d01d12caed: norm_hash OK FAIL
+  - p28_m1_v2/39d01d12caed: git_dirty bool FAIL
+
+==========================================================================================
+ TABLEAU SYNTHESE (pour notebook 13)
+==========================================================================================
+Modele          Contract run_id            MAE HLC   R2 HLC  MAE tau_n R2 tau_n
+-------------------------------------------------------------------------------
+cnn1d           M2       229e22fcdfa2        25.84    0.440       5.44    0.450
+cnn_gru         M4       381c3194a2ab        20.87    0.632       4.77    0.575
+gru             M3       6a1a98273fd6        21.67    0.601       4.94    0.544
+lstm            M5       d3cb27524529        21.29    0.616       4.87    0.557
+mean_baseline   M0       5e5bfd62a8b4        35.20   -0.000       7.50   -0.000
+mlp             M1       39d01d12caed        29.82    0.257       5.94    0.333

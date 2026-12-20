@@ -1,0 +1,815 @@
+{
+  "schema_version": "coenergy_phase_g_model_cohort_manifest_v1",
+  "generated_at": "2026-12-20T12:26:58+00:00",
+  "phase": "G1",
+  "date": "2026-12-20",
+  "status": "PRE_REGISTERED_DURING_PHASE_G",
+  "cohort_id": "coenergy_internal_m0_m5_benchmark_v1",
+  "cohort_purpose": "Benchmark indépendant pré-enregistré des six modèles M0–M5 ; distinct de la sélection officielle de release.",
+  "roles": {
+    "benchmark_cohort": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5"
+    ],
+    "reference_baseline": "M0_MeanBaseline",
+    "potential_candidates": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5"
+    ],
+    "official_release_candidate_selected_at_phase_g": null,
+    "historical_frozen_release_candidate": "M4_CNNGru (configs/releases/coenergy_m4_release_v001.json, release BLOCKED)",
+    "proposed_correction_not_activated": "configs/releases/coenergy_m4_release_v002_proposed.json"
+  },
+  "selection_policy": {
+    "selected_candidate": null,
+    "no_retroactive_selection": true,
+    "future_results_used_for_selection": false,
+    "official_selection_status": "NOT_PERFORMED",
+    "interpretation": "Toute comparaison future M0–M5 est un benchmark descriptif pré-enregistré ; aucun gagnant ne sera proclamé sans décision humaine et sans protocole de sélection distinct approuvé avant le test."
+  },
+  "models": [
+    {
+      "id": "M0",
+      "model_name": "M0_MeanBaseline",
+      "model_key": "mean_baseline",
+      "architecture_class": "MeanBaseline",
+      "module": "coenergy.models.baseline",
+      "config_path": "configs/models/m0_mean_baseline_internal_v001.yaml",
+      "config_sha256": "8f7a519ba2dc27300d09aa6086dc503544250c27d97b08f0729724164c3bd3d5",
+      "run_id": "5e5bfd62a8b4432eaba8b047656ee783",
+      "run_status": "VERIFIED",
+      "mlflow_status": "FINISHED/VERIFIED (archive)",
+      "training_location_declared": "local_cpu",
+      "archived_environment": {
+        "python_version": "3.13.18",
+        "torch_version": "2.11.0+cpu",
+        "cuda_available": false,
+        "cuda_version": null,
+        "gpu_name": null,
+        "data_root": "/kaggle/input/datasets/boulbebabouchelliga/coenergy-development",
+        "warning": "archive Kaggle CPU (Python 3.13.18/torch 2.11.0+cpu) alors que le rapport de validation libelle local_cpu"
+      },
+      "parameters_total": 0,
+      "input_contract": {
+        "input_shape": "(2, 30)",
+        "layout": "tabular"
+      },
+      "output_contract": {
+        "keys": [
+          "HLC",
+          "Hb",
+          "CDT"
+        ],
+        "targets_order": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "units": {
+          "HLC": "W/K",
+          "HLC_mit": "W/K",
+          "HLC_ext": "W/K",
+          "tau_b": "h",
+          "tau_n": "h",
+          "tau_inf": "h"
+        },
+        "hlc_identity": "HLC = HLC_mit + HLC_ext",
+        "positivity": "sorties positives (M1–M5 softplus ; M0 buffers positifs sans softplus)"
+      },
+      "features_contract": "baseline de moyennes par cible ; aucune feature nécessaire à la prédiction",
+      "normalizer": {
+        "type": "normalisation train-only référencée par hash de split (séries)",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "feature_normalization": null,
+        "feature_version": null,
+        "fit_on": null,
+        "artifact_file": "normalization.json",
+        "artifact_sha256": "cddb4fe291578a14617bd6740141f542638b4a235fa4c4f23a2c22008be300a5"
+      },
+      "split": {
+        "split_version": "internal_v001",
+        "split_file_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+        "hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "strategy": "row_random",
+        "seed": 42,
+        "n_train_rows": 1260000,
+        "n_val_rows": 140000
+      },
+      "training": {
+        "seed": 42,
+        "epochs_configured": null,
+        "epochs_run": null,
+        "best_epoch": null,
+        "best_val_loss": null,
+        "history_available": false,
+        "history_rows": null
+      },
+      "metrics_recorded": {
+        "core_metrics_count": 66,
+        "total_metrics_count": 66,
+        "extra_keys": []
+      },
+      "checkpoint": {
+        "status": "not_applicable",
+        "reported_sha256": null,
+        "copies": []
+      },
+      "provenance": {
+        "proof_directory": "reports/kaggle/raw/p25_m0_v2",
+        "evaluation_summary_sha256": "1a94b102124a86f0565495b7004506dc3e6c0ef2adce6ea7f2d18761f5c3f203",
+        "metrics_sha256": "ba7fb90289a2f0264457b44c65567d0e3d8cbd7259c02ad43aee93cc68646c54",
+        "validation_predictions_sha256": "15a8b6adc8b7da6bf7e5ce4f7c50ccf26d3270ae883b8bb5460db7ceba6922fb",
+        "validation_residuals_sha256": "56ad69d7ccb4d7acfd2ada2153fac08d54a923efb5c3b352e863f84cb2b05cdc",
+        "artifact_manifest_sha256": "cb47ff2fb94346a8aac7d5934d8f421b4502c069368cfc993e5e45b525e1b0a6"
+      },
+      "divergences_or_warnings": [
+        "historique M0 indisponible (aucun training_history.csv ; 66 métriques finales step=0)",
+        "libellé local_cpu vs archive Kaggle CPU (Python 3.13.18/torch 2.11.0+cpu)",
+        "M0 : champ config output_activation: softplus déclaratif non appliqué ; buffers positifs sans Softplus"
+      ]
+    },
+    {
+      "id": "M1",
+      "model_name": "M1_MLP",
+      "model_key": "mlp",
+      "architecture_class": "ThermalModel",
+      "module": "coenergy.models.mlp",
+      "config_path": "configs/models/m1_mlp_internal_v001.yaml",
+      "config_sha256": "2ba465bcad5954d14556561ebdc0c8ec27ed91cfef85ce9c560f3220d0d76ee1",
+      "run_id": "39d01d12caed4b8f98d56cd0841e1875",
+      "run_status": "VERIFIED",
+      "mlflow_status": "FINISHED/VERIFIED (archive)",
+      "training_location_declared": "local_cpu",
+      "archived_environment": {
+        "python_version": "3.13.18",
+        "torch_version": "2.11.0+cpu",
+        "cuda_available": false,
+        "cuda_version": null,
+        "gpu_name": null,
+        "data_root": "/kaggle/input/datasets/boulbebabouchelliga/coenergy-development",
+        "warning": "archive Kaggle CPU (Python 3.13.18/torch 2.11.0+cpu) alors que le rapport de validation libelle local_cpu"
+      },
+      "parameters_total": 4229,
+      "input_contract": {
+        "input_shape": "(2, 30)",
+        "layout": "tabular"
+      },
+      "output_contract": {
+        "keys": [
+          "HLC",
+          "Hb",
+          "CDT"
+        ],
+        "targets_order": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "units": {
+          "HLC": "W/K",
+          "HLC_mit": "W/K",
+          "HLC_ext": "W/K",
+          "tau_b": "h",
+          "tau_n": "h",
+          "tau_inf": "h"
+        },
+        "hlc_identity": "HLC = HLC_mit + HLC_ext",
+        "positivity": "sorties positives (M1–M5 softplus ; M0 buffers positifs sans softplus)"
+      },
+      "features_contract": "features_30_v002 (30 features)",
+      "normalizer": {
+        "type": "standardisation features_30_v002 train-only (normalization.json)",
+        "normalization_hash": null,
+        "feature_normalization": {
+          "fit_on": "train_only",
+          "n_rows_fit": 1260000,
+          "ddof": 0,
+          "epsilon": 1e-08
+        },
+        "feature_version": "features_30_v002",
+        "fit_on": "train_only",
+        "artifact_file": "normalization.json",
+        "artifact_sha256": "76d01fc0fced977edf379773a8f802ccdc834f1e21152d2c7d89c6202b5ef00d"
+      },
+      "split": {
+        "split_version": "internal_v001",
+        "split_file_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+        "hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "strategy": "row_random",
+        "seed": 42,
+        "n_train_rows": 1260000,
+        "n_val_rows": 140000
+      },
+      "training": {
+        "seed": 42,
+        "epochs_configured": 100,
+        "epochs_run": 100,
+        "best_epoch": 100,
+        "best_val_loss": 1.2288085520608085,
+        "history_available": true,
+        "history_rows": 100
+      },
+      "metrics_recorded": {
+        "core_metrics_count": 66,
+        "total_metrics_count": 74,
+        "extra_keys": [
+          "hlc_residual_mae",
+          "hlc_residual_max_abs",
+          "pct_positive_HLC",
+          "pct_positive_HLC_ext",
+          "pct_positive_HLC_mit",
+          "pct_positive_tau_b",
+          "pct_positive_tau_inf",
+          "pct_positive_tau_n"
+        ]
+      },
+      "checkpoint": {
+        "status": "verified",
+        "reported_sha256": "38a1ce69888b25a18e8eef639f345c83bd14c71323b4770eb78c5e81564d765c",
+        "copies": [
+          {
+            "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/mlartifacts/39d01d12caed4b8f98d56cd0841e1875/artifacts/checkpoint/best_model.pt",
+            "size_bytes": 131278,
+            "sha256": "38a1ce69888b25a18e8eef639f345c83bd14c71323b4770eb78c5e81564d765c",
+            "matches_reported_hash": true
+          },
+          {
+            "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/best_model.pt",
+            "size_bytes": 131278,
+            "sha256": "38a1ce69888b25a18e8eef639f345c83bd14c71323b4770eb78c5e81564d765c",
+            "matches_reported_hash": true
+          }
+        ]
+      },
+      "provenance": {
+        "proof_directory": "reports/kaggle/raw/p28_m1_v2",
+        "evaluation_summary_sha256": "6339e2a9167316b4898c9239f5b723ee9c5fd0d12089296a6653adfaae1e7e7b",
+        "metrics_sha256": "51bbd0f33f6e2281bb5e4f330a72a47554e24a2c4db9510ca4e16dce637d0497",
+        "validation_predictions_sha256": "3fa3592504520beba0d08d58d671844abea6b2aa9b44b42f414242e8ac212112",
+        "validation_residuals_sha256": "c3321ccd43fe3c92ac1f73b0f3345032c86dd0088cc5af477cb413bfda3608c5",
+        "artifact_manifest_sha256": "89eb58b0d3df046e9bb4f722ac8e068138742b9ee5f1b392dd0ab83970448a4a"
+      },
+      "divergences_or_warnings": [
+        "libellé local_cpu vs archive Kaggle CPU (Python 3.13.18/torch 2.11.0+cpu)"
+      ]
+    },
+    {
+      "id": "M2",
+      "model_name": "M2_CNN1D",
+      "model_key": "cnn1d",
+      "architecture_class": "ThermalCNN1D",
+      "module": "coenergy.models.cnn1d",
+      "config_path": "configs/models/m2_cnn1d_internal_v001.yaml",
+      "config_sha256": "829fcbd0adc31b8a75952d25cbe23340f79a9a8a2dfac3f7d502060acbf5962f",
+      "run_id": "229e22fcdfa246c2b6e0b52cab2a1cca",
+      "run_status": "VERIFIED",
+      "mlflow_status": "FINISHED/VERIFIED (archive)",
+      "training_location_declared": "kaggle_gpu",
+      "archived_environment": {
+        "python_version": "3.12.3",
+        "torch_version": "2.6.0+cu124",
+        "cuda_available": true,
+        "cuda_version": "12.4",
+        "gpu_name": "Tesla T4",
+        "data_root": "/kaggle/input/datasets/boulbebabouchelliga/coenergy-development",
+        "warning": "environnement Kaggle GPU Tesla T4"
+      },
+      "parameters_total": 36581,
+      "input_contract": {
+        "input_shape": "(2, 2, 240)",
+        "layout": "NCT"
+      },
+      "output_contract": {
+        "keys": [
+          "HLC",
+          "Hb",
+          "CDT"
+        ],
+        "targets_order": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "units": {
+          "HLC": "W/K",
+          "HLC_mit": "W/K",
+          "HLC_ext": "W/K",
+          "tau_b": "h",
+          "tau_n": "h",
+          "tau_inf": "h"
+        },
+        "hlc_identity": "HLC = HLC_mit + HLC_ext",
+        "positivity": "sorties positives (M1–M5 softplus ; M0 buffers positifs sans softplus)"
+      },
+      "features_contract": "séries brutes T_int/U (2×240), aucune feature tabulaire",
+      "normalizer": {
+        "type": "normalisation séries train-only",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "feature_normalization": null,
+        "feature_version": null,
+        "fit_on": "train_only",
+        "artifact_file": "normalization.json",
+        "artifact_sha256": "f53bd8ccb0403f61257b0cdbd4e6cc64b900181127a249de35aec9365355ece5"
+      },
+      "split": {
+        "split_version": "internal_v001",
+        "split_file_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+        "hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "strategy": "row_random",
+        "seed": 42,
+        "n_train_rows": 1260000,
+        "n_val_rows": 140000
+      },
+      "training": {
+        "seed": 42,
+        "epochs_configured": 100,
+        "epochs_run": 95,
+        "best_epoch": 83,
+        "best_val_loss": 1.00758843194076,
+        "history_available": true,
+        "history_rows": 95
+      },
+      "metrics_recorded": {
+        "core_metrics_count": 66,
+        "total_metrics_count": 74,
+        "extra_keys": [
+          "hlc_residual_mae",
+          "hlc_residual_max_abs",
+          "pct_positive_HLC",
+          "pct_positive_HLC_ext",
+          "pct_positive_HLC_mit",
+          "pct_positive_tau_b",
+          "pct_positive_tau_inf",
+          "pct_positive_tau_n"
+        ]
+      },
+      "checkpoint": {
+        "status": "verified",
+        "reported_sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+        "copies": [
+          {
+            "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/checkpoints/229e22fcdfa246c2b6e0b52cab2a1cca/best_model.pt",
+            "size_bytes": 523529,
+            "sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+            "matches_reported_hash": true
+          },
+          {
+            "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/mlartifacts/229e22fcdfa246c2b6e0b52cab2a1cca/artifacts/checkpoint/best_model.pt",
+            "size_bytes": 523529,
+            "sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+            "matches_reported_hash": true
+          },
+          {
+            "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/reports/229e22fcdfa246c2b6e0b52cab2a1cca/best_model.pt",
+            "size_bytes": 523529,
+            "sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+            "matches_reported_hash": true
+          }
+        ]
+      },
+      "provenance": {
+        "proof_directory": "reports/kaggle/raw/p27_m2_cnn1d_v1",
+        "evaluation_summary_sha256": "5c4181869c8562af2842f17321e154e4858514838c99bcf0d5b46abd3f4e268f",
+        "metrics_sha256": "3ef6d793656651b565e4a6f114aa4b79b3bbbd124bee772ebe59525ae72596b3",
+        "validation_predictions_sha256": "4e7cdbc8cf090e1e1f46b2028f01b8998b4336d53a4b1fae1bd08bc71e53284f",
+        "validation_residuals_sha256": "a1a7f1857dc88c5fc468ba0d54ca0c8b467f5e1f2c08a3e5b1cea96d71e05fa7",
+        "artifact_manifest_sha256": "42b8f728229a46bbd5d9c7be2ae6841c61c43228a3665a61e5de54f72d19177d"
+      },
+      "divergences_or_warnings": [
+        "M2 : champ notebook archive coenergy_m4_cnn1d_gru_kaggle (coquille de boîtier historique documentée)"
+      ]
+    },
+    {
+      "id": "M3",
+      "model_name": "M3_GRU",
+      "model_key": "gru",
+      "architecture_class": "ThermalGRU",
+      "module": "coenergy.models.gru",
+      "config_path": "configs/models/m3_gru.yaml",
+      "config_sha256": "070e683e59846bbcb6dbbabee6b201ee42b186f860aced214f9f87a4fe9c0b89",
+      "run_id": "6a1a98273fd647479506680ffdc408e9",
+      "run_status": "VERIFIED",
+      "mlflow_status": "FINISHED/VERIFIED (archive)",
+      "training_location_declared": "kaggle_gpu",
+      "archived_environment": {
+        "python_version": "3.12.3",
+        "torch_version": "2.6.0+cu124",
+        "cuda_available": true,
+        "cuda_version": "12.4",
+        "gpu_name": "Tesla T4",
+        "data_root": "/kaggle/input/datasets/boulbebabouchelliga/coenergy-development",
+        "warning": "environnement Kaggle GPU Tesla T4"
+      },
+      "parameters_total": 13381,
+      "input_contract": {
+        "input_shape": "(2, 240, 2)",
+        "layout": "NTC"
+      },
+      "output_contract": {
+        "keys": [
+          "HLC",
+          "Hb",
+          "CDT"
+        ],
+        "targets_order": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "units": {
+          "HLC": "W/K",
+          "HLC_mit": "W/K",
+          "HLC_ext": "W/K",
+          "tau_b": "h",
+          "tau_n": "h",
+          "tau_inf": "h"
+        },
+        "hlc_identity": "HLC = HLC_mit + HLC_ext",
+        "positivity": "sorties positives (M1–M5 softplus ; M0 buffers positifs sans softplus)"
+      },
+      "features_contract": "séries brutes T_int/U (240×2), aucune feature tabulaire",
+      "normalizer": {
+        "type": "normalisation séries train-only",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "feature_normalization": null,
+        "feature_version": null,
+        "fit_on": "train_only",
+        "artifact_file": "normalization.json",
+        "artifact_sha256": "81d0030b50a04fb491014349f78111ea5358855b59100269932fe5120f37883c"
+      },
+      "split": {
+        "split_version": "internal_v001",
+        "split_file_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+        "hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "strategy": "row_random",
+        "seed": 42,
+        "n_train_rows": 1260000,
+        "n_val_rows": 140000
+      },
+      "training": {
+        "seed": 42,
+        "epochs_configured": 100,
+        "epochs_run": 100,
+        "best_epoch": 98,
+        "best_val_loss": 0.8031288111652647,
+        "history_available": true,
+        "history_rows": 100
+      },
+      "metrics_recorded": {
+        "core_metrics_count": 66,
+        "total_metrics_count": 74,
+        "extra_keys": [
+          "hlc_residual_mae",
+          "hlc_residual_max_abs",
+          "pct_positive_HLC",
+          "pct_positive_HLC_ext",
+          "pct_positive_HLC_mit",
+          "pct_positive_tau_b",
+          "pct_positive_tau_inf",
+          "pct_positive_tau_n"
+        ]
+      },
+      "checkpoint": {
+        "status": "verified",
+        "reported_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+        "copies": [
+          {
+            "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/checkpoints/6a1a98273fd647479506680ffdc408e9/best_model.pt",
+            "size_bytes": 239109,
+            "sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+            "matches_reported_hash": true
+          },
+          {
+            "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/mlartifacts/6a1a98273fd647479506680ffdc408e9/artifacts/checkpoint/best_model.pt",
+            "size_bytes": 239109,
+            "sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+            "matches_reported_hash": true
+          },
+          {
+            "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/reports/6a1a98273fd647479506680ffdc408e9/best_model.pt",
+            "size_bytes": 239109,
+            "sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+            "matches_reported_hash": true
+          }
+        ]
+      },
+      "provenance": {
+        "proof_directory": "reports/kaggle/raw/p15_m3_v4_complete",
+        "evaluation_summary_sha256": "1deac293db6998dceddf82e3a3d942a760e11e01e6bb615b9efb515f52521f90",
+        "metrics_sha256": "adbf3b9baf7cb4c6362a042a188d00eb64518526a9bf554fd8dedd6b29f75b58",
+        "validation_predictions_sha256": "276ddfd95d49fb2402bef3ce6cf7e4174dbdca8c2d33c52ecb799d0a95450564",
+        "validation_residuals_sha256": "7bcb750c1b970f2efce64553d79da5d87d1fde90a51c6fd0e108dc11e3ced8e0",
+        "artifact_manifest_sha256": "d334377d837465866edd9510c03ac1e493f31b01a21d1b12272d987f661b66a1"
+      },
+      "divergences_or_warnings": []
+    },
+    {
+      "id": "M4",
+      "model_name": "M4_CNNGru",
+      "model_key": "cnn_gru",
+      "architecture_class": "ThermalCNNGru",
+      "module": "coenergy.models.cnn_gru",
+      "config_path": "configs/models/m4_cnn_gru.yaml",
+      "config_sha256": "ba9a52e1df211d4fd077b1d0fe6c754fd0cfddbf0a5a07819c2e1a31dc2e33e6",
+      "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+      "run_status": "VERIFIED",
+      "mlflow_status": "FINISHED/VERIFIED (archive)",
+      "training_location_declared": "kaggle_gpu",
+      "archived_environment": {
+        "python_version": "3.12.3",
+        "torch_version": "2.6.0+cu124",
+        "cuda_available": true,
+        "cuda_version": "12.4",
+        "gpu_name": "Tesla T4",
+        "data_root": "/kaggle/input/datasets/boulbebabouchelliga/coenergy-development",
+        "warning": "environnement Kaggle GPU Tesla T4"
+      },
+      "parameters_total": 19557,
+      "input_contract": {
+        "input_shape": "(2, 2, 240)",
+        "layout": "NCT"
+      },
+      "output_contract": {
+        "keys": [
+          "HLC",
+          "Hb",
+          "CDT"
+        ],
+        "targets_order": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "units": {
+          "HLC": "W/K",
+          "HLC_mit": "W/K",
+          "HLC_ext": "W/K",
+          "tau_b": "h",
+          "tau_n": "h",
+          "tau_inf": "h"
+        },
+        "hlc_identity": "HLC = HLC_mit + HLC_ext",
+        "positivity": "sorties positives (M1–M5 softplus ; M0 buffers positifs sans softplus)"
+      },
+      "features_contract": "séries brutes T_int/U (2×240), aucune feature tabulaire",
+      "normalizer": {
+        "type": "normalisation séries train-only",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "feature_normalization": null,
+        "feature_version": null,
+        "fit_on": "train_only",
+        "artifact_file": "normalization.json",
+        "artifact_sha256": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029"
+      },
+      "split": {
+        "split_version": "internal_v001",
+        "split_file_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+        "hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "strategy": "row_random",
+        "seed": 42,
+        "n_train_rows": 1260000,
+        "n_val_rows": 140000
+      },
+      "training": {
+        "seed": 42,
+        "epochs_configured": 100,
+        "epochs_run": 100,
+        "best_epoch": 95,
+        "best_val_loss": 0.7505161259446825,
+        "history_available": true,
+        "history_rows": 100
+      },
+      "metrics_recorded": {
+        "core_metrics_count": 66,
+        "total_metrics_count": 74,
+        "extra_keys": [
+          "hlc_residual_mae",
+          "hlc_residual_max_abs",
+          "pct_positive_HLC",
+          "pct_positive_HLC_ext",
+          "pct_positive_HLC_mit",
+          "pct_positive_tau_b",
+          "pct_positive_tau_inf",
+          "pct_positive_tau_n"
+        ]
+      },
+      "checkpoint": {
+        "status": "verified",
+        "reported_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+        "copies": [
+          {
+            "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/checkpoints/381c3194a2ab4888a0fabe1de1938e45/best_model.pt",
+            "size_bytes": 318014,
+            "sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+            "matches_reported_hash": true
+          },
+          {
+            "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/mlartifacts/381c3194a2ab4888a0fabe1de1938e45/artifacts/checkpoint/best_model.pt",
+            "size_bytes": 318014,
+            "sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+            "matches_reported_hash": true
+          },
+          {
+            "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45/best_model.pt",
+            "size_bytes": 318014,
+            "sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+            "matches_reported_hash": true
+          }
+        ]
+      },
+      "provenance": {
+        "proof_directory": "reports/kaggle/raw/p16_m4_cnngru_v1",
+        "evaluation_summary_sha256": "4b15a30a40e5fff66fc35eb94875f5da12c363b10a706c8c3f5f31e2998258b0",
+        "metrics_sha256": "276b354d334e913280808988f6439330c08ecc4b83e006bc659944d29c6ebb54",
+        "validation_predictions_sha256": "72c73add27e020b9c03070ccc4f361b5b204b90f5034cb051f6aa6bdb65ff37b",
+        "validation_residuals_sha256": "b206fdef9e61678532db13b50f26701a0304b251daf65c183680c6bfaf2ff13b",
+        "artifact_manifest_sha256": "da823766a63cf568f18b84fc8f1762248423bf90617b52c783ea628b05ea38b9"
+      },
+      "divergences_or_warnings": [
+        "M4 : G05 PASS_WITH_WARNINGS ; release v001 CANDIDATE_FROZEN mais BLOCKED ; v002_proposed NON ACTIVÉE"
+      ]
+    },
+    {
+      "id": "M5",
+      "model_name": "M5_LSTM",
+      "model_key": "lstm",
+      "architecture_class": "ThermalLSTM",
+      "module": "coenergy.models.lstm",
+      "config_path": "configs/models/m5_lstm.yaml",
+      "config_sha256": "2b00fb2b239f338fa4ae1ffc16b7f644274439692bddd32c33b645e57d4fcaf6",
+      "run_id": "d3cb2752452940199829214975909c57",
+      "run_status": "VERIFIED",
+      "mlflow_status": "FINISHED/VERIFIED (archive)",
+      "training_location_declared": "kaggle_gpu",
+      "archived_environment": {
+        "python_version": "3.12.3",
+        "torch_version": "2.6.0+cu124",
+        "cuda_available": true,
+        "cuda_version": "12.4",
+        "gpu_name": "Tesla T4",
+        "data_root": "/kaggle/input/datasets/boulbebabouchelliga/coenergy-development",
+        "warning": "environnement Kaggle GPU Tesla T4"
+      },
+      "parameters_total": 17733,
+      "input_contract": {
+        "input_shape": "(2, 240, 2)",
+        "layout": "NTC"
+      },
+      "output_contract": {
+        "keys": [
+          "HLC",
+          "Hb",
+          "CDT"
+        ],
+        "targets_order": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "units": {
+          "HLC": "W/K",
+          "HLC_mit": "W/K",
+          "HLC_ext": "W/K",
+          "tau_b": "h",
+          "tau_n": "h",
+          "tau_inf": "h"
+        },
+        "hlc_identity": "HLC = HLC_mit + HLC_ext",
+        "positivity": "sorties positives (M1–M5 softplus ; M0 buffers positifs sans softplus)"
+      },
+      "features_contract": "séries brutes T_int/U (240×2), aucune feature tabulaire",
+      "normalizer": {
+        "type": "normalisation séries train-only",
+        "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "feature_normalization": null,
+        "feature_version": null,
+        "fit_on": "train_only",
+        "artifact_file": "normalization.json",
+        "artifact_sha256": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029"
+      },
+      "split": {
+        "split_version": "internal_v001",
+        "split_file_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+        "hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+        "strategy": "row_random",
+        "seed": 42,
+        "n_train_rows": 1260000,
+        "n_val_rows": 140000
+      },
+      "training": {
+        "seed": 42,
+        "epochs_configured": 100,
+        "epochs_run": 100,
+        "best_epoch": 98,
+        "best_val_loss": 0.7841099004438945,
+        "history_available": true,
+        "history_rows": 100
+      },
+      "metrics_recorded": {
+        "core_metrics_count": 66,
+        "total_metrics_count": 74,
+        "extra_keys": [
+          "hlc_residual_mae",
+          "hlc_residual_max_abs",
+          "pct_positive_HLC",
+          "pct_positive_HLC_ext",
+          "pct_positive_HLC_mit",
+          "pct_positive_tau_b",
+          "pct_positive_tau_inf",
+          "pct_positive_tau_n"
+        ]
+      },
+      "checkpoint": {
+        "status": "verified",
+        "reported_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+        "copies": [
+          {
+            "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/checkpoints/d3cb2752452940199829214975909c57/best_model.pt",
+            "size_bytes": 291525,
+            "sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+            "matches_reported_hash": true
+          },
+          {
+            "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/mlartifacts/d3cb2752452940199829214975909c57/artifacts/checkpoint/best_model.pt",
+            "size_bytes": 291525,
+            "sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+            "matches_reported_hash": true
+          },
+          {
+            "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/reports/d3cb2752452940199829214975909c57/best_model.pt",
+            "size_bytes": 291525,
+            "sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+            "matches_reported_hash": true
+          }
+        ]
+      },
+      "provenance": {
+        "proof_directory": "reports/kaggle/raw/p17_m5_lstm_v1",
+        "evaluation_summary_sha256": "ed4c045c447a053f5ac299d1ca900406cf8e3aa09a5702dfc2b23dbd93029f1e",
+        "metrics_sha256": "4f7f38b9cb10f21294bac13f46e723e22e28ebd08b9ab5927a4946da9b02f08c",
+        "validation_predictions_sha256": "96ab0f2ed2fb95eafab7135ceb550d87548dd8df3a471c0989fe6499d01362e7",
+        "validation_residuals_sha256": "c14ac4e29759b5adc772922be6addd89264b67ab29e77cda93f1a3a92837fbf1",
+        "artifact_manifest_sha256": "fdd9238846d8fb915e23271766857fa86253a46d8f06ecde0c249b6d88ffc3e2"
+      },
+      "divergences_or_warnings": []
+    }
+  ],
+  "protocol_references": {
+    "configs/final_protocol.lock.json": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+    "configs/splits/internal_v001.json": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+    "data/processed/normalization.json": "62999c06f038fca41a352f2d1d146bde7200ded23407e754d050fdb1b8d9094a",
+    "data/manifests/dataset_manifest.json": "bbdfd9be18bd893475176b90180a62b62b85db5d290d6d7671f2cf8657586984",
+    "configs/releases/coenergy_m4_release_v001.json": "337d276217a18f9d399f0b8e3dcf54292a295a6cafe4d086b4febe23aa051894",
+    "configs/releases/coenergy_m4_release_v002_proposed.json": "a55bf639fa59ad6242e53716f5ce9f9264bf94fb3508eb0f8088d38a53a86923",
+    "reports/final/final_validation_report.json": "eb167987d1f08f24464a24a4c208ad925071b07e0bd96321ab52ad6eda064857",
+    "reports/final/mlflow_sqlite_validation_report.json": "ec6cd0d1709218f59752085255de449dbe29baf05f7fb512997e2eb827770619",
+    "reports/final_comparison/final_comparison.json": "ffa9786dfec78049858142e1e07a0364d4dde44ad67e27704d1bb27f447f7ca8",
+    "docs/reports/release/gates_g01_g15.json": "b64d7622006ddfd56760dd35da87999acf5ce46f25ef41a9d5b7429923037180",
+    "docs/reports/release/authorization_status.json": "7cbe25ff61e6f84345744abed22edea21165e40de5e20896c93d5388f6854227"
+  },
+  "gates_at_phase_g": {
+    "counts": {
+      "PASS": 11,
+      "PASS_WITH_WARNINGS": 1,
+      "FAIL": 1,
+      "BLOCKED": 1,
+      "NOT_EXECUTED": 1
+    },
+    "release_status": "BLOCKED",
+    "authorization_status": "NOT_GRANTED",
+    "test_access_authorized": false,
+    "report_integration_status": "REPORT_INTEGRATION_BLOCKED"
+  },
+  "limitations": [
+    "Aucun résultat de test 35–40 n’a été observé ou utilisé pour construire cette cohorte.",
+    "La release v001 reste BLOCKED et l’autorisation NOT_GRANTED.",
+    "M0/M1 présentent une divergence de libellé d’environnement documentée.",
+    "M4 G05 PASS_WITH_WARNINGS : identité historique confirmée avec avertissements ; v002 non activée.",
+    "Le libellé du check de sélection ne doit pas être interprété comme une sélection de modèle."
+  ]
+}

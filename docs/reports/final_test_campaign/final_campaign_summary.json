@@ -1,0 +1,20 @@
+{
+  "artifact_manifest_sha256": "dbbb7cdbb1075aad51cb7e4e1e2ecb2adc0b834a76519d039251cbe3af9f869e",
+  "campaign_id": "coenergy_final_test_m0_m5_campaign_v001",
+  "gates_assessment_sha256": "c861e90b03d27ddbf31cb19863cc48b04972ce43bf8a4af327f3f22647df5327",
+  "generated_at_utc": "2026-12-20T14:22:58+00:00",
+  "incident_report_sha256": "354ca2c282ff75c75f08b63f2dc80dc8091c60f315fe84b0a0d28dac4e11f1e2",
+  "notebook_execution_status": "COMPLETED",
+  "notebook_sha256": "ceadb2d452d6a1817d7ea4605a63d216728d3d29bc87c44ad4e763f7db5007a3",
+  "report_json_sha256": "f1962119c37b9b531a5fdecc5eed270a3646b18878238ca79489ca6cf743b2b2",
+  "report_md_sha256": "714717bb164a99c49b89cf538879f908ea390ca57a2279cd97bb8893c82d1bae",
+  "schema_version": "coenergy_final_campaign_summary_v1",
+  "verdicts": {
+    "AUDIT": "AUDIT_COMPLETE",
+    "AUTHORIZATION": "AUTHORIZATION_RECORDED",
+    "CAMPAIGN": "CAMPAIGN_EXECUTED",
+    "DOCUMENTATION": "CAMPAIGN_DOCUMENTED",
+    "RESULTS": "RESULTS_VERIFIED",
+    "TEST_DATA_ACCESS": "TEST_DATA_ACCESS_GRANTED"
+  }
+}

@@ -1,0 +1,699 @@
+{
+  "schema_version": "coenergy_m4_release_manifest_proposal_v1",
+  "release_id": "coenergy_m4_release_v002_proposed",
+  "generated_at": "2026-12-20T09:30:00+00:00",
+  "release_status": "BLOCKED",
+  "candidate_status": "CANDIDATE_FROZEN",
+  "model": {
+    "id": "M4",
+    "name": "M4_CNNGru",
+    "key": "cnn_gru",
+    "family": "hybrid",
+    "architecture": "CNN1D-GRU",
+    "seed": 42
+  },
+  "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+  "source_run": {
+    "run_dir": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45",
+    "git_commit": "5c13eaaa83340767e27a3540ea0ca04d2742a0e4",
+    "epoch": 95,
+    "best_val_loss": 0.7505161259446825,
+    "test_used": false,
+    "historical_29_34_used_for_selection": false
+  },
+  "artifact_hashes": {
+    "best_model.pt": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+    "validation_predictions.csv": "72c73add27e020b9c03070ccc4f361b5b204b90f5034cb051f6aa6bdb65ff37b",
+    "normalization.json": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029",
+    "config.yaml": "8765ac790624e7df8a72fe2f8f2173b7e89cebc2d1dc2400edb6530905a5d71c",
+    "evaluation_summary.json": "4b15a30a40e5fff66fc35eb94875f5da12c363b10a706c8c3f5f31e2998258b0",
+    "metrics.json": "276b354d334e913280808988f6439330c08ecc4b83e006bc659944d29c6ebb54",
+    "artifact_manifest.json": "da823766a63cf568f18b84fc8f1762248423bf90617b52c783ea628b05ea38b9",
+    "split_manifest.json": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6"
+  },
+  "architecture": {
+    "encoder": "Conv1d(2,32,k=5,p=2) + BatchNorm1d(32) + ReLU (pooling=1, sans pooling global)",
+    "transposition": "(B,F,T)->(B,T,F)",
+    "gru": "GRU(input=32, hidden=64, num_layers=1, batch_first=True)",
+    "heads": "Linear(64->2) Hb + Linear(64->3) CDT, softplus",
+    "hlc_reconstruction": "HLC = HLC_mit + HLC_ext",
+    "parameters": 19557,
+    "state_dict_prefixes": [
+      "cdt_head",
+      "encoder",
+      "gru",
+      "hb_head"
+    ]
+  },
+  "input_contract": {
+    "type": "raw_series",
+    "layout": "NCT",
+    "shape": [
+      2,
+      240
+    ],
+    "channels": [
+      "T_int",
+      "U"
+    ],
+    "normalization": "series_standard_v001",
+    "normalization_fit_on": "train_only",
+    "consumes_features_30_v002": false
+  },
+  "outputs": {
+    "order": [
+      "HLC",
+      "HLC_mit",
+      "HLC_ext",
+      "tau_b",
+      "tau_n",
+      "tau_inf"
+    ],
+    "hb_order": [
+      "HLC_mit",
+      "HLC_ext"
+    ],
+    "cdt_order": [
+      "tau_b",
+      "tau_n",
+      "tau_inf"
+    ],
+    "output_slices": {
+      "HLC": [
+        "HLC",
+        null
+      ],
+      "HLC_mit": [
+        "Hb",
+        0
+      ],
+      "HLC_ext": [
+        "Hb",
+        1
+      ],
+      "tau_b": [
+        "CDT",
+        0
+      ],
+      "tau_n": [
+        "CDT",
+        1
+      ],
+      "tau_inf": [
+        "CDT",
+        2
+      ]
+    },
+    "units": {
+      "HLC": "W/K",
+      "HLC_mit": "W/K",
+      "HLC_ext": "W/K",
+      "tau_b": "h",
+      "tau_n": "h",
+      "tau_inf": "h"
+    },
+    "hlc_reconstruction": "HLC = HLC_mit + HLC_ext",
+    "positivity_required": true
+  },
+  "normalization": {
+    "canonical_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+    "file_sha256": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029",
+    "fit_on": "train_only",
+    "batch_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "n_rows_fit": 1260000,
+    "split_manifest_hash_binding": "36c8e01dcfca90c4b116b4ba8a4c9e75e4939d9d0ebea635ad22f0568057e87e",
+    "dataset_fingerprint": "577b8fa13e9610a11b148447fb1e9eb4f85746ba21dde7daaea374ff0941c917",
+    "inputs": [
+      "T_int",
+      "U"
+    ],
+    "sequence_length": 240,
+    "targets": [
+      "HLC",
+      "HLC_mit",
+      "HLC_ext",
+      "tau_b",
+      "tau_n",
+      "tau_inf"
+    ]
+  },
+  "inference_config": {
+    "batch_size_policy": "inférence par lots déterministe, sans entraînement",
+    "device": "cpu (par défaut) ou cuda si disponible, même précision float32",
+    "eval_mode": true,
+    "grad_disabled": true,
+    "no_recalibration": true,
+    "no_threshold_selection": true
+  },
+  "definition_conflicts": [
+    {
+      "code": "CANDIDATE_INPUT_MISMATCH",
+      "historical_prompt": "features_30_v002, dimension d'entrée 30",
+      "actual": "séries brutes T_int/U (NCT, 2 x 240), normalisation train-only",
+      "historical_blocking_in_active_v001": true,
+      "blocking_in_proposed_manifest": false,
+      "resolution": "Correction documentaire explicite vers le contrat réel vérifié ; nécessite l'approbation humaine pour activation.",
+      "requires_human_approval_to_activate": true
+    },
+    {
+      "code": "CANDIDATE_OUTPUT_ORDER_MISMATCH",
+      "historical_prompt": [
+        "HLC",
+        "Hb_ext",
+        "Hb_mit",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "actual": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "historical_blocking_in_active_v001": true,
+      "blocking_in_proposed_manifest": false,
+      "resolution": "Correction documentaire explicite vers l'ordre canonique vérifié HLC/HLC_mit/HLC_ext/tau_b/tau_n/tau_inf ; la divergence de nommage et d'ordre est conservée dans l'audit, sans substitution silencieuse.",
+      "requires_human_approval_to_activate": true
+    }
+  ],
+  "frozen_protocol": {
+    "lock_path": "configs/final_protocol.lock.json",
+    "lock_sha256": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+    "split_path": "configs/splits/internal_v001.json",
+    "split_file_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+    "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+    "dataset_fingerprint": "577b8fa13e9610a11b148447fb1e9eb4f85746ba21dde7daaea374ff0941c917",
+    "test_access_authorized": false,
+    "selected_candidate": null
+  },
+  "code_hashes": {
+    "src/coenergy/evaluation/release_m4.py": "ea8ec457cd999788733d3e88140fe78d055b2cfd391360304e1bae9cdd057667",
+    "src/coenergy/models/cnn_gru.py": "2c204b08d997f073af5c3c10e33c092177281282dbdb293be750a8b8fdecddeb",
+    "src/coenergy/models/base.py": "189555776202638ac19afca499df0f6a5b88898d9fc0c4abbbfc88c6355d5ed8",
+    "src/coenergy/data/schema.py": "9b5ebecb68d38719367340a9e3b6628f8e4970693e5f8c7986a2545c25b4dcc1",
+    "src/coenergy/data/series_normalization.py": "0ac9347897a3a2becd8b0756755c48250a179dad593f6daf926f4f7dceab2930",
+    "src/coenergy/evaluation/final_test_guard.py": "5f53c714bf7794b9fc20c5e78bcfe51bc46035a5e853edfefa7e7fad8c498b8a",
+    "src/coenergy/evaluation/final_comparison.py": "83b8d17784e54562596da5eb9d0ab448efd2b3d7bf92d7ffbb80361065994893",
+    "src/coenergy/evaluation/metrics.py": "c46e46a9e50318becd9449a89e92052308c2420ef27758e8874d49402a6e587f",
+    "src/coenergy/evaluation/mission2_complete.py": "dc244a831216401be62ccdfe0a366d977a29980191f46fd02ddf83947ace9f66",
+    "src/coenergy/evaluation/mission2_models.py": "f630fb2d7bfb48fce6ffa61ff282544518283dd9202133f7b1959c43d9c5158b",
+    "scripts/execute_notebook.py": "4d3752705d4706a11377066f019fd60f94262281ac1740fbe8b903d486d8d3eb",
+    "scripts/check_final_protocol.py": "4fc441ffc04813a98dbf8b3dc6517de8fdce1abdeeff8da00f22be99d70ba022",
+    "configs/models/m4_cnn_gru.yaml": "ba9a52e1df211d4fd077b1d0fe6c754fd0cfddbf0a5a07819c2e1a31dc2e33e6",
+    "scripts/verify_m4_identity_reconciliation.py": "dc4db9a26a8e9e00240e2329125ec1a5a55ab733f309076016c22e0a907bd0a4"
+  },
+  "environment": {
+    "torch": "2.6.0+cu124",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6",
+    "pyarrow": "18.1.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "mlflow": "3.18.1",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "python": "3.12.15",
+    "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43"
+  },
+  "internal_metrics": {
+    "scope": "validation interne 1–28 uniquement",
+    "n_rows": 140000,
+    "per_target": {
+      "HLC": {
+        "mae": 20.868941047286988,
+        "rmse": 26.078516001637546,
+        "r2": 0.6318887754648865,
+        "cv_rmse": 11.928425174652906,
+        "nmbe": 0.22924215548792065,
+        "bias": -0.5011805944715227,
+        "residual_std": 26.07369967724931,
+        "p90_abs_error": 42.47818298339844,
+        "p95_abs_error": 50.75854568481444,
+        "p99_abs_error": 67.34721618652345,
+        "max_abs_error": 147.31344604492188
+      },
+      "HLC_mit": {
+        "mae": 19.529591044889177,
+        "rmse": 24.239274099248526,
+        "r2": 0.2082029057773721,
+        "cv_rmse": 22.854994773910448,
+        "nmbe": 0.7664184893735467,
+        "bias": -0.8128388574327742,
+        "residual_std": 24.225641412568372,
+        "p90_abs_error": 39.4220687866211,
+        "p95_abs_error": 46.743108367919916,
+        "p99_abs_error": 61.741251144409325,
+        "max_abs_error": 95.43863677978516
+      },
+      "HLC_ext": {
+        "mae": 7.062870903532845,
+        "rmse": 9.803626455557165,
+        "r2": 0.913043353366571,
+        "cv_rmse": 8.7090566214603,
+        "nmbe": -0.27686176763853304,
+        "bias": 0.3116582504544939,
+        "residual_std": 9.798671380091486,
+        "p90_abs_error": 14.415104675292973,
+        "p95_abs_error": 18.811334991455077,
+        "p99_abs_error": 34.225407943725614,
+        "max_abs_error": 94.23178100585938
+      },
+      "tau_b": {
+        "mae": 17.000866267558507,
+        "rmse": 22.332034251079786,
+        "r2": 0.6051136001728593,
+        "cv_rmse": 15.547548942582667,
+        "nmbe": 0.6372934270506919,
+        "bias": -0.9153892162322999,
+        "residual_std": 22.31326547984867,
+        "p90_abs_error": 35.7371826171875,
+        "p95_abs_error": 44.45059852600097,
+        "p99_abs_error": 66.5592250061037,
+        "max_abs_error": 154.03125
+      },
+      "tau_n": {
+        "mae": 4.768963221890586,
+        "rmse": 6.1954179170388395,
+        "r2": 0.5750776703482355,
+        "cv_rmse": 14.61621083203139,
+        "nmbe": 0.43680096322800227,
+        "bias": -0.1851481580870492,
+        "residual_std": 6.192650751198782,
+        "p90_abs_error": 9.972317504882817,
+        "p95_abs_error": 12.298110008239744,
+        "p99_abs_error": 17.94799327850343,
+        "max_abs_error": 41.50139617919922
+      },
+      "tau_inf": {
+        "mae": 15.784036886950902,
+        "rmse": 20.718359843002997,
+        "r2": 0.6012353229327296,
+        "cv_rmse": 15.922450057960779,
+        "nmbe": 0.6476435024041202,
+        "bias": -0.8427164842060634,
+        "residual_std": 20.701214058876026,
+        "p90_abs_error": 33.0598503112793,
+        "p95_abs_error": 41.24969635009766,
+        "p99_abs_error": 61.90639938354509,
+        "max_abs_error": 141.4043426513672
+      }
+    },
+    "extra_metrics": {
+      "pct_positive_HLC": 100.0,
+      "pct_positive_HLC_mit": 100.0,
+      "pct_positive_HLC_ext": 100.0,
+      "pct_positive_tau_b": 100.0,
+      "pct_positive_tau_n": 100.0,
+      "pct_positive_tau_inf": 100.0,
+      "hlc_residual_max_abs": 1.52587890625e-05,
+      "hlc_residual_mae": 4.237311226981027e-06
+    },
+    "recomputation_max_abs_delta": 1.5063505998114124e-12
+  },
+  "physical_checks_internal": {
+    "rows": 140000,
+    "batches": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "duplicates": 0,
+    "non_finite": 0,
+    "positivity_fraction_pct": {
+      "HLC": 100.0,
+      "HLC_mit": 100.0,
+      "HLC_ext": 100.0,
+      "tau_b": 100.0,
+      "tau_n": 100.0,
+      "tau_inf": 100.0
+    },
+    "positivity_ok": true,
+    "hlc_identity_max_abs": 1.526000005469541e-05,
+    "true_hlc_identity_max_abs": 2.2889000035775098e-05,
+    "hlc_identity_ok": true
+  },
+  "artifact_verification": {
+    "overall_status": "PASS",
+    "n_checks": 31,
+    "n_failures": 0,
+    "checks": {
+      "run_dir_exists": true,
+      "checkpoint_exists": true,
+      "predictions_exists": true,
+      "normalization_exists": true,
+      "config_exists": true,
+      "evaluation_summary_exists": true,
+      "metrics_exists": true,
+      "artifact_manifest_exists": true,
+      "split_copy_exists": true,
+      "checkpoint_sha256": true,
+      "predictions_sha256": true,
+      "split_file_sha256": true,
+      "lock_sha256_unchanged": true,
+      "normalization_internal_hash": true,
+      "normalization_train_only": true,
+      "normalization_split_binding": true,
+      "normalization_dataset_fingerprint": true,
+      "normalization_inputs": true,
+      "normalization_targets_order": true,
+      "config_model_identity": true,
+      "config_architecture": true,
+      "config_split_binding": true,
+      "config_normalization": true,
+      "artifact_manifest_identity": true,
+      "artifact_manifest_checkpoint_hash": true,
+      "artifact_manifest_predictions_hash": true,
+      "evaluation_summary_identity": true,
+      "split_manifest_identity": true,
+      "metrics_internal_values": true,
+      "metrics_recomputed_match": true,
+      "predictions_physical_checks": true
+    }
+  },
+  "smoke_test": {
+    "status": "PASS",
+    "checks": {
+      "artifacts_verified": true,
+      "p14_guard_blocks_test": true,
+      "require_test_access_refuses_batch_35": true,
+      "deterministic_inference": true,
+      "all_targets_present": true,
+      "finite_predictions": true,
+      "positive_predictions": true,
+      "hlc_identity": true,
+      "shapes": true
+    },
+    "hlc_identity_max_abs": 0.0,
+    "scope": "Artefacts internes M4 (validation 1–28) + tenseur synthétique ; aucun batch 35–40."
+  },
+  "evaluation_plan": {
+    "release_id": "coenergy_m4_release_v001",
+    "candidate_run_id": "381c3194a2ab4888a0fabe1de1938e45",
+    "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+    "targets_order": [
+      "HLC",
+      "HLC_mit",
+      "HLC_ext",
+      "tau_b",
+      "tau_n",
+      "tau_inf"
+    ],
+    "target_units": {
+      "HLC": "W/K",
+      "HLC_mit": "W/K",
+      "HLC_ext": "W/K",
+      "tau_b": "h",
+      "tau_n": "h",
+      "tau_inf": "h"
+    },
+    "test_batches": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "expected_rows_under_verification": 300000,
+    "metrics": [
+      "mae",
+      "rmse",
+      "r2",
+      "bias",
+      "nmbe",
+      "median_abs_error",
+      "p90_abs_error",
+      "p95_abs_error",
+      "p99_abs_error",
+      "max_abs_error",
+      "pearson_true_pred",
+      "std_ratio_pred_true"
+    ],
+    "scopes": [
+      "global",
+      "per_target",
+      "per_batch",
+      "per_batch_per_target"
+    ],
+    "physical_checks": [
+      "positivity_all_targets",
+      "hlc_identity_HLC_eq_HLC_mit_plus_HLC_ext",
+      "finite_values",
+      "row_coverage_and_unique_batch_row_keys",
+      "batch_coverage_35_40"
+    ],
+    "mission2": {
+      "analyses": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      "module": "coenergy.evaluation.mission2_complete",
+      "descriptive_only": true,
+      "causal_claim": false,
+      "multiple_testing_correction": "benjamini_hochberg",
+      "reuse_internal_definitions": true
+    },
+    "forbidden": [
+      "retraining",
+      "recalibration",
+      "hyperparameter_tuning",
+      "post_test_model_selection",
+      "merging_internal_and_final_rows_for_single_metric"
+    ],
+    "outputs_expected": {
+      "release_artifacts_dir": "reports/final_test/coenergy_m4_release_v001",
+      "mission2_dir": "reports/final_test/mission2_m4_v001",
+      "report": "docs/reports/release/final_test_report_m4.md"
+    }
+  },
+  "test_status": {
+    "status": "NOT_EXECUTED_BLOCKED",
+    "release_status": "BLOCKED",
+    "authorization_status": "NOT_GRANTED",
+    "test_batches": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "test_batches_accessed": false,
+    "blocking_reasons": [
+      "G05 PASS_WITH_WARNINGS: identité historique M4 confirmée avec avertissements ; ce manifeste corrigé est une proposition non activée qui requiert une revue/approbation humaine (le manifeste actif v001 conserve ses conflits historiques).",
+      "G07 FAIL: P14_ACCESS_IMPLEMENTED=false, aucun mécanisme officiel de déverrouillage sûr n'est implémenté/testé.",
+      "G10 BLOCKED: autorisation conditionnelle PROJECT_OWNER_CONDITIONAL_AUTHORIZATION non déclenchée (NOT_GRANTED).",
+      "G15 NOT_EXECUTED: test indépendant 35–40 et Mission 2 finale non exécutés."
+    ]
+  },
+  "limitations": [
+    "Aucun accès aux batches 35–40 ; aucune métrique de test final calculée.",
+    "Le split interne est row_random : l indépendance physique des simulations n est pas garantie par cette clé opérationnelle.",
+    "HLC est reconstruite exactement comme somme des composantes ; l attribution d erreur HLC_mit/HLC_ext n est pas indépendante.",
+    "Colinéarité des features M1 (18 features, rang 14) : limite l attribution individualisée, sans prouver une non-identifiabilité physique.",
+    "Proposition non activée : aucune autorisation ni accès test n'en découle.",
+    "Provenance Git limitée (git_available=false, source_tree_clean=false, git_dirty=unknown)."
+  ],
+  "manifest_status": "PROPOSED_NOT_ACTIVATED",
+  "proposal_metadata": {
+    "supersedes_release_id": "coenergy_m4_release_v001",
+    "supersedes_manifest_path": "configs/releases/coenergy_m4_release_v001.json",
+    "supersedes_manifest_sha256": "337d276217a18f9d399f0b8e3dcf54292a295a6cafe4d086b4febe23aa051894",
+    "historical_manifest_modified": false,
+    "activation_performed": false,
+    "activation_requires_human_approval": true,
+    "purpose": "Proposition de manifeste corrigé pour réconcilier la définition documentaire du protocole avec l'artefact historique M4 réellement vérifié ; aucune substitution silencieuse, aucun changement de statut.",
+    "reconciliation_report": "docs/reports/finalization/m4_identity_reconciliation.json",
+    "identity_conclusion": "M4_IDENTITY_CONFIRMED_WITH_WARNINGS"
+  },
+  "historical_protocol_description_audit": {
+    "status": "SUPERSEDED_DOCUMENTARY_ERROR",
+    "claimed": {
+      "model": "M4_CNNGru",
+      "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+      "features": "features_30_v002",
+      "input_dim": 30,
+      "outputs": [
+        "HLC",
+        "Hb_ext",
+        "Hb_mit",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "architecture": "CNN1D-GRU"
+    },
+    "actual_verified_definition": {
+      "model": "M4_CNNGru",
+      "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+      "input_contract": "séries brutes T_int/U (NCT, 2 x 240), normalisation train-only",
+      "outputs_order": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "outputs_mapping": {
+        "HLC": "HLC = Hb[:,0] + Hb[:,1]",
+        "HLC_mit": "Hb[:,0]",
+        "HLC_ext": "Hb[:,1]",
+        "tau_b": "CDT[:,0]",
+        "tau_n": "CDT[:,1]",
+        "tau_inf": "CDT[:,2]"
+      },
+      "architecture": "CNN1D -> transpose -> GRU -> têtes Hb/CDT",
+      "parameters": 19557
+    },
+    "note": "L'écart n'est pas un simple alias : le protocole citait features_30_v002 et un ordre HLC/Hb_ext/Hb_mit/... alors que l'artefact réel utilise les séries brutes (2,240), les noms canoniques HLC_mit/HLC_ext et l'ordre HLC_mit avant HLC_ext (indices 0 puis 1)."
+  },
+  "identity_reconciliation": {
+    "schema_version": "coenergy_m4_identity_reconciliation_v1",
+    "report_path": "docs/reports/finalization/m4_identity_reconciliation.json",
+    "identity_conclusion": "M4_IDENTITY_CONFIRMED_WITH_WARNINGS",
+    "final_synthesis": "WARNING",
+    "facts_verified": {
+      "checkpoint_sha_matches_reference": true,
+      "checkpoint_unchanged_after_load": true,
+      "architecture_class_equals_checkpoint_model_config": true,
+      "architecture_checkpoint_equals_artifact_config": true,
+      "artifact_requested_kwargs_equals_checkpoint_config": true,
+      "strict_state_dict_load_without_missing_or_unexpected_keys": true,
+      "single_stream_state_dict_prefixes": true,
+      "parameters_equal_19557": true,
+      "conv_weight_shape_32_2_5": true,
+      "gru_weight_ih_shape_192_32": true,
+      "gru_weight_hh_shape_192_64": true,
+      "hb_head_shape_2_64": true,
+      "cdt_head_shape_3_64": true,
+      "no_features_30_in_artifact_config": true,
+      "no_features_30_in_checkpoint_config": true,
+      "model_rejects_30_feature_vector": true,
+      "cnn_encoder_output_shape": true,
+      "transposed_sequence_shape": true,
+      "gru_output_shape": true,
+      "representation_shape": true,
+      "output_shapes_valid": true,
+      "deterministic_eval_repeat": true,
+      "positive_finite_outputs": true,
+      "hlc_identity_max_abs_zero": true,
+      "normalization_input_order": true,
+      "normalization_target_order": true,
+      "normalization_train_only": true,
+      "normalization_canonical_hash": true,
+      "normalization_matches_checkpoint": true,
+      "target_order_schema": true,
+      "hb_order_schema": true,
+      "cdt_order_schema": true,
+      "output_slices_schema": true,
+      "predictions_header_canonical_target_order": true,
+      "evaluation_summary_uses_canonical_target_order": true,
+      "evaluation_summary_units_match_schema": true,
+      "test_used_false": true,
+      "artifact_verification_overall_pass": true,
+      "artifact_verification_31_checks": true,
+      "predictions_physical_checks_ok": true,
+      "artifact_manifest_checkpoint_hash": true,
+      "artifact_manifest_predictions_hash": true,
+      "mlflow_run_present_and_finished": true,
+      "mlflow_architecture_config_equals_checkpoint": true,
+      "mlflow_input_layout_nct": true,
+      "mlflow_normalization_train_only": true,
+      "mlflow_parameter_count_19557": true,
+      "mlflow_hashes_match_artifacts": true,
+      "mlflow_test_used_false": true,
+      "mlflow_metrics_match_evaluation_summary": true,
+      "mlflow_best_epoch_and_loss_match": true,
+      "mlflow_logged_model_linked_to_run": true,
+      "mlflow_logged_model_architecture_matches": true,
+      "mlflow_artifacts_match_archived_hashes": true,
+      "no_hb_ext_or_hb_mit_alias_in_runtime_contract": true
+    },
+    "warnings": [
+      "Provenance Git limitée : git_available=false, source_tree_clean=false, git_dirty=unknown.",
+      "Écart de libellé du protocole historique documenté et corrigé uniquement dans cette proposition non activée.",
+      "Manifeste historique v001 conservé intact avec ses conflits bloquants historiques."
+    ]
+  },
+  "recomputed_hashes": {
+    "recomputed_at": "2026-12-20T09:30:00+00:00",
+    "artifact_hashes_recomputed": true,
+    "code_hashes_recomputed": true,
+    "locked_files": {
+      "configs/final_protocol.lock.json": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+      "configs/splits/internal_v001.json": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6"
+    }
+  },
+  "template_historical_manifest": {
+    "path": "configs/releases/coenergy_m4_release_v001.json",
+    "sha256": "337d276217a18f9d399f0b8e3dcf54292a295a6cafe4d086b4febe23aa051894",
+    "kept_unchanged": true
+  }
+}

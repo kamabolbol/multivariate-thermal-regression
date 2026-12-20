@@ -1,0 +1,76 @@
+{
+ "schema_version": "coenergy_notebook_execution_report_v2",
+ "status": "COMPLETED",
+ "notebook_input": "notebooks/release/coenergy_m4_final_test_kaggle.ipynb",
+ "notebook_output": "notebooks/release/coenergy_m4_final_test_kaggle.ipynb",
+ "sha256_before": "48f7491502695adfc034851e11e91ece1aaec914500dfce6c7734434d6cb76aa",
+ "sha256_after": "9e61456b788062e012710a340c19de44ff4a78707a86cc0a47210122d55639fe",
+ "executed_at": "2026-12-20T09:37:30+00:00",
+ "elapsed_seconds": 4.773,
+ "n_cells": 13,
+ "n_code_cells": 6,
+ "n_executed_ok": 6,
+ "n_errors": 0,
+ "errors": [],
+ "cell_reports": [
+  {
+   "cell_index": 2,
+   "execution_count": 1,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 2366
+  },
+  {
+   "cell_index": 4,
+   "execution_count": 2,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 818
+  },
+  {
+   "cell_index": 6,
+   "execution_count": 3,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 1216
+  },
+  {
+   "cell_index": 8,
+   "execution_count": 4,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 1662
+  },
+  {
+   "cell_index": 10,
+   "execution_count": 5,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 777
+  },
+  {
+   "cell_index": 12,
+   "execution_count": 6,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 366
+  }
+ ],
+ "mechanism": "Notebook exécuté de haut en bas par nbclient avec un véritable kernel ipykernel (kernel_name=python3) lancé depuis l'environnement UV .venv.",
+ "kernel": {
+  "implementation": "ipykernel",
+  "kernel_name": "python3",
+  "python": "3.12.15",
+  "executable": ".venv/bin/python",
+  "jupyter_spec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "argv_executable": "python"
+  }
+ },
+ "constraints": {
+  "real_jupyter_kernel": true,
+  "no_test_batches_accessed_by_runner": true,
+  "in_place_output": true
+ }
+}

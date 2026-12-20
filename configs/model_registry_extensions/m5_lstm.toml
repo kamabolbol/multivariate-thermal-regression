@@ -1,0 +1,12 @@
+# Extension du registre central (le fichier verrouillé configs/model_registry.toml
+# reste inchangé pour préserver le hash du verrou de protocole).
+[models.lstm]
+id = "M5"
+name = "M5_LSTM"
+family = "recurrent"
+version = "1.0"
+architecture = "lstm"
+module = "coenergy.models.lstm"
+class = "ThermalLSTM"
+description = "LSTM sur séries temporelles brutes (layout NTC (B,240,2), sortie physique 6 cibles)"
+default_config = { input_channels = 2, sequence_length = 240, hidden_size = 64, num_layers = 1, dropout = 0.0, bidirectional = false }

@@ -1,0 +1,377 @@
+{
+  "schema_version": "coenergy_kaggle_deliverables_manifest_v1",
+  "generated_at": "2026-12-20T12:21:20+00:00",
+  "scope": "Nouveaux livrables Phases C/D/E : notebook scientifique final 21 sections, figures/catalogues Kaggle, scripts de génération/validation, rapports de préparation Kaggle.",
+  "new_deliverables": [
+    {
+      "path": "notebooks/coenergy_kaggle_final.ipynb",
+      "size_bytes": 7792162,
+      "sha256": "078bd964d322c2a0e0fa1aacc45626c30fc59a404730965bb34c626dc9400743"
+    },
+    {
+      "path": "scripts/build_kaggle_visualizations.py",
+      "size_bytes": 59830,
+      "sha256": "6730864e2e07b67cda5257170d27b45385a41f1d8104dc441248334f48659c0d"
+    },
+    {
+      "path": "scripts/verify_kaggle_final_notebook.py",
+      "size_bytes": 7034,
+      "sha256": "0a1d046056aa11c87cc0aaae844d538fd652d5b531f3aad29ef50b394adc1b40"
+    },
+    {
+      "path": "reports/kaggle/figures/01_data_exploration/fig_01_target_distributions_internal.pdf",
+      "size_bytes": 29471,
+      "sha256": "f6fe01a901ece662896335266a92461b54b1ea71dbb5e9a873e5591b9beac651"
+    },
+    {
+      "path": "reports/kaggle/figures/01_data_exploration/fig_01_target_distributions_internal.png",
+      "size_bytes": 163434,
+      "sha256": "022e7c0579e86806fe856336c78187a5d48d1c63e643b3578f35b5779f0f1f01"
+    },
+    {
+      "path": "reports/kaggle/figures/01_data_exploration/fig_02_target_boxplots_by_batch.png",
+      "size_bytes": 153797,
+      "sha256": "1e719f49ebd80a05c71177505be57ba28a62998b8e66a33fd288c8f537da62c5"
+    },
+    {
+      "path": "reports/kaggle/figures/02_temporal_analysis/fig_01_temporal_t_int_u_batch1.pdf",
+      "size_bytes": 23920,
+      "sha256": "d201df88e1e75d534bc59692919a403faf9255b3c491ef6de00da9c7d65c97a1"
+    },
+    {
+      "path": "reports/kaggle/figures/02_temporal_analysis/fig_01_temporal_t_int_u_batch1.png",
+      "size_bytes": 215138,
+      "sha256": "03b5425befd1f66f6d99306b64b968f74fa98a58c246bb007efda98e37a9df6b"
+    },
+    {
+      "path": "reports/kaggle/figures/02_temporal_analysis/fig_02_solicitation_prbs_parameters_batch1.png",
+      "size_bytes": 142099,
+      "sha256": "8efb69207fae5d200961555ef6c89f763cd81db6b2a584de3cf5ab04a90a461c"
+    },
+    {
+      "path": "reports/kaggle/figures/02_temporal_analysis/fig_03_heating_profiles_batch1.png",
+      "size_bytes": 141013,
+      "sha256": "20121b6d012462b28369c73f366526b6aea09de88758aeeec81c7cbb1b487705"
+    },
+    {
+      "path": "reports/kaggle/figures/03_features/fig_01_feature_distributions_standardized.png",
+      "size_bytes": 285819,
+      "sha256": "7c8b6c7ed654f1752498b28ddf7beec788a7d974327d060dc736ad3d4d2d8b45"
+    },
+    {
+      "path": "reports/kaggle/figures/03_features/fig_02_feature_correlation_heatmap.pdf",
+      "size_bytes": 29860,
+      "sha256": "376afa0357e4d0a7fb8567837516e57a7b82977a3e8e1b2ccb77abf8ac60eed8"
+    },
+    {
+      "path": "reports/kaggle/figures/03_features/fig_02_feature_correlation_heatmap.png",
+      "size_bytes": 170362,
+      "sha256": "cb533f84c233513f727650c08e0a78b3b61213e6241a4cbbea1eae1325ba1500"
+    },
+    {
+      "path": "reports/kaggle/figures/03_features/fig_03_feature_target_correlations.png",
+      "size_bytes": 103635,
+      "sha256": "a8a3667f309dccfc87696a91e0102d88f8ed945ecb539f2d74b94a09f468d226"
+    },
+    {
+      "path": "reports/kaggle/figures/04_training/fig_01_training_loss_m1_m5.pdf",
+      "size_bytes": 35577,
+      "sha256": "ad881c67a1c3f406dd251474009c203294334aaf75c1df0d49f8f50739131082"
+    },
+    {
+      "path": "reports/kaggle/figures/04_training/fig_01_training_loss_m1_m5.png",
+      "size_bytes": 364807,
+      "sha256": "0e7a51e24b918817eec7d6be59fb11b6ba5237f937984bb880122c85025cbd6a"
+    },
+    {
+      "path": "reports/kaggle/figures/04_training/fig_02_validation_mae_hlc_history_m1_m5.png",
+      "size_bytes": 247599,
+      "sha256": "2a3ab8aeb43bb8291a07852261f942774277f3391cadd19288bb714f7f3b7c8b"
+    },
+    {
+      "path": "reports/kaggle/figures/05_model_comparison/fig_01_mae_heatmap.pdf",
+      "size_bytes": 26155,
+      "sha256": "fbab08664b22eac06db257428453166e9b2a81516adb197979d31fd2c1bc669d"
+    },
+    {
+      "path": "reports/kaggle/figures/05_model_comparison/fig_01_mae_heatmap.png",
+      "size_bytes": 102028,
+      "sha256": "4bbfec35c00ec84671f954ebe4988624d39bc1b302fb67df6866b021b30c2163"
+    },
+    {
+      "path": "reports/kaggle/figures/05_model_comparison/fig_02_rmse_heatmap.pdf",
+      "size_bytes": 25970,
+      "sha256": "0b0ef190e16335a2e51dfe1e32c5c856e8fe486e2a35c278bf00ceb2e6117535"
+    },
+    {
+      "path": "reports/kaggle/figures/05_model_comparison/fig_02_rmse_heatmap.png",
+      "size_bytes": 105229,
+      "sha256": "18125791a5d76286a53e496c2ae8ddf388ecbdc4500745dfbaec323ac752e8df"
+    },
+    {
+      "path": "reports/kaggle/figures/05_model_comparison/fig_03_r2_heatmap.pdf",
+      "size_bytes": 25587,
+      "sha256": "3fcb0ab67faca05b2aec1c54cc424d8df22d1be30dffb1bbe3f2eea247ad020c"
+    },
+    {
+      "path": "reports/kaggle/figures/05_model_comparison/fig_03_r2_heatmap.png",
+      "size_bytes": 103601,
+      "sha256": "8b269f45554744196aea0333b80bd90d438341d86c7e9c0cfd61b341b157ba8b"
+    },
+    {
+      "path": "reports/kaggle/figures/05_model_comparison/fig_04_parameter_count.png",
+      "size_bytes": 75528,
+      "sha256": "83f2b8dccfc51cecd04abcafcdd0df5a35afd075173b4dda857d3e2dadc441f1"
+    },
+    {
+      "path": "reports/kaggle/figures/05_model_comparison/fig_05_training_duration_reported.png",
+      "size_bytes": 56935,
+      "sha256": "6d31e0aa7d2d4d78f3d68b8802da23dbc5fbfb5fbc1b496be4c2e98e850d4f98"
+    },
+    {
+      "path": "reports/kaggle/figures/06_predictions_residuals/fig_01_true_vs_pred_m4.pdf",
+      "size_bytes": 173389,
+      "sha256": "d3f5f80e36ee3a03e8d1a904337691c9338e00c28567fb44b18ebc24eb3f360e"
+    },
+    {
+      "path": "reports/kaggle/figures/06_predictions_residuals/fig_01_true_vs_pred_m4.png",
+      "size_bytes": 1138818,
+      "sha256": "a42be5c2dee3f1a71c891ae391bbf8cd859a4654a1213c99e5bbe74de6942cb0"
+    },
+    {
+      "path": "reports/kaggle/figures/06_predictions_residuals/fig_02_residual_distributions_m4.png",
+      "size_bytes": 170526,
+      "sha256": "0352615a04f969c8fd2c9ecc3cb4b407e3556c23d9e73dedc68526336e983dbb"
+    },
+    {
+      "path": "reports/kaggle/figures/06_predictions_residuals/fig_03_batch_mae_hlc_all_models.pdf",
+      "size_bytes": 26185,
+      "sha256": "441afb707d1d1d6ca8b83242a33e4af1289a86ab19f3f5a000689490ef5f2de3"
+    },
+    {
+      "path": "reports/kaggle/figures/06_predictions_residuals/fig_03_batch_mae_hlc_all_models.png",
+      "size_bytes": 70107,
+      "sha256": "dd64eee11456994efce6702083c08eeddf195a7f8258ac78ffd5a1a744232008"
+    },
+    {
+      "path": "reports/kaggle/figures/06_predictions_residuals/fig_04_bias_by_target_and_model.png",
+      "size_bytes": 102908,
+      "sha256": "c6ca3d2c088450be9579912c4b834c3eaf90c8aa46916db67504f084d28e9fa0"
+    },
+    {
+      "path": "reports/kaggle/figures/07_physical_consistency/fig_01_hlc_identity_scatter_m4.png",
+      "size_bytes": 88605,
+      "sha256": "1dabfcf6c0833e3172a0a7a569aeceedba79d077eba3e4df02a599adadcad93b"
+    },
+    {
+      "path": "reports/kaggle/figures/07_physical_consistency/fig_02_hlc_identity_error_distribution_m4.png",
+      "size_bytes": 47745,
+      "sha256": "7f02fd8c5f24f18a88056f62ab77156d3435df33ff2229d1ae330d2433d09a4f"
+    },
+    {
+      "path": "reports/kaggle/figures/07_physical_consistency/fig_03_positivity_rates_all_models.png",
+      "size_bytes": 89039,
+      "sha256": "0abd8e5a31ddf26d00f18af2122e58aaf94070d8498ad15cb1319c1498debec0"
+    },
+    {
+      "path": "reports/kaggle/figures/08_mission2/m3v6_fig_01_correlations_abs_error_spearman.png",
+      "size_bytes": 136006,
+      "sha256": "8164b71ecad1160bf1f5b0d132b8cd5b5eb7276637c2ea5a63cbaef7693945a7"
+    },
+    {
+      "path": "reports/kaggle/figures/08_mission2/m3v6_fig_02_error_matrices_6x6.png",
+      "size_bytes": 119677,
+      "sha256": "5cc8efcae5d5e3d36a26e465589e89a28b4f6b07732ef05fc4883d22eca33239"
+    },
+    {
+      "path": "reports/kaggle/figures/08_mission2/m3v6_fig_03_quintiles_T_int_mean.png",
+      "size_bytes": 113230,
+      "sha256": "ad3cdfaecaa8e090a67237f91117d3dd84886028920d9f8a10a380fa54045330"
+    },
+    {
+      "path": "reports/kaggle/figures/08_mission2/m3v6_fig_04_batch_relative_mae.png",
+      "size_bytes": 247416,
+      "sha256": "3a204dfceebe7f4c481670c8dfa8f3184d4d78b7595f496468f589a931bfc134"
+    },
+    {
+      "path": "reports/kaggle/figures/08_mission2/m3v6_fig_05_pareto_batches.png",
+      "size_bytes": 66782,
+      "sha256": "678eab5e847b89db7a0998c91cf3d8f0c9205db6c932d4ee3732fe374e41c1c3"
+    },
+    {
+      "path": "reports/kaggle/figures/08_mission2/m3v6_fig_06_identifiability_summary.png",
+      "size_bytes": 76947,
+      "sha256": "0c44cc84a40a127a5f7bd7e1ee4ee385697a20222678a8c6576eb6c97628818e"
+    },
+    {
+      "path": "reports/kaggle/figures/08_mission2/m4_fig_01_correlations_abs_error_spearman.png",
+      "size_bytes": 136872,
+      "sha256": "043adc4e4ed51cb590f000813aeb817e317525790eb7a5915658e67e27c35694"
+    },
+    {
+      "path": "reports/kaggle/figures/08_mission2/m4_fig_02_error_matrices_6x6.png",
+      "size_bytes": 118239,
+      "sha256": "7bc7a5d740962de53c0111d395f9bccc2f3a00a8b9aa3b78ebb593011b93211d"
+    },
+    {
+      "path": "reports/kaggle/figures/08_mission2/m4_fig_03_quintiles_T_int_mean.png",
+      "size_bytes": 114786,
+      "sha256": "c0ceb0ccf33790ecb1317c762704978f4878fbd057481e9f0907014f3a63454d"
+    },
+    {
+      "path": "reports/kaggle/figures/08_mission2/m4_fig_04_batch_relative_mae.png",
+      "size_bytes": 240144,
+      "sha256": "990c94102c7f1f853078bbe889c4f51ea86be6b01ff31a4dc5cce7ed8c07d643"
+    },
+    {
+      "path": "reports/kaggle/figures/08_mission2/m4_fig_05_pareto_batches.png",
+      "size_bytes": 73024,
+      "sha256": "f9b42dca4b00568a7f469582cbae0ddc995cde5d88cf9c0acf0e7e33c3667c60"
+    },
+    {
+      "path": "reports/kaggle/figures/08_mission2/m4_fig_06_identifiability_summary.png",
+      "size_bytes": 79886,
+      "sha256": "6c622f0d02ae3fc7cfff4da8a0e77aaf88ea257c59bea4d1efbd80ff18774f45"
+    },
+    {
+      "path": "reports/kaggle/figures/09_explainability/fig_01_global_importance_method_target.png",
+      "size_bytes": 99072,
+      "sha256": "8afdc348cd91335759f5e41555f9fc6c6e7cf65e4f8fed368e465556f401baaf"
+    },
+    {
+      "path": "reports/kaggle/figures/09_explainability/fig_02_integrated_gradients_temporal_profiles.png",
+      "size_bytes": 388879,
+      "sha256": "ff9c7e91245bcf748b3c377d583510373860ed93163a90d68baac8ce60c2acf0"
+    },
+    {
+      "path": "reports/kaggle/figures/09_explainability/fig_03_campaign_method_coverage_status.png",
+      "size_bytes": 90085,
+      "sha256": "5c1d0c1b3f9f122cd880684d15325a1db5a12222cac5e9c2fdac7595cab6816e"
+    },
+    {
+      "path": "reports/kaggle/figures/10_global_dashboard/fig_01_global_dashboard_internal.pdf",
+      "size_bytes": 51336,
+      "sha256": "d4549bd636c63abf21ef0c6be6ee9f3a0e656759cdd5ab6bc3ef02d6f5730af7"
+    },
+    {
+      "path": "reports/kaggle/figures/10_global_dashboard/fig_01_global_dashboard_internal.png",
+      "size_bytes": 283569,
+      "sha256": "d4b1f5adc9c09646a8057744c8f841160eb64761e0c36d96ac68d6f12a37ffb2"
+    },
+    {
+      "path": "reports/kaggle/figures/figure_catalog.json",
+      "size_bytes": 39596,
+      "sha256": "4eb0373d1ccc6266d190286276a96a3de9fa3feaf774cb56a113f8d9b5fc3f4d"
+    },
+    {
+      "path": "reports/kaggle/figures/notebook_summary_tables.json",
+      "size_bytes": 7031,
+      "sha256": "df1c925af5c804d18180d34db0a4c68e048dbf975745c943b674e8362700383b"
+    },
+    {
+      "path": "reports/kaggle/figures/visualization_execution_report.json",
+      "size_bytes": 1846,
+      "sha256": "5ecb45b10d9cf8ae77f75810902ff9f3f5686c5e8954bb741ea47cddcbf6d2e7"
+    },
+    {
+      "path": "reports/kaggle/figures/visualization_manifest.json",
+      "size_bytes": 17264,
+      "sha256": "3b65efca893bdb1bb035a31c32299b960c8332a7c65ea667885633efaaf4f085"
+    },
+    {
+      "path": "docs/reports/kaggle_preparation/kaggle_bundle_manifest.json",
+      "size_bytes": 37037,
+      "sha256": "2d8b3ffab853200483b51d66247b1ec982139c71344662855f63f68141951940"
+    },
+    {
+      "path": "docs/reports/kaggle_preparation/kaggle_data_access_audit.md",
+      "size_bytes": 4050,
+      "sha256": "1f043cc23ab36744ecdccb2febdaea510c93df089e0f3a479bdb851718995937"
+    },
+    {
+      "path": "docs/reports/kaggle_preparation/kaggle_environment_report.md",
+      "size_bytes": 3739,
+      "sha256": "f9aa2473e9e074a8b2564c685d20020d55d8a270769e1966917f6d420bde50a9"
+    },
+    {
+      "path": "docs/reports/kaggle_preparation/kaggle_execution_report.json",
+      "size_bytes": 6062,
+      "sha256": "3abbd373f4dc7e5e72ec274b400b44d020ec402f6005e92a9947b3f40ce98989"
+    },
+    {
+      "path": "docs/reports/kaggle_preparation/kaggle_final_status.md",
+      "size_bytes": 9950,
+      "sha256": "a4faedef914fc5a43d73134f4faacfe59dbf38c6339fc451da941d388814ed61"
+    },
+    {
+      "path": "docs/reports/kaggle_preparation/kaggle_module_integration.md",
+      "size_bytes": 4513,
+      "sha256": "ec1471d9158478faa6521a3659ccc0addfafa2032337bee06c7ec805a4b3ed24"
+    },
+    {
+      "path": "docs/reports/kaggle_preparation/kaggle_notebook_structure.md",
+      "size_bytes": 3965,
+      "sha256": "cee0bdc46a79e27d881e2b227c8f988b9cfd9369f49e147d1cce33e9f56d381c"
+    },
+    {
+      "path": "docs/reports/kaggle_preparation/kaggle_notebook_validation.json",
+      "size_bytes": 1533,
+      "sha256": "4a7cb1497a11ae06491e4c6369c0663f3603e23a5af2249e44c86c1a3ffdd43a"
+    },
+    {
+      "path": "docs/reports/kaggle_preparation/kaggle_preparation_status.md",
+      "size_bytes": 3317,
+      "sha256": "24916d16ecafec144a0a67c01b937c2c5adaff81cdf21782bbe616945971a1ad"
+    },
+    {
+      "path": "docs/reports/kaggle_preparation/kaggle_reproducibility_report.md",
+      "size_bytes": 4068,
+      "sha256": "540e93091b9743a7f079dcddddb422c1f320dac92b66f3360f0f8f6f49ace456"
+    },
+    {
+      "path": "docs/reports/kaggle_preparation/kaggle_visualization_report.md",
+      "size_bytes": 3299,
+      "sha256": "b4850873ff5dee02198dac1fa9d1a641d081b7891d1352143ad58e243a2d3817"
+    }
+  ],
+  "modified_files": [
+    {
+      "path": "src/coenergy/kaggle_integration.py",
+      "size_bytes": 23911,
+      "sha256": "6df8fd5c37d2a4ad0bfb53a3f5d336c7a41809f8e29fede08cdad96d5fe0451a"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 28549,
+      "sha256": "b5f520197942581a45e65a51ac74f379784c59469222160f3b7ef9a4f5e1a178"
+    },
+    {
+      "path": "notebooks/README.md",
+      "size_bytes": 5443,
+      "sha256": "6aa88875a89b0ce1396efb178edfcbbc8058cbf7439cfb0c4ae9a181121baa0e"
+    }
+  ],
+  "n_new_deliverables": 66,
+  "n_modified_files": 3,
+  "self_excluded": "docs/reports/kaggle_preparation/kaggle_deliverables_manifest.json",
+  "constraints": {
+    "test_batches_35_40_accessed": false,
+    "final_dataset_attached": false,
+    "training_performed": false,
+    "optuna_executed": false,
+    "new_shap_captum_campaign_executed": false,
+    "secrets_exposed": false,
+    "git_staging_commit_push": false
+  },
+  "validation_summary": {
+    "notebook_overall_status": "PASS",
+    "notebook_sections": 21,
+    "notebook_code_cells": 21,
+    "notebook_executed_ok": 21,
+    "notebook_errors": 0,
+    "figures_total": 38,
+    "figures_errors": 0,
+    "kaggle_real_execution": "NOT_EXECUTED",
+    "bundle_n_files": 259
+  }
+}

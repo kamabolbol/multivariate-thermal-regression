@@ -1,0 +1,62 @@
+{
+  "schema_version": "coenergy_m4_smoke_test_v1",
+  "status": "PASS",
+  "scope": "Artefacts internes M4 (validation 1–28) + tenseur synthétique ; aucun batch 35–40.",
+  "checks": {
+    "artifacts_verified": true,
+    "p14_guard_blocks_test": true,
+    "require_test_access_refuses_batch_35": true,
+    "deterministic_inference": true,
+    "all_targets_present": true,
+    "finite_predictions": true,
+    "positive_predictions": true,
+    "hlc_identity": true,
+    "shapes": true
+  },
+  "failures": [],
+  "sample_size": 4,
+  "seed": 42,
+  "synthetic_input": {
+    "shape": [
+      4,
+      2,
+      240
+    ],
+    "source": "torch.randn déterministe"
+  },
+  "hlc_identity_max_abs": 0.0,
+  "prediction_minima": {
+    "HLC": 212.99005126953125,
+    "HLC_mit": 77.15583801269531,
+    "HLC_ext": 135.83421325683594,
+    "tau_b": 80.48763275146484,
+    "tau_n": 24.285629272460938,
+    "tau_inf": 68.11785888671875
+  },
+  "artifacts": {
+    "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+    "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+    "predictions_sha256": "72c73add27e020b9c03070ccc4f361b5b204b90f5034cb051f6aa6bdb65ff37b",
+    "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+    "artifact_verification_status": "PASS",
+    "metrics_recomputation_max_abs_delta": 1.5063505998114124e-12
+  },
+  "p14": {
+    "p14_status": "blocked_pending_explicit_human_authorization",
+    "p13_lock_ok": true,
+    "test_access_authorized": false,
+    "access_implemented": false,
+    "test_batches_forbidden": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "selected_candidate": null,
+    "candidate_ready": false,
+    "authorization_required": true,
+    "note": "Préparation P14 uniquement : aucune autorisation ni commande d'accès au test 35–40 n'est fournie."
+  }
+}

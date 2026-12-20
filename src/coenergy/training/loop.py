@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -16,6 +17,7 @@ import torch
 from torch import nn
 
 from coenergy.data.schema import OUTPUT_SLICES, TARGET_LABELS
+from coenergy.evaluation.metrics import mae, r2, rmse
 from coenergy.training.checkpoint import load_checkpoint, save_checkpoint
 
 
@@ -78,8 +80,15 @@ def compute_loss(
     return total, {"hlc": loss_hlc.detach(), "hb": loss_hb.detach(), "cdt": loss_cdt.detach()}
 
 
-def _batch_to_device(batch: dict[str, Any], device: torch.device) -> tuple[torch.Tensor, dict]:
-    features = batch["features"].to(device, non_blocking=True)
+def _batch_to_device(
+    batch: dict[str, Any],
+    device: torch.device,
+    input_key: str = "features",
+    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
+) -> tuple[torch.Tensor, dict]:
+    features = batch[input_key].to(device, non_blocking=True)
+    if input_transform is not None:
+        features = input_transform(features)
     targets = {
         name: value.to(device, non_blocking=True) for name, value in batch["targets"].items()
     }
@@ -98,6 +107,8 @@ def train_one_epoch(
     batch_size: int,
     grad_clip: float,
     generator: torch.Generator | None = None,
+    input_key: str = "features",
+    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
 ) -> dict[str, float]:
     model.train()
     total_loss = 0.0
@@ -106,7 +117,7 @@ def train_one_epoch(
     learning_rate = float(optimizer.param_groups[0]["lr"])
 
     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=True, generator=generator):
-        features, targets = _batch_to_device(batch, device)
+        features, targets = _batch_to_device(batch, device, input_key, input_transform)
         optimizer.zero_grad(set_to_none=True)
         outputs = model(features)
         loss, _ = compute_loss(outputs, targets, statistics, weights, criterion)
@@ -141,12 +152,14 @@ def validate_loss(
     *,
     device: torch.device,
     batch_size: int,
+    input_key: str = "features",
+    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
 ) -> float:
     model.eval()
     total_loss = 0.0
     total_rows = 0
     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=False):
-        features, targets = _batch_to_device(batch, device)
+        features, targets = _batch_to_device(batch, device, input_key, input_transform)
         outputs = model(features)
         loss, _ = compute_loss(outputs, targets, statistics, weights, criterion)
         if not torch.isfinite(loss):
@@ -159,6 +172,14 @@ def validate_loss(
     return total_loss / total_rows
 
 
+def _target_output(outputs: dict[str, torch.Tensor], target: str) -> torch.Tensor:
+    source, column = OUTPUT_SLICES[target]
+    values = outputs[source]
+    if column is None:
+        return values.squeeze(1)
+    return values[:, column]
+
+
 @torch.no_grad()
 def predict_physical(
     model: nn.Module,
@@ -166,30 +187,102 @@ def predict_physical(
     *,
     device: torch.device,
     batch_size: int,
-) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
-    """Retourne prédictions et cibles en unités physiques."""
+    input_key: str = "features",
+    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
+    include_batch_metadata: bool = False,
+) -> Any:
+    """Retourne prédictions et cibles en unités physiques.
+
+    Si ``include_batch_metadata=True`` (nouveaux exports P9), retourne aussi le
+    tableau des ``batch_id`` (ou ``None`` si le dataset ne les expose pas).
+    Le schéma de retour historique (2-uplet) reste inchangé par défaut.
+    """
 
     model.eval()
     predictions: dict[str, list[np.ndarray]] = {name: [] for name in TARGET_LABELS}
     truths: dict[str, list[np.ndarray]] = {name: [] for name in TARGET_LABELS}
+    batch_id_parts: list[np.ndarray] = []
 
     for batch in dataset.iter_batches(batch_size=batch_size, shuffle=False):
-        features = batch["features"].to(device, non_blocking=True)
+        features = batch[input_key].to(device, non_blocking=True)
+        if input_transform is not None:
+            features = input_transform(features)
         outputs = model(features)
         for target in TARGET_LABELS:
-            source, column = OUTPUT_SLICES[target]
-            values = outputs[source]
-            if column is None:
-                values = values.squeeze(1)
-            else:
-                values = values[:, column]
-            predictions[target].append(values.detach().cpu().numpy().astype(np.float64))
+            predictions[target].append(
+                _target_output(outputs, target).detach().cpu().numpy().astype(np.float64)
+            )
+            truths[target].append(batch["targets_physical"][target].numpy().astype(np.float64))
+        if include_batch_metadata and "batch_id" in batch:
+            batch_id_parts.append(
+                np.asarray(batch["batch_id"]).reshape(-1).astype(np.int64, copy=False)
+            )
+
+    pred_np = {name: np.concatenate(parts) for name, parts in predictions.items()}
+    true_np = {name: np.concatenate(parts) for name, parts in truths.items()}
+    if not include_batch_metadata:
+        return pred_np, true_np
+    n_rows = int(next(iter(true_np.values())).size)
+    batch_ids = np.concatenate(batch_id_parts) if batch_id_parts else None
+    if batch_ids is not None and batch_ids.size != n_rows:
+        raise ValueError("batch_id de validation incohérent avec le nombre de prédictions.")
+    return pred_np, true_np, batch_ids
+
+
+@torch.no_grad()
+def validate_epoch_with_metrics(
+    model: nn.Module,
+    dataset: Any,
+    criterion: nn.Module,
+    statistics: dict[str, torch.Tensor],
+    weights: LossWeights,
+    *,
+    device: torch.device,
+    batch_size: int,
+    input_key: str = "features",
+    input_transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
+) -> tuple[float, dict[str, float], dict[str, np.ndarray], dict[str, np.ndarray]]:
+    """Évalue une epoch : perte de validation et MAE/RMSE/R² physiques par cible.
+
+    Un seul passage de validation est effectué : la perte est accumulée comme
+    dans :func:`validate_loss` et les sorties physiques sont conservées pour le
+    calcul des métriques par cible, sans modifier l'état du modèle ni le RNG.
+    """
+
+    model.eval()
+    total_loss = 0.0
+    total_rows = 0
+    predictions: dict[str, list[np.ndarray]] = {name: [] for name in TARGET_LABELS}
+    truths: dict[str, list[np.ndarray]] = {name: [] for name in TARGET_LABELS}
+
+    for batch in dataset.iter_batches(batch_size=batch_size, shuffle=False):
+        features, targets = _batch_to_device(batch, device, input_key, input_transform)
+        outputs = model(features)
+        loss, _ = compute_loss(outputs, targets, statistics, weights, criterion)
+        if not torch.isfinite(loss):
+            raise FloatingPointError(f"Perte de validation non finie : {loss.item()}")
+        rows = int(features.shape[0])
+        total_loss += float(loss.item()) * rows
+        total_rows += rows
+        for target in TARGET_LABELS:
+            predictions[target].append(
+                _target_output(outputs, target).detach().cpu().numpy().astype(np.float64)
+            )
             truths[target].append(batch["targets_physical"][target].numpy().astype(np.float64))
 
-    return (
-        {name: np.concatenate(parts) for name, parts in predictions.items()},
-        {name: np.concatenate(parts) for name, parts in truths.items()},
-    )
+    if total_rows == 0:
+        raise RuntimeError("Aucune ligne de validation.")
+
+    predictions_np = {name: np.concatenate(parts) for name, parts in predictions.items()}
+    truths_np = {name: np.concatenate(parts) for name, parts in truths.items()}
+    epoch_metrics: dict[str, float] = {}
+    for target in TARGET_LABELS:
+        y_true = truths_np[target]
+        y_pred = predictions_np[target]
+        epoch_metrics[f"mae_{target}"] = mae(y_true, y_pred)
+        epoch_metrics[f"rmse_{target}"] = rmse(y_true, y_pred)
+        epoch_metrics[f"r2_{target}"] = r2(y_true, y_pred)
+    return total_loss / total_rows, epoch_metrics, predictions_np, truths_np
 
 
 def plot_training_curves(history: list[dict[str, float]], path: str | Path) -> Path:
@@ -231,5 +324,6 @@ __all__ = [
     "predict_physical",
     "save_checkpoint",
     "train_one_epoch",
+    "validate_epoch_with_metrics",
     "validate_loss",
 ]

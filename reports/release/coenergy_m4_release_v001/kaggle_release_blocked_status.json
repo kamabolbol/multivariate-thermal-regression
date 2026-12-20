@@ -1,0 +1,41 @@
+{
+  "authorization_status": "NOT_GRANTED",
+  "blocking_gates": [
+    "G05",
+    "G07",
+    "G10",
+    "G15"
+  ],
+  "candidate_checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+  "candidate_predictions_internal_sha256": "72c73add27e020b9c03070ccc4f361b5b204b90f5034cb051f6aa6bdb65ff37b",
+  "candidate_run_id": "381c3194a2ab4888a0fabe1de1938e45",
+  "evaluated_at_from_gates": "2026-12-20T09:25:00+00:00",
+  "final_test_access_granted": false,
+  "gates_status": {
+    "G01": "PASS",
+    "G02": "PASS",
+    "G03": "PASS",
+    "G04": "PASS",
+    "G05": "PASS_WITH_WARNINGS",
+    "G06": "PASS",
+    "G07": "FAIL",
+    "G08": "PASS",
+    "G09": "PASS",
+    "G10": "BLOCKED",
+    "G11": "PASS",
+    "G12": "PASS",
+    "G13": "PASS",
+    "G14": "PASS",
+    "G15": "NOT_EXECUTED"
+  },
+  "inference_35_40_executed": false,
+  "mission2_final_executed": false,
+  "overwrite_protected": true,
+  "release_id": "coenergy_m4_release_v001",
+  "release_manifest_sha256": "337d276217a18f9d399f0b8e3dcf54292a295a6cafe4d086b4febe23aa051894",
+  "release_status": "BLOCKED",
+  "schema_version": "coenergy_kaggle_release_blocked_status_v1",
+  "status": "BLOCKED_PENDING_AUTHORIZATION",
+  "test_access_authorized": false,
+  "test_batches_accessed": false
+}

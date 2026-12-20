@@ -1,0 +1,12 @@
+metric,value,source
+pre_serialization_max_abs,1.52587890625e-05,evaluation_summary.json
+pre_serialization_mae,4.068272908528646e-06,metrics.json
+csv_max_abs,0.0010000000000331966,validation_predictions.csv (arrondi 3 déc.)
+csv_mean_abs,0.000285796666670091,validation_predictions.csv
+csv_mean_signed,2.179999999885259e-07,validation_predictions.csv
+csv_std,0.0004568576209381965,validation_predictions.csv
+csv_p99_abs,0.0010000000000331966,validation_predictions.csv
+csv_violation_rate_gt_1e-3,0.09576666666666667,validation_predictions.csv
+csv_violation_rate_gt_1.001e-3,0.0,validation_predictions.csv
+summary_violation_rate,0.0,evaluation_summary.json
+true_HLC_csv_max_abs,0.0010000000000331966,validation_predictions.csv (valeurs réelles arrondies)

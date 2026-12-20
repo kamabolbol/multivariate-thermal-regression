@@ -1,0 +1,20 @@
+# Profil d'exécution Kaggle explicite (P15).
+# Les chemins sont centralisés ici ; aucun chemin n'est codé en dur dans les
+# notebooks ou le code métier. Le dataset de développement est privé et ne
+# contient que les batches 1–34 ; 29–34 ne servent jamais à l'entraînement ou
+# à la sélection. Les batches 35–40 ne sont jamais attachés à ces notebooks.
+schema_version: coenergy_execution_profile_v1
+environment: kaggle
+paths:
+  data_dir: /kaggle/input/datasets/boulbebabouchelliga/coenergy-development
+  checkpoint_root: /kaggle/working/coenergy_runs/checkpoints
+  reports_root: /kaggle/working/coenergy_runs/reports
+  # Tracking SQLite persistant dans la session ; les artefacts sont séparés et
+  # doivent être exportés/synchronisés avant la fin de session Kaggle
+  # (/kaggle/working est éphémère).
+  mlflow_tracking_uri: "sqlite:////kaggle/working/coenergy_runs/mlflow.db"
+  mlflow_artifact_root: "/kaggle/working/coenergy_runs/mlartifacts"
+resources:
+  require_cuda: false
+  min_ram_gb: 4
+  check_only_no_parameter_change: true

@@ -1,0 +1,19 @@
+protocol_version: multiseed_v001
+description: "Protocole multi-seeds sur validation interne 1–28 ; aucun test 35–40."
+dry_run: true
+seeds: [42, 43, 44]
+models:
+  gru:
+    config: configs/models/m3_gru.yaml
+    run_name_prefix: M3_GRU_internal_v001
+  cnn_gru:
+    config: configs/models/m4_cnn_gru.yaml
+    run_name_prefix: M4_CNNGru_internal_v001
+split_manifest: configs/splits/internal_v001.json
+budget:
+  max_seeds: 5
+  note: "3 seeds initiaux ; extension 5 uniquement avec budget approuvé."
+selection_rule: "Rapport par cible (MAE/RMSE/R²/NMBE/pente) et dispersion inter-seeds ; aucun R² global seul."
+limits:
+  - "Dispersion inter-seeds d'initialisation seulement, pas une preuve définitive."
+  - "Batches 29–34 exclus de toute sélection ; 35–40 jamais accédés."

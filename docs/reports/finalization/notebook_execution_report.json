@@ -1,0 +1,151 @@
+{
+ "schema_version": "coenergy_notebook_execution_report_v1",
+ "status": "COMPLETED",
+ "notebook_input": "notebooks/kaggle_preparation/13_coenergy_final_comparison_report.ipynb",
+ "notebook_output": "notebooks/kaggle_preparation/13_coenergy_final_comparison_report.ipynb",
+ "sha256_before": "d5a7746f58f46bf89a69aa98333029b92da86e1a673762834da7a51b9903614d",
+ "sha256_after": "56d58a1a85eb093d56970f104f0f2b98f7dd95720cd706e8cfe385fed8d947b0",
+ "executed_at": "2026-12-19T23:07:53+00:00",
+ "elapsed_seconds": 3.581,
+ "n_cells": 33,
+ "n_code_cells": 16,
+ "n_executed_ok": 16,
+ "n_errors": 0,
+ "errors": [],
+ "cell_reports": [
+  {
+   "cell_index": 2,
+   "execution_count": 1,
+   "status": "OK",
+   "elapsed_seconds": 0.0054,
+   "n_outputs": 1,
+   "source_chars": 3501
+  },
+  {
+   "cell_index": 4,
+   "execution_count": 2,
+   "status": "OK",
+   "elapsed_seconds": 0.2947,
+   "n_outputs": 1,
+   "source_chars": 1301
+  },
+  {
+   "cell_index": 6,
+   "execution_count": 3,
+   "status": "OK",
+   "elapsed_seconds": 3.1037,
+   "n_outputs": 1,
+   "source_chars": 2872
+  },
+  {
+   "cell_index": 8,
+   "execution_count": 4,
+   "status": "OK",
+   "elapsed_seconds": 0.002,
+   "n_outputs": 1,
+   "source_chars": 2139
+  },
+  {
+   "cell_index": 10,
+   "execution_count": 5,
+   "status": "OK",
+   "elapsed_seconds": 0.001,
+   "n_outputs": 1,
+   "source_chars": 2000
+  },
+  {
+   "cell_index": 12,
+   "execution_count": 6,
+   "status": "OK",
+   "elapsed_seconds": 0.0033,
+   "n_outputs": 1,
+   "source_chars": 2375
+  },
+  {
+   "cell_index": 14,
+   "execution_count": 7,
+   "status": "OK",
+   "elapsed_seconds": 0.1459,
+   "n_outputs": 1,
+   "source_chars": 2083
+  },
+  {
+   "cell_index": 16,
+   "execution_count": 8,
+   "status": "OK",
+   "elapsed_seconds": 0.0061,
+   "n_outputs": 1,
+   "source_chars": 2446
+  },
+  {
+   "cell_index": 18,
+   "execution_count": 9,
+   "status": "OK",
+   "elapsed_seconds": 0.0015,
+   "n_outputs": 1,
+   "source_chars": 3177
+  },
+  {
+   "cell_index": 20,
+   "execution_count": 10,
+   "status": "OK",
+   "elapsed_seconds": 0.0008,
+   "n_outputs": 1,
+   "source_chars": 2450
+  },
+  {
+   "cell_index": 22,
+   "execution_count": 11,
+   "status": "OK",
+   "elapsed_seconds": 0.0011,
+   "n_outputs": 1,
+   "source_chars": 1393
+  },
+  {
+   "cell_index": 24,
+   "execution_count": 12,
+   "status": "OK",
+   "elapsed_seconds": 0.0058,
+   "n_outputs": 1,
+   "source_chars": 2762
+  },
+  {
+   "cell_index": 26,
+   "execution_count": 13,
+   "status": "OK",
+   "elapsed_seconds": 0.0067,
+   "n_outputs": 1,
+   "source_chars": 2696
+  },
+  {
+   "cell_index": 28,
+   "execution_count": 14,
+   "status": "OK",
+   "elapsed_seconds": 0.0005,
+   "n_outputs": 1,
+   "source_chars": 1881
+  },
+  {
+   "cell_index": 30,
+   "execution_count": 15,
+   "status": "OK",
+   "elapsed_seconds": 0.0007,
+   "n_outputs": 1,
+   "source_chars": 2505
+  },
+  {
+   "cell_index": 32,
+   "execution_count": 16,
+   "status": "OK",
+   "elapsed_seconds": 0.0001,
+   "n_outputs": 1,
+   "source_chars": 1177
+  }
+ ],
+ "mechanism": "Exécution séquentielle des cellules code dans l'interpréteur courant (.venv) avec capture stdout/stderr/expression finale, équivalent fonctionnel au besoin de rapport 13 (stack Jupyter absente).",
+ "constraints": {
+  "no_kernel_external": true,
+  "no_test_batches_accessed_by_runner": true,
+  "in_place_output": true
+ }
+}

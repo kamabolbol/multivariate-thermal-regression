@@ -67,13 +67,16 @@ def build_model(
     device: torch.device | str | None = None,
     validate: bool = True,
     contract_input_dim: int | None = None,
+    contract_input_shape: tuple[int, ...] | None = None,
     **kwargs: Any,
 ) -> nn.Module:
     """Instancie un modèle, le place sur ``device`` et valide son contrat.
 
-    ``kwargs`` sont transmis au constructeur. La dimension d'entrée utilisée
-    pour la validation est ``contract_input_dim`` si fournie, sinon
-    ``kwargs["input_dim"]`` lorsqu'il existe.
+    ``kwargs`` sont transmis au constructeur. Pour la validation de contrat,
+    ``contract_input_shape`` (hors dimension batch) est prioritaire, sinon
+    ``contract_input_dim`` / ``kwargs["input_dim"]`` pour les modèles tabulaires,
+    sinon la forme est déduite de ``architecture_config()`` pour les modèles
+    séries exposant ``input_layout``.
     """
 
     record = get_model_record(model_key)
@@ -83,14 +86,44 @@ def build_model(
         model = model.to(torch.device(device))
 
     if validate:
-        input_dim = (
-            contract_input_dim if contract_input_dim is not None else kwargs.get("input_dim")
-        )
-        _check_contract(model, record, input_dim=input_dim)
+        input_shape = contract_input_shape
+        if input_shape is None:
+            if contract_input_dim is not None:
+                input_shape = (int(contract_input_dim),)
+            elif kwargs.get("input_dim") is not None:
+                input_shape = (int(kwargs["input_dim"]),)
+            else:
+                input_shape = _infer_series_input_shape(model)
+        _check_contract(model, record, input_dim=input_shape)
     return model
 
 
-def _check_contract(model: nn.Module, record: ModelRecord, *, input_dim: int | None) -> None:
+def _infer_series_input_shape(model: nn.Module) -> tuple[int, ...] | None:
+    config_fn = getattr(model, "architecture_config", None)
+    if not callable(config_fn):
+        return None
+    try:
+        architecture = config_fn()
+    except Exception:  # noqa: BLE001
+        return None
+    if not isinstance(architecture, dict):
+        return None
+    layout = architecture.get("input_layout")
+    channels = architecture.get("input_channels")
+    length = architecture.get("sequence_length")
+    if layout not in {"NCT", "NTC"} or channels is None or length is None:
+        return None
+    if layout == "NTC":
+        return (int(length), int(channels))
+    return (int(channels), int(length))
+
+
+def _check_contract(
+    model: nn.Module,
+    record: ModelRecord,
+    *,
+    input_dim: tuple[int, ...] | None,
+) -> None:
     if not isinstance(model, ThermalModelProtocol):
         raise ModelContractError(
             f"'{record.key}' n'expose pas forward()/architecture_config() conformément au contrat."
@@ -103,7 +136,7 @@ def _check_contract(model: nn.Module, record: ModelRecord, *, input_dim: int | N
         parameter = next(model.parameters(), None)
         device = parameter.device if parameter is not None else torch.device("cpu")
         with torch.no_grad():
-            outputs = model(torch.zeros(2, input_dim, device=device))
+            outputs = model(torch.zeros(2, *input_dim, device=device))
     finally:
         model.train(was_training)
     validate_model_output(outputs, batch_size=2)

@@ -1,0 +1,171 @@
+{
+  "candidate_run_ids": [],
+  "checksum": "405a454c2b05e6b1dcf2d921854b09e9325eb6d3574d4c79497245d1cc3a5817",
+  "dataset_fingerprint": "577b8fa13e9610a11b148447fb1e9eb4f85746ba21dde7daaea374ff0941c917",
+  "generated_at": "2026-12-16T19:34:02+00:00",
+  "historical_29_34_for_selection": false,
+  "human_approval_required": true,
+  "limits": [
+    "Sélection uniquement sur validation interne 1–28 ; 29–34 descriptifs.",
+    "Batches 35–40 jamais accédés avant P14 et autorisation humaine explicite.",
+    "Dispersion inter-seeds et attributions ne prouvent pas une causalité.",
+    "Toute modification du protocole exige un nouveau gel et une revue humaine."
+  ],
+  "locked_files": {
+    "configs/model_registry.toml": "81cd6e8000e087edc7c28cc37659d893df008b44d41c67921cc6c958e94e6fda",
+    "configs/models/m2_cnn1d.yaml": "6e648e51af291c541c767bf0f391d7143dcdad0c3c161eba5f096c1bbe266edb",
+    "configs/models/m2_cnn1d_100e.yaml": "49d42c09b877197ff291d5455884a7c710c45005fc17bd57101143b4dcb74180",
+    "configs/models/m3_gru.yaml": "070e683e59846bbcb6dbbabee6b201ee42b186f860aced214f9f87a4fe9c0b89",
+    "configs/models/m4_cnn_gru.yaml": "ba9a52e1df211d4fd077b1d0fe6c754fd0cfddbf0a5a07819c2e1a31dc2e33e6",
+    "configs/protocols/deep_ensemble_v001.yaml": "4c4f0dd9acec90b3d1b55b496b08dbd08b9455bb784183db0150a9ee14f45344",
+    "configs/protocols/hypotheses_v001.yaml": "2796cae290a19addfe92fedd58dce6dae1b3c45c7e9c0b810e7ee11d49c1b646",
+    "configs/protocols/multiseed_v001.yaml": "632392289e3281843abcf49e5de29e98e65df4ecd2c0f5767664c513bb978ac6",
+    "configs/protocols/physics_informed_v001.yaml": "b7667da7f6adffc0fc5ca235172cd6d337f26989dd339268935457756f6fdf0d",
+    "configs/splits/internal_v001.json": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+    "docs/decisions/physics_informed_decision_v001.md": "f1dc557cb93b2739fc4f6991b36593f9fb9033a4a380fd3f3835c8069a2d271b",
+    "docs/protocols/coenergy_final_protocol.md": "bb8c1dbb775cf73218dc942ba9518677a1d5b5f494ef378e0de6be2b8d3aeb41"
+  },
+  "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+  "notes": "",
+  "protocol_version": "coenergy_final_v001",
+  "release_run_ids": [],
+  "schema_version": "coenergy_final_protocol_lock_v1",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selected_candidate": null,
+  "selection_rule": {
+    "final_tie_breaker": "candidate_id_lexicographic_asc",
+    "forbid_single_global_score": true,
+    "historical_29_34_used_for_selection": false,
+    "rationale": "Classement par cible : MAE croissant (primaire), puis RMSE, |NMBE| et R² comme départages ; aucun R² global unique. Sélection sur validation interne 1–28 uniquement ; 29–34 descriptifs ; 35–40 jamais accédés.",
+    "scope": "per_target",
+    "selection_split": "internal_validation_1_28",
+    "targets": {
+      "HLC": {
+        "direction": "asc",
+        "primary": "mae",
+        "tie_breakers": [
+          {
+            "direction": "asc",
+            "metric": "rmse"
+          },
+          {
+            "direction": "asc",
+            "metric": "nmbe"
+          },
+          {
+            "direction": "desc",
+            "metric": "r2"
+          }
+        ]
+      },
+      "HLC_ext": {
+        "direction": "asc",
+        "primary": "mae",
+        "tie_breakers": [
+          {
+            "direction": "asc",
+            "metric": "rmse"
+          },
+          {
+            "direction": "asc",
+            "metric": "nmbe"
+          },
+          {
+            "direction": "desc",
+            "metric": "r2"
+          }
+        ]
+      },
+      "HLC_mit": {
+        "direction": "asc",
+        "primary": "mae",
+        "tie_breakers": [
+          {
+            "direction": "asc",
+            "metric": "rmse"
+          },
+          {
+            "direction": "asc",
+            "metric": "nmbe"
+          },
+          {
+            "direction": "desc",
+            "metric": "r2"
+          }
+        ]
+      },
+      "tau_b": {
+        "direction": "asc",
+        "primary": "mae",
+        "tie_breakers": [
+          {
+            "direction": "asc",
+            "metric": "rmse"
+          },
+          {
+            "direction": "asc",
+            "metric": "nmbe"
+          },
+          {
+            "direction": "desc",
+            "metric": "r2"
+          }
+        ]
+      },
+      "tau_inf": {
+        "direction": "asc",
+        "primary": "mae",
+        "tie_breakers": [
+          {
+            "direction": "asc",
+            "metric": "rmse"
+          },
+          {
+            "direction": "asc",
+            "metric": "nmbe"
+          },
+          {
+            "direction": "desc",
+            "metric": "r2"
+          }
+        ]
+      },
+      "tau_n": {
+        "direction": "asc",
+        "primary": "mae",
+        "tie_breakers": [
+          {
+            "direction": "asc",
+            "metric": "rmse"
+          },
+          {
+            "direction": "asc",
+            "metric": "nmbe"
+          },
+          {
+            "direction": "desc",
+            "metric": "r2"
+          }
+        ]
+      }
+    },
+    "test_used": false
+  },
+  "split_manifest": "configs/splits/internal_v001.json",
+  "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+  "split_strategy": "row_random",
+  "split_version": "internal_v001",
+  "test_access_authorized": false,
+  "test_batch_ids": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "approver": {
+    "approval_channel": "conversation ChatGPT",
+    "approval_context": "Décision humaine explicite donnée dans la conversation ChatGPT pour l'enregistrement de l'autorisation H6 et l'exécution de la seconde passe unique de la campagne finale M0–M5 sur Kaggle.",
+    "approval_text": "oui autoriseeeerrrr",
+    "approved_at_utc": "2026-12-20T14:30:31+00:00",
+    "cryptographic_signature": null,
+    "identity_label": "project_owner — utilisateur/owner de la conversation ChatGPT (nom légal non fourni)",
+    "legal_name": null,
+    "role": "project_owner",
+    "signature_claimed": false,
+    "signature_note": "Aucune signature cryptographique n'est fabriquée ni revendiquée ; l'approbation est consignée depuis le message explicite de l'utilisateur dans la conversation ChatGPT."
+  },
+  "authorization_id": "coenergy_final_test_m0_m5_kaggle_v001",
+  "decision": "APPROVED",
+  "local_references": {
+    "local_artifact_manifest_sha256": "dbbb7cdbb1075aad51cb7e4e1e2ecb2adc0b834a76519d039251cbe3af9f869e",
+    "local_authorization_sha256": "fac99b424956831dccc04ed4e72667b8c2e9ac83838fd02d19f3bd9270c875c6",
+    "local_journal_sha256": "b05061bda2332edec8d5a18d78cfefb8d9d2b4131fe0baae6ead603ecc4287b9",
+    "local_lease_sha256": "c56eff27459e10271655d59f40206e36da1d0839c6c6a1f613b1b616e01db14a",
+    "local_report_json_sha256": "f1962119c37b9b531a5fdecc5eed270a3646b18878238ca79489ca6cf743b2b2"
+  },
+  "prepared_artifacts": {
+    "authorization_record_sha256": "ca0496ba02980a73afa87eabba495534e5c06fa0d55c7eda5f665aa6acb4e2f6",
+    "bundle_manifest_sha256": "102971977c33e12947b6936cd0f371e21f1f2eadc49800e421dd0cbc49946e11",
+    "notebook_sha256": "3dd05c45ee0eb68f9d4bf06e1cb2027eac53b47172c6f32c9500ba9dd4dd9fce",
+    "protocol_addendum_md_sha256": "a4db6064040f59138ec92b16a0ac7189bca662aa8035b2e398cd31fb7dec6d92"
+  },
+  "protocol_addendum": {
+    "json_path": "docs/protocols/h6_kaggle_protocol_addendum.json",
+    "json_sha256": "1c613a59f25209ba862303cb7d0381cd105fc586c85e99c21f56654dddae69c1",
+    "path": "docs/protocols/h6_kaggle_protocol_addendum.md",
+    "sha256": "a4db6064040f59138ec92b16a0ac7189bca662aa8035b2e398cd31fb7dec6d92"
+  },
+  "recorded_at_utc": "2026-12-20T14:30:31+00:00",
+  "schema_version": "coenergy_h6_human_authorization_decision_v1",
+  "scope": {
+    "batches": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "code_dataset_id": "boulbebabouchelliga/coenergy-h6-code-m0-m5-v1",
+    "dataset_id": "boulbebabouchelliga/coenergy-final-test",
+    "local_historical_results_preserved": true,
+    "local_lease_preserved": "CONSUMED_SINGLE_PASS",
+    "models": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5"
+    ],
+    "no_calibration": true,
+    "no_fine_tuning": true,
+    "no_post_test_selection": true,
+    "no_raw_test_publication": true,
+    "no_training": true,
+    "no_tuning": true,
+    "notebook": "notebooks/release/coenergy_h6_kaggle_final_campaign_m0_m5.ipynb",
+    "remote_output_dir": "/kaggle/working/coenergy_final_test_campaign_kaggle_h6",
+    "single_remote_kaggle_execution": true
+  },
+  "verdict": "AUTHORIZATION_RECORDED"
+}

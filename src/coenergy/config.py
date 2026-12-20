@@ -21,7 +21,7 @@ modification à chaud (tests, notebooks).
 from __future__ import annotations
 
 import functools
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -218,6 +218,7 @@ class ExperimentConfig:
 class TrackingConfig:
     tracking_uri: str
     experiments: dict[str, str]
+    artifact_root: str | None = None
 
     def experiment_name(self, key: str) -> str:
         """Traduit une clé courte (``sprint1_mlp``) en nom MLflow."""
@@ -396,9 +397,7 @@ def load_model_config(path: str | Path = MODEL_CONFIG_PATH) -> ModelConfig:
     )
 
 
-def load_training_config(path: str | Path = TRAINING_CONFIG_PATH) -> TrainingConfig:
-    raw = load_yaml(path)
-    context = str(path)
+def _parse_training_config(raw: dict[str, Any], context: str) -> TrainingConfig:
     _require(raw, ("seed", "data", "training", "loss"), context)
     data = _require(raw["data"], ("batch_size",), f"{context}:data")
     training = _require(
@@ -440,6 +439,10 @@ def load_training_config(path: str | Path = TRAINING_CONFIG_PATH) -> TrainingCon
     )
 
 
+def load_training_config(path: str | Path = TRAINING_CONFIG_PATH) -> TrainingConfig:
+    return _parse_training_config(load_yaml(path), str(path))
+
+
 def load_experiment_config(path: str | Path = EXPERIMENT_CONFIG_PATH) -> ExperimentConfig:
     raw = load_yaml(path)
     context = str(path)
@@ -461,13 +464,23 @@ def load_experiment_config(path: str | Path = EXPERIMENT_CONFIG_PATH) -> Experim
 def _resolve_tracking_uri(uri: str, context: str) -> str:
     """Résout l'URI de tracking de façon portable.
 
-    Accepte deux formes :
+    Accepte :
 
-    - ``file:///chemin/absolu`` (historique) ;
-    - un chemin relatif au projet (ex. ``mlruns``), recommandé : le dépôt reste
-      clonable sur n'importe quelle machine.
+    - ``file:///chemin/absolu`` ou un chemin relatif au projet (ex. ``mlruns``) ;
+    - ``sqlite:///chemin/relatif.db`` ou ``sqlite:////chemin/absolu.db``
+      (SQLite est le backend par défaut recommandé) ;
+    - toute autre URI distante explicite (conservée telle quelle).
     """
 
+    if uri.startswith("sqlite:///"):
+        raw_path = uri[len("sqlite:///"):]
+        path = Path(raw_path).expanduser()
+        if not path.is_absolute():
+            path = PROJECT_ROOT / path
+        resolved = path.resolve()
+        # SQLAlchemy attend sqlite:////chemin/absolu (4 slashes) pour un
+        # chemin absolu POSIX.
+        return f"sqlite:///{resolved.as_posix()}"
     if uri.startswith("file:///"):
         path = Path(uri.removeprefix("file://"))
     elif "://" in uri:
@@ -476,6 +489,19 @@ def _resolve_tracking_uri(uri: str, context: str) -> str:
         path = Path(uri).expanduser()
         if not path.is_absolute():
             path = PROJECT_ROOT / path
+    return path.resolve().as_uri()
+
+
+def _resolve_artifact_root(value: Any, context: str) -> str | None:
+    if value is None:
+        return None
+    if not isinstance(value, str) or not value.strip():
+        raise ConfigError(f"{context}:artifact_root doit être un chemin non vide.")
+    if "://" in value:
+        return value
+    path = Path(value).expanduser()
+    if not path.is_absolute():
+        path = PROJECT_ROOT / path
     return path.resolve().as_uri()
 
 
@@ -494,6 +520,442 @@ def load_tracking_config(path: str | Path = MLFLOW_CONFIG_PATH) -> TrackingConfi
     return TrackingConfig(
         tracking_uri=_resolve_tracking_uri(uri, context),
         experiments={str(key): str(value) for key, value in experiments.items()},
+        artifact_root=_resolve_artifact_root(raw.get("artifact_root"), context),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Configuration M2 (CNN1D sur séries brutes)
+# ---------------------------------------------------------------------------
+M2_DEFAULT_CONFIG_PATH = CONFIG_DIR / "models" / "m2_cnn1d.yaml"
+M2_100E_CONFIG_PATH = CONFIG_DIR / "models" / "m2_cnn1d_100e.yaml"
+
+
+@dataclass(frozen=True)
+class M2ModelConfig:
+    key: str
+    input_channels: int
+    sequence_length: int
+    conv_channels: tuple[int, ...]
+    kernels: tuple[int, ...]
+    paddings: tuple[int, ...]
+    pool_sizes: tuple[int | None, ...]
+    activation: str
+    dropout: float
+    output_dim: int
+    hb_dim: int
+    cdt_dim: int
+    output_activation: str
+    hlc_reconstruction: str
+
+    def model_kwargs(self) -> dict[str, Any]:
+        """Arguments transmis à ``ThermalCNN1D`` (hors moyennes de têtes)."""
+
+        return {
+            "input_channels": self.input_channels,
+            "sequence_length": self.sequence_length,
+            "conv_channels": self.conv_channels,
+            "kernels": self.kernels,
+            "paddings": self.paddings,
+            "pool_sizes": self.pool_sizes,
+            "activation": self.activation,
+            "dropout": self.dropout,
+            "hb_dim": self.hb_dim,
+            "cdt_dim": self.cdt_dim,
+        }
+
+
+@dataclass(frozen=True)
+class M2DataConfig:
+    dataset_id: str
+    dataset_version: str
+    split_name: str
+    train_batch_ids: list[int]
+    val_batch_ids: list[int]
+    test_batch_ids: list[int]
+
+
+@dataclass(frozen=True)
+class M2NormalizationConfig:
+    method: str
+    fit_on: str
+    ddof: int
+    epsilon: float
+
+
+@dataclass(frozen=True)
+class M2Config:
+    model: M2ModelConfig
+    data: M2DataConfig
+    training: TrainingConfig
+    normalization: M2NormalizationConfig
+    checkpoint_root: Path
+    save_last: bool
+    mlflow_experiment_name: str
+    default_run_name: str
+    source_path: str
+
+
+def _resolve_project_path(value: str | Path) -> Path:
+    path = Path(value).expanduser()
+    if not path.is_absolute():
+        path = PROJECT_ROOT / path
+    return path
+
+
+def load_m2_config(path: str | Path = M2_DEFAULT_CONFIG_PATH) -> M2Config:
+    """Charge et valide la configuration M2 (CNN1D sur séries brutes).
+
+    Le schéma du bloc entraînement reprend celui de ``configs/training.yaml``
+    (clés ``seed``, ``data.batch_size``, ``training``, ``loss``) via
+    :func:`_parse_training_config`. Les dimensions et les splits sont validés
+    contre le contrat :mod:`coenergy.data.schema`.
+    """
+
+    source = Path(path)
+    raw = load_yaml(source)
+    context = str(source)
+    _require(
+        raw,
+        ("seed", "data", "model", "training", "loss", "normalization", "checkpointing", "mlflow"),
+        context,
+    )
+
+    model = _require(
+        raw["model"],
+        (
+            "key",
+            "input_channels",
+            "sequence_length",
+            "conv_channels",
+            "kernels",
+            "paddings",
+            "pool_sizes",
+            "activation",
+            "dropout",
+            "output_dim",
+            "hb_dim",
+            "cdt_dim",
+            "output_activation",
+            "hlc_reconstruction",
+        ),
+        f"{context}:model",
+    )
+    conv_channels = tuple(int(value) for value in model["conv_channels"])
+    kernels = tuple(int(value) for value in model["kernels"])
+    paddings = tuple(int(value) for value in model["paddings"])
+    pool_sizes = tuple(None if value is None else int(value) for value in model["pool_sizes"])
+    if str(model["key"]) != "cnn1d":
+        raise ConfigError(f"{context}:model.key doit valoir 'cnn1d'.")
+    if int(model["input_channels"]) != N_INPUT_CHANNELS:
+        raise ConfigError(
+            f"{context}:model.input_channels={model['input_channels']} ≠ {N_INPUT_CHANNELS}."
+        )
+    if int(model["sequence_length"]) != T:
+        raise ConfigError(f"{context}:model.sequence_length={model['sequence_length']} ≠ T={T}.")
+    if not conv_channels or not (
+        len(conv_channels) == len(kernels) == len(paddings) == len(pool_sizes)
+    ):
+        raise ConfigError(
+            f"{context}:model: conv_channels, kernels, paddings et pool_sizes "
+            "doivent avoir la même longueur non nulle."
+        )
+    if any(value <= 0 for value in conv_channels) or any(
+        value <= 0 or value % 2 == 0 for value in kernels
+    ):
+        raise ConfigError(f"{context}:model: canaux > 0 et noyaux impairs positifs requis.")
+    if int(model["output_dim"]) != len(TARGET_LABELS):
+        raise ConfigError(
+            f"{context}:model.output_dim={model['output_dim']} ≠ {len(TARGET_LABELS)}."
+        )
+    if int(model["hb_dim"]) != 2 or int(model["cdt_dim"]) != 3:
+        raise ConfigError(f"{context}:model: hb_dim=2 et cdt_dim=3 requis.")
+    if str(model["output_activation"]) != "softplus":
+        raise ConfigError(f"{context}:model.output_activation doit valoir 'softplus'.")
+    if str(model["hlc_reconstruction"]) != "HLC = HLC_mit + HLC_ext":
+        raise ConfigError(
+            f"{context}:model.hlc_reconstruction doit valoir 'HLC = HLC_mit + HLC_ext'."
+        )
+
+    data = _require(
+        raw["data"],
+        (
+            "dataset_id",
+            "dataset_version",
+            "split_name",
+            "train_batch_ids",
+            "val_batch_ids",
+            "test_batch_ids",
+        ),
+        f"{context}:data",
+    )
+    train_ids = [int(value) for value in data["train_batch_ids"]]
+    val_ids = [int(value) for value in data["val_batch_ids"]]
+    test_ids = [int(value) for value in data["test_batch_ids"]]
+    if train_ids != TRAIN_BATCHES or val_ids != VAL_BATCHES or test_ids != TEST_BATCHES:
+        raise ConfigError(
+            f"{context}:data: les splits doivent être exactement "
+            f"train={TRAIN_BATCHES}, validation={VAL_BATCHES}, test={TEST_BATCHES}."
+        )
+
+    normalization = _require(
+        raw["normalization"], ("method", "fit_on", "ddof", "epsilon"), f"{context}:normalization"
+    )
+    if str(normalization["method"]) != "standard":
+        raise ConfigError(f"{context}:normalization.method doit valoir 'standard'.")
+    if str(normalization["fit_on"]) != "train_only":
+        raise ConfigError(f"{context}:normalization.fit_on doit valoir 'train_only'.")
+    if float(normalization["epsilon"]) <= 0:
+        raise ConfigError(f"{context}:normalization.epsilon doit être > 0.")
+
+    checkpointing = _require(
+        raw["checkpointing"], ("root", "save_last"), f"{context}:checkpointing"
+    )
+    mlflow_raw = _require(raw["mlflow"], ("experiment_name", "run_name"), f"{context}:mlflow")
+    if not str(mlflow_raw["experiment_name"]).strip():
+        raise ConfigError(f"{context}:mlflow.experiment_name ne doit pas être vide.")
+
+    training = _parse_training_config(raw, context)
+    if training.seed < 0 or training.batch_size <= 0 or training.epochs <= 0:
+        raise ConfigError(f"{context}: seed >= 0, batch_size > 0 et epochs > 0 requis.")
+    if training.patience < 0:
+        raise ConfigError(f"{context}: training.patience doit être >= 0.")
+    unknown_loss_keys = set(training.loss_weights) - {"HLC", "Hb", "CDT"}
+    if unknown_loss_keys:
+        raise ConfigError(
+            f"{context}:loss.weights contient des clés inconnues : {sorted(unknown_loss_keys)}"
+        )
+
+    return M2Config(
+        model=M2ModelConfig(
+            key=str(model["key"]),
+            input_channels=int(model["input_channels"]),
+            sequence_length=int(model["sequence_length"]),
+            conv_channels=conv_channels,
+            kernels=kernels,
+            paddings=paddings,
+            pool_sizes=pool_sizes,
+            activation=str(model["activation"]),
+            dropout=float(model["dropout"]),
+            output_dim=int(model["output_dim"]),
+            hb_dim=int(model["hb_dim"]),
+            cdt_dim=int(model["cdt_dim"]),
+            output_activation=str(model["output_activation"]),
+            hlc_reconstruction=str(model["hlc_reconstruction"]),
+        ),
+        data=M2DataConfig(
+            dataset_id=str(data["dataset_id"]),
+            dataset_version=str(data["dataset_version"]),
+            split_name=str(data["split_name"]),
+            train_batch_ids=train_ids,
+            val_batch_ids=val_ids,
+            test_batch_ids=test_ids,
+        ),
+        training=training,
+        normalization=M2NormalizationConfig(
+            method=str(normalization["method"]),
+            fit_on=str(normalization["fit_on"]),
+            ddof=int(normalization["ddof"]),
+            epsilon=float(normalization["epsilon"]),
+        ),
+        checkpoint_root=_resolve_project_path(checkpointing["root"]),
+        save_last=bool(checkpointing["save_last"]),
+        mlflow_experiment_name=str(mlflow_raw["experiment_name"]),
+        default_run_name=str(mlflow_raw["run_name"]),
+        source_path=str(source),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Configuration générique séries (M3 GRU, M4 CNN1D-GRU, futurs modèles)
+# ---------------------------------------------------------------------------
+@dataclass(frozen=True)
+class SeriesModelConfig:
+    """Configuration modèle générique ; ``kwargs`` est filtré par la factory."""
+
+    key: str
+    input_layout: str
+    kwargs: dict[str, Any]
+
+    def model_kwargs(self) -> dict[str, Any]:
+        return dict(self.kwargs)
+
+
+@dataclass(frozen=True)
+class SeriesDataConfig:
+    dataset_id: str
+    dataset_version: str
+    split_name: str
+    split_manifest: Path
+    test_batch_ids: list[int]
+    batch_size: int
+
+
+@dataclass(frozen=True)
+class SeriesConfig:
+    model: SeriesModelConfig
+    data: SeriesDataConfig
+    training: TrainingConfig
+    normalization: M2NormalizationConfig
+    checkpoint_root: Path
+    save_last: bool
+    mlflow_experiment_name: str
+    default_run_name: str
+    source_path: str
+    execution_environment: str = "local"
+    resource_policy: dict[str, Any] = field(default_factory=dict)
+
+
+_SERIES_MODEL_CONTROL_KEYS = {
+    "key",
+    "input_layout",
+    "output_dim",
+    "output_activation",
+    "hlc_reconstruction",
+}
+
+
+def load_series_config(path: str | Path) -> SeriesConfig:
+    """Charge une configuration de modèle séries sur split interne 1–28.
+
+    Les configs M2 historiques restent chargées par :func:`load_m2_config` ;
+    ce parseur générique ne relâche aucune contrainte M2 et n'accepte que des
+    manifestes de split interne 1–28 (29–40 refusés).
+    """
+
+    source = Path(path)
+    raw = load_yaml(source)
+    context = str(source)
+    _require(
+        raw,
+        ("seed", "data", "model", "training", "loss", "normalization", "checkpointing", "mlflow"),
+        context,
+    )
+    model_raw = _require(raw["model"], ("key",), f"{context}:model")
+    model_key = str(model_raw["key"])
+    from coenergy.models.registry import RegistryError, get_model_record
+
+    try:
+        record = get_model_record(model_key)
+    except RegistryError as exc:
+        raise ConfigError(f"{context}:model.key inconnu : {model_key!r}.") from exc
+    if not record.implemented:
+        raise ConfigError(f"{context}:model.key={model_key!r} déclaré mais non implémenté.")
+    default_layout = "NTC" if model_key in {"gru", "lstm"} else "NCT"
+    input_layout = str(model_raw.get("input_layout", default_layout)).upper()
+    if input_layout not in {"NCT", "NTC"}:
+        raise ConfigError(f"{context}:model.input_layout doit valoir NCT ou NTC.")
+    if model_key in {"gru", "lstm"} and input_layout != "NTC":
+        raise ConfigError(f"{context}:model.input_layout='NTC' requis pour {model_key}.")
+    if model_key in {"cnn1d", "cnn_gru"} and input_layout != "NCT":
+        raise ConfigError(f"{context}:model.input_layout='NCT' requis pour {model_key}.")
+    if "input_channels" in model_raw and int(model_raw["input_channels"]) != N_INPUT_CHANNELS:
+        raise ConfigError(f"{context}:model.input_channels doit valoir {N_INPUT_CHANNELS}.")
+    if "sequence_length" in model_raw and int(model_raw["sequence_length"]) != T:
+        raise ConfigError(f"{context}:model.sequence_length doit valoir {T}.")
+    if "output_dim" in model_raw and int(model_raw["output_dim"]) != len(TARGET_LABELS):
+        raise ConfigError(f"{context}:model.output_dim doit valoir {len(TARGET_LABELS)}.")
+    if "hb_dim" in model_raw and int(model_raw["hb_dim"]) != 2:
+        raise ConfigError(f"{context}:model.hb_dim doit valoir 2.")
+    if "cdt_dim" in model_raw and int(model_raw["cdt_dim"]) != 3:
+        raise ConfigError(f"{context}:model.cdt_dim doit valoir 3.")
+    if "output_activation" in model_raw and str(model_raw["output_activation"]) != "softplus":
+        raise ConfigError(f"{context}:model.output_activation doit valoir 'softplus'.")
+    if (
+        "hlc_reconstruction" in model_raw
+        and str(model_raw["hlc_reconstruction"]) != "HLC = HLC_mit + HLC_ext"
+    ):
+        raise ConfigError(
+            f"{context}:model.hlc_reconstruction doit valoir 'HLC = HLC_mit + HLC_ext'."
+        )
+    kwargs = {
+        str(key): value
+        for key, value in model_raw.items()
+        if key not in _SERIES_MODEL_CONTROL_KEYS
+    }
+    if "dropout" in kwargs and not 0.0 <= float(kwargs["dropout"]) < 1.0:
+        raise ConfigError(f"{context}:model.dropout doit appartenir à [0, 1[.")
+
+    data_raw = _require(
+        raw["data"],
+        ("dataset_id", "dataset_version", "split_name", "split_manifest", "batch_size"),
+        f"{context}:data",
+    )
+    manifest_path = _resolve_project_path(data_raw["split_manifest"])
+    if not manifest_path.is_file():
+        raise ConfigError(f"{context}:data.split_manifest introuvable : {manifest_path}")
+    test_ids = [int(value) for value in data_raw.get("test_batch_ids", TEST_BATCHES)]
+    if test_ids != TEST_BATCHES:
+        raise ConfigError(
+            f"{context}:data.test_batch_ids doit rester {TEST_BATCHES} (jamais utilisés)."
+        )
+    if int(data_raw["batch_size"]) <= 0:
+        raise ConfigError(f"{context}:data.batch_size doit être > 0.")
+
+    normalization = _require(
+        raw["normalization"], ("method", "fit_on", "ddof", "epsilon"), f"{context}:normalization"
+    )
+    if str(normalization["method"]) != "standard":
+        raise ConfigError(f"{context}:normalization.method doit valoir 'standard'.")
+    if str(normalization["fit_on"]) != "train_only":
+        raise ConfigError(f"{context}:normalization.fit_on doit valoir 'train_only'.")
+    if float(normalization["epsilon"]) <= 0:
+        raise ConfigError(f"{context}:normalization.epsilon doit être > 0.")
+
+    checkpointing = _require(
+        raw["checkpointing"], ("root", "save_last"), f"{context}:checkpointing"
+    )
+    mlflow_raw = _require(raw["mlflow"], ("experiment_name", "run_name"), f"{context}:mlflow")
+    if not str(mlflow_raw["experiment_name"]).strip() or not str(mlflow_raw["run_name"]).strip():
+        raise ConfigError(f"{context}:mlflow.experiment_name/run_name ne doivent pas être vides.")
+
+    training = _parse_training_config(raw, context)
+    if training.seed < 0 or training.batch_size <= 0 or training.epochs <= 0:
+        raise ConfigError(f"{context}: seed >= 0, batch_size > 0 et epochs > 0 requis.")
+    if training.patience < 0:
+        raise ConfigError(f"{context}: training.patience doit être >= 0.")
+    unknown_loss_keys = set(training.loss_weights) - {"HLC", "Hb", "CDT"}
+    if unknown_loss_keys:
+        raise ConfigError(
+            f"{context}:loss.weights contient des clés inconnues : {sorted(unknown_loss_keys)}"
+        )
+    execution = raw.get("execution", {})
+    if execution is None:
+        execution = {}
+    if not isinstance(execution, dict):
+        raise ConfigError(f"{context}:execution doit être un mapping.")
+    environment = str(execution.get("environment", "local")).lower()
+    if environment not in {"local", "kaggle"}:
+        raise ConfigError(f"{context}:execution.environment doit valoir 'local' ou 'kaggle'.")
+    resource_policy = {
+        str(key): value
+        for key, value in execution.items()
+        if key != "environment"
+    }
+    return SeriesConfig(
+        model=SeriesModelConfig(key=model_key, input_layout=input_layout, kwargs=kwargs),
+        data=SeriesDataConfig(
+            dataset_id=str(data_raw["dataset_id"]),
+            dataset_version=str(data_raw["dataset_version"]),
+            split_name=str(data_raw["split_name"]),
+            split_manifest=manifest_path,
+            test_batch_ids=test_ids,
+            batch_size=int(data_raw["batch_size"]),
+        ),
+        training=training,
+        normalization=M2NormalizationConfig(
+            method=str(normalization["method"]),
+            fit_on=str(normalization["fit_on"]),
+            ddof=int(normalization["ddof"]),
+            epsilon=float(normalization["epsilon"]),
+        ),
+        checkpoint_root=_resolve_project_path(checkpointing["root"]),
+        save_last=bool(checkpointing["save_last"]),
+        mlflow_experiment_name=str(mlflow_raw["experiment_name"]),
+        default_run_name=str(mlflow_raw["run_name"]),
+        source_path=str(source),
+        execution_environment=environment,
+        resource_policy=resource_policy,
     )
 
 
@@ -621,22 +1083,33 @@ def reload_project_config() -> ProjectConfig:
 
 __all__ = [
     "CONFIG_DIR",
+    "M2_100E_CONFIG_PATH",
+    "M2_DEFAULT_CONFIG_PATH",
     "PROJECT_ROOT",
     "ConfigError",
     "DataConfig",
     "ExperimentConfig",
     "FeatureFamilyConfig",
     "FeaturesConfig",
+    "M2Config",
+    "M2DataConfig",
+    "M2ModelConfig",
+    "M2NormalizationConfig",
     "ModelConfig",
     "NormalizationConfig",
     "ProjectConfig",
+    "SeriesConfig",
+    "SeriesDataConfig",
+    "SeriesModelConfig",
     "TrackingConfig",
     "TrainingConfig",
     "load_data_config",
     "load_experiment_config",
     "load_features_config",
+    "load_m2_config",
     "load_model_config",
     "load_project_config",
+    "load_series_config",
     "load_tracking_config",
     "load_training_config",
     "load_yaml",

@@ -1,0 +1,54 @@
+protocol_version: hypotheses_v001
+description: "Hypothèses falsifiables issues des observations P1/P5, sans modification de modèle."
+limits:
+  - "Un faible R² sur HLC_mit ne démontre pas une non-identifiabilité physique."
+  - "Les attributions Captum/SHAP mesurent des sensibilités du modèle, pas une causalité."
+  - "Aucune métadonnée de famille/bâtiment/scénario n'est disponible dans 1–28."
+  - "Batches 29–34 : comparaison historique descriptive uniquement ; 35–40 jamais accédés."
+hypotheses:
+  - id: H1_capacity_optimization
+    observation: "Le R² HLC_mit mesuré en P1 reste faible sur la validation historique descriptive et sur les baselines."
+    source: "reports/analysis/hlc_mit_analysis.md ; métriques des runs internes P3/P4"
+    hypothesis: "Une partie de l'erreur peut provenir d'un sous-ajustement (capacité, budget, pondération de perte) plutôt que d'une limite intrinsèque des entrées."
+    experiment: loss_weighting
+    expected_result: "Une amélioration mesurée sur les six cibles en validation interne, sans dégrader la calibration ni les queues."
+    allowed_conclusion: "Sensibilité à la configuration d'entraînement sur le split interne, sans preuve d'identifiabilité physique."
+    limits: "Validation croisée interne 1–28 seulement ; risque de sur-ajustement ; aucun accès test."
+    targets: [HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf]
+  - id: H2_target_normalization
+    observation: "Les cibles ont des échelles et dispersions différentes ; les six sorties sont apprises conjointement."
+    source: "configs/models/m3_gru.yaml ; rapports P1"
+    hypothesis: "La normalisation et l'équilibrage des pertes entre cibles influencent la qualité relative de HLC_mit et HLC_ext."
+    experiment: target_normalization
+    expected_result: "Une variation des métriques par cible selon la normalisation/pondération, évaluée sans tester les extrêmes sur le test."
+    allowed_conclusion: "Effet descriptif de la normalisation sur le split interne ; pas de conclusion causale."
+    limits: "Les folds internes doivent être disjoints ; la normalisation est ajustée train-only."
+    targets: [HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf]
+  - id: H3_residual_error_allocation
+    observation: "La décomposition descriptive de la variance résiduelle HLC peut être dominée par HLC_mit selon le run."
+    source: "reports/analysis/hlc_mit_analysis.md et rapports d'audit P0"
+    hypothesis: "Les erreurs de HLC_mit et HLC_ext peuvent être corrélées ou mal réparties sans que cela établisse une causalité."
+    experiment: robust_loss
+    expected_result: "Une réduction mesurée des queues/erreurs par cible si la perte robuste cible les régimes concernés."
+    allowed_conclusion: "Association descriptive entre configuration et distribution des erreurs."
+    limits: "La décomposition de variance n'est pas une preuve d'identifiabilité ni de mécanisme."
+    targets: [HLC, HLC_mit, HLC_ext]
+  - id: H4_representation_sharing
+    observation: "Les séries T_int/U sont partagées entre les composantes de HLC et les temps caractéristiques."
+    source: "contrat modèle et infrastructure explicabilité P2"
+    hypothesis: "Un partage de représentation ou une tâche auxiliaire peut modifier les attributions et les erreurs par cible."
+    experiment: representation_sharing
+    expected_result: "Comparaison contrôlée des six cibles et des attributions à protocole identique."
+    allowed_conclusion: "Comparaison descriptive de variantes sur validation interne."
+    limits: "Aucune attribution n'est interprétée comme causalité ; budget GPU limité."
+    targets: [HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf]
+  - id: H5_no_extra_physics
+    observation: "Les seules contraintes contractuelles établies sont la positivité et HLC = HLC_mit + HLC_ext."
+    source: "src/coenergy/models/base.py ; configs/model_registry.toml"
+    hypothesis: "Aucune relation physique supplémentaire n'est actuellement validée pour une régularisation."
+    experiment: none_no_model_change
+    expected_result: "Aucune modification de perte ou d'architecture en P12."
+    allowed_conclusion: "Absence documentée de contrainte physique additionnelle approuvée."
+    limits: "Une proposition scientifique écrite et une décision humaine explicite seraient requises."
+    targets: [HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf]
+    status: decided_no_extra_constraint

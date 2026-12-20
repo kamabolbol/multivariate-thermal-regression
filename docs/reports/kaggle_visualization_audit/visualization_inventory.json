@@ -1,0 +1,1976 @@
+{
+  "schema_version": "coenergy_kaggle_visualization_inventory_v1",
+  "generated_at": "2026-12-20",
+  "scope": "Inventaire en lecture seule des figures existantes et des figures générables pour le notebook Kaggle final CoEnergy. Aucun accès Batchs/ ni batches 35–40.",
+  "status_definitions": [
+    "EXISTING_VALIDATED",
+    "EXISTING_UNVERIFIED",
+    "GENERATABLE",
+    "GENERATABLE_WITH_WARNINGS",
+    "MISSING_DATA",
+    "BLOCKED",
+    "NOT_EXECUTED"
+  ],
+  "existing_figures": [
+    {
+      "id": "EX-001",
+      "path": "figures/01_histogrammes_cibles.png",
+      "domain": "01_data_exploration_historique",
+      "format": "png",
+      "size_bytes": 208444,
+      "resolution": "2250x1200",
+      "sha256": "f2b5ea2e0eceb89e7bd116d6a1c5d2f9a1108f7df4d6f908e78be39c58181d3d",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure EDA historique suivie par Git ; pas de manifeste SHA-256 de figure associé",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-002",
+      "path": "figures/02_series_temporelles.png",
+      "domain": "01_data_exploration_historique",
+      "format": "png",
+      "size_bytes": 226061,
+      "resolution": "2250x1800",
+      "sha256": "b521072941c13d7a35bbb22a4328afafcc3cba5ba9926db3b1d4805b5ffe35ac",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure EDA historique suivie par Git ; pas de manifeste SHA-256 de figure associé",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-003",
+      "path": "figures/03_matrice_correlation.png",
+      "domain": "01_data_exploration_historique",
+      "format": "png",
+      "size_bytes": 158640,
+      "resolution": "2100x1800",
+      "sha256": "e3aacdc1be13a60680c293f8cace7a1c824b0774b312fdac547a99c0f2809854",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure EDA historique suivie par Git ; pas de manifeste SHA-256 de figure associé",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-004",
+      "path": "figures/04_contrainte_physique.png",
+      "domain": "01_data_exploration_historique",
+      "format": "png",
+      "size_bytes": 78820,
+      "resolution": "2100x750",
+      "sha256": "39140e1c9225d301f4230c04e4afaf3ecd1066659072891c43e1924e7e174bf9",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure EDA historique suivie par Git ; pas de manifeste SHA-256 de figure associé",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-005",
+      "path": "figures/05_boxplots_solicitation.png",
+      "domain": "01_data_exploration_historique",
+      "format": "png",
+      "size_bytes": 177192,
+      "resolution": "2700x1500",
+      "sha256": "19de988c2b4b11108c177bc821bb2f0b8745ce3841c85045b2b3d9bb41eb05dd",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure EDA historique suivie par Git ; pas de manifeste SHA-256 de figure associé",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-006",
+      "path": "figures/06_hlc_vs_solicitation.png",
+      "domain": "01_data_exploration_historique",
+      "format": "png",
+      "size_bytes": 1260502,
+      "resolution": "2700x1200",
+      "sha256": "6eb046beaa2c37900178ff44274e5ecc0bbe8ff6c3e139a3337d78c680ac4f40",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure EDA historique suivie par Git ; pas de manifeste SHA-256 de figure associé",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-007",
+      "path": "reports/a99872cca87944c090d661ce1650e31f/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 49917,
+      "resolution": "1680x630",
+      "sha256": "a2d978dd5933a2af953f5ed9c7632b14dae632bbd4c9f70194731720a14a3de7",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Courbe historique/autre run non couverte par la validation interne 6/6",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-008",
+      "path": "reports/sprint2/figures/batch_drift.png",
+      "domain": "03_features",
+      "format": "png",
+      "size_bytes": 52568,
+      "resolution": "1320x660",
+      "sha256": "3d4d3c154847c8d7f18cbefb229c3145da477da4471b60e8508903b7b7f111c5",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figures de qualité features historiques (reports/sprint2) ; hash de figure non consigné dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-009",
+      "path": "reports/sprint2/figures/feature_correlations.png",
+      "domain": "03_features",
+      "format": "png",
+      "size_bytes": 88173,
+      "resolution": "1210x990",
+      "sha256": "3c317327c3c7d4ba13c3322f75ee4ead3b932ca9328e9a8c179fe24ef9d44cc5",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figures de qualité features historiques (reports/sprint2) ; hash de figure non consigné dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-010",
+      "path": "reports/sprint2/figures/feature_dispersion.png",
+      "domain": "03_features",
+      "format": "png",
+      "size_bytes": 49618,
+      "resolution": "1100x880",
+      "sha256": "7b5efc5a19de30032c141d12d08870c98f581861285acc5086693f3578d180a2",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figures de qualité features historiques (reports/sprint2) ; hash de figure non consigné dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-011",
+      "path": "reports/sprint2/figures/feature_means.png",
+      "domain": "03_features",
+      "format": "png",
+      "size_bytes": 50152,
+      "resolution": "1100x880",
+      "sha256": "d06581f9c8cc4066bea689b220caee6651de2305f352f944ea2a49a6efa688b2",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figures de qualité features historiques (reports/sprint2) ; hash de figure non consigné dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-012",
+      "path": "reports/sprint2/figures/feature_target_correlations.png",
+      "domain": "03_features",
+      "format": "png",
+      "size_bytes": 57368,
+      "resolution": "880x1100",
+      "sha256": "c1538b8f5a69d50022047c5445ae1a18ca9c20d161eb1c203f356011683cdeba",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figures de qualité features historiques (reports/sprint2) ; hash de figure non consigné dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-013",
+      "path": "reports/ac2d5593d7b344c6a21a2081424ad625/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 80187,
+      "resolution": "1680x630",
+      "sha256": "eaef88a52043a0ae8d37756fbf591ad0516a144ce2cecc70dbf7d77123781d14",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Courbe historique/autre run non couverte par la validation interne 6/6",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-014",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__HLC__distribution.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 63973,
+      "resolution": "1100x495",
+      "sha256": "cf0db45092f7c25d25b6a5caced76e02ade332779af933c8628f603cb212aa04",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-015",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__HLC__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 119044,
+      "resolution": "1540x495",
+      "sha256": "74a8ae78f3436fdf7eb273f0b8ddb3d7c69fd6748728216251375a3d2cedf1e5",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-016",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__HLC_ext__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 120237,
+      "resolution": "1540x495",
+      "sha256": "883df86482eb7c02a7202ed635e235c80f8952c9bb0c7ddd9b1fec7e1afcdd7e",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-017",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__HLC_mit__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 119019,
+      "resolution": "1540x495",
+      "sha256": "715cb1af3538696d795895bc3cc6a803a52892e3e6bb135d7bbf8f8a0e40981f",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-018",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__tau_b__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 114934,
+      "resolution": "1540x495",
+      "sha256": "312dfabe1f693f207f5c36c3e8a025054ad68eee197d0d9426a7f7a060b843f5",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-019",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__tau_inf__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 116843,
+      "resolution": "1540x495",
+      "sha256": "186dabcc84246a4b740f69e3a29c3280a89c2adb032a675541642218602d0888",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-020",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M3_GRU__tau_n__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 78829,
+      "resolution": "1540x495",
+      "sha256": "3b5219527d7562017e6a22a7065b1a13d168b45eb28ee5308a81f4cc5d2dc516",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-021",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__HLC__distribution.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 63020,
+      "resolution": "1100x495",
+      "sha256": "9a32c3eb869da53ad0d8df8363e7e99df10926581f4b96e30e994d04fe984226",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-022",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__HLC__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 114121,
+      "resolution": "1540x495",
+      "sha256": "89abd217286ec4e563c8902d7e0eba8ba2de28b28e585803cf1ea498dc997559",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-023",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__HLC_ext__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 113618,
+      "resolution": "1540x495",
+      "sha256": "44b369726e126af8bd407e15f8c7280a3b1fb0dc289e1afbad117172e9c84c44",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-024",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__HLC_mit__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 111688,
+      "resolution": "1540x495",
+      "sha256": "05da3f349093001d98d20254daf5cf3dc99b93ad6d4aecb19f6b546d5310a95e",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-025",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__tau_b__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 110324,
+      "resolution": "1540x495",
+      "sha256": "9ebfc57769620b48322c05e0001cfa4a725c91f9027682f29fabdb719d8a2db2",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-026",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__tau_inf__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 109473,
+      "resolution": "1540x495",
+      "sha256": "76f1aade55fe35f29724f542d88767cb4ba237609d62ebb37dd5927b7df77626",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-027",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M4_CNNGru__tau_n__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 106262,
+      "resolution": "1540x495",
+      "sha256": "2f597122aa64f3598c4ab01e6e2185fff8f7be5cff47e65135a7f777e900d045",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-028",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__HLC__distribution.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 62099,
+      "resolution": "1100x495",
+      "sha256": "df4cc234af0710a6554231dedf6418fe61f9d388bd5b1e1217322b1bee78621f",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-029",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__HLC__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 113484,
+      "resolution": "1540x495",
+      "sha256": "21b30e374ce5801b8124251f56a8899d7ff008c6097a385799943da64b47592d",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-030",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__HLC_ext__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 113709,
+      "resolution": "1540x495",
+      "sha256": "ec4fe6bd79a739d291528d77c8846bcdb218e2996e55567fecea7230e74ad8e1",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-031",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__HLC_mit__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 80375,
+      "resolution": "1540x495",
+      "sha256": "dc9752a5021196a7a8dc7f57a2a33c7b53d23b99f18e19ea380ad8e94ce085bf",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-032",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__tau_b__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 109414,
+      "resolution": "1540x495",
+      "sha256": "1dc88ccba29e1ad4470b9d67791ce0a7c3507ee8431a16ebb99c0290bf96d290",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-033",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__tau_inf__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 108738,
+      "resolution": "1540x495",
+      "sha256": "650c31517412016577c7d14d2a8bacb997a0e44456edd8f54f44e1bef64cec38",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-034",
+      "path": "reports/explainability/p5_real_models_m3_m4_m5_v001/plots/M5_LSTM__tau_n__temporal_channel.png",
+      "domain": "autres",
+      "format": "png",
+      "size_bytes": 107671,
+      "resolution": "1540x495",
+      "sha256": "c1a6fc28a6b0a5494775559690331a983f7d41359a905590f76336156496acbc",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure existante sans preuve de hash/validation dédiée",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-035",
+      "path": "reports/final/figures/comparison_mae_by_target.png",
+      "domain": "05_model_comparison/06_predictions_residuals",
+      "format": "png",
+      "size_bytes": 41445,
+      "resolution": "1680x770",
+      "sha256": "47e5dbd7305cad7722f5b74e89302a14b9a103fe467b9bb54f051abd68523a82",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure synthétique finale existante ; pas de SHA-256 par figure dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-036",
+      "path": "reports/final/figures/comparison_r2_by_target.png",
+      "domain": "05_model_comparison/06_predictions_residuals",
+      "format": "png",
+      "size_bytes": 34088,
+      "resolution": "1680x770",
+      "sha256": "92ca5afe9202333f132afcd1aca1b57ff487caeca3b66febe3063a5ec758bf9d",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure synthétique finale existante ; pas de SHA-256 par figure dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-037",
+      "path": "reports/final/figures/pred_vs_true_by_target.png",
+      "domain": "05_model_comparison/06_predictions_residuals",
+      "format": "png",
+      "size_bytes": 576901,
+      "resolution": "1820x1190",
+      "sha256": "cf2388ba5a8735c3e00124336bd661bbb6e7d7732ee20f834391e73bbdd631ab",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure synthétique finale existante ; pas de SHA-256 par figure dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-038",
+      "path": "reports/final/figures/residual_distributions_by_target.png",
+      "domain": "05_model_comparison/06_predictions_residuals",
+      "format": "png",
+      "size_bytes": 103139,
+      "resolution": "1820x700",
+      "sha256": "4cfbfa21212da708830e2c960505caca14db5b98ad0aaab1fd7dff5e6edcfc97",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure synthétique finale existante ; pas de SHA-256 par figure dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-039",
+      "path": "reports/final/figures/training_convergence.png",
+      "domain": "05_model_comparison/06_predictions_residuals",
+      "format": "png",
+      "size_bytes": 134232,
+      "resolution": "1260x700",
+      "sha256": "1ee5cd38a21065b5af06b849b44b2829ec97a2916831f61760e1d0d96ffda58c",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Figure synthétique finale existante ; pas de SHA-256 par figure dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-040",
+      "path": "reports/final/calibration/M4/calibration_curves.png",
+      "domain": "06_calibration",
+      "format": "png",
+      "size_bytes": 322399,
+      "resolution": "1440x840",
+      "sha256": "55b518d2a2a8424ea632cde79eaa5fdf23c5a11d661c5f3197961323a1593bd7",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Résumé JSON associé référencé dans scientific_report evidence_hashes ; PNG non haché dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-041",
+      "path": "reports/final/calibration/M5/calibration_curves.png",
+      "domain": "06_calibration",
+      "format": "png",
+      "size_bytes": 325332,
+      "resolution": "1440x840",
+      "sha256": "6d42d74c9469dc56ca777420baec366c82e2721424d32e745f3ed5e1534f11ee",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Résumé JSON associé référencé dans scientific_report evidence_hashes ; PNG non haché dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-042",
+      "path": "reports/final/calibration/M3/calibration_curves.png",
+      "domain": "06_calibration",
+      "format": "png",
+      "size_bytes": 326305,
+      "resolution": "1440x840",
+      "sha256": "aa0f5edf01a7953c3e3479c10d1c921a689ba7842f2c885c9833f2c20f4a60ed",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Résumé JSON associé référencé dans scientific_report evidence_hashes ; PNG non haché dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-043",
+      "path": "reports/final/calibration/M1/calibration_curves.png",
+      "domain": "06_calibration",
+      "format": "png",
+      "size_bytes": 323587,
+      "resolution": "1440x840",
+      "sha256": "2c3089e0531d0c5807112394d8a11b167dfabb1b0f8b861dca2765f4d0fb0b8c",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Résumé JSON associé référencé dans scientific_report evidence_hashes ; PNG non haché dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-044",
+      "path": "reports/final/calibration/M0/calibration_curves.png",
+      "domain": "06_calibration",
+      "format": "png",
+      "size_bytes": 153308,
+      "resolution": "1440x840",
+      "sha256": "3f9b211f1350a85dfffdf0b0578eb9070e68f1c9d67d7973328c7dc319674f25",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Résumé JSON associé référencé dans scientific_report evidence_hashes ; PNG non haché dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-045",
+      "path": "reports/final/calibration/M2/calibration_curves.png",
+      "domain": "06_calibration",
+      "format": "png",
+      "size_bytes": 321285,
+      "resolution": "1440x840",
+      "sha256": "f490792567c818673b39eab69d0ca124116b7e69b98c5d2354d380c1d9257cc1",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Résumé JSON associé référencé dans scientific_report evidence_hashes ; PNG non haché dans un manifeste vérifié",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-046",
+      "path": "reports/m2_scientific_analysis/figures/01_hist_kde_true_pred.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 357083,
+      "resolution": "2147x1772",
+      "sha256": "97401185838bb8e6474f1a585da7d26ab54c8c52284f80e2a265c1f3d2d9051b",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-047",
+      "path": "reports/m2_scientific_analysis/figures/02_boxplots_true_pred.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 114550,
+      "resolution": "2146x1244",
+      "sha256": "558ceb01e426cbb32f7de0ecf54f39463d24ae917d6a4ad45e83514f44d1ddd7",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-048",
+      "path": "reports/m2_scientific_analysis/figures/03_residual_distributions.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 184002,
+      "resolution": "2150x1772",
+      "sha256": "5e17efdbdb97e65540417e74c521b04d4c0a8272a97adbeaa64ad9552682ed61",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-049",
+      "path": "reports/m2_scientific_analysis/figures/04_scatter_true_vs_pred.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 2242428,
+      "resolution": "2147x1950",
+      "sha256": "8f8bbe6a181b72051fed4802da90a7611ec52996add508b053b4357ed3ee4c26",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-050",
+      "path": "reports/m2_scientific_analysis/figures/05_residual_vs_true.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 1322658,
+      "resolution": "2144x1950",
+      "sha256": "8912a874c0085ae88c1e5a87657272155a49e1bae5f01a654afbdb076935a12a",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-051",
+      "path": "reports/m2_scientific_analysis/figures/06_decile_mae_bias.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 309109,
+      "resolution": "2147x1773",
+      "sha256": "61ef4656b43065ce59c81aa4b471d4f33c6c3f9f1b59c9c44690e1825faac89b",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-052",
+      "path": "reports/m2_scientific_analysis/figures/07_abs_error_cdf.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 121191,
+      "resolution": "1426x885",
+      "sha256": "d26f1a523952eff4059c25b66d8d37a3acecd2d6b3ad2f5b01b853c075c691b9",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-053",
+      "path": "reports/m2_scientific_analysis/figures/08_hlc_mit_focus.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 367662,
+      "resolution": "1965x1421",
+      "sha256": "f890797eaa755756235c9de6e12adcf079710ea5a40a4deb113fd225c9f7e192",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-054",
+      "path": "reports/m2_scientific_analysis/figures/09_per_batch_metrics.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 278625,
+      "resolution": "2331x1331",
+      "sha256": "018d51d337422c4eb13f7f5e67440197167e10cec1dff5e8ebb888aee80e79cf",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-055",
+      "path": "reports/m2_scientific_analysis/figures/10_per_batch_target_distributions.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 141152,
+      "resolution": "2326x1331",
+      "sha256": "8c32501746c07e2f79e38a81edfafcb28c7d259d3c70dfbd2c8c94a083eb9922",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-056",
+      "path": "reports/m2_scientific_analysis/figures/11_batch_mae_stability.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 195387,
+      "resolution": "1607x885",
+      "sha256": "3511f6b266ba287a07764db8702c01ce42667050b722479234baa092ae2d83e7",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-057",
+      "path": "reports/m2_scientific_analysis/figures/12_physical_constraint_residuals.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 88044,
+      "resolution": "1971x750",
+      "sha256": "d65fe58b0059ea14ecc76d670394dfe9a6a74da32fe5e4ed68124b89da8c3d7a",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-058",
+      "path": "reports/m2_scientific_analysis/figures/13_convergence_losses.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 169199,
+      "resolution": "1786x1245",
+      "sha256": "e685b19f76c3fa734bbbb18acbf14ad5fd02df504437fd25b7051428e32012b4",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-059",
+      "path": "reports/m2_scientific_analysis/figures/14_convergence_lr_gradnorm.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 92672,
+      "resolution": "1787x1155",
+      "sha256": "deca14d509356308fdea299c2ce02ac5719eb20d5617e31c3a82b15aa4b35f4e",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-060",
+      "path": "reports/m2_scientific_analysis/figures/15_m0_m1_m2_comparison.png",
+      "domain": "07_physical_consistency?/historique",
+      "format": "png",
+      "size_bytes": 83906,
+      "resolution": "2508x979",
+      "sha256": "1191800874c8a4db037452ff3eadc5c83c29f7536250bf13a8bf8bb62632ba50",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Analyse M2 historique sur batches 29–34 (300 000 lignes), protocole différent du split interne 1–28 ; 44/44 contrôles d’intégrité selon audit_integrity.md, hash de figure non consigné",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-061",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__HLC__distribution.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 63973,
+      "resolution": "1100x495",
+      "sha256": "cf0db45092f7c25d25b6a5caced76e02ade332779af933c8628f603cb212aa04",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-062",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__HLC__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 119044,
+      "resolution": "1540x495",
+      "sha256": "74a8ae78f3436fdf7eb273f0b8ddb3d7c69fd6748728216251375a3d2cedf1e5",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-063",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__HLC_ext__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 120237,
+      "resolution": "1540x495",
+      "sha256": "883df86482eb7c02a7202ed635e235c80f8952c9bb0c7ddd9b1fec7e1afcdd7e",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-064",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__HLC_mit__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 119019,
+      "resolution": "1540x495",
+      "sha256": "715cb1af3538696d795895bc3cc6a803a52892e3e6bb135d7bbf8f8a0e40981f",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-065",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__tau_b__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 114934,
+      "resolution": "1540x495",
+      "sha256": "312dfabe1f693f207f5c36c3e8a025054ad68eee197d0d9426a7f7a060b843f5",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-066",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__tau_inf__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 116843,
+      "resolution": "1540x495",
+      "sha256": "186dabcc84246a4b740f69e3a29c3280a89c2adb032a675541642218602d0888",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-067",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M3_GRU__tau_n__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 78829,
+      "resolution": "1540x495",
+      "sha256": "3b5219527d7562017e6a22a7065b1a13d168b45eb28ee5308a81f4cc5d2dc516",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-068",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__HLC__distribution.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 63020,
+      "resolution": "1100x495",
+      "sha256": "9a32c3eb869da53ad0d8df8363e7e99df10926581f4b96e30e994d04fe984226",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-069",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__HLC__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 114121,
+      "resolution": "1540x495",
+      "sha256": "89abd217286ec4e563c8902d7e0eba8ba2de28b28e585803cf1ea498dc997559",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-070",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__HLC_ext__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 113618,
+      "resolution": "1540x495",
+      "sha256": "44b369726e126af8bd407e15f8c7280a3b1fb0dc289e1afbad117172e9c84c44",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-071",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__HLC_mit__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 111688,
+      "resolution": "1540x495",
+      "sha256": "05da3f349093001d98d20254daf5cf3dc99b93ad6d4aecb19f6b546d5310a95e",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-072",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__tau_b__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 110324,
+      "resolution": "1540x495",
+      "sha256": "9ebfc57769620b48322c05e0001cfa4a725c91f9027682f29fabdb719d8a2db2",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-073",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__tau_inf__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 109473,
+      "resolution": "1540x495",
+      "sha256": "76f1aade55fe35f29724f542d88767cb4ba237609d62ebb37dd5927b7df77626",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-074",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M4_CNNGru__tau_n__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 106262,
+      "resolution": "1540x495",
+      "sha256": "2f597122aa64f3598c4ab01e6e2185fff8f7be5cff47e65135a7f777e900d045",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-075",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__HLC__distribution.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 62099,
+      "resolution": "1100x495",
+      "sha256": "df4cc234af0710a6554231dedf6418fe61f9d388bd5b1e1217322b1bee78621f",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-076",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__HLC__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 113484,
+      "resolution": "1540x495",
+      "sha256": "21b30e374ce5801b8124251f56a8899d7ff008c6097a385799943da64b47592d",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-077",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__HLC_ext__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 113709,
+      "resolution": "1540x495",
+      "sha256": "ec4fe6bd79a739d291528d77c8846bcdb218e2996e55567fecea7230e74ad8e1",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-078",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__HLC_mit__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 80375,
+      "resolution": "1540x495",
+      "sha256": "dc9752a5021196a7a8dc7f57a2a33c7b53d23b99f18e19ea380ad8e94ce085bf",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-079",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__tau_b__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 109414,
+      "resolution": "1540x495",
+      "sha256": "1dc88ccba29e1ad4470b9d67791ce0a7c3507ee8431a16ebb99c0290bf96d290",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-080",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__tau_inf__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 108738,
+      "resolution": "1540x495",
+      "sha256": "650c31517412016577c7d14d2a8bacb997a0e44456edd8f54f44e1bef64cec38",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-081",
+      "path": "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots/M5_LSTM__tau_n__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 107671,
+      "resolution": "1540x495",
+      "sha256": "c1a6fc28a6b0a5494775559690331a983f7d41359a905590f76336156496acbc",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Campagne historique p29 v1 partielle (15/27 succès) ; plots non hachés par figure",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-082",
+      "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/reports/6a1a98273fd647479506680ffdc408e9/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 70421,
+      "resolution": "1680x630",
+      "sha256": "2ff8ac6fc7f2087a26a15c871a74762e7c7477e0a3205ddeccf323c3030b621e",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Présente dans artifact_manifest.json du run interne vérifié (training_curves.png mandatory=VERIFIED)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-083",
+      "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/mlartifacts/6a1a98273fd647479506680ffdc408e9/artifacts/reports/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 70421,
+      "resolution": "1680x630",
+      "sha256": "2ff8ac6fc7f2087a26a15c871a74762e7c7477e0a3205ddeccf323c3030b621e",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Présente dans artifact_manifest.json du run interne vérifié (training_curves.png mandatory=VERIFIED)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-084",
+      "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/reports/229e22fcdfa246c2b6e0b52cab2a1cca/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 79304,
+      "resolution": "1680x630",
+      "sha256": "fe590b9ca6f49150ea35fde08714c6e89055d7d4058abe08dee2a72e67d18dab",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Présente dans artifact_manifest.json du run interne vérifié (training_curves.png mandatory=VERIFIED)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-085",
+      "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/mlartifacts/229e22fcdfa246c2b6e0b52cab2a1cca/artifacts/reports/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 79304,
+      "resolution": "1680x630",
+      "sha256": "fe590b9ca6f49150ea35fde08714c6e89055d7d4058abe08dee2a72e67d18dab",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Présente dans artifact_manifest.json du run interne vérifié (training_curves.png mandatory=VERIFIED)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-086",
+      "path": "reports/kaggle/raw/p23_mission2_m4_v001/figures/fig_01_correlations_abs_error_spearman.png",
+      "domain": "08_mission2",
+      "format": "png",
+      "size_bytes": 136872,
+      "resolution": "1355x975",
+      "sha256": "043adc4e4ed51cb590f000813aeb817e317525790eb7a5915658e67e27c35694",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Référencée dans mission2_complete_manifest.json avec SHA-256 (42 fichiers vérifiés)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-087",
+      "path": "reports/kaggle/raw/p23_mission2_m4_v001/figures/fig_02_error_matrices_6x6.png",
+      "domain": "08_mission2",
+      "format": "png",
+      "size_bytes": 118239,
+      "resolution": "1745x861",
+      "sha256": "7bc7a5d740962de53c0111d395f9bccc2f3a00a8b9aa3b78ebb593011b93211d",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Référencée dans mission2_complete_manifest.json avec SHA-256 (42 fichiers vérifiés)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-088",
+      "path": "reports/kaggle/raw/p23_mission2_m4_v001/figures/fig_03_quintiles_T_int_mean.png",
+      "domain": "08_mission2",
+      "format": "png",
+      "size_bytes": 114786,
+      "resolution": "1514x721",
+      "sha256": "c0ceb0ccf33790ecb1317c762704978f4878fbd057481e9f0907014f3a63454d",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Référencée dans mission2_complete_manifest.json avec SHA-256 (42 fichiers vérifiés)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-089",
+      "path": "reports/kaggle/raw/p23_mission2_m4_v001/figures/fig_04_batch_relative_mae.png",
+      "domain": "08_mission2",
+      "format": "png",
+      "size_bytes": 240144,
+      "resolution": "1491x703",
+      "sha256": "990c94102c7f1f853078bbe889c4f51ea86be6b01ff31a4dc5cce7ed8c07d643",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Référencée dans mission2_complete_manifest.json avec SHA-256 (42 fichiers vérifiés)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-090",
+      "path": "reports/kaggle/raw/p23_mission2_m4_v001/figures/fig_05_pareto_batches.png",
+      "domain": "08_mission2",
+      "format": "png",
+      "size_bytes": 73024,
+      "resolution": "1125x774",
+      "sha256": "f9b42dca4b00568a7f469582cbae0ddc995cde5d88cf9c0acf0e7e33c3667c60",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Référencée dans mission2_complete_manifest.json avec SHA-256 (42 fichiers vérifiés)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-091",
+      "path": "reports/kaggle/raw/p23_mission2_m4_v001/figures/fig_06_identifiability_summary.png",
+      "domain": "08_mission2",
+      "format": "png",
+      "size_bytes": 79886,
+      "resolution": "1502x712",
+      "sha256": "6c622f0d02ae3fc7cfff4da8a0e77aaf88ea257c59bea4d1efbd80ff18774f45",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Référencée dans mission2_complete_manifest.json avec SHA-256 (42 fichiers vérifiés)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-092",
+      "path": "reports/kaggle/raw/p23_mission2_v6/output/mission2_complete_v001/figures/fig_01_correlations_abs_error_spearman.png",
+      "domain": "08_mission2",
+      "format": "png",
+      "size_bytes": 136006,
+      "resolution": "1355x975",
+      "sha256": "8164b71ecad1160bf1f5b0d132b8cd5b5eb7276637c2ea5a63cbaef7693945a7",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Référencée dans mission2_complete_manifest.json avec SHA-256 (30/30 fichiers vérifiés)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-093",
+      "path": "reports/kaggle/raw/p23_mission2_v6/output/mission2_complete_v001/figures/fig_02_error_matrices_6x6.png",
+      "domain": "08_mission2",
+      "format": "png",
+      "size_bytes": 119677,
+      "resolution": "1745x861",
+      "sha256": "5cc8efcae5d5e3d36a26e465589e89a28b4f6b07732ef05fc4883d22eca33239",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Référencée dans mission2_complete_manifest.json avec SHA-256 (30/30 fichiers vérifiés)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-094",
+      "path": "reports/kaggle/raw/p23_mission2_v6/output/mission2_complete_v001/figures/fig_03_quintiles_T_int_mean.png",
+      "domain": "08_mission2",
+      "format": "png",
+      "size_bytes": 113230,
+      "resolution": "1514x721",
+      "sha256": "ad3cdfaecaa8e090a67237f91117d3dd84886028920d9f8a10a380fa54045330",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Référencée dans mission2_complete_manifest.json avec SHA-256 (30/30 fichiers vérifiés)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-095",
+      "path": "reports/kaggle/raw/p23_mission2_v6/output/mission2_complete_v001/figures/fig_04_batch_relative_mae.png",
+      "domain": "08_mission2",
+      "format": "png",
+      "size_bytes": 247416,
+      "resolution": "1491x703",
+      "sha256": "3a204dfceebe7f4c481670c8dfa8f3184d4d78b7595f496468f589a931bfc134",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Référencée dans mission2_complete_manifest.json avec SHA-256 (30/30 fichiers vérifiés)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-096",
+      "path": "reports/kaggle/raw/p23_mission2_v6/output/mission2_complete_v001/figures/fig_05_pareto_batches.png",
+      "domain": "08_mission2",
+      "format": "png",
+      "size_bytes": 66782,
+      "resolution": "1110x774",
+      "sha256": "678eab5e847b89db7a0998c91cf3d8f0c9205db6c932d4ee3732fe374e41c1c3",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Référencée dans mission2_complete_manifest.json avec SHA-256 (30/30 fichiers vérifiés)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-097",
+      "path": "reports/kaggle/raw/p23_mission2_v6/output/mission2_complete_v001/figures/fig_06_identifiability_summary.png",
+      "domain": "08_mission2",
+      "format": "png",
+      "size_bytes": 76947,
+      "resolution": "1502x712",
+      "sha256": "0c44cc84a40a127a5f7bd7e1ee4ee385697a20222678a8c6576eb6c97628818e",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Référencée dans mission2_complete_manifest.json avec SHA-256 (30/30 fichiers vérifiés)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-098",
+      "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/reports/d3cb2752452940199829214975909c57/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 70417,
+      "resolution": "1680x630",
+      "sha256": "6612045ed3ca5c9c425b6ab1107ce95ff1f7c3a492078e2a2de65af49048d378",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Présente dans artifact_manifest.json du run interne vérifié (training_curves.png mandatory=VERIFIED)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-099",
+      "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/mlartifacts/d3cb2752452940199829214975909c57/artifacts/reports/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 70417,
+      "resolution": "1680x630",
+      "sha256": "6612045ed3ca5c9c425b6ab1107ce95ff1f7c3a492078e2a2de65af49048d378",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Présente dans artifact_manifest.json du run interne vérifié (training_curves.png mandatory=VERIFIED)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-100",
+      "path": "reports/kaggle/raw/p30_m3_seed43_v1/output/coenergy_runs/reports/43ec0e631baf488dab0b684094dc774b/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 69370,
+      "resolution": "1680x630",
+      "sha256": "b0d39e290d90831a79ea21b95ab5246cd5b8633e70f8e3aced1a83c8d7162bcb",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Courbe historique/autre run non couverte par la validation interne 6/6",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-101",
+      "path": "reports/kaggle/raw/p30_m3_seed43_v1/output/coenergy_runs/mlartifacts/43ec0e631baf488dab0b684094dc774b/artifacts/reports/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 69370,
+      "resolution": "1680x630",
+      "sha256": "b0d39e290d90831a79ea21b95ab5246cd5b8633e70f8e3aced1a83c8d7162bcb",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Courbe historique/autre run non couverte par la validation interne 6/6",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-102",
+      "path": "reports/kaggle/raw/p26_m1_v1/output/coenergy_runs/reports/b499a247619742ab94907e258d1f851b/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 75632,
+      "resolution": "1680x630",
+      "sha256": "35111123afaecf96fb3a1754f7a83d582499ae11bc83b64197ce8fc0b52dbc94",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Courbe historique/autre run non couverte par la validation interne 6/6",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-103",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M3_GRU__HLC__distribution.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 83147,
+      "resolution": "1100x495",
+      "sha256": "54eb59ff3044643e2e1f07da428afc95f5172b16e9315fe9492a6a69501defe0",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-104",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M3_GRU__HLC__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 102381,
+      "resolution": "1540x495",
+      "sha256": "a244479f2cffea8155403705f59570544b356d461a131dacfea116d4cce72834",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-105",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M3_GRU__HLC_ext__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 106125,
+      "resolution": "1540x495",
+      "sha256": "faad396fcfc7de3eea9159b3ae4d96aff0adabb5d2dbad6c3e57cbb4a9d09221",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-106",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M3_GRU__HLC_mit__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 109281,
+      "resolution": "1540x495",
+      "sha256": "8ecc8ce41785a3db5580a48ddb72350a9f820f3384fe92ba1d8dcb5289f6296a",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-107",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M3_GRU__tau_b__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 106231,
+      "resolution": "1540x495",
+      "sha256": "6c52adaf01ca89a07bb733d96e293cfc34b5460950d7fe45ec79afb5ce7dbd1b",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-108",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M3_GRU__tau_inf__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 105993,
+      "resolution": "1540x495",
+      "sha256": "fa31d134ec5670693294f3b47cf2cf624fdc1005d9cb9e645240b42dff164d48",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-109",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M3_GRU__tau_n__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 88030,
+      "resolution": "1540x495",
+      "sha256": "f1ec7f021543a54f05e174c9eaf20553fd36550de9e8fb3a1a1d7fad6e643e75",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-110",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M4_CNNGru__HLC__distribution.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 76189,
+      "resolution": "1100x495",
+      "sha256": "c30c177c8f520a89c5578392db6035ce583c6b3b703072f709560f8ff88ee325",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-111",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M4_CNNGru__HLC__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 115811,
+      "resolution": "1540x495",
+      "sha256": "f30a7694af2c95856d986fb4a7214c37540bee8a47aeda1f7984c62f05f00d58",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-112",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M4_CNNGru__HLC_ext__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 114673,
+      "resolution": "1540x495",
+      "sha256": "f07391439b55eeeeb44e29816e6a9b0e268c2ceaa31a410c24d8c0f866615093",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-113",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M4_CNNGru__HLC_mit__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 115416,
+      "resolution": "1540x495",
+      "sha256": "04aff156b8c7d767757e85f0d63eaa96d692a2013336ff080fb2ffdd042f6554",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-114",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M4_CNNGru__tau_b__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 111175,
+      "resolution": "1540x495",
+      "sha256": "832db25173786014d9f3c805317afd25529bfba7545a0e619b26edd650bf4ee7",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-115",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M4_CNNGru__tau_inf__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 109826,
+      "resolution": "1540x495",
+      "sha256": "cfa7002be0ab763e8216174d6b2b264fb9869bffde917a85b74429d4e76f6181",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-116",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M4_CNNGru__tau_n__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 117285,
+      "resolution": "1540x495",
+      "sha256": "b43a3642d66f3a9eb5ec794028d2021fdfaebb9fa664c88f7582ae9b6490f416",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-117",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M5_LSTM__HLC__distribution.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 77120,
+      "resolution": "1100x495",
+      "sha256": "5bd02329a2110d1621f06178e1fb5c226fc155f66ef9201ec307100a16f8e583",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-118",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M5_LSTM__HLC__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 116489,
+      "resolution": "1540x495",
+      "sha256": "1d98b9238223e67f28cc39c30f1b9c1c20f21e364194c0eb929798cc647eae98",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-119",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M5_LSTM__HLC_ext__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 121309,
+      "resolution": "1540x495",
+      "sha256": "9d8f8120378ea189da8ff21dd139a454ada00fad0ee83dbb734d1125a7f4619d",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-120",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M5_LSTM__HLC_mit__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 110347,
+      "resolution": "1540x495",
+      "sha256": "3c8e7898831e5720276188a2612a777197804de8b139a42e6eb6f1cc129cd26c",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-121",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M5_LSTM__tau_b__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 122053,
+      "resolution": "1540x495",
+      "sha256": "d1ba46beb2e3d1403c0ee1e76e24985e4c06c52faab24131de432ffdca336d01",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-122",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M5_LSTM__tau_inf__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 122933,
+      "resolution": "1540x495",
+      "sha256": "e080b4d303ed4b6cf01793fbfe21b61d8369191aa4136125facbb702182c0125",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-123",
+      "path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots/M5_LSTM__tau_n__temporal_channel.png",
+      "domain": "09_explainability",
+      "format": "png",
+      "size_bytes": 109491,
+      "resolution": "1540x495",
+      "sha256": "2a831434eb3793d9dc3dc3608119b7004f69789396b116215246242b29b2a3dd",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Plot listé dans campaign_report.artifacts (p29 v2) ; SHA-256 par figure non consigné dans report_hashes",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-124",
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 73000,
+      "resolution": "1680x630",
+      "sha256": "b479877a3b83d5e59cd511be39910add72049d1aac95b6229cbca02b72a34273",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Présente dans artifact_manifest.json du run interne vérifié (training_curves.png mandatory=VERIFIED)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-125",
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/mlartifacts/381c3194a2ab4888a0fabe1de1938e45/artifacts/reports/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 73000,
+      "resolution": "1680x630",
+      "sha256": "b479877a3b83d5e59cd511be39910add72049d1aac95b6229cbca02b72a34273",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Présente dans artifact_manifest.json du run interne vérifié (training_curves.png mandatory=VERIFIED)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-126",
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 75632,
+      "resolution": "1680x630",
+      "sha256": "35111123afaecf96fb3a1754f7a83d582499ae11bc83b64197ce8fc0b52dbc94",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Présente dans artifact_manifest.json du run interne vérifié (training_curves.png mandatory=VERIFIED)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-127",
+      "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/mlartifacts/39d01d12caed4b8f98d56cd0841e1875/artifacts/reports/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 75632,
+      "resolution": "1680x630",
+      "sha256": "35111123afaecf96fb3a1754f7a83d582499ae11bc83b64197ce8fc0b52dbc94",
+      "status": "EXISTING_VALIDATED",
+      "validation": "Présente dans artifact_manifest.json du run interne vérifié (training_curves.png mandatory=VERIFIED)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-128",
+      "path": "reports/5d0dcf596daa48939b758095a3f1da72/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 80187,
+      "resolution": "1680x630",
+      "sha256": "eaef88a52043a0ae8d37756fbf591ad0516a144ce2cecc70dbf7d77123781d14",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Courbe historique/autre run non couverte par la validation interne 6/6",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-129",
+      "path": "reports/84ff412507cd4ec9836f2f520a1b647c/training_curves.png",
+      "domain": "04_training",
+      "format": "png",
+      "size_bytes": 46639,
+      "resolution": "1680x630",
+      "sha256": "f7870e371dfe9358ebce4df034645b89e5087ba383a6d31c9f666fcc60e4ea12",
+      "status": "EXISTING_UNVERIFIED",
+      "validation": "Courbe historique/autre run non couverte par la validation interne 6/6",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-130",
+      "path": "reports/finalization/assessment_figures/fig_01_m4_internal_errors.png",
+      "domain": "10_global_dashboard/synthese",
+      "format": "png",
+      "size_bytes": 35116,
+      "resolution": "1200x540",
+      "sha256": "e2cab62725c59b7398341dd9ef89f8830dfbf68d2a27e31b10263fe17a407981",
+      "status": "EXISTING_VALIDATED",
+      "validation": "SHA-256 consigné dans assessment_notebook_verification.json (14/14 contrôles PASS)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-131",
+      "path": "reports/finalization/assessment_figures/fig_02_model_mae_internal.png",
+      "domain": "10_global_dashboard/synthese",
+      "format": "png",
+      "size_bytes": 80620,
+      "resolution": "1200x600",
+      "sha256": "c641b3d27bcb1efef51aef9a9d2e5d4e33cb7af1ac22dd78eb68d2172a3e973a",
+      "status": "EXISTING_VALIDATED",
+      "validation": "SHA-256 consigné dans assessment_notebook_verification.json (14/14 contrôles PASS)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-132",
+      "path": "reports/finalization/assessment_figures/fig_03_batch_robustness.png",
+      "domain": "10_global_dashboard/synthese",
+      "format": "png",
+      "size_bytes": 36846,
+      "resolution": "1080x480",
+      "sha256": "a5e08c71ceb64f5ba28c2d128374dfc9319cf4a6fcebdda4148e946bf50da5f1",
+      "status": "EXISTING_VALIDATED",
+      "validation": "SHA-256 consigné dans assessment_notebook_verification.json (14/14 contrôles PASS)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-133",
+      "path": "reports/finalization/assessment_figures/fig_04_family_error_shares.png",
+      "domain": "10_global_dashboard/synthese",
+      "format": "png",
+      "size_bytes": 22199,
+      "resolution": "960x480",
+      "sha256": "e8181252f364239140026edb1c2fe931b8afcd279329d03e693ea451a6ff9c0c",
+      "status": "EXISTING_VALIDATED",
+      "validation": "SHA-256 consigné dans assessment_notebook_verification.json (14/14 contrôles PASS)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-134",
+      "path": "reports/finalization/assessment_figures/fig_05_feature_collinearity.png",
+      "domain": "10_global_dashboard/synthese",
+      "format": "png",
+      "size_bytes": 35239,
+      "resolution": "1080x600",
+      "sha256": "741ffee3f3e04bd0bfe948782bf81a47bac5da3d45a92ac24b1ec319633784b8",
+      "status": "EXISTING_VALIDATED",
+      "validation": "SHA-256 consigné dans assessment_notebook_verification.json (14/14 contrôles PASS)",
+      "source": "existing_archive"
+    },
+    {
+      "id": "EX-135",
+      "path": "reports/finalization/assessment_figures/fig_06_gates_status.png",
+      "domain": "10_global_dashboard/synthese",
+      "format": "png",
+      "size_bytes": 22074,
+      "resolution": "840x480",
+      "sha256": "d12d5dc26aadad17b087f7818c862d3c7611e7c196f6a3bb1f3c2e7c387eb12a",
+      "status": "EXISTING_VALIDATED",
+      "validation": "SHA-256 consigné dans assessment_notebook_verification.json (14/14 contrôles PASS)",
+      "source": "existing_archive"
+    }
+  ],
+  "counts": {
+    "total_existing": 135,
+    "by_status": {
+      "EXISTING_UNVERIFIED": 107,
+      "EXISTING_VALIDATED": 28
+    },
+    "n_directories": 33
+  },
+  "directories": {
+    "figures": {
+      "count": 6,
+      "bytes": 2109659,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 6
+      }
+    },
+    "reports/5d0dcf596daa48939b758095a3f1da72": {
+      "count": 1,
+      "bytes": 80187,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 1
+      }
+    },
+    "reports/84ff412507cd4ec9836f2f520a1b647c": {
+      "count": 1,
+      "bytes": 46639,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 1
+      }
+    },
+    "reports/a99872cca87944c090d661ce1650e31f": {
+      "count": 1,
+      "bytes": 49917,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 1
+      }
+    },
+    "reports/ac2d5593d7b344c6a21a2081424ad625": {
+      "count": 1,
+      "bytes": 80187,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 1
+      }
+    },
+    "reports/explainability/p5_real_models_m3_m4_m5_v001/plots": {
+      "count": 21,
+      "bytes": 2156875,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 21
+      }
+    },
+    "reports/final/calibration/M0": {
+      "count": 1,
+      "bytes": 153308,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 1
+      }
+    },
+    "reports/final/calibration/M1": {
+      "count": 1,
+      "bytes": 323587,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 1
+      }
+    },
+    "reports/final/calibration/M2": {
+      "count": 1,
+      "bytes": 321285,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 1
+      }
+    },
+    "reports/final/calibration/M3": {
+      "count": 1,
+      "bytes": 326305,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 1
+      }
+    },
+    "reports/final/calibration/M4": {
+      "count": 1,
+      "bytes": 322399,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 1
+      }
+    },
+    "reports/final/calibration/M5": {
+      "count": 1,
+      "bytes": 325332,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 1
+      }
+    },
+    "reports/final/figures": {
+      "count": 5,
+      "bytes": 889805,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 5
+      }
+    },
+    "reports/finalization/assessment_figures": {
+      "count": 6,
+      "bytes": 232094,
+      "statuses": {
+        "EXISTING_VALIDATED": 6
+      }
+    },
+    "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/mlartifacts/6a1a98273fd647479506680ffdc408e9/artifacts/reports": {
+      "count": 1,
+      "bytes": 70421,
+      "statuses": {
+        "EXISTING_VALIDATED": 1
+      }
+    },
+    "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/reports/6a1a98273fd647479506680ffdc408e9": {
+      "count": 1,
+      "bytes": 70421,
+      "statuses": {
+        "EXISTING_VALIDATED": 1
+      }
+    },
+    "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/mlartifacts/381c3194a2ab4888a0fabe1de1938e45/artifacts/reports": {
+      "count": 1,
+      "bytes": 73000,
+      "statuses": {
+        "EXISTING_VALIDATED": 1
+      }
+    },
+    "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45": {
+      "count": 1,
+      "bytes": 73000,
+      "statuses": {
+        "EXISTING_VALIDATED": 1
+      }
+    },
+    "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/mlartifacts/d3cb2752452940199829214975909c57/artifacts/reports": {
+      "count": 1,
+      "bytes": 70417,
+      "statuses": {
+        "EXISTING_VALIDATED": 1
+      }
+    },
+    "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/reports/d3cb2752452940199829214975909c57": {
+      "count": 1,
+      "bytes": 70417,
+      "statuses": {
+        "EXISTING_VALIDATED": 1
+      }
+    },
+    "reports/kaggle/raw/p23_mission2_m4_v001/figures": {
+      "count": 6,
+      "bytes": 762951,
+      "statuses": {
+        "EXISTING_VALIDATED": 6
+      }
+    },
+    "reports/kaggle/raw/p23_mission2_v6/output/mission2_complete_v001/figures": {
+      "count": 6,
+      "bytes": 760058,
+      "statuses": {
+        "EXISTING_VALIDATED": 6
+      }
+    },
+    "reports/kaggle/raw/p26_m1_v1/output/coenergy_runs/reports/b499a247619742ab94907e258d1f851b": {
+      "count": 1,
+      "bytes": 75632,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 1
+      }
+    },
+    "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/mlartifacts/229e22fcdfa246c2b6e0b52cab2a1cca/artifacts/reports": {
+      "count": 1,
+      "bytes": 79304,
+      "statuses": {
+        "EXISTING_VALIDATED": 1
+      }
+    },
+    "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/reports/229e22fcdfa246c2b6e0b52cab2a1cca": {
+      "count": 1,
+      "bytes": 79304,
+      "statuses": {
+        "EXISTING_VALIDATED": 1
+      }
+    },
+    "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/mlartifacts/39d01d12caed4b8f98d56cd0841e1875/artifacts/reports": {
+      "count": 1,
+      "bytes": 75632,
+      "statuses": {
+        "EXISTING_VALIDATED": 1
+      }
+    },
+    "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875": {
+      "count": 1,
+      "bytes": 75632,
+      "statuses": {
+        "EXISTING_VALIDATED": 1
+      }
+    },
+    "reports/kaggle/raw/p29_explainability_v1/output/explainability/plots": {
+      "count": 21,
+      "bytes": 2156875,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 21
+      }
+    },
+    "reports/kaggle/raw/p29_explainability_v2/output/explainability/plots": {
+      "count": 21,
+      "bytes": 2241305,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 21
+      }
+    },
+    "reports/kaggle/raw/p30_m3_seed43_v1/output/coenergy_runs/mlartifacts/43ec0e631baf488dab0b684094dc774b/artifacts/reports": {
+      "count": 1,
+      "bytes": 69370,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 1
+      }
+    },
+    "reports/kaggle/raw/p30_m3_seed43_v1/output/coenergy_runs/reports/43ec0e631baf488dab0b684094dc774b": {
+      "count": 1,
+      "bytes": 69370,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 1
+      }
+    },
+    "reports/m2_scientific_analysis/figures": {
+      "count": 15,
+      "bytes": 6067668,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 15
+      }
+    },
+    "reports/sprint2/figures": {
+      "count": 5,
+      "bytes": 297879,
+      "statuses": {
+        "EXISTING_UNVERIFIED": 5
+      }
+    }
+  },
+  "generatable_or_missing": [
+    {
+      "domain": "01_data_exploration",
+      "figure": "Histogrammes / densités / boxplots des six cibles (validation interne 1–28)",
+      "source": "validation_predictions.csv M0–M5 (140 000 lignes) + métriques internes vérifiées",
+      "status": "GENERATABLE"
+    },
+    {
+      "domain": "01_data_exploration",
+      "figure": "Statistiques descriptives et outliers par batch 1–28",
+      "source": "validation_predictions.csv / validation_residuals.csv (batch_id fourni)",
+      "status": "GENERATABLE"
+    },
+    {
+      "domain": "02_temporal_analysis",
+      "figure": "Séries indoor_temperature / indoor_U et profils PRBS",
+      "source": "dataset développement Kaggle boulbebabouchelliga/coenergy-development (1–34) ; accès Batchs local interdit en Phase A",
+      "status": "GENERATABLE"
+    },
+    {
+      "domain": "03_features",
+      "figure": "Distributions des 30 features, heatmap de corrélation, avant/après normalisation",
+      "source": "data/processed/features/features_30_v002/raw/part-batch_*.parquet (34 partitions 1–34) + normalization.json ; rapport reports/sprint2 ; contrôle de non-fuite requis",
+      "status": "GENERATABLE"
+    },
+    {
+      "domain": "04_training",
+      "figure": "Courbes train/val loss et métriques par époque M1–M5",
+      "source": "training_history.csv des 5 runs internes vérifiés (100/95 epochs) ; M0 : historique indisponible",
+      "status": "GENERATABLE"
+    },
+    {
+      "domain": "04_training",
+      "figure": "Courbe loss M0",
+      "source": "Aucun training_history.csv ni MLflow metric history par époque (M0 : 66 métriques finales step=0)",
+      "status": "MISSING_DATA"
+    },
+    {
+      "domain": "05_model_comparison",
+      "figure": "Heatmaps MAE/RMSE/R² modèles × cibles, nombre de paramètres, coût de calcul",
+      "source": "reports/final_comparison/final_comparison.json + reports/final/final_validation_report.json + model_summary/summaries",
+      "status": "GENERATABLE"
+    },
+    {
+      "domain": "06_predictions_residuals",
+      "figure": "Réel vs prédit, distributions résidus, résidus vs prédit/réel, biais, erreurs extrêmes, MAE/RMSE par batch",
+      "source": "validation_predictions.csv + validation_residuals.csv M0–M5 (140 000 lignes, batches 1–28)",
+      "status": "GENERATABLE"
+    },
+    {
+      "domain": "07_physical_consistency",
+      "figure": "Identité HLC, positivité, distribution des écarts, relations composantes/constantes",
+      "source": "validation_predictions.csv + evaluation_summary.json + final_validation_report.json",
+      "status": "GENERATABLE"
+    },
+    {
+      "domain": "08_mission2",
+      "figure": "Matrices features × erreurs, heatmaps, quintiles, Pareto, identifiabilité",
+      "source": "Mission 2 M4/M3 complète : 6 figures PNG validées par manifestes + CSV/JSON des analyses A–J",
+      "status": "EXISTING_VALIDATED"
+    },
+    {
+      "domain": "09_explainability",
+      "figure": "SHAP summary / beeswarm / dependence / importance globale (par cible et méthode)",
+      "source": "stores/ p29 v2 (1 248 fichiers .npz avec tenseurs attribution (2,240) par échantillon/cible/méthode) + reports/method_summaries ; 3 échecs shap_deep documentés",
+      "status": "GENERATABLE_WITH_WARNINGS"
+    },
+    {
+      "domain": "09_explainability",
+      "figure": "Captum Integrated Gradients / Occlusion / Feature Ablation / Permutation",
+      "source": "stores/ p29 v2 et reports/captum_report.json + plots p29 v2 (plots existants non hachés par figure)",
+      "status": "GENERATABLE_WITH_WARNINGS"
+    },
+    {
+      "domain": "09_explainability",
+      "figure": "SHAP Deep (M3/M4/M5)",
+      "source": "3 tentatives échouées : ExplanationContractError background requis pour shap_deep",
+      "status": "BLOCKED"
+    },
+    {
+      "domain": "14_optuna",
+      "figure": "Historique d’optimisation Optuna / importance des hyperparamètres",
+      "source": "Aucune étude réelle : faisabilité BLOCKED_GPU_QUOTA_AND_BUDGET, décision ABANDONED_OUT_OF_SCOPE ; dry-runs seulement",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "domain": "10_global_dashboard",
+      "figure": "Dashboard global M0–M5 (performances, complexité, physique, Mission 2, explainability, limites)",
+      "source": "résultats internes vérifiés uniquement",
+      "status": "GENERATABLE"
+    }
+  ],
+  "notes": [
+    "Les figures M0–M5 de training_curves.png des runs internes M1–M5 sont validées via artifact_manifest.json ; M0 n’a pas de courbe ni d’historique par époque.",
+    "Les figures p29 v2 existent mais ne sont pas hachées individuellement dans report_hashes ; les tenseurs .npz sont présents pour régénérer des synthèses SHAP/Captum sous réserve de validation.",
+    "Les figures reports/m2_scientific_analysis/figures proviennent d’une analyse historique sur batches 29–34 (300 000 lignes) ; elles ne doivent pas être mélangées aux résultats internes 1–28 sans avertissement de protocole.",
+    "Aucune figure de campagne finale 35–40 n’existe : campagne non exécutée et bloquée par les gates.",
+    "Aucune figure Optuna n’est disponible : aucune étude réelle exécutée."
+  ]
+}

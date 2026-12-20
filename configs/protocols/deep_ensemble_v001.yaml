@@ -1,0 +1,20 @@
+protocol_version: deep_ensemble_v001
+description: "Deep Ensemble à partir des checkpoints multi-seeds P10, validation interne 1–28 uniquement."
+dry_run: true
+split_manifest: configs/splits/internal_v001.json
+interval_quantiles: [0.05, 0.5, 0.95]
+members:
+  - id: seed42
+    predictions: reports/multiseed/gru_seed42/validation_predictions.csv
+  - id: seed43
+    predictions: reports/multiseed/gru_seed43/validation_predictions.csv
+  - id: seed44
+    predictions: reports/multiseed/gru_seed44/validation_predictions.csv
+distinction:
+  epistemic: "dispersion inter-membres (non calibrée)"
+  aleatory: "non identifiée sans modèle de résidus séparé"
+  empirical_interval: "quantiles membres, non calibrés"
+limits:
+  - "Les membres peuvent être corrélés ; coût multiplicatif."
+  - "Aucune conclusion de supériorité sans comparaison baseline contrôlée."
+  - "Batches 35–40 strictement interdits."

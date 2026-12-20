@@ -1,0 +1,1166 @@
+{
+  "schema_version": "coenergy_m4_identity_reconciliation_v1",
+  "generated_at": "2026-12-20T09:30:00+00:00",
+  "scope": "Réconciliation en lecture seule de l'identité historique du candidat M4 ; aucun accès/listage/lecture/hash/stat de Batchs/ ou batches 35–40 ; aucun entraînement, recalibrage, remplacement ou modification d'artefact historique.",
+  "source_run": {
+    "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+    "model_id": "M4",
+    "model_name": "M4_CNNGru",
+    "run_dir": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45",
+    "checkpoint_sha256_before": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+    "checkpoint_sha256_after": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+    "checkpoint_unchanged": true,
+    "epoch": 95,
+    "seed": 42,
+    "git_commit": "5c13eaaa83340767e27a3540ea0ca04d2742a0e4",
+    "git_available": false,
+    "source_tree_clean": false,
+    "git_dirty": "unknown",
+    "provenance_source": "snapshot_manifest"
+  },
+  "identity_conclusion": "M4_IDENTITY_CONFIRMED_WITH_WARNINGS",
+  "final_synthesis": "WARNING",
+  "release_status": "BLOCKED",
+  "authorization_status": "NOT_GRANTED",
+  "report_integration_status": "REPORT_INTEGRATION_BLOCKED",
+  "test_batches_accessed": false,
+  "checks": {
+    "checkpoint_sha_matches_reference": true,
+    "checkpoint_unchanged_after_load": true,
+    "architecture_class_equals_checkpoint_model_config": true,
+    "architecture_checkpoint_equals_artifact_config": true,
+    "artifact_requested_kwargs_equals_checkpoint_config": true,
+    "strict_state_dict_load_without_missing_or_unexpected_keys": true,
+    "single_stream_state_dict_prefixes": true,
+    "parameters_equal_19557": true,
+    "conv_weight_shape_32_2_5": true,
+    "gru_weight_ih_shape_192_32": true,
+    "gru_weight_hh_shape_192_64": true,
+    "hb_head_shape_2_64": true,
+    "cdt_head_shape_3_64": true,
+    "no_features_30_in_artifact_config": true,
+    "no_features_30_in_checkpoint_config": true,
+    "model_rejects_30_feature_vector": true,
+    "cnn_encoder_output_shape": true,
+    "transposed_sequence_shape": true,
+    "gru_output_shape": true,
+    "representation_shape": true,
+    "output_shapes_valid": true,
+    "deterministic_eval_repeat": true,
+    "positive_finite_outputs": true,
+    "hlc_identity_max_abs_zero": true,
+    "normalization_input_order": true,
+    "normalization_target_order": true,
+    "normalization_train_only": true,
+    "normalization_canonical_hash": true,
+    "normalization_matches_checkpoint": true,
+    "target_order_schema": true,
+    "hb_order_schema": true,
+    "cdt_order_schema": true,
+    "output_slices_schema": true,
+    "predictions_header_canonical_target_order": true,
+    "evaluation_summary_uses_canonical_target_order": true,
+    "evaluation_summary_units_match_schema": true,
+    "test_used_false": true,
+    "artifact_verification_overall_pass": true,
+    "artifact_verification_31_checks": true,
+    "predictions_physical_checks_ok": true,
+    "artifact_manifest_checkpoint_hash": true,
+    "artifact_manifest_predictions_hash": true,
+    "mlflow_run_present_and_finished": true,
+    "mlflow_architecture_config_equals_checkpoint": true,
+    "mlflow_input_layout_nct": true,
+    "mlflow_normalization_train_only": true,
+    "mlflow_parameter_count_19557": true,
+    "mlflow_hashes_match_artifacts": true,
+    "mlflow_test_used_false": true,
+    "mlflow_metrics_match_evaluation_summary": true,
+    "mlflow_best_epoch_and_loss_match": true,
+    "mlflow_logged_model_linked_to_run": true,
+    "mlflow_logged_model_architecture_matches": true,
+    "mlflow_artifacts_match_archived_hashes": true,
+    "no_hb_ext_or_hb_mit_alias_in_runtime_contract": true
+  },
+  "failures": [],
+  "n_checks": 55,
+  "n_failures": 0,
+  "facts_verified": [
+    "M4 est un flux séquentiel unique CNN1D -> transposition -> GRU -> têtes Hb/CDT, sans branches parallèles ni fusion multimodale.",
+    "Le CNN consomme les séries brutes T_int/U de forme (B,2,240) layout NCT, pas features_30_v002 ; le GRU consomme la sortie CNN transposée (B,240,32).",
+    "Le checkpoint est strictement compatible avec ThermalCNNGru : 19 557 paramètres, clés strictes sans manquante/inattendue, hash inchangé.",
+    "L'ordre canonique est HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf ; HLC_mit=Hb[:,0], HLC_ext=Hb[:,1], CDT[:,0..2]=tau_b/tau_n/tau_inf.",
+    "HLC = Hb[:,0] + Hb[:,1] ; identité vérifiée à 0.0 synthétique et 1.52587890625e-05 W/K archivé interne ; sorties positives et finies.",
+    "Le run MLflow 381c... et son modèle loggé concordent avec les configurations, hashes et métriques des artefacts archivés.",
+    "Le manifeste historique v001 est intact (SHA 337d2762...) ; une proposition v002 non activée est produite avec hashes recalculés."
+  ],
+  "hypotheses": [
+    "Kim et al. (2023) constitue une justification méthodologique générale de l'enchaînement CNN1D-GRU, pas une preuve de reproduction exacte.",
+    "La description initiale du protocole de release (features_30_v002, sorties Hb_ext avant Hb_mit) est une erreur documentaire réfutée par les artefacts historiques."
+  ],
+  "not_verifiable": [
+    "L'état exact du code source au moment de l'entraînement n'est pas archivé cryptographiquement (git_available=false, source_tree_clean=false, git_dirty=unknown).",
+    "Le checkpoint seul ne contient pas de noms textuels de colonnes ; l'ordre est établi par le contrat exécutable et les artefacts de prédiction cohérents.",
+    "Aucune reproduction d'entraînement ni évaluation sur les batches 35–40 n'est possible/autorisée dans cette mission."
+  ],
+  "warnings": [
+    "Provenance Git non cryptographiquement vérifiable : git_available=false, source_tree_clean=false, git_dirty=unknown, provenance_source=snapshot_manifest.",
+    "Écart de libellé du protocole historique : features_30_v002/dim 30 et HLC/Hb_ext/Hb_mit/... vs séries brutes (2,240) et HLC/HLC_mit/HLC_ext/... ; divergence de nommage et d'ordre, pas simple alias.",
+    "Le manifeste corrigé proposé n'est pas activé ; le manifeste historique v001 demeure inchangé avec ses conflits historiques.",
+    "Le checkpoint seul ne porte pas de noms textuels de colonnes ; l'ordre est établi par le contrat exécutable et les artefacts cohérents."
+  ],
+  "evidence_matrix": {
+    "architecture_single_stream_cnn_gru": {
+      "claim": "M4 est un flux séquentiel unique CNN1D -> transposition -> GRU -> têtes Hb(2)/CDT(3), sans branches parallèles ni fusion multimodale.",
+      "code": [
+        "src/coenergy/models/cnn_gru.py: ThermalCNNGru.forward, TemporalCNNEncoder",
+        "configs/models/m4_cnn_gru.yaml: architecture/requested_kwargs"
+      ],
+      "checkpoint": {
+        "model_config_equals_class": true,
+        "state_dict_prefixes": [
+          "cdt_head",
+          "encoder",
+          "gru",
+          "hb_head"
+        ],
+        "conv_weight_shape": [
+          32,
+          2,
+          5
+        ],
+        "gru_weight_ih_shape": [
+          192,
+          32
+        ],
+        "gru_weight_hh_shape": [
+          192,
+          64
+        ],
+        "parameters": 19557
+      },
+      "mlflow": {
+        "params_architecture_config": {
+          "activations": {
+            "cdt": "softplus",
+            "hb": "softplus"
+          },
+          "cdt_dim": 3,
+          "dropout": 0.0,
+          "dropout_placement": "after_gru_before_heads",
+          "encoder": {
+            "activation": "relu",
+            "conv_channels": [
+              32
+            ],
+            "dropout": 0.0,
+            "global_pooling_before_gru": false,
+            "input_channels": 2,
+            "kernels": [
+              5
+            ],
+            "output_channels": 32,
+            "output_length": 240,
+            "paddings": [
+              2
+            ],
+            "pool_sizes": [
+              1
+            ],
+            "sequence_length": 240
+          },
+          "gru_dropout": 0.0,
+          "hb_dim": 2,
+          "hidden_size": 64,
+          "hlc_reconstruction": "HLC = HLC_mit + HLC_ext",
+          "input_channels": 2,
+          "input_layout": "NCT",
+          "num_layers": 1,
+          "sequence_length": 240,
+          "temporal_transposition": "(B,F,T)->(B,T,F)"
+        },
+        "logged_model_matches": true
+      },
+      "artifacts": {
+        "config_yaml_sha256": "8765ac790624e7df8a72fe2f8f2173b7e89cebc2d1dc2400edb6530905a5d71c",
+        "model_summary_sha256": "69fc8745ca58979451287caa721449583cdc8f81705c69792fe364852291c4c8",
+        "model_summary": [
+          "M4 — M4_CNNGru",
+          "",
+          "ThermalCNNGru(",
+          "  (encoder): TemporalCNNEncoder(",
+          "    (blocks): ModuleList(",
+          "      (0): Sequential(",
+          "        (0): Conv1d(2, 32, kernel_size=(5,), stride=(1,), padding=(2,))",
+          "        (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)",
+          "        (2): ReLU()",
+          "      )",
+          "    )",
+          "  )",
+          "  (gru): GRU(32, 64, batch_first=True)",
+          "  (dropout_layer): Identity()",
+          "  (hb_head): Linear(in_features=64, out_features=2, bias=True)",
+          "  (cdt_head): Linear(in_features=64, out_features=3, bias=True)",
+          ")",
+          ""
+        ]
+      },
+      "tests": [
+        "tests/test_cnn_gru_model.py",
+        "tests/test_architecture_contracts.py"
+      ],
+      "status": "PASS"
+    },
+    "inputs_raw_series_not_features_30": {
+      "claim": "M4 consomme les séries brutes T_int/U (B,2,240), layout NCT, normalisées train-only ; il ne consomme pas features_30_v002.",
+      "code": [
+        "src/coenergy/data/schema.py: INPUT_LABELS=['T_int','U']",
+        "src/coenergy/data/series_dataset.py: extract_batch_arrays (indoor_temperature/U -> canaux 0/1)",
+        "src/coenergy/models/cnn_gru.py: forward exige (B,2,240) et rejette (N,30)"
+      ],
+      "checkpoint": {
+        "rejects_30_feature_vector": true,
+        "cnn_output_shape": [
+          4,
+          32,
+          240
+        ],
+        "transposed_shape": [
+          4,
+          240,
+          32
+        ],
+        "normalization_equals_checkpoint": true
+      },
+      "mlflow": {
+        "input_layout_param": "NCT",
+        "input_layout_tag": "NCT",
+        "normalization_fit_on_param": "train_only",
+        "normalizer_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28"
+      },
+      "artifacts": {
+        "normalization_file_sha256": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029",
+        "normalization_canonical_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+        "normalization_inputs": {
+          "T_int": {
+            "mean": 5.761161783294118,
+            "std": 1.2773280744987094
+          },
+          "U": {
+            "mean": 4957.695289721298,
+            "std": 2503.9327711164333
+          }
+        },
+        "fit_on": "train_only",
+        "batch_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "n_rows_fit": 1260000
+      },
+      "tests": [
+        "tests/test_schema.py",
+        "tests/test_series_dataset.py",
+        "tests/test_cnn_gru_model.py"
+      ],
+      "status": "PASS"
+    },
+    "canonical_output_order_and_mapping": {
+      "claim": "Ordre canonique HLC, HLC_mit, HLC_ext, tau_b, tau_n, tau_inf ; HLC_mit=Hb[:,0], HLC_ext=Hb[:,1], CDT[:,0..2]=tau_b/tau_n/tau_inf.",
+      "code": [
+        "src/coenergy/data/schema.py: HB_LABELS, IDX_HLC_MIT=0, IDX_HLC_EXT=1, OUTPUT_SLICES",
+        "src/coenergy/data/series_dataset.py: hb[:,0]->HLC_mit, hb[:,1]->HLC_ext",
+        "src/coenergy/training/loop.py: targets empilés [HLC_mit,HLC_ext], _target_output via OUTPUT_SLICES",
+        "src/coenergy/models/cnn_gru.py: hlc = hb.sum(dim=1, keepdim=True)"
+      ],
+      "checkpoint": {
+        "hb_head_shape": [
+          2,
+          64
+        ],
+        "cdt_head_shape": [
+          3,
+          64
+        ],
+        "hlc_identity_max_abs_synthetic": 0.0,
+        "positive_finite": true,
+        "deterministic_eval_repeat": true
+      },
+      "mlflow": {
+        "target_metric_keys_canonical": [
+          "val_mae_HLC",
+          "val_mae_HLC_ext",
+          "val_mae_HLC_mit",
+          "val_mae_tau_b",
+          "val_mae_tau_inf",
+          "val_mae_tau_n"
+        ],
+        "hb_alias_present_in_mlflow_text": false
+      },
+      "artifacts": {
+        "predictions_header": "batch_id,row,true_HLC,pred_HLC,true_HLC_mit,pred_HLC_mit,true_HLC_ext,pred_HLC_ext,true_tau_b,pred_tau_b,true_tau_n,pred_tau_n,true_tau_inf,pred_tau_inf",
+        "evaluation_summary_per_target_order": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "hlc_identity_archived_internal_max_abs": 1.52587890625e-05,
+        "hlc_identity_true_max_abs": 2.2889000035775098e-05,
+        "positivity_fraction_pct": {
+          "HLC": 100.0,
+          "HLC_mit": 100.0,
+          "HLC_ext": 100.0,
+          "tau_b": 100.0,
+          "tau_n": 100.0,
+          "tau_inf": 100.0
+        },
+        "metrics_recomputed_match": true
+      },
+      "tests": [
+        "tests/test_schema.py",
+        "tests/test_series_dataset.py",
+        "tests/test_training_loop.py",
+        "tests/test_cnn_gru_model.py"
+      ],
+      "status": "PASS"
+    },
+    "mlflow_run_and_logged_model": {
+      "claim": "Le run MLflow 381c... est FINISHED, lié à un modèle loggé, et ses paramètres/tags/métriques/artefacts concordent avec les artefacts archivés.",
+      "code": [
+        "src/coenergy/tracking.py",
+        "scripts/train_series.py"
+      ],
+      "checkpoint": {
+        "checkpoint_sha256_mlflow_param": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+        "checkpoint_sha256_archive": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+        "mlflow_checkpoint_artifact_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72"
+      },
+      "mlflow": {
+        "run_uuid": "381c3194a2ab4888a0fabe1de1938e45",
+        "status": "FINISHED",
+        "name": "M4_CNNGru_internal_v001_seed42",
+        "artifact_uri": "file:///kaggle/working/coenergy_runs/mlartifacts/381c3194a2ab4888a0fabe1de1938e45/artifacts",
+        "n_params": 63,
+        "n_tags": 46,
+        "n_latest_metrics": 108,
+        "logged_models": [
+          {
+            "model_id": "m-bf07d4d865d9499585f1d16c7c539285",
+            "name": "model",
+            "source_run_id": "381c3194a2ab4888a0fabe1de1938e45",
+            "artifact_location": "file:///kaggle/working/coenergy_runs/mlartifacts/models/m-bf07d4d865d9499585f1d16c7c539285/artifacts",
+            "n_logged_model_params": 63
+          }
+        ],
+        "model_output_inputs": [
+          {
+            "source_type": "RUN_OUTPUT",
+            "source_id": "381c3194a2ab4888a0fabe1de1938e45",
+            "destination_type": "MODEL_OUTPUT",
+            "destination_id": "m-bf07d4d865d9499585f1d16c7c539285",
+            "step": 0
+          }
+        ],
+        "best_epoch": 95.0,
+        "best_val_loss": 0.7505161259446825,
+        "val_hlc_residual_max_abs": 1.52587890625e-05,
+        "artifact_hashes": {
+          "checkpoint/best_model.pt": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+          "reports/validation_predictions.csv": "72c73add27e020b9c03070ccc4f361b5b204b90f5034cb051f6aa6bdb65ff37b",
+          "reports/config.yaml": "8765ac790624e7df8a72fe2f8f2173b7e89cebc2d1dc2400edb6530905a5d71c",
+          "reports/normalization.json": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029"
+        }
+      },
+      "artifacts": {
+        "evaluation_summary_sha256": "4b15a30a40e5fff66fc35eb94875f5da12c363b10a706c8c3f5f31e2998258b0",
+        "artifact_manifest_sha256": "da823766a63cf568f18b84fc8f1762248423bf90617b52c783ea628b05ea38b9",
+        "lineage_sha256": "929582984c88698e8256c03273832820211b5736026fbffeb4758901f8a452b3",
+        "predictions_sha256": "72c73add27e020b9c03070ccc4f361b5b204b90f5034cb051f6aa6bdb65ff37b"
+      },
+      "tests": [
+        "tests/test_tracking_sqlite.py",
+        "tests/test_tracking_smoke.py"
+      ],
+      "status": "PASS"
+    },
+    "checkpoint_strict_compatibility": {
+      "claim": "Le checkpoint est strictement compatible avec ThermalCNNGru : config identique, chargement strict sans clés manquantes/inattendues, 19 557 paramètres, sorties conformes, hash inchangé.",
+      "code": [
+        "src/coenergy/models/cnn_gru.py",
+        "src/coenergy/training/checkpoint.py"
+      ],
+      "checkpoint": {
+        "strict_load_ok": true,
+        "missing_keys": [],
+        "unexpected_keys": [],
+        "architecture_equal": true,
+        "artifact_architecture_equal": true,
+        "parameters": 19557,
+        "epoch": 95,
+        "seed": 42,
+        "sha256_before": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+        "sha256_after": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+        "unchanged": true
+      },
+      "mlflow": {
+        "n_parameters": "19557",
+        "architecture_config_match": true
+      },
+      "artifacts": {
+        "config_yaml_sha256": "8765ac790624e7df8a72fe2f8f2173b7e89cebc2d1dc2400edb6530905a5d71c",
+        "artifact_manifest_checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72"
+      },
+      "tests": [
+        "tests/test_cnn_gru_model.py",
+        "tests/test_series_experiment.py"
+      ],
+      "status": "PASS"
+    },
+    "provenance_traceability": {
+      "claim": "La provenance est déclarée (commit, branche, parent, snapshot_manifest) mais non prouvée cryptographiquement.",
+      "code": [
+        "src/coenergy/lineage.py",
+        "src/coenergy/training/artifacts.py"
+      ],
+      "checkpoint": {
+        "checkpoint_metadata_keys": [
+          "best_val_loss",
+          "config",
+          "epoch",
+          "feature_normalization",
+          "git_commit",
+          "model_config",
+          "model_state_dict",
+          "normalization",
+          "optimizer_state_dict",
+          "resume_state",
+          "scheduler_state_dict",
+          "seed"
+        ]
+      },
+      "mlflow": {
+        "git_commit": "5c13eaaa83340767e27a3540ea0ca04d2742a0e4",
+        "git_branch": "experiment/m2-cnn1d-kaggle",
+        "git_parent_commit": "e4ceda7cf641354eaa72b556666470719a0e36f4",
+        "git_available": "False",
+        "source_tree_clean": "False",
+        "git_dirty": "unknown",
+        "provenance_source": "snapshot_manifest"
+      },
+      "artifacts": {
+        "lineage": {
+          "commit": "5c13eaaa83340767e27a3540ea0ca04d2742a0e4",
+          "parent_commit": "e4ceda7cf641354eaa72b556666470719a0e36f4",
+          "branch": "experiment/m2-cnn1d-kaggle",
+          "provenance_source": "snapshot_manifest",
+          "git_available": false,
+          "git_history_included": false,
+          "parent_verification": "declared_in_manifest",
+          "source_tree_clean": false,
+          "dirty": null,
+          "n_dirty_files": null,
+          "dirty_files": [],
+          "diff_sha256": null,
+          "diff_chars": 0,
+          "diff_lines": 0
+        }
+      },
+      "tests": [],
+      "status": "WARNING"
+    }
+  },
+  "output_order_report": {
+    "canonical_target_order": [
+      "HLC",
+      "HLC_mit",
+      "HLC_ext",
+      "tau_b",
+      "tau_n",
+      "tau_inf"
+    ],
+    "hb_order": [
+      "HLC_mit",
+      "HLC_ext"
+    ],
+    "cdt_order": [
+      "tau_b",
+      "tau_n",
+      "tau_inf"
+    ],
+    "indices": {
+      "HLC_mit": 0,
+      "HLC_ext": 1,
+      "Hb_source": "mapping via OUTPUT_SLICES"
+    },
+    "output_slices": {
+      "HLC": [
+        "HLC",
+        null
+      ],
+      "HLC_mit": [
+        "Hb",
+        0
+      ],
+      "HLC_ext": [
+        "Hb",
+        1
+      ],
+      "tau_b": [
+        "CDT",
+        0
+      ],
+      "tau_n": [
+        "CDT",
+        1
+      ],
+      "tau_inf": [
+        "CDT",
+        2
+      ]
+    },
+    "tensor_shapes_synthetic_batch4": {
+      "HLC": [
+        4,
+        1
+      ],
+      "Hb": [
+        4,
+        2
+      ],
+      "CDT": [
+        4,
+        3
+      ]
+    },
+    "proof_layers": {
+      "schema": {
+        "status": "PASS",
+        "evidence": [
+          "HB_LABELS=['HLC_mit','HLC_ext']",
+          "IDX_HLC_MIT=0, IDX_HLC_EXT=1",
+          "OUTPUT_SLICES: HLC_mit->('Hb',0), HLC_ext->('Hb',1), tau_b/n/inf->('CDT',0/1/2)",
+          "TARGET_LABELS=['HLC','HLC_mit','HLC_ext','tau_b','tau_n','tau_inf']"
+        ]
+      },
+      "dataset_and_training": {
+        "status": "PASS",
+        "evidence": [
+          "series_dataset.extract_batch_arrays: hb[:,0]->HLC_mit, hb[:,1]->HLC_ext",
+          "loop.py: hb_true_std=stack([HLC_mit,HLC_ext]); _target_output via OUTPUT_SLICES",
+          "cnn_gru.forward: hlc=hb.sum(dim=1, keepdim=True)"
+        ]
+      },
+      "checkpoint": {
+        "status": "PASS",
+        "evidence": [
+          "hb_head.weight shape (2,64)",
+          "cdt_head.weight shape (3,64)",
+          "HLC identity synthetic max abs 0.0",
+          "archived internal predictions identity max abs 1.52587890625e-05 W/K"
+        ]
+      },
+      "artifacts": {
+        "status": "PASS",
+        "evidence": [
+          "validation_predictions.csv header true/pred HLC,HLC_mit,HLC_ext,tau_b,tau_n,tau_inf",
+          "evaluation_summary.json per_target order equals TARGET_LABELS",
+          "metrics recomputed from CSV match evaluation_summary within 1e-12"
+        ]
+      },
+      "mlflow": {
+        "status": "PASS",
+        "evidence": [
+          "params architecture_config input_layout=NCT, hb_dim=2, cdt_dim=3",
+          "metrics keys val_mae_HLC,HLC_mit,HLC_ext,tau_b,tau_n,tau_inf",
+          "no Hb_ext/Hb_mit occurrence in MLflow params/tags/metrics"
+        ]
+      },
+      "tests": {
+        "status": "PASS",
+        "evidence": [
+          "tests/test_schema.py",
+          "tests/test_series_dataset.py",
+          "tests/test_training_loop.py",
+          "tests/test_cnn_gru_model.py"
+        ]
+      }
+    },
+    "alias_inventory": {
+      "runtime_contract_alias_occurrences": 0,
+      "repo_code_and_config_hits": [
+        {
+          "path": "src/coenergy/evaluation/release_m4.py",
+          "line": 72,
+          "text": "\"outputs\": [\"HLC\", \"Hb_ext\", \"Hb_mit\", \"tau_b\", \"tau_n\", \"tau_inf\"],"
+        },
+        {
+          "path": "src/coenergy/evaluation/release_m4.py",
+          "line": 145,
+          "text": "\"prompt\": [\"HLC\", \"Hb_ext\", \"Hb_mit\", \"tau_b\", \"tau_n\", \"tau_inf\"],"
+        },
+        {
+          "path": "configs/releases/coenergy_m4_release_v001.json",
+          "line": 140,
+          "text": "\"Hb_ext\","
+        },
+        {
+          "path": "configs/releases/coenergy_m4_release_v001.json",
+          "line": 141,
+          "text": "\"Hb_mit\","
+        },
+        {
+          "path": "configs/releases/coenergy_m4_release_v001.json",
+          "line": 159,
+          "text": "\"Hb_ext\","
+        },
+        {
+          "path": "configs/releases/coenergy_m4_release_v001.json",
+          "line": 160,
+          "text": "\"Hb_mit\","
+        },
+        {
+          "path": "configs/releases/coenergy_m4_release_v001.json",
+          "line": 514,
+          "text": "\"CANDIDATE_OUTPUT_ORDER_MISMATCH: ordre demandé HLC/Hb_ext/Hb_mit/tau_b/tau_n/tau_inf vs contrat réel HLC/HLC_mit/HLC_ext/tau_b/tau_n/tau_inf.\","
+        },
+        {
+          "path": "scripts/verify_m4_architecture.py",
+          "line": 407,
+          "text": "\"La description initiale du prompt de release (features_30_v002, sorties Hb_ext avant Hb_mit) est une hypothèse de départ réfutée par les artefacts historiques.\","
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 149,
+          "text": "\"\"\"Repère les libellés Hb_ext/Hb_mit dans le code exécutable et les configs.\"\"\""
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 151,
+          "text": "aliases = (\"Hb_ext\", \"Hb_mit\", \"hb_ext\", \"hb_mit\")"
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 456,
+          "text": "\"no_hb_ext_or_hb_mit_alias_in_runtime_contract\": ("
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 457,
+          "text": "\"Hb_ext\" not in artifact_texts"
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 458,
+          "text": "and \"Hb_mit\" not in artifact_texts"
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 459,
+          "text": "and \"Hb_ext\" not in mlflow_text"
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 460,
+          "text": "and \"Hb_mit\" not in mlflow_text"
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 461,
+          "text": "and \"Hb_ext\" not in prediction_header"
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 462,
+          "text": "and \"Hb_mit\" not in prediction_header"
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 548,
+          "text": "\"et un ordre HLC/Hb_ext/Hb_mit/... alors que l'artefact réel utilise les \""
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 570,
+          "text": "\"Hb_ext\","
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 571,
+          "text": "\"Hb_mit\","
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 774,
+          "text": "\"Hb_ext\" in mlflow_text or \"Hb_mit\" in mlflow_text"
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 994,
+          "text": "\"no Hb_ext/Hb_mit occurrence in MLflow params/tags/metrics\","
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 1011,
+          "text": "\"Les libellés Hb_ext/Hb_mit n'apparaissent dans le code/config exécutable \""
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 1016,
+          "text": "\"tests/phase2_helpers.py utilise des variables locales hb_mit/hb_ext \""
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 1023,
+          "text": "\"Hb_ext\","
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 1024,
+          "text": "\"Hb_mit\","
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 1034,
+          "text": "\"Le protocole emploie Hb_ext puis Hb_mit, alors que le contrat exécutable \""
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 1106,
+          "text": "\"HLC/Hb_ext/Hb_mit/... vs séries brutes (2,240) et HLC/HLC_mit/HLC_ext/... ; \""
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 1164,
+          "text": "\"La description initiale du protocole de release (features_30_v002, sorties Hb_ext avant Hb_mit) est une erreur documentaire réfutée par les artefacts historiques.\","
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 1285,
+          "text": "\"Hb_ext\" not in mlflow_text and \"Hb_mit\" not in mlflow_text"
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 1376,
+          "text": "2. la description initiale du protocole de release (`features_30_v002`, dimension 30, sorties `HLC/Hb_ext/Hb_mit/...`) est une **erreur de libellé documentaire** par rapport à l'artefact réel (séries brutes `(2, 240)`, sorties `HLC/HLC_mit/HLC_ext/...`, avec divergence de nommage **et** d'ordre `ext/mit`). Cet écart n'est pas un simple alias ; il est tracé et corrigé uniquement dans une proposition de manifeste **non activée**."
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 1415,
+          "text": "- Aucune occurrence de `Hb_ext`/`Hb_mit` dans les paramètres, tags, métriques MLflow ni dans les artefacts contractuels."
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 1444,
+          "text": "- MLflow : métriques par cible canoniques ; aucun alias `Hb_ext`/`Hb_mit`."
+        },
+        {
+          "path": "scripts/verify_m4_identity_reconciliation.py",
+          "line": 1445,
+          "text": "- **Divergence de protocole** : le prompt historique utilise `HLC/Hb_ext/Hb_mit/...` ; le contrat réel utilise `HLC/HLC_mit/HLC_ext/...`. Il s'agit d'une divergence de **nommage et d'ordre** (`ext`/`mit` inversés), pas d'un simple alias. L'inventaire code/config montre que `Hb_ext`/`Hb_mit` n'apparaissent que dans la définition du prompt à auditer (`release_m4.PROMPT_CANDIDATE_DEFINITION`) et un commentaire de vérification ; le contrat exécutable, les artefacts et MLflow n'utilisent que `HLC_mit` puis `HLC_ext`."
+        },
+        {
+          "path": "tests/phase2_helpers.py",
+          "line": 109,
+          "text": "hb_mit = torch.tensor([4.0 + 0.1 * index for index in range(n)], dtype=torch.float32)"
+        },
+        {
+          "path": "tests/phase2_helpers.py",
+          "line": 110,
+          "text": "hb_ext = self.HLC - hb_mit"
+        },
+        {
+          "path": "tests/phase2_helpers.py",
+          "line": 111,
+          "text": "self.Hb = torch.stack([hb_mit, hb_ext], dim=1)"
+        }
+      ],
+      "interpretation": "Les libellés Hb_ext/Hb_mit n'apparaissent dans le code/config exécutable que comme définition/description du protocole de release à auditer (release_m4.PROMPT_CANDIDATE_DEFINITION) et commentaire de vérification ; les constantes du schéma, le dataset, la boucle d'entraînement, les artefacts et MLflow utilisent exclusivement HLC_mit puis HLC_ext. tests/phase2_helpers.py utilise des variables locales hb_mit/hb_ext mais les affecte à Hb[:,0]/Hb[:,1], donc HLC_mit/HLC_ext."
+    },
+    "protocol_divergence": {
+      "protocol_prompt_outputs": [
+        "HLC",
+        "Hb_ext",
+        "Hb_mit",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "artifact_outputs": [
+        "HLC",
+        "HLC_mit",
+        "HLC_ext",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "naming_differs": true,
+      "order_differs": true,
+      "simple_alias": false,
+      "explanation": "Le protocole emploie Hb_ext puis Hb_mit, alors que le contrat exécutable emploie HLC_mit puis HLC_ext : divergence de nommage ET d'ordre (ext/mit inversés). L'artefact réel est HLC_mit=Hb[:,0] puis HLC_ext=Hb[:,1].",
+      "resolution": "Divergence documentée comme erreur de libellé du protocole historique ; corrigée uniquement dans la proposition de manifeste v002 NON ACTIVÉE. Le manifeste historique v001 et les artefacts restent inchangés."
+    },
+    "conclusion": "Ordre des six sorties démontré de façon convergente par le schéma, le dataset, la boucle d'entraînement, le checkpoint, les artefacts, MLflow et les tests : HLC = HLC_mit + HLC_ext, HLC_mit = Hb[:,0], HLC_ext = Hb[:,1], CDT[:,0..2] = tau_b/tau_n/tau_inf.",
+    "status": "PASS_WITH_WARNINGS"
+  },
+  "checkpoint_compatibility_report": {
+    "status": "COMPATIBLE_STRICT",
+    "checks": {
+      "architecture_class_equals_checkpoint_model_config": true,
+      "architecture_checkpoint_equals_artifact_config": true,
+      "artifact_requested_kwargs_equals_checkpoint_config": true,
+      "strict_state_dict_load_without_missing_or_unexpected_keys": true,
+      "parameters_equal_19557": true,
+      "single_stream_state_dict_prefixes": true,
+      "model_rejects_30_feature_vector": true,
+      "output_shapes_valid": true,
+      "deterministic_eval_repeat": true,
+      "positive_finite_outputs": true,
+      "hlc_identity_max_abs_zero": true,
+      "checkpoint_sha_matches_reference": true,
+      "checkpoint_unchanged_after_load": true
+    },
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "parameters": 19557,
+    "state_dict_shapes": {
+      "encoder.blocks.0.0.weight": [
+        32,
+        2,
+        5
+      ],
+      "encoder.blocks.0.0.bias": [
+        32
+      ],
+      "encoder.blocks.0.1.weight": [
+        32
+      ],
+      "encoder.blocks.0.1.bias": [
+        32
+      ],
+      "encoder.blocks.0.1.running_mean": [
+        32
+      ],
+      "encoder.blocks.0.1.running_var": [
+        32
+      ],
+      "encoder.blocks.0.1.num_batches_tracked": [],
+      "gru.weight_ih_l0": [
+        192,
+        32
+      ],
+      "gru.weight_hh_l0": [
+        192,
+        64
+      ],
+      "gru.bias_ih_l0": [
+        192
+      ],
+      "gru.bias_hh_l0": [
+        192
+      ],
+      "hb_head.weight": [
+        2,
+        64
+      ],
+      "hb_head.bias": [
+        2
+      ],
+      "cdt_head.weight": [
+        3,
+        64
+      ],
+      "cdt_head.bias": [
+        3
+      ]
+    },
+    "checkpoint_model_config": {
+      "input_layout": "NCT",
+      "input_channels": 2,
+      "sequence_length": 240,
+      "encoder": {
+        "input_channels": 2,
+        "sequence_length": 240,
+        "conv_channels": [
+          32
+        ],
+        "kernels": [
+          5
+        ],
+        "paddings": [
+          2
+        ],
+        "pool_sizes": [
+          1
+        ],
+        "activation": "relu",
+        "dropout": 0.0,
+        "output_channels": 32,
+        "output_length": 240,
+        "global_pooling_before_gru": false
+      },
+      "temporal_transposition": "(B,F,T)->(B,T,F)",
+      "hidden_size": 64,
+      "num_layers": 1,
+      "dropout": 0.0,
+      "dropout_placement": "after_gru_before_heads",
+      "gru_dropout": 0.0,
+      "hb_dim": 2,
+      "cdt_dim": 3,
+      "activations": {
+        "hb": "softplus",
+        "cdt": "softplus"
+      },
+      "hlc_reconstruction": "HLC = HLC_mit + HLC_ext"
+    },
+    "checkpoint_sha256_before": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+    "checkpoint_sha256_after": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+    "conclusion": "Compatibilité stricte confirmée sans modification du checkpoint ; aucune clé manquante ou inattendue, configuration et sorties conformes."
+  },
+  "mlflow_evidence": {
+    "database": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/mlflow.db",
+    "read_only_mode": "sqlite URI mode=ro",
+    "run": {
+      "run_uuid": "381c3194a2ab4888a0fabe1de1938e45",
+      "name": "M4_CNNGru_internal_v001_seed42",
+      "status": "FINISHED",
+      "start_time": 1797615204390,
+      "end_time": 1797625896263,
+      "artifact_uri": "file:///kaggle/working/coenergy_runs/mlartifacts/381c3194a2ab4888a0fabe1de1938e45/artifacts",
+      "experiment_id": 1,
+      "lifecycle_stage": "active"
+    },
+    "selected_params": {
+      "architecture_config": "{\"activations\": {\"cdt\": \"softplus\", \"hb\": \"softplus\"}, \"cdt_dim\": 3, \"dropout\": 0.0, \"dropout_placement\": \"after_gru_before_heads\", \"encoder\": {\"activation\": \"relu\", \"conv_channels\": [32], \"dropout\": 0.0, \"global_pooling_before_gru\": false, \"input_channels\": 2, \"kernels\": [5], \"output_channels\": 32, \"output_length\": 240, \"paddings\": [2], \"pool_sizes\": [1], \"sequence_length\": 240}, \"gru_dropout\": 0.0, \"hb_dim\": 2, \"hidden_size\": 64, \"hlc_reconstruction\": \"HLC = HLC_mit + HLC_ext\", \"input_channels\": 2, \"input_layout\": \"NCT\", \"num_layers\": 1, \"sequence_length\": 240, \"temporal_transposition\": \"(B,F,T)->(B,T,F)\"}",
+      "input_layout": "NCT",
+      "normalization_fit_on": "train_only",
+      "normalizer_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+      "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+      "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "n_parameters": "19557",
+      "seed": "42",
+      "test_used": "false",
+      "dataset_hash": "577b8fa13e9610a11b148447fb1e9eb4f85746ba21dde7daaea374ff0941c917",
+      "model_id": "M4",
+      "model_key": "cnn_gru",
+      "git_commit": "5c13eaaa83340767e27a3540ea0ca04d2742a0e4",
+      "git_available": "False",
+      "source_tree_clean": "False",
+      "git_dirty": "unknown"
+    },
+    "selected_tags": {
+      "model_id": "M4",
+      "model_name": "M4_CNNGru",
+      "model_key": null,
+      "input_layout": "NCT",
+      "normalization": "train_only",
+      "split": "internal_validation_1_28",
+      "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+      "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "normalizer_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+      "test_used": "false",
+      "seed": "42"
+    },
+    "selected_metrics": {
+      "best_epoch": 95.0,
+      "best_val_loss": 0.7505161259446825,
+      "n_parameters": 19557.0,
+      "val_mae_HLC": 20.868941047286988,
+      "val_mae_HLC_mit": 19.529591044889177,
+      "val_mae_HLC_ext": 7.062870903532845,
+      "val_mae_tau_b": 17.000866267558507,
+      "val_mae_tau_n": 4.768963221890586,
+      "val_mae_tau_inf": 15.784036886950902,
+      "val_hlc_residual_max_abs": 1.52587890625e-05,
+      "val_pct_positive_HLC": 100.0,
+      "val_pct_positive_HLC_mit": 100.0,
+      "val_pct_positive_HLC_ext": 100.0
+    },
+    "counts": {
+      "params": 63,
+      "tags": 46,
+      "latest_metrics": 108,
+      "logged_models": 1,
+      "logged_model_params": 63,
+      "model_output_inputs": 1
+    },
+    "logged_models": [
+      {
+        "model_id": "m-bf07d4d865d9499585f1d16c7c539285",
+        "name": "model",
+        "source_run_id": "381c3194a2ab4888a0fabe1de1938e45",
+        "artifact_location": "file:///kaggle/working/coenergy_runs/mlartifacts/models/m-bf07d4d865d9499585f1d16c7c539285/artifacts",
+        "n_params": 63
+      }
+    ],
+    "model_output_inputs": [
+      {
+        "source_type": "RUN_OUTPUT",
+        "source_id": "381c3194a2ab4888a0fabe1de1938e45",
+        "destination_type": "MODEL_OUTPUT",
+        "destination_id": "m-bf07d4d865d9499585f1d16c7c539285",
+        "step": 0
+      }
+    ],
+    "artifact_hashes": {
+      "checkpoint/best_model.pt": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "reports/validation_predictions.csv": "72c73add27e020b9c03070ccc4f361b5b204b90f5034cb051f6aa6bdb65ff37b",
+      "reports/config.yaml": "8765ac790624e7df8a72fe2f8f2173b7e89cebc2d1dc2400edb6530905a5d71c",
+      "reports/normalization.json": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029"
+    },
+    "consistency_checks": {
+      "architecture_config_match": true,
+      "hashes_match_artifacts": true,
+      "metrics_match_archived": true,
+      "logged_model_architecture_match": true,
+      "artifacts_match_archived_hashes": true,
+      "no_hb_alias_in_mlflow": true
+    }
+  },
+  "artifact_verification": {
+    "overall_status": "PASS",
+    "n_checks": 31,
+    "n_failures": 0,
+    "recomputation_max_abs_metric_delta": 1.5063505998114124e-12,
+    "physical_checks": {
+      "rows": 140000,
+      "batches": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "duplicates": 0,
+      "non_finite": 0,
+      "positivity_fraction_pct": {
+        "HLC": 100.0,
+        "HLC_mit": 100.0,
+        "HLC_ext": 100.0,
+        "tau_b": 100.0,
+        "tau_n": 100.0,
+        "tau_inf": 100.0
+      },
+      "positivity_ok": true,
+      "hlc_identity_max_abs": 1.526000005469541e-05,
+      "true_hlc_identity_max_abs": 2.2889000035775098e-05,
+      "hlc_identity_ok": true
+    },
+    "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+    "predictions_sha256": "72c73add27e020b9c03070ccc4f361b5b204b90f5034cb051f6aa6bdb65ff37b",
+    "normalization_canonical_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+    "normalization_file_sha256": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029"
+  },
+  "manifest_proposal": {
+    "path": "configs/releases/coenergy_m4_release_v002_proposed.json",
+    "sha256": "a55bf639fa59ad6242e53716f5ce9f9264bf94fb3508eb0f8088d38a53a86923",
+    "release_id": "coenergy_m4_release_v002_proposed",
+    "manifest_status": "PROPOSED_NOT_ACTIVATED",
+    "activation_performed": false,
+    "activation_requires_human_approval": true,
+    "historical_manifest_path": "configs/releases/coenergy_m4_release_v001.json",
+    "historical_manifest_sha256": "337d276217a18f9d399f0b8e3dcf54292a295a6cafe4d086b4febe23aa051894",
+    "historical_manifest_unchanged": true,
+    "artifact_hashes_recomputed": {
+      "best_model.pt": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "validation_predictions.csv": "72c73add27e020b9c03070ccc4f361b5b204b90f5034cb051f6aa6bdb65ff37b",
+      "normalization.json": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029",
+      "config.yaml": "8765ac790624e7df8a72fe2f8f2173b7e89cebc2d1dc2400edb6530905a5d71c",
+      "evaluation_summary.json": "4b15a30a40e5fff66fc35eb94875f5da12c363b10a706c8c3f5f31e2998258b0",
+      "metrics.json": "276b354d334e913280808988f6439330c08ecc4b83e006bc659944d29c6ebb54",
+      "artifact_manifest.json": "da823766a63cf568f18b84fc8f1762248423bf90617b52c783ea628b05ea38b9",
+      "split_manifest.json": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6"
+    },
+    "code_hashes_recomputed": {
+      "src/coenergy/evaluation/release_m4.py": "ea8ec457cd999788733d3e88140fe78d055b2cfd391360304e1bae9cdd057667",
+      "src/coenergy/models/cnn_gru.py": "2c204b08d997f073af5c3c10e33c092177281282dbdb293be750a8b8fdecddeb",
+      "src/coenergy/models/base.py": "189555776202638ac19afca499df0f6a5b88898d9fc0c4abbbfc88c6355d5ed8",
+      "src/coenergy/data/schema.py": "9b5ebecb68d38719367340a9e3b6628f8e4970693e5f8c7986a2545c25b4dcc1",
+      "src/coenergy/data/series_normalization.py": "0ac9347897a3a2becd8b0756755c48250a179dad593f6daf926f4f7dceab2930",
+      "src/coenergy/evaluation/final_test_guard.py": "5f53c714bf7794b9fc20c5e78bcfe51bc46035a5e853edfefa7e7fad8c498b8a",
+      "src/coenergy/evaluation/final_comparison.py": "83b8d17784e54562596da5eb9d0ab448efd2b3d7bf92d7ffbb80361065994893",
+      "src/coenergy/evaluation/metrics.py": "c46e46a9e50318becd9449a89e92052308c2420ef27758e8874d49402a6e587f",
+      "src/coenergy/evaluation/mission2_complete.py": "dc244a831216401be62ccdfe0a366d977a29980191f46fd02ddf83947ace9f66",
+      "src/coenergy/evaluation/mission2_models.py": "f630fb2d7bfb48fce6ffa61ff282544518283dd9202133f7b1959c43d9c5158b",
+      "scripts/execute_notebook.py": "4d3752705d4706a11377066f019fd60f94262281ac1740fbe8b903d486d8d3eb",
+      "scripts/check_final_protocol.py": "4fc441ffc04813a98dbf8b3dc6517de8fdce1abdeeff8da00f22be99d70ba022",
+      "configs/models/m4_cnn_gru.yaml": "ba9a52e1df211d4fd077b1d0fe6c754fd0cfddbf0a5a07819c2e1a31dc2e33e6",
+      "scripts/verify_m4_identity_reconciliation.py": "dc4db9a26a8e9e00240e2329125ec1a5a55ab733f309076016c22e0a907bd0a4"
+    }
+  },
+  "g05_reevaluation": {
+    "gate_id": "G05",
+    "previous_status_in_release_audit": "FAIL",
+    "new_status": "PASS_WITH_WARNINGS",
+    "identity_conclusion": "M4_IDENTITY_CONFIRMED_WITH_WARNINGS",
+    "rationale": "L'identité historique M4 est confirmée par le code, le checkpoint, les artefacts, MLflow et les tests (architecture, entrées, ordre des sorties, compatibilité stricte). Deux avertissements subsistent : provenance Git limitée et écart de libellé du protocole historique, corrigé uniquement dans une proposition de manifeste non activée. G05 n'est donc pas PASS et reste bloquant pour l'autorisation conditionnelle stricte.",
+    "blocking_for_authorization": true,
+    "release_still_blocked": true,
+    "other_unchanged_gates": {
+      "G07": "FAIL",
+      "G10": "BLOCKED",
+      "G15": "NOT_EXECUTED"
+    }
+  },
+  "limits_and_forbidden_actions": {
+    "batchs_or_test_batches_accessed": false,
+    "test_batches_35_40_accessed": false,
+    "training_recalibration_checkpoint_replacement": false,
+    "historical_artifacts_or_manifests_modified": false,
+    "p14_or_g07_modified": false,
+    "final_test_release_launched": false,
+    "note": "Mission strictement en lecture seule sur les artefacts historiques ; seuls de nouveaux livrables documentaires/JSON et la proposition de manifeste non activée sont écrits. Aucun commit, push ou staging."
+  },
+  "overall_checks_status": "PASS",
+  "status": "WARNING"
+}

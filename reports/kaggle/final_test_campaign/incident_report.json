@@ -1,0 +1,55 @@
+{
+  "campaign_id": "coenergy_final_test_m0_m5_campaign_v001",
+  "correction": [
+    "Test bool avant int dans _sanitize_json.",
+    "Régénération des rapports/manifestes à partir des prédictions CSV/Parquet déjà sauvegardées, sans aucun nouvel accès aux batches 35–40.",
+    "Comparaison des métriques recalculées vs rapport original : écart max = 0.0 ; écart CSV↔Parquet max = 4.999947122996673e-10.",
+    "Notebook rendu idempotent en reprise : s'il détecte le lease consommé et les sorties complètes, il recharge les sorties réelles sauvegardées et ne rappelle jamais l'accès test.",
+    "Second passage notebook (run2) exécuté avec véritable kernel Jupyter : 18/18 cellules code OK, 0 erreur, 8.012 s, aucun nouvel accès aux batches."
+  ],
+  "data_access": {
+    "batches_loaded_once": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "inference_executed": true,
+    "journal_path": "access_journal.jsonl",
+    "lease_path": "access_lease.json",
+    "second_data_access_performed": false,
+    "single_pass_consumed": true
+  },
+  "generated_at_utc": "2026-12-20T14:22:48+00:00",
+  "incident_id": "bool_json_serialization_run1",
+  "root_cause": "Ordre de test de _sanitize_json : isinstance(value, int) testé avant isinstance(value, bool), si bien que True/False étaient sérialisés en 1/0 dans report.json et autres JSON.",
+  "run1_partial_notebook_evidence": {
+    "note": "Notebook du premier passage conservé comme preuve ; il contient les sorties d’inférence réelles jusqu’à la section 14 puis l’erreur d’assertion de la section 15.",
+    "path": "docs/reports/final_test_campaign/notebook_run1_inference_complete.ipynb",
+    "sha256": "c0d0691ac0b5042b0ba21a3ccb7bb5a480997df593f5bd8f4c06fc7e852a6eb8"
+  },
+  "run2_final_notebook": {
+    "elapsed_seconds": 8.052,
+    "executed_at": "2026-12-20T14:22:36+00:00",
+    "execution_report_sha256": "147bc1f9baa213e2c52749d824b4483fcd44c1083316eff2726121949c652214",
+    "n_code_cells": 18,
+    "n_errors": 0,
+    "n_executed_ok": 18,
+    "path": "notebooks/release/coenergy_final_test_campaign_m0_m5_kaggle.ipynb",
+    "sha256": "ceadb2d452d6a1817d7ea4605a63d216728d3d29bc87c44ad4e763f7db5007a3",
+    "status": "COMPLETED"
+  },
+  "schema_version": "coenergy_campaign_incident_report_v1",
+  "scientific_integrity": {
+    "data_modified": false,
+    "metrics_modified": false,
+    "original_report_sha256_before_fix": "a79d1d3b3b35974436306b6cd07d833730cfb71dc5d6a5f4c70e5148e03d5d06",
+    "predictions_modified": false,
+    "regenerated_report_sha256": "b9f8a71482b346a0fff3a78af2506e58ddc8c6615f7f61d7c451d89c376af581",
+    "retraining_performed": false,
+    "selection_performed": false
+  },
+  "summary": "Le premier passage notebook (run1) a exécuté intégralement l'inférence réelle unique sur les 6 batches (300 000 lignes, M0–M5), écrit prédictions/tables/figures/rapports et réussi la vérification indépendante, puis a échoué à la section 15 sur une assertion de type booléen car le sérialiseur JSON avait converti les booléens en 0/1."
+}

@@ -1,0 +1,160 @@
+{
+ "schema_version": "coenergy_notebook_execution_report_v2",
+ "status": "COMPLETED",
+ "notebook_input": "notebooks/release/coenergy_final_test_campaign_m0_m5_kaggle.ipynb",
+ "notebook_output": "notebooks/release/coenergy_final_test_campaign_m0_m5_kaggle.ipynb",
+ "sha256_before": "833c4b551ccbf7c558b9eb249cd79a857892b1cde2c86cd18c29b2d29f975028",
+ "sha256_after": "ceadb2d452d6a1817d7ea4605a63d216728d3d29bc87c44ad4e763f7db5007a3",
+ "executed_at": "2026-12-20T14:22:36+00:00",
+ "elapsed_seconds": 8.052,
+ "n_cells": 37,
+ "n_code_cells": 18,
+ "n_executed_ok": 18,
+ "n_errors": 0,
+ "errors": [],
+ "cell_reports": [
+  {
+   "cell_index": 2,
+   "execution_count": 1,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 1455
+  },
+  {
+   "cell_index": 4,
+   "execution_count": 2,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 1096
+  },
+  {
+   "cell_index": 6,
+   "execution_count": 3,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 1369
+  },
+  {
+   "cell_index": 8,
+   "execution_count": 4,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 523
+  },
+  {
+   "cell_index": 10,
+   "execution_count": 5,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 1188
+  },
+  {
+   "cell_index": 12,
+   "execution_count": 6,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 933
+  },
+  {
+   "cell_index": 14,
+   "execution_count": 7,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 417
+  },
+  {
+   "cell_index": 16,
+   "execution_count": 8,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 780
+  },
+  {
+   "cell_index": 18,
+   "execution_count": 9,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 3290
+  },
+  {
+   "cell_index": 20,
+   "execution_count": 10,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 613
+  },
+  {
+   "cell_index": 22,
+   "execution_count": 11,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 756
+  },
+  {
+   "cell_index": 24,
+   "execution_count": 12,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 699
+  },
+  {
+   "cell_index": 26,
+   "execution_count": 13,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 496
+  },
+  {
+   "cell_index": 28,
+   "execution_count": 14,
+   "status": "OK",
+   "n_outputs": 3,
+   "source_chars": 592
+  },
+  {
+   "cell_index": 30,
+   "execution_count": 15,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 752
+  },
+  {
+   "cell_index": 32,
+   "execution_count": 16,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 498
+  },
+  {
+   "cell_index": 34,
+   "execution_count": 17,
+   "status": "OK",
+   "n_outputs": 2,
+   "source_chars": 1561
+  },
+  {
+   "cell_index": 36,
+   "execution_count": 18,
+   "status": "OK",
+   "n_outputs": 1,
+   "source_chars": 1068
+  }
+ ],
+ "mechanism": "Notebook exécuté de haut en bas par nbclient avec un véritable kernel ipykernel (kernel_name=python3) lancé depuis l'environnement UV .venv.",
+ "kernel": {
+  "implementation": "ipykernel",
+  "kernel_name": "python3",
+  "python": "3.12.15",
+  "executable": ".venv/bin/python",
+  "jupyter_spec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "argv_executable": "python"
+  }
+ },
+ "constraints": {
+  "real_jupyter_kernel": true,
+  "no_test_batches_accessed_by_runner": true,
+  "in_place_output": true
+ }
+}

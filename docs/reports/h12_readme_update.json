@@ -1,0 +1,52 @@
+{
+  "claims_verified": {
+    "four_official_deliverables_documented": true,
+    "historical_results_preserved_statement": true,
+    "kaggle_remote_execution_not_claimed": true,
+    "local_campaign_executed_and_verified": true,
+    "no_global_winner_claimed": true,
+    "remote_h6_status_documented_non_verified": true,
+    "test_raw_data_not_published_statement": true
+  },
+  "commands_checked_against_environment": [
+    "uv lock --check",
+    "uv sync --locked --all-groups --extra explain-captum --extra explain-shap --extra tuning",
+    "uv run python --version",
+    "uv pip check",
+    "uv run ruff check src tests scripts",
+    "uv run pytest -q",
+    "uv run python scripts/ci_checks.py configs",
+    "uv run python scripts/ci_checks.py imports",
+    "uv run python scripts/ci_checks.py integrity"
+  ],
+  "generated_at_utc": "2026-12-20T14:57:30+00:00",
+  "links_checked": 2,
+  "links_missing": [],
+  "notes": [
+    "README remplace les affirmations obsolètes de test jamais accédé et P14 non implémenté par l état réel vérifié après campagne locale et préparation H6.",
+    "Aucune exécution Kaggle distante vérifiée n est annoncée."
+  ],
+  "readme_lines": 179,
+  "readme_path": "README.md",
+  "readme_secret_pattern_hits": [],
+  "readme_sha256": "99dd8ebb2f8f0b7f6054ff1a88317996f97163391b0651bf1e635822759af526",
+  "referenced_files_checked": 22,
+  "referenced_files_missing": [],
+  "schema_version": "coenergy_h12_readme_update_v1",
+  "sections_updated": [
+    "1 Présentation scientifique",
+    "2 Architecture réelle",
+    "3 Environnement reproductible",
+    "4 Protocole des données",
+    "5 État des modèles M0–M5",
+    "6 Campagne finale M0–M5",
+    "7 Livrables officiels",
+    "8 Limites et perspectives",
+    "9 Vérification finale"
+  ],
+  "sensitive_data_scan": {
+    "raw_batches_referenced": false,
+    "tokens_or_keys_found": false
+  },
+  "verdict": "UPDATED_AND_VERIFIED"
+}

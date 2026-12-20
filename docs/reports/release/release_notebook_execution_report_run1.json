@@ -1,0 +1,71 @@
+{
+ "schema_version": "coenergy_notebook_execution_report_v1",
+ "status": "COMPLETED",
+ "notebook_input": "notebooks/release/coenergy_m4_final_test_kaggle.ipynb",
+ "notebook_output": "/tmp/opencode/release_kaggle_exec1.ipynb",
+ "sha256_before": "043e57480cb352c6b4f0a4e8197ac4013be1e41f49dca00ac8ad65f776a15f9b",
+ "sha256_after": "3d87f252be5ac84a8d5db130f66d5f3d9bc6f1bcbe5a09a12c946b2d1bdbb3b4",
+ "executed_at": "2026-12-20T08:48:33+00:00",
+ "elapsed_seconds": 6.256,
+ "n_cells": 13,
+ "n_code_cells": 6,
+ "n_executed_ok": 6,
+ "n_errors": 0,
+ "errors": [],
+ "cell_reports": [
+  {
+   "cell_index": 2,
+   "execution_count": 1,
+   "status": "OK",
+   "elapsed_seconds": 5.452,
+   "n_outputs": 1,
+   "source_chars": 2366
+  },
+  {
+   "cell_index": 4,
+   "execution_count": 2,
+   "status": "OK",
+   "elapsed_seconds": 0.7984,
+   "n_outputs": 1,
+   "source_chars": 818
+  },
+  {
+   "cell_index": 6,
+   "execution_count": 3,
+   "status": "OK",
+   "elapsed_seconds": 0.0024,
+   "n_outputs": 1,
+   "source_chars": 1216
+  },
+  {
+   "cell_index": 8,
+   "execution_count": 4,
+   "status": "OK",
+   "elapsed_seconds": 0.0015,
+   "n_outputs": 1,
+   "source_chars": 1662
+  },
+  {
+   "cell_index": 10,
+   "execution_count": 5,
+   "status": "OK",
+   "elapsed_seconds": 0.0002,
+   "n_outputs": 1,
+   "source_chars": 777
+  },
+  {
+   "cell_index": 12,
+   "execution_count": 6,
+   "status": "OK",
+   "elapsed_seconds": 0.0001,
+   "n_outputs": 1,
+   "source_chars": 366
+  }
+ ],
+ "mechanism": "Exécution séquentielle des cellules code dans l'interpréteur courant (.venv) avec capture stdout/stderr/expression finale, équivalent fonctionnel au besoin de rapport 13 (stack Jupyter absente).",
+ "constraints": {
+  "no_kernel_external": true,
+  "no_test_batches_accessed_by_runner": true,
+  "in_place_output": false
+ }
+}

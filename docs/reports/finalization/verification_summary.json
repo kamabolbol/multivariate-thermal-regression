@@ -1,0 +1,159 @@
+{
+  "schema_version": "coenergy_finalization_verification_v1",
+  "generated_at": "2026-12-20T11:00:00+00:00",
+  "scope": "Vérifications finales de l'assessment CoEnergy : finalisation interne 1–28 (historique) et mise à jour finale du 2026-12-20 (stack Jupyter UV, notebook assessment 16 sections avec kernel réel, 530 tests, Ruff ciblé).",
+  "branch": "experiment/m2-cnn1d-kaggle",
+  "head": "5c13eaaa83340767e27a3540ea0ca04d2742a0e4",
+  "staged_files": [],
+  "status_targeted_entries": 125,
+  "targeted_mission2_tests": {
+    "command": ".venv/bin/python -m pytest tests/test_mission2_complete.py -q -p no:cacheprovider",
+    "returncode": 0,
+    "result": "6 passed",
+    "status": "PASS"
+  },
+  "full_test_suite": {
+    "command": ".venv/bin/python -m pytest -q -p no:cacheprovider --junitxml=/tmp/opencode/finalization_junit.xml",
+    "returncode": 0,
+    "status": "PASS",
+    "tests": 510,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_seconds": 229.035,
+    "suite_name": "testsuites",
+    "junit_sha256": "8d9613c64a9375fb2372a607930a44bbd26cc317d0d9531daac9111ace2fa143",
+    "junit_path": "docs/reports/finalization/junit_finalization.xml",
+    "junit_size_bytes": 58627,
+    "log_path": "docs/reports/finalization/pytest_finalization.log",
+    "log_sha256": "8e771ca61a7763610b2964992e881a3bdb59b10ec94979dafaf1e44928cd9819",
+    "log_size_bytes": 2577,
+    "log_tail": [
+      "    sqlalchemy.orm.configure_mappers()",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "510 passed, 4 warnings in 229.04s (0:03:49)"
+    ]
+  },
+  "ruff": {
+    "command": ".venv/bin/python -m ruff check src tests scripts",
+    "returncode": 0,
+    "status": "PASS",
+    "result": "All checks passed!"
+  },
+  "protocol_lock": {
+    "command": ".venv/bin/python scripts/check_final_protocol.py --lock configs/final_protocol.lock.json",
+    "ok": true,
+    "status": "PASS",
+    "checksum": "405a454c2b05e6b1dcf2d921854b09e9325eb6d3574d4c79497245d1cc3a5817",
+    "lock_sha256": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+    "lock_sha256_expected": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+    "split_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+    "split_sha256_expected": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+    "test_access_authorized": false,
+    "selected_candidate": null,
+    "release_run_ids": [],
+    "status_test_final": "BLOCKED"
+  },
+  "notebook13": {
+    "status": "COMPLETED",
+    "n_cells": 33,
+    "n_code_cells": 16,
+    "n_executed_ok": 16,
+    "n_errors": 0,
+    "elapsed_seconds": 3.581,
+    "sha256_after": "56d58a1a85eb093d56970f104f0f2b98f7dd95720cd706e8cfe385fed8d947b0",
+    "report_sha256": "417ff16218721ded444e5c19e4514a409e31ae28eec764c6bf542ae73f002190",
+    "verdict": "PASS"
+  },
+  "mission2_complete": {
+    "manifest_path": "reports/kaggle/raw/p23_mission2_v6/output/mission2_complete_v001/mission2_complete_manifest.json",
+    "manifest_sha256": "fdfc4c3a0e0c53a1356316f7ba2dec27a180ab75c1acff17c000bdd8810afc7e",
+    "n_files_declared": 30,
+    "n_files_present_and_verified": 30,
+    "mismatches": [],
+    "verdict": "PASS",
+    "constraints": {
+      "causal_claim": false,
+      "existing_files_overwritten": false,
+      "historical_29_34_used_for_selection": false,
+      "no_retraining": true,
+      "test_batches_accessed": false
+    }
+  },
+  "historical_preservation": {
+    "status": "WARNING",
+    "note": "reports/final/reproducibility_report.json (08:31:14Z) embarque des hashes de versions antérieures de new_runs_inventory.json, execution_inventory.json et mlflow_sqlite_validation_report.json mis à jour après (08:42:56Z/08:43:19Z) ; écart documenté, aucun fichier réécrit, hashes courants dans deliverables_manifest.json."
+  },
+  "overall_status": "PASS_WITH_WARNINGS_AND_BLOCKED_TEST_FINAL",
+  "blocked_scope": {
+    "independent_final_test_batches_35_40": "BLOCKED",
+    "reason": "Verrou P13/P14 fermé : test_access_authorized=false, selected_candidate=null, release_run_ids=[], human_approval_required=true.",
+    "optuna": "NOT_EXECUTED_ABANDONED_OUT_OF_SCOPE",
+    "retraining": "NOT_EXECUTED"
+  },
+  "full_test_suite_final": {
+    "command": "uv run --offline pytest -q",
+    "returncode": 0,
+    "status": "PASS",
+    "tests": 530,
+    "warnings": 4,
+    "failures": 0,
+    "errors": 0,
+    "time_seconds": 305.29,
+    "note": "Résultat final du 2026-12-20 ; le bloc full_test_suite ci-dessus conserve la preuve historique 510 tests (19 déc.)."
+  },
+  "assessment_notebook": {
+    "path": "notebooks/assessment_coenergy_final.ipynb",
+    "sha256": "187b2b3e64af28ed716933004b749b8c2a42ae3f511db7ca8d86f6479dc67983",
+    "n_sections": 16,
+    "n_cells": 34,
+    "n_code_cells": 16,
+    "n_executed_ok": 16,
+    "n_errors": 0,
+    "kernel_name": "python3",
+    "kernel_implementation": "ipykernel",
+    "real_jupyter_kernel": true,
+    "execution_report": "docs/reports/finalization/assessment_notebook_execution_report.json",
+    "verification_report": "docs/reports/finalization/assessment_notebook_verification.json",
+    "verification_overall_status": "PASS",
+    "verdict": "PASS"
+  },
+  "release_kaggle_notebook": {
+    "path": "notebooks/release/coenergy_m4_final_test_kaggle.ipynb",
+    "sha256": "9e61456b788062e012710a340c19de44ff4a78707a86cc0a47210122d55639fe",
+    "n_code_cells": 6,
+    "n_executed_ok": 6,
+    "n_errors": 0,
+    "real_jupyter_kernel": true,
+    "verdict": "PASS_WITH_WARNINGS",
+    "note": "Mode bloqué idempotent ; mécanisme d'inférence finale non implémenté (G07 FAIL)."
+  },
+  "uv_environment": {
+    "uv_lock_check": "PASS (Resolved 177 packages)",
+    "uv_sync": "uv sync --frozen --all-groups --extra explain-captum --extra explain-shap --extra tuning",
+    "jupyter_packages": {
+      "ipykernel": "7.4.0",
+      "nbclient": "0.11.0",
+      "nbconvert": "7.18.0",
+      "nbformat": "5.11.1",
+      "jupyter-client": "8.10.0",
+      "jupyter-core": "5.9.1",
+      "ipython": "9.19.1"
+    },
+    "optional_extras_preserved": [
+      "explain-captum",
+      "explain-shap",
+      "tuning"
+    ],
+    "protocol_lock_modified": false
+  },
+  "acceptance_criteria_report": "docs/reports/finalization/acceptance_criteria_a01_a20.md/.json",
+  "final_verdict": "ASSESSMENT_BLOCKED",
+  "ruff_final": {
+    "command": "uv run --offline ruff check src tests scripts",
+    "returncode": 0,
+    "status": "PASS",
+    "result": "All checks passed!",
+    "reserve": "ruff format --check src tests scripts signale 70 fichiers historiques à reformater (non gate) ; ruff check . remonte 453 erreurs préexistantes hors périmètre ciblé."
+  }
+}

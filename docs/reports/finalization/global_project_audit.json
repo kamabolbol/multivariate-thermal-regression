@@ -1,0 +1,912 @@
+{
+  "schema_version": "coenergy_global_project_audit_v1",
+  "generated_at": "2026-12-20T11:00:00+00:00",
+  "scope": "Audit global en lecture seule du dépôt CoEnergy, du protocole gelé, des artefacts internes et de la préparation de la release M4. Aucun accès aux batches 35–40 ni au dossier Batchs/. Aucun entraînement, réglage ou commit. Mise à jour outillage Jupyter dans l'environnement UV documentée.",
+  "repository": {
+    "branch": "experiment/m2-cnn1d-kaggle",
+    "head": "5c13eaaa83340767e27a3540ea0ca04d2742a0e4",
+    "git_entries_total": 153,
+    "tracked_modified": 30,
+    "untracked_entries": 123,
+    "staged_entries": 0,
+    "modified_paths": [
+      ".gitignore",
+      "JOURNAL.md",
+      "Makefile",
+      "README.md",
+      "configs/mlflow.yaml",
+      "configs/model_registry.toml",
+      "docs/architecture.md",
+      "docs/reproducibility.md",
+      "pyproject.toml",
+      "scripts/train_baseline.py",
+      "scripts/verify_release.py",
+      "src/coenergy/config.py",
+      "src/coenergy/data/dataset.py",
+      "src/coenergy/data/series_dataset.py",
+      "src/coenergy/data/series_normalization.py",
+      "src/coenergy/evaluation/residuals.py",
+      "src/coenergy/models/factory.py",
+      "src/coenergy/models/registry.py",
+      "src/coenergy/tracking.py",
+      "src/coenergy/training/artifacts.py",
+      "src/coenergy/training/checkpoint.py",
+      "src/coenergy/training/cnn_experiment.py",
+      "src/coenergy/training/experiment.py",
+      "src/coenergy/training/loop.py",
+      "src/coenergy/training/trainer.py",
+      "tests/test_architecture_contracts.py",
+      "tests/test_config.py",
+      "tests/test_series_normalization_persistence.py",
+      "tests/test_tracking_smoke.py",
+      "uv.lock"
+    ],
+    "commits_or_push_performed": false,
+    "staging_performed": false
+  },
+  "protocol": {
+    "lock_path": "configs/final_protocol.lock.json",
+    "lock_sha256": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+    "check_ok": true,
+    "protocol_version": "coenergy_final_v001",
+    "test_access_authorized": false,
+    "selected_candidate": null,
+    "candidate_run_ids": [],
+    "release_run_ids": [],
+    "verified_locked_files": 12,
+    "split_path": "configs/splits/internal_v001.json",
+    "split_file_sha256": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+    "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+    "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+    "dataset_fingerprint": "577b8fa13e9610a11b148447fb1e9eb4f85746ba21dde7daaea374ff0941c917",
+    "historical_29_34_for_selection": false,
+    "human_approval_required": true
+  },
+  "m4_candidate": {
+    "release_id": "coenergy_m4_release_v001",
+    "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+    "candidate_verification_status": "PASS",
+    "n_checks": 31,
+    "n_failures": 0,
+    "artifact_hashes": {
+      "best_model.pt": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "validation_predictions.csv": "72c73add27e020b9c03070ccc4f361b5b204b90f5034cb051f6aa6bdb65ff37b",
+      "normalization.json": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029",
+      "config.yaml": "8765ac790624e7df8a72fe2f8f2173b7e89cebc2d1dc2400edb6530905a5d71c",
+      "evaluation_summary.json": "4b15a30a40e5fff66fc35eb94875f5da12c363b10a706c8c3f5f31e2998258b0",
+      "metrics.json": "276b354d334e913280808988f6439330c08ecc4b83e006bc659944d29c6ebb54",
+      "artifact_manifest.json": "da823766a63cf568f18b84fc8f1762248423bf90617b52c783ea628b05ea38b9",
+      "split_manifest.json": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6"
+    },
+    "recomputation_max_abs_delta": 1.5063505998114124e-12,
+    "physical_checks_internal": {
+      "rows": 140000,
+      "batches": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "duplicates": 0,
+      "non_finite": 0,
+      "positivity_fraction_pct": {
+        "HLC": 100.0,
+        "HLC_mit": 100.0,
+        "HLC_ext": 100.0,
+        "tau_b": 100.0,
+        "tau_n": 100.0,
+        "tau_inf": 100.0
+      },
+      "positivity_ok": true,
+      "hlc_identity_max_abs": 1.526000005469541e-05,
+      "true_hlc_identity_max_abs": 2.2889000035775098e-05,
+      "hlc_identity_ok": true
+    },
+    "definition_conflicts": [
+      {
+        "code": "CANDIDATE_INPUT_MISMATCH",
+        "prompt": "features_30_v002, dimension d'entrée 30",
+        "actual": "séries brutes T_int/U (NCT, 2 x 240), normalisation train-only",
+        "blocking": true,
+        "blocking_in_active_v001": true,
+        "blocking_in_proposed_v002_not_activated": false,
+        "reconciliation_status": "RESOLVED_IN_PROPOSAL_NOT_ACTIVATED",
+        "still_blocks_strict_authorization_via_g05_pass_with_warnings": true
+      },
+      {
+        "code": "CANDIDATE_OUTPUT_ORDER_MISMATCH",
+        "prompt": [
+          "HLC",
+          "Hb_ext",
+          "Hb_mit",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "actual": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "blocking": true,
+        "blocking_in_active_v001": true,
+        "blocking_in_proposed_v002_not_activated": false,
+        "reconciliation_status": "RESOLVED_IN_PROPOSAL_NOT_ACTIVATED",
+        "still_blocks_strict_authorization_via_g05_pass_with_warnings": true
+      }
+    ],
+    "release_manifest_path": "configs/releases/coenergy_m4_release_v001.json",
+    "release_manifest_sha256": "337d276217a18f9d399f0b8e3dcf54292a295a6cafe4d086b4febe23aa051894",
+    "release_status": "BLOCKED",
+    "candidate_status": "CANDIDATE_FROZEN",
+    "smoke_test_status": "PASS",
+    "test_status": {
+      "status": "NOT_EXECUTED_BLOCKED",
+      "release_status": "BLOCKED",
+      "authorization_status": "NOT_GRANTED",
+      "test_batches": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "test_batches_accessed": false,
+      "blocking_reasons": [
+        "G05 PASS_WITH_WARNINGS: identité historique M4 confirmée avec avertissements ; manifeste historique v001 intact, proposition corrigée v002_proposed non activée, G05 non PASS strict.",
+        "G07 FAIL: P14_ACCESS_IMPLEMENTED=false, aucun mécanisme officiel de déverrouillage sûr implémenté/testé.",
+        "Conditions G01–G15 non toutes satisfaites: G05 PASS_WITH_WARNINGS, G07 FAIL, G10 BLOCKED, G15 NOT_EXECUTED."
+      ]
+    },
+    "identity_reconciliation": {
+      "identity_conclusion": "M4_IDENTITY_CONFIRMED_WITH_WARNINGS",
+      "final_synthesis": "WARNING",
+      "g05_status": "PASS_WITH_WARNINGS",
+      "report_json": "docs/reports/finalization/m4_identity_reconciliation.json",
+      "report_md": "docs/reports/finalization/m4_identity_reconciliation.md",
+      "proposed_manifest": "configs/releases/coenergy_m4_release_v002_proposed.json",
+      "proposed_manifest_status": "PROPOSED_NOT_ACTIVATED",
+      "historical_manifest_unchanged": true
+    }
+  },
+  "internal_models": {
+    "final_validation_counts": {
+      "total": 6,
+      "VERIFIED": 6,
+      "PARTIALLY_VERIFIED": 0
+    },
+    "models": {
+      "M0": {
+        "model_name": "M0_MeanBaseline",
+        "run_id": "5e5bfd62a8b4432eaba8b047656ee783",
+        "status": "VERIFIED",
+        "n_checks": 41,
+        "n_failures": 0
+      },
+      "M1": {
+        "model_name": "M1_MLP",
+        "run_id": "39d01d12caed4b8f98d56cd0841e1875",
+        "status": "VERIFIED",
+        "n_checks": 42,
+        "n_failures": 0
+      },
+      "M2": {
+        "model_name": "M2_CNN1D",
+        "run_id": "229e22fcdfa246c2b6e0b52cab2a1cca",
+        "status": "VERIFIED",
+        "n_checks": 42,
+        "n_failures": 0
+      },
+      "M3": {
+        "model_name": "M3_GRU",
+        "run_id": "6a1a98273fd647479506680ffdc408e9",
+        "status": "VERIFIED",
+        "n_checks": 42,
+        "n_failures": 0
+      },
+      "M4": {
+        "model_name": "M4_CNNGru",
+        "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+        "status": "VERIFIED",
+        "n_checks": 42,
+        "n_failures": 0
+      },
+      "M5": {
+        "model_name": "M5_LSTM",
+        "run_id": "d3cb2752452940199829214975909c57",
+        "status": "VERIFIED",
+        "n_checks": 42,
+        "n_failures": 0
+      }
+    },
+    "comparison_scope": "comparaison descriptive M0–M5 sur validation interne 1–28, selected_candidate=null, aucune sélection effectuée",
+    "comparison_internal_mae": {
+      "M0": {
+        "HLC": 35.198367,
+        "HLC_mit": 22.36555,
+        "HLC_ext": 28.629927,
+        "tau_b": 27.920023,
+        "tau_n": 7.504835,
+        "tau_inf": 25.758131
+      },
+      "M1": {
+        "HLC": 29.817925,
+        "HLC_mit": 21.436094,
+        "HLC_ext": 19.054542,
+        "tau_b": 21.895899,
+        "tau_n": 5.938691,
+        "tau_inf": 20.138604
+      },
+      "M2": {
+        "HLC": 25.838908,
+        "HLC_mit": 21.250949,
+        "HLC_ext": 12.794461,
+        "tau_b": 19.967343,
+        "tau_n": 5.437475,
+        "tau_inf": 18.443038
+      },
+      "M3": {
+        "HLC": 21.670461,
+        "HLC_mit": 19.996898,
+        "HLC_ext": 8.875981,
+        "tau_b": 17.479799,
+        "tau_n": 4.942941,
+        "tau_inf": 16.220341
+      },
+      "M4": {
+        "HLC": 20.868941,
+        "HLC_mit": 19.529591,
+        "HLC_ext": 7.062871,
+        "tau_b": 17.000866,
+        "tau_n": 4.768963,
+        "tau_inf": 15.784037
+      },
+      "M5": {
+        "HLC": 21.293692,
+        "HLC_mit": 19.945673,
+        "HLC_ext": 8.047987,
+        "tau_b": 17.413517,
+        "tau_n": 4.871351,
+        "tau_inf": 16.169945
+      }
+    }
+  },
+  "mission2_internal": {
+    "metrics_path": "reports/kaggle/raw/p23_mission2_m4_v001/mission2_complete_metrics.json",
+    "n_rows": 140000,
+    "n_batches": 28,
+    "batch_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "causal_claim": false,
+    "test_batches_accessed": false,
+    "historical_29_34_used_for_selection": false,
+    "analysis_A": {
+      "n_tests": 648,
+      "n_significant_bh": 106
+    },
+    "analysis_C_hlc_decomposition": {
+      "corr_residual_HLC_mit_HLC_ext": -0.006440851190755285,
+      "cov_residual_HLC_mit_HLC_ext": -1.5289234535734133,
+      "identity_pred_HLC_max_abs": 1.526000005469541e-05,
+      "identity_residual_max_abs": 3.814800004420249e-05,
+      "identity_true_HLC_max_abs": 2.2889000035775098e-05,
+      "n": 140000,
+      "share_var_2cov": -0.0044979064716770024,
+      "share_var_HLC_ext": 0.1412306857847982,
+      "share_var_HLC_mit": 0.8632672220090798,
+      "two_cov": -3.0578469071468266,
+      "var_residual_HLC": 679.8378148593955,
+      "var_residual_HLC_ext": 96.0139608150311,
+      "var_residual_HLC_mit": 586.8817018503935
+    },
+    "analysis_F_physical": {
+      "note": "HLC est reconstruite exactement comme HLC_mit + HLC_ext ; les parts d'erreur HLC et Hb ne sont donc pas des budgets indépendants.",
+      "pct_positive_pred": {
+        "HLC": 100.0,
+        "HLC_ext": 100.0,
+        "HLC_mit": 100.0,
+        "tau_b": 100.0,
+        "tau_inf": 100.0,
+        "tau_n": 100.0
+      },
+      "pred_HLC_identity_max_abs": 1.526000005469541e-05,
+      "true_HLC_identity_max_abs": 2.2889000035775098e-05
+    },
+    "analysis_H_summary": [
+      {
+        "target": "HLC",
+        "mean_batch_mae": 20.868941047286913,
+        "cv_batch_mae": 0.008629007386083746,
+        "min_batch_mae": 20.327361465453798,
+        "max_batch_mae": 21.14050239410424,
+        "max_min_ratio": 1.040002286082843,
+        "spearman_batch_id_mae": -0.11822660098522167,
+        "p_spearman_bh": 0.9977944709271015,
+        "eval_minus_fit_mae": -0.0185511980640527
+      },
+      {
+        "target": "HLC_mit",
+        "mean_batch_mae": 19.529591044889607,
+        "cv_batch_mae": 0.009198189263942724,
+        "min_batch_mae": 19.10684341354438,
+        "max_batch_mae": 19.923047247318703,
+        "max_min_ratio": 1.0427178794586098,
+        "spearman_batch_id_mae": 0.025177887246852763,
+        "p_spearman_bh": 0.9977944709271015,
+        "eval_minus_fit_mae": -0.04357707621564444
+      },
+      {
+        "target": "HLC_ext",
+        "mean_batch_mae": 7.062870903533894,
+        "cv_batch_mae": 0.014395091084363588,
+        "min_batch_mae": 6.8274792739847205,
+        "max_batch_mae": 7.25571938705552,
+        "max_min_ratio": 1.0627230191239916,
+        "spearman_batch_id_mae": 0.0421455938697318,
+        "p_spearman_bh": 0.9977944709271015,
+        "eval_minus_fit_mae": 0.058361774481506146
+      },
+      {
+        "target": "tau_b",
+        "mean_batch_mae": 17.00086626755948,
+        "cv_batch_mae": 0.011490586100966095,
+        "min_batch_mae": 16.47411831208118,
+        "max_batch_mae": 17.438973212438757,
+        "max_min_ratio": 1.0585679234590664,
+        "spearman_batch_id_mae": 0.0005473453749315818,
+        "p_spearman_bh": 0.9977944709271015,
+        "eval_minus_fit_mae": -0.12158532069642547
+      },
+      {
+        "target": "tau_n",
+        "mean_batch_mae": 4.768963221890661,
+        "cv_batch_mae": 0.010076736116698407,
+        "min_batch_mae": 4.66881973686286,
+        "max_batch_mae": 4.88119796333298,
+        "max_min_ratio": 1.0454886327679946,
+        "spearman_batch_id_mae": -0.08319649698960044,
+        "p_spearman_bh": 0.9977944709271015,
+        "eval_minus_fit_mae": -0.01735136176024632
+      },
+      {
+        "target": "tau_inf",
+        "mean_batch_mae": 15.784036886951455,
+        "cv_batch_mae": 0.011577403344239708,
+        "min_batch_mae": 15.33014374847884,
+        "max_batch_mae": 16.19958022688828,
+        "max_min_ratio": 1.05671417650573,
+        "spearman_batch_id_mae": -0.031198686371100164,
+        "p_spearman_bh": 0.9977944709271015,
+        "eval_minus_fit_mae": -0.11030191133776057
+      }
+    ],
+    "analysis_I_collinearity": {
+      "condition_number": 7875745233319313.0,
+      "duplicate_pairs_corr_ge_0_999999": [
+        {
+          "feature_a": "U_max",
+          "feature_b": "max_power_wat",
+          "pearson": 1.0
+        },
+        {
+          "feature_a": "prbs_min_duration_hours",
+          "feature_b": "prbs_max_duration_hours",
+          "pearson": 1.0
+        }
+      ],
+      "exact_duplicate_pairs": [
+        {
+          "feature_a": "U_max",
+          "feature_b": "max_power_wat"
+        }
+      ],
+      "max_abs_offdiag_pearson": 1.0,
+      "n_features": 18,
+      "note": "Colinéarité descriptive des caractéristiques d'entrée ; elle limite l'attribution individualisée de certains paramètres mais ne démontre pas une non-identifiabilité physique intrinsèque.",
+      "rank_standardized_matrix": 14,
+      "top_pairs": [
+        {
+          "feature_a": "U_max",
+          "feature_b": "max_power_wat",
+          "pearson": 1.0
+        },
+        {
+          "feature_a": "prbs_min_duration_hours",
+          "feature_b": "prbs_max_duration_hours",
+          "pearson": 1.0
+        },
+        {
+          "feature_a": "T_int_mean",
+          "feature_b": "T_int_max",
+          "pearson": 0.9688522343044408
+        },
+        {
+          "feature_a": "U_std",
+          "feature_b": "U_range",
+          "pearson": 0.9622699881370925
+        },
+        {
+          "feature_a": "T_int_max",
+          "feature_b": "T_int_range",
+          "pearson": 0.9425650460530969
+        },
+        {
+          "feature_a": "T_int_std",
+          "feature_b": "T_int_range",
+          "pearson": 0.94232541409783
+        },
+        {
+          "feature_a": "U_min",
+          "feature_b": "U_range",
+          "pearson": -0.9303391904378671
+        },
+        {
+          "feature_a": "T_int_std",
+          "feature_b": "T_int_max",
+          "pearson": 0.9175926472104775
+        },
+        {
+          "feature_a": "U_std",
+          "feature_b": "U_min",
+          "pearson": -0.895004642423486
+        },
+        {
+          "feature_a": "T_int_mean_abs_diff",
+          "feature_b": "U_mean_abs_diff",
+          "pearson": 0.871952690704463
+        },
+        {
+          "feature_a": "T_int_mean",
+          "feature_b": "T_int_range",
+          "pearson": 0.8601597124964944
+        },
+        {
+          "feature_a": "T_int_range",
+          "feature_b": "U_std",
+          "pearson": 0.815370607958831
+        }
+      ]
+    },
+    "analysis_J_counts": {
+      "supported_findings": 5,
+      "hypotheses": 4,
+      "recommendations": 4
+    },
+    "provenance_audit": {
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 42
+      }
+    }
+  },
+  "explainability": {
+    "campaign_path": "reports/kaggle/raw/p29_explainability_v2/output/explainability/reports/campaign_report.json",
+    "n_attempts": 27,
+    "n_succeeded": 24,
+    "n_failed": 3,
+    "failed_methods": [
+      "shap_deep (3 échecs: background requis)"
+    ],
+    "constraints": {
+      "batches_allowed": "1–28 uniquement",
+      "causal_claim": false,
+      "historical_29_34_used_for_selection": false,
+      "hlc_note": "HLC = HLC_mit + HLC_ext ; l'attribution HLC est dérivée et non indépendante.",
+      "test_batches_accessed": false
+    }
+  },
+  "environment": {
+    "torch": "2.6.0+cu124",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6",
+    "pyarrow": "18.1.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "mlflow": "3.18.1",
+    "captum": "0.8.0",
+    "shap": "0.47.0",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "python": "3.12.15",
+    "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43",
+    "ipykernel": "7.4.0",
+    "nbclient": "0.11.0",
+    "nbconvert": "7.18.0",
+    "nbformat": "5.11.1",
+    "jupyter-client": "8.10.0",
+    "jupyter-core": "5.9.1",
+    "ipython": "9.19.1"
+  },
+  "tooling": {
+    "jupyter_available": true,
+    "jupyter_packages": [
+      "ipykernel 7.4.0",
+      "nbclient 0.11.0",
+      "nbconvert 7.18.0",
+      "nbformat 5.11.1",
+      "jupyter-client 8.10.0",
+      "jupyter-core 5.9.1",
+      "ipython 9.19.1"
+    ],
+    "notebook_runner": "scripts/execute_notebook_kernel.py (nbclient + véritable kernel ipykernel python3 via environnement UV)",
+    "notebook_verifier": "scripts/verify_assessment_notebook.py",
+    "uv_lock_executed": true,
+    "uv_sync_executed": true,
+    "uv_environment_update_reason": "Exigence explicite d'un véritable kernel Jupyter dans l'environnement UV pour les notebooks finaux; verrou de protocole non modifié",
+    "optional_extras_preserved": [
+      "explain-captum",
+      "explain-shap",
+      "tuning"
+    ],
+    "optuna_status": "ABANDONED_OUT_OF_SCOPE",
+    "gpu_campaign_performed": false
+  },
+  "cleanup_summary": {
+    "root_files": {
+      ".gitignore": 2447,
+      ".python-version": 5,
+      "JOURNAL.md": 26856,
+      "Makefile": 2706,
+      "NoteJour1": 33839,
+      "README.md": 7056,
+      "audit_all.py": 5106,
+      "audit_results.json": 29023,
+      "best_epochs_per_target.py": 922,
+      "compare_models.py": 3648,
+      "explore.py": 7964,
+      "explore_base.py": 6631,
+      "import_kaggle_to_sqlite.py": 3486,
+      "mine_all_results.py": 2567,
+      "mine_v2.py": 1743,
+      "mlflow.db": 1351680,
+      "plannn": 70478,
+      "pyproject.toml": 1558,
+      "startégieGlobal": 21666,
+      "sys": 46724018,
+      "util_assessement.py": 5029,
+      "uv.lock": 249188,
+      "verify_all_runs.py": 5478
+    },
+    "top_dirs": {
+      ".github": {
+        "files": 3,
+        "bytes": 8655
+      },
+      ".pytest_cache": {
+        "files": 5,
+        "bytes": 42752
+      },
+      ".ruff_cache": {
+        "files": 38,
+        "bytes": 23014
+      },
+      ".venv": {
+        "files": 35654,
+        "bytes": 6501652593
+      },
+      ".venv_py314_backup": {
+        "files": 31304,
+        "bytes": 1365385495
+      },
+      "__pycache__": {
+        "files": 2,
+        "bytes": 14738
+      },
+      "artifacts": {
+        "files": 0,
+        "bytes": 0
+      },
+      "checkpoints": {
+        "files": 10,
+        "bytes": 933912
+      },
+      "configs": {
+        "files": 33,
+        "bytes": 73717
+      },
+      "data": {
+        "files": 154,
+        "bytes": 579113193
+      },
+      "docs": {
+        "files": 40,
+        "bytes": 452680
+      },
+      "figures": {
+        "files": 6,
+        "bytes": 2109659
+      },
+      "mlruns": {
+        "files": 2041,
+        "bytes": 147780368
+      },
+      "mlruns_backup_20261210_164115": {
+        "files": 322,
+        "bytes": 777953
+      },
+      "notebooks": {
+        "files": 23,
+        "bytes": 436234
+      },
+      "reports": {
+        "files": 3141,
+        "bytes": 922291568
+      },
+      "scripts": {
+        "files": 67,
+        "bytes": 847840
+      },
+      "src": {
+        "files": 219,
+        "bytes": 2776921
+      },
+      "tests": {
+        "files": 150,
+        "bytes": 2380205
+      }
+    },
+    "cache_dirs": [
+      {
+        "path": "__pycache__",
+        "files": 2,
+        "bytes": 14738
+      },
+      {
+        "path": ".pytest_cache",
+        "files": 5,
+        "bytes": 42752
+      },
+      {
+        "path": ".ruff_cache",
+        "files": 38,
+        "bytes": 23014
+      },
+      {
+        "path": "reports/m2_scientific_analysis/__pycache__",
+        "files": 1,
+        "bytes": 82434
+      },
+      {
+        "path": "scripts/__pycache__",
+        "files": 23,
+        "bytes": 381117
+      },
+      {
+        "path": "src/coenergy/__pycache__",
+        "files": 8,
+        "bytes": 152979
+      },
+      {
+        "path": "src/coenergy/explainability/__pycache__",
+        "files": 8,
+        "bytes": 87418
+      },
+      {
+        "path": "src/coenergy/models/__pycache__",
+        "files": 10,
+        "bytes": 77380
+      },
+      {
+        "path": "src/coenergy/quality/__pycache__",
+        "files": 9,
+        "bytes": 110927
+      },
+      {
+        "path": "src/coenergy/quality/integrations/__pycache__",
+        "files": 3,
+        "bytes": 5787
+      },
+      {
+        "path": "src/coenergy/quality/inspectors/__pycache__",
+        "files": 10,
+        "bytes": 200967
+      },
+      {
+        "path": "src/coenergy/utils/__pycache__",
+        "files": 3,
+        "bytes": 6037
+      },
+      {
+        "path": "src/coenergy/training/__pycache__",
+        "files": 14,
+        "bytes": 212351
+      },
+      {
+        "path": "src/coenergy/tuning/__pycache__",
+        "files": 5,
+        "bytes": 47332
+      },
+      {
+        "path": "src/coenergy/uncertainty/__pycache__",
+        "files": 2,
+        "bytes": 11307
+      },
+      {
+        "path": "src/coenergy/data/__pycache__",
+        "files": 16,
+        "bytes": 202714
+      },
+      {
+        "path": "src/coenergy/evaluation/__pycache__",
+        "files": 22,
+        "bytes": 414257
+      },
+      {
+        "path": "src/coenergy/features/__pycache__",
+        "files": 5,
+        "bytes": 53808
+      },
+      {
+        "path": "tests/__pycache__",
+        "files": 77,
+        "bytes": 1955207
+      }
+    ],
+    "inventory_path": "docs/reports/maintenance/cleanup_inventory.md",
+    "deletions_performed": false
+  },
+  "status": "BLOCKED",
+  "blocking_reasons": [
+    "G05 PASS_WITH_WARNINGS (non PASS strict): identité historique M4 confirmée avec avertissements (provenance Git limitée ; écart de libellé historique features_30_v002/Hb_ext-Hb_mit vs séries brutes (2,240)/HLC_mit-HLC_ext) ; proposition de manifeste corrigé v002 non activée.",
+    "Mécanisme officiel de déverrouillage P14 absent/non testé (G07: P14_ACCESS_IMPLEMENTED=false).",
+    "Conditions G01–G15 non toutes satisfaites; autorisation conditionnelle non déclenchée; test 35–40 non exécuté (G15)."
+  ],
+  "limits": [
+    "Aucune lecture, listing, hash ou statistic sur Batchs/ et batches 35–40.",
+    "Les métriques M0–M5 et Mission 2 sont internes (validation 1–28) et ne constituent pas un test indépendant.",
+    "Le split interne est row_random; l indépendance des simulations n est pas établie par un identifiant scientifique officiel.",
+    "Les audits historiques (rapports Dec 15–17) décrivaient un état antérieur; ce rapport documente l état vérifié au 2026-12-20.",
+    "Mise à jour outillage Jupyter via uv lock/uv sync limitée aux dépendances notebook/extras; protocole, split et historiques inchangés."
+  ],
+  "model_architecture_audit": {
+    "method": "Instanciation déterministe M0–M5 sur entrées synthétiques, aucun checkpoint ni batch chargé",
+    "models": {
+      "M0": {
+        "input_shape": "(2, 30)",
+        "layout": "tabular",
+        "total_parameters": 0,
+        "trainable_parameters": 0,
+        "positive": true,
+        "hlc_identity_max_abs": 0.0,
+        "deterministic": true
+      },
+      "M1": {
+        "input_shape": "(2, 30)",
+        "layout": "tabular",
+        "total_parameters": 4229,
+        "trainable_parameters": 4229,
+        "positive": true,
+        "hlc_identity_max_abs": 0.0,
+        "deterministic": true
+      },
+      "M2": {
+        "input_shape": "(2, 2, 240)",
+        "layout": "NCT",
+        "total_parameters": 36581,
+        "trainable_parameters": 36581,
+        "positive": true,
+        "hlc_identity_max_abs": 0.0,
+        "deterministic": true
+      },
+      "M3": {
+        "input_shape": "(2, 240, 2)",
+        "layout": "NTC",
+        "total_parameters": 13381,
+        "trainable_parameters": 13381,
+        "positive": true,
+        "hlc_identity_max_abs": 0.0,
+        "deterministic": true
+      },
+      "M4": {
+        "input_shape": "(2, 2, 240)",
+        "layout": "NCT",
+        "total_parameters": 19557,
+        "trainable_parameters": 19557,
+        "positive": true,
+        "hlc_identity_max_abs": 0.0,
+        "deterministic": true
+      },
+      "M5": {
+        "input_shape": "(2, 240, 2)",
+        "layout": "NTC",
+        "total_parameters": 17733,
+        "trainable_parameters": 17733,
+        "positive": true,
+        "hlc_identity_max_abs": 0.0,
+        "deterministic": true
+      }
+    },
+    "m4_rejects_tabular_30_features": true,
+    "output_contract": "HLC = HLC_mit + HLC_ext, softplus, ordre canonique HLC/HLC_mit/HLC_ext/tau_b/tau_n/tau_inf"
+  },
+  "mlflow_reconciliation": {
+    "source_report": "reports/final/mlflow_sqlite_validation_report.json",
+    "source_sha256": "ec6cd0d1709218f59752085255de449dbe29baf05f7fb512997e2eb827770619",
+    "runs_verified": 6,
+    "statuses": {
+      "M0": "VERIFIED/FINISHED (local_cpu)",
+      "M1": "VERIFIED/FINISHED (local_cpu)",
+      "M2": "VERIFIED/FINISHED (kaggle_gpu)",
+      "M3": "VERIFIED/FINISHED (kaggle_gpu)",
+      "M4": "VERIFIED/FINISHED (kaggle_gpu)",
+      "M5": "VERIFIED/FINISHED (kaggle_gpu)"
+    },
+    "historical_failures_documented": [
+      "p15_m3_v3",
+      "p24_m0_v1",
+      "p26_m1_v1"
+    ],
+    "test_used": false,
+    "historical_runs_modified": false,
+    "local_root_mlflow_db_note": "Base locale d'exploration (12 runs incluant campagnes features/normalisation et M0 v1); les preuves de release sont les bases SQLite archivées par run vérifiées 6/6 dans le rapport MLflow dédié. Aucune modification."
+  },
+  "acceptance_criteria_report": "docs/reports/finalization/acceptance_criteria_a01_a20.md/.json",
+  "final_verdict": "ASSESSMENT_BLOCKED",
+  "assessment_notebook": {
+    "path": "notebooks/assessment_coenergy_final.ipynb",
+    "sha256": "187b2b3e64af28ed716933004b749b8c2a42ae3f511db7ca8d86f6479dc67983",
+    "n_sections": 16,
+    "real_jupyter_kernel": true,
+    "n_code_cells": 16,
+    "n_executed_ok": 16,
+    "n_errors": 0,
+    "verification_overall_status": "PASS"
+  }
+}

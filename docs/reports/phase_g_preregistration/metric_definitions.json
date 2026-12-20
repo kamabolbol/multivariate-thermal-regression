@@ -1,0 +1,282 @@
+{
+  "schema_version": "coenergy_phase_g_metric_definitions_v1",
+  "generated_at": "2026-12-20T12:26:58+00:00",
+  "phase": "G1",
+  "date": "2026-12-20",
+  "status_labels": {
+    "INHERITED_PROTOCOL": "Définition reprise du code/protocole existant (coenergy.evaluation.metrics, residuals.check_hlc_consistency, release_m4.predefined_evaluation_plan).",
+    "PRE_REGISTERED_DURING_PHASE_G": "Définition ajoutée dans le présent pré-enregistrement Phase G, avant toute observation du test 35–40.",
+    "PROPOSED_NOT_APPROVED": "Proposition documentaire non approuvée comme seuil officiel."
+  },
+  "units": {
+    "HLC": "W/K",
+    "HLC_mit": "W/K",
+    "HLC_ext": "W/K",
+    "tau_b": "h",
+    "tau_n": "h",
+    "tau_inf": "h",
+    "T_int": "°C",
+    "U": "W"
+  },
+  "conventions": {
+    "residual_definition": "r = y_pred - y_true (convention coenergy.evaluation.residuals).",
+    "nmbe_definition": "100 * sum(y_true - y_pred) / sum(y_true) (positif = sous-estimation moyenne ; pas de correction ddof).",
+    "bias_definition": "mean(y_pred - y_true) (signe opposé à NMBE).",
+    "quantiles_definition": "np.percentile(np.abs(y_true - y_pred), q) avec interpolation numpy par défaut.",
+    "r2_definition": "1 - ss_res/ss_tot ; NaN si ss_tot <= 1e-12.",
+    "cv_rmse_definition": "100 * RMSE / |mean(y_true)| ; NaN si |mean(y_true)| <= 1e-12.",
+    "non_finite_policy": "Les valeurs non finies sont interdites en entrée ; une métrique indéfinie reste NaN et doit être rapportée explicitement (aucune imputation, aucun remplacement silencieux).",
+    "aggregation_global": "Les métriques globales sont calculées sur toutes les lignes valides de la cible (pas la moyenne des métriques par batch).",
+    "aggregation_per_batch": "Moyenne, écart-type, min, max et CV des métriques par batch calculés séparément ; distinguer explicitement moyenne globale et moyenne des batchs.",
+    "rounding": "Calculs en float64 ; stockage complet ; affichage humain 4–6 décimales en précisant l’unité.",
+    "finite_input_check": "compter les lignes non finies avant métrique ; en cas de non-fini, signaler et ne pas lancer l’inférence finale sans décision documentée."
+  },
+  "metrics": [
+    {
+      "id": "mae",
+      "name": "Mean Absolute Error",
+      "formula": "(1/n) * sum_i |y_true_i - y_pred_i|",
+      "units": "unité de la cible",
+      "status": "INHERITED_PROTOCOL",
+      "source": "coenergy.evaluation.metrics.mae",
+      "non_finite": "NaN si n=0"
+    },
+    {
+      "id": "rmse",
+      "name": "Root Mean Squared Error",
+      "formula": "sqrt((1/n) * sum_i (y_true_i - y_pred_i)^2)",
+      "units": "unité de la cible",
+      "status": "INHERITED_PROTOCOL",
+      "source": "coenergy.evaluation.metrics.rmse",
+      "non_finite": "NaN si n=0"
+    },
+    {
+      "id": "mse",
+      "name": "Mean Squared Error",
+      "formula": "(1/n) * sum_i (y_true_i - y_pred_i)^2",
+      "units": "unité de la cible au carré",
+      "status": "PRE_REGISTERED_DURING_PHASE_G",
+      "source": "définition explicite pré-enregistrée (dérivée de RMSE)",
+      "non_finite": "NaN si n=0"
+    },
+    {
+      "id": "r2",
+      "name": "Coefficient de détermination R²",
+      "formula": "1 - sum_i(y_true_i - y_pred_i)^2 / sum_i(y_true_i - mean(y_true))^2",
+      "units": "sans unité",
+      "status": "INHERITED_PROTOCOL",
+      "source": "coenergy.evaluation.metrics.r2",
+      "non_finite": "NaN si ss_tot <= 1e-12"
+    },
+    {
+      "id": "bias",
+      "name": "Biais moyen signé",
+      "formula": "mean(y_pred - y_true)",
+      "units": "unité de la cible",
+      "status": "INHERITED_PROTOCOL",
+      "source": "coenergy.evaluation.metrics.bias",
+      "non_finite": "NaN si n=0"
+    },
+    {
+      "id": "nmbe",
+      "name": "Normalized Mean Bias Error",
+      "formula": "100 * sum(y_true - y_pred) / sum(y_true)",
+      "units": "%",
+      "status": "INHERITED_PROTOCOL",
+      "source": "coenergy.evaluation.metrics.nmbe",
+      "non_finite": "NaN si |sum(y_true)| <= 1e-12"
+    },
+    {
+      "id": "median_abs_error",
+      "name": "Erreur absolue médiane",
+      "formula": "median(|y_true - y_pred|)",
+      "units": "unité de la cible",
+      "status": "PRE_REGISTERED_DURING_PHASE_G",
+      "source": "release_m4.predefined_evaluation_plan / convention rapport",
+      "non_finite": "NaN si n=0"
+    },
+    {
+      "id": "p90_abs_error",
+      "name": "Quantile 90% des erreurs absolues",
+      "formula": "percentile(|y_true - y_pred|, 90)",
+      "units": "unité de la cible",
+      "status": "INHERITED_PROTOCOL",
+      "source": "coenergy.evaluation.metrics.p90_abs_error",
+      "non_finite": "NaN si n=0"
+    },
+    {
+      "id": "p95_abs_error",
+      "name": "Quantile 95% des erreurs absolues",
+      "formula": "percentile(|y_true - y_pred|, 95)",
+      "units": "unité de la cible",
+      "status": "INHERITED_PROTOCOL",
+      "source": "coenergy.evaluation.metrics.p95_abs_error",
+      "non_finite": "NaN si n=0"
+    },
+    {
+      "id": "p99_abs_error",
+      "name": "Quantile 99% des erreurs absolues",
+      "formula": "percentile(|y_true - y_pred|, 99)",
+      "units": "unité de la cible",
+      "status": "INHERITED_PROTOCOL",
+      "source": "coenergy.evaluation.metrics.p99_abs_error",
+      "non_finite": "NaN si n=0"
+    },
+    {
+      "id": "max_abs_error",
+      "name": "Erreur absolue maximale",
+      "formula": "max_i |y_true_i - y_pred_i|",
+      "units": "unité de la cible",
+      "status": "INHERITED_PROTOCOL",
+      "source": "coenergy.evaluation.metrics.max_abs_error",
+      "non_finite": "NaN si n=0"
+    },
+    {
+      "id": "cv_rmse",
+      "name": "CV(RMSE)",
+      "formula": "100 * RMSE / |mean(y_true)|",
+      "units": "%",
+      "status": "INHERITED_PROTOCOL",
+      "source": "coenergy.evaluation.metrics.cv_rmse",
+      "non_finite": "NaN si |mean(y_true)| <= 1e-12"
+    },
+    {
+      "id": "residual_std",
+      "name": "Écart-type des résidus signés",
+      "formula": "std(y_pred - y_true, ddof=0)",
+      "units": "unité de la cible",
+      "status": "INHERITED_PROTOCOL",
+      "source": "coenergy.evaluation.metrics.residual_std",
+      "non_finite": "NaN si n=0"
+    },
+    {
+      "id": "pct_positive",
+      "name": "Fraction de prédictions positives",
+      "formula": "100 * mean(y_pred >= 0)",
+      "units": "%",
+      "status": "INHERITED_PROTOCOL",
+      "source": "champs pct_positive_* observés dans metrics.json M1–M5 ; contrôle physique",
+      "non_finite": "0 % si n=0"
+    },
+    {
+      "id": "hlc_residual_mae",
+      "name": "MAE du résidu d’identité HLC",
+      "formula": "mean(|HLC_pred - (HLC_mit_pred + HLC_ext_pred)|)",
+      "units": "W/K",
+      "status": "INHERITED_PROTOCOL",
+      "source": "extra metrics archivées M1–M5 / contrôle physique",
+      "non_finite": "NaN si n=0"
+    },
+    {
+      "id": "hlc_residual_max_abs",
+      "name": "Écart maximal d’identité HLC",
+      "formula": "max(|HLC_pred - (HLC_mit_pred + HLC_ext_pred)|)",
+      "units": "W/K",
+      "status": "INHERITED_PROTOCOL",
+      "source": "extra metrics archivées M1–M5 / check_hlc_consistency",
+      "non_finite": "0 si n=0"
+    },
+    {
+      "id": "hlc_violation_rate",
+      "name": "Fréquence de violation de l’identité HLC",
+      "formula": "mean(écart >= tolérance) avec tolérance = 1e-3 W/K",
+      "units": "fraction",
+      "status": "INHERITED_PROTOCOL",
+      "source": "coenergy.evaluation.residuals.check_hlc_consistency / CONSTRAINT_TOLERANCE",
+      "non_finite": "0 si n=0"
+    },
+    {
+      "id": "mae_relative_pct",
+      "name": "Erreur absolue relative au niveau moyen",
+      "formula": "100 * MAE / |mean(y_true)|",
+      "units": "%",
+      "status": "PRE_REGISTERED_DURING_PHASE_G",
+      "source": "définition explicite (à ne pas confondre avec CV(RMSE))",
+      "non_finite": "NaN si |mean(y_true)| <= 1e-12"
+    },
+    {
+      "id": "pearson_true_pred",
+      "name": "Corrélation de Pearson vérité/prédiction",
+      "formula": "corrcoef(y_true, y_pred)[0,1]",
+      "units": "sans unité",
+      "status": "INHERITED_PROTOCOL",
+      "source": "release_m4.recompute_metrics_from_predictions / predefined_evaluation_plan",
+      "non_finite": "NaN si variance nulle"
+    },
+    {
+      "id": "std_ratio_pred_true",
+      "name": "Ratio d’écart-type prédiction/vérité",
+      "formula": "std(y_pred) / std(y_true)",
+      "units": "sans unité",
+      "status": "INHERITED_PROTOCOL",
+      "source": "release_m4.predefined_evaluation_plan",
+      "non_finite": "NaN si std(y_true) nulle"
+    }
+  ],
+  "per_batch_aggregations": [
+    {
+      "id": "batch_mean_of_metric",
+      "formula": "mean_b metric_b",
+      "status": "PRE_REGISTERED_DURING_PHASE_G"
+    },
+    {
+      "id": "batch_std_of_metric",
+      "formula": "std_b metric_b (ddof=0)",
+      "status": "PRE_REGISTERED_DURING_PHASE_G"
+    },
+    {
+      "id": "batch_min_metric",
+      "formula": "min_b metric_b",
+      "status": "PRE_REGISTERED_DURING_PHASE_G"
+    },
+    {
+      "id": "batch_max_metric",
+      "formula": "max_b metric_b",
+      "status": "PRE_REGISTERED_DURING_PHASE_G"
+    },
+    {
+      "id": "batch_cv_metric",
+      "formula": "std_b(metric_b) / mean_b(metric_b) lorsque mean_b > 0",
+      "status": "PRE_REGISTERED_DURING_PHASE_G"
+    }
+  ],
+  "optional_uncertainty": {
+    "bootstrap_ci_metric": {
+      "method": "percentile bootstrap par cible sur les lignes du test, B=1000, seed=42",
+      "status": "PRE_REGISTERED_DURING_PHASE_G",
+      "condition": "uniquement si implémenté et validé avant ouverture ; sinon signalé non disponible ; ne pas confondre IC de métrique et intervalle de prédiction individuel."
+    }
+  },
+  "comparison_rule": {
+    "status": "INHERITED_PROTOCOL",
+    "source": "coenergy.evaluation.final_comparison.default_selection_rule",
+    "scope": "per_target",
+    "primary": "mae (asc)",
+    "tie_breakers": [
+      "rmse (asc)",
+      "nmbe (asc)",
+      "r2 (desc)"
+    ],
+    "single_global_score": false,
+    "note": "Règle de lecture héritée ; aucune sélection de release n’est effectuée en Phase G et aucun seuil d’acceptation nouveau n’est promu."
+  },
+  "thresholds": {
+    "inherited": [
+      {
+        "id": "hlc_identity_tolerance",
+        "value": 0.001,
+        "unit": "W/K",
+        "status": "INHERITED_PROTOCOL",
+        "source": "coenergy.data.schema.CONSTRAINT_TOLERANCE"
+      }
+    ],
+    "proposed_not_approved": [
+      {
+        "id": "example_threshold_note",
+        "description": "Aucun seuil de performance (MAE/R²) n’est défini comme officiel dans ce pré-enregistrement ; tout seuil futur devrait être formulé humainement et approuvé avant le test.",
+        "status": "PROPOSED_NOT_APPROVED"
+      }
+    ],
+    "official_acceptance_thresholds": null
+  }
+}

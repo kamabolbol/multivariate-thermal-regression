@@ -1,0 +1,440 @@
+{
+  "schema_version": "coenergy_scientific_audit_v1",
+  "generated_at": "2026-12-20T11:00:00+00:00",
+  "scope": "Audit scientifique en lecture seule des définitions physiques, de l EDA disponible, de la colinéarité/identifiabilité, de la robustesse inter-batch et des limites de split. Aucun batch 35–40 accédé.",
+  "physical_definitions": {
+    "targets": {
+      "HLC": {
+        "unit": "W/K",
+        "definition": "Coefficient global de déperdition thermique du bâtiment.",
+        "constraint": "HLC = HLC_mit + HLC_ext"
+      },
+      "HLC_mit": {
+        "unit": "W/K",
+        "definition": "Composante interne de HLC (tête Hb, indice 0)."
+      },
+      "HLC_ext": {
+        "unit": "W/K",
+        "definition": "Composante externe de HLC (tête Hb, indice 1)."
+      },
+      "tau_b": {
+        "unit": "h",
+        "definition": "Constante de temps thermique (cible CDT, indice 0)."
+      },
+      "tau_n": {
+        "unit": "h",
+        "definition": "Constante de temps thermique (cible CDT, indice 1)."
+      },
+      "tau_inf": {
+        "unit": "h",
+        "definition": "Constante de temps thermique (cible CDT, indice 2)."
+      }
+    },
+    "inputs": {
+      "channels": [
+        "T_int",
+        "U"
+      ],
+      "T": 240,
+      "dt_s": 120,
+      "window_hours": 8.0,
+      "units": {
+        "T_int": "°C",
+        "U": "W"
+      }
+    },
+    "positivity": "Toutes les cibles sont strictement positives dans les données internes et les sorties modèle (softplus + reconstruction).",
+    "causality_warning": "Les associations, corrélations et attributions sont descriptives ; aucune conclusion causale (causal_claim=false)."
+  },
+  "eda_available": {
+    "source": "JOURNAL.md (statistiques normalisation train-only 1–28) et rapports internes",
+    "n_train_rows": 1260000,
+    "n_val_rows": 140000,
+    "n_train_batches": 28,
+    "n_val_rows_per_batch": 5000,
+    "train_input_stats": {
+      "T_int_mean_C": 5.7612,
+      "T_int_std_C": 1.2773,
+      "U_mean_W": 4957.4,
+      "U_std_W": 2504.01
+    },
+    "train_target_stats": {
+      "HLC": {
+        "mean": 218.6648,
+        "std": 42.9582,
+        "unit": "W/K"
+      },
+      "HLC_mit": {
+        "mean": 106.0333,
+        "std": 27.2687,
+        "unit": "W/K"
+      },
+      "HLC_ext": {
+        "mean": 112.6315,
+        "std": 33.2087,
+        "unit": "W/K"
+      },
+      "tau_b": {
+        "mean": 143.6217,
+        "std": 35.625,
+        "unit": "h"
+      },
+      "tau_n": {
+        "mean": 42.3881,
+        "std": 9.5164,
+        "unit": "h"
+      },
+      "tau_inf": {
+        "mean": 130.114,
+        "std": 32.8907,
+        "unit": "h"
+      }
+    },
+    "quality": "Aucune colonne constante, valeurs finies, mean(HLC) = mean(HLC_mit)+mean(HLC_ext) à <1e-3 ; identité vérifiée sur prédictions internes M4 à 1.526e-05 et vérité 2.289e-05.",
+    "features_30_v002": {
+      "count": 30,
+      "families": {
+        "statistical": 16,
+        "temporal": 8,
+        "heating": 4,
+        "physical": 2
+      },
+      "note": "Features utilisées par M1/M2, pas par le modèle M4 réel qui consomme les séries brutes (2,240)."
+    }
+  },
+  "identifiability": {
+    "mission2_internal_scope": "M4 CNN1D-GRU, validation interne 1–28, n=140000",
+    "feature_collinearity": {
+      "n_features": 18,
+      "rank_standardized_matrix": 14,
+      "condition_number": 7875745233319313.0,
+      "max_abs_offdiag_pearson": 1.0,
+      "exact_duplicate_pairs": [
+        {
+          "feature_a": "U_max",
+          "feature_b": "max_power_wat"
+        }
+      ],
+      "duplicate_pairs_corr_ge_0_999999": [
+        {
+          "feature_a": "U_max",
+          "feature_b": "max_power_wat",
+          "pearson": 1.0
+        },
+        {
+          "feature_a": "prbs_min_duration_hours",
+          "feature_b": "prbs_max_duration_hours",
+          "pearson": 1.0
+        }
+      ],
+      "top_pairs": [
+        {
+          "feature_a": "U_max",
+          "feature_b": "max_power_wat",
+          "pearson": 1.0
+        },
+        {
+          "feature_a": "prbs_min_duration_hours",
+          "feature_b": "prbs_max_duration_hours",
+          "pearson": 1.0
+        },
+        {
+          "feature_a": "T_int_mean",
+          "feature_b": "T_int_max",
+          "pearson": 0.9688522343044408
+        },
+        {
+          "feature_a": "U_std",
+          "feature_b": "U_range",
+          "pearson": 0.9622699881370925
+        },
+        {
+          "feature_a": "T_int_max",
+          "feature_b": "T_int_range",
+          "pearson": 0.9425650460530969
+        },
+        {
+          "feature_a": "T_int_std",
+          "feature_b": "T_int_range",
+          "pearson": 0.94232541409783
+        }
+      ],
+      "note": "Colinéarité descriptive des caractéristiques d'entrée ; elle limite l'attribution individualisée de certains paramètres mais ne démontre pas une non-identifiabilité physique intrinsèque."
+    },
+    "hlc_decomposition": {
+      "corr_residual_HLC_mit_HLC_ext": -0.006440851190755285,
+      "cov_residual_HLC_mit_HLC_ext": -1.5289234535734133,
+      "identity_pred_HLC_max_abs": 1.526000005469541e-05,
+      "identity_residual_max_abs": 3.814800004420249e-05,
+      "identity_true_HLC_max_abs": 2.2889000035775098e-05,
+      "n": 140000,
+      "share_var_2cov": -0.0044979064716770024,
+      "share_var_HLC_ext": 0.1412306857847982,
+      "share_var_HLC_mit": 0.8632672220090798,
+      "two_cov": -3.0578469071468266,
+      "var_residual_HLC": 679.8378148593955,
+      "var_residual_HLC_ext": 96.0139608150311,
+      "var_residual_HLC_mit": 586.8817018503935
+    },
+    "residual_correlations_top": "tau_b/tau_inf 0.9912 ; HLC/HLC_mit 0.8931 ; HLC_mit/tau_n -0.8405 (mission2_final_report M3 ; M4 metrics disponibles)",
+    "linear_predictability_note": "Sous-dispersion et faible prédictibilité linéaire des caractéristiques vers les cibles ne démontrent pas une non-identifiabilité physique intrinsèque.",
+    "causal_claim": false
+  },
+  "robustness_inter_batch": {
+    "per_target": [
+      {
+        "target": "HLC",
+        "n_batches": 28,
+        "mean_batch_mae": 20.868941047286913,
+        "std_batch_mae": 0.18007824643678505,
+        "cv_batch_mae": 0.008629007386083746,
+        "min_batch_mae": 20.327361465453798,
+        "max_batch_mae": 21.14050239410424,
+        "max_min_ratio": 1.040002286082843,
+        "spearman_batch_id_mae": -0.11822660098522167,
+        "p_spearman_bh": 0.9977944709271015,
+        "fit_1_22_mean_mae": 20.872916304014925,
+        "eval_23_28_mean_mae": 20.854365105950873,
+        "eval_minus_fit_mae": -0.0185511980640527
+      },
+      {
+        "target": "HLC_mit",
+        "n_batches": 28,
+        "mean_batch_mae": 19.529591044889607,
+        "std_batch_mae": 0.17963687467829556,
+        "cv_batch_mae": 0.009198189263942724,
+        "min_batch_mae": 19.10684341354438,
+        "max_batch_mae": 19.923047247318703,
+        "max_min_ratio": 1.0427178794586098,
+        "spearman_batch_id_mae": 0.025177887246852763,
+        "p_spearman_bh": 0.9977944709271015,
+        "fit_1_22_mean_mae": 19.538928989792957,
+        "eval_23_28_mean_mae": 19.495351913577313,
+        "eval_minus_fit_mae": -0.04357707621564444
+      },
+      {
+        "target": "HLC_ext",
+        "n_batches": 28,
+        "mean_batch_mae": 7.062870903533894,
+        "std_batch_mae": 0.10167066997347175,
+        "cv_batch_mae": 0.014395091084363588,
+        "min_batch_mae": 6.8274792739847205,
+        "max_batch_mae": 7.25571938705552,
+        "max_min_ratio": 1.0627230191239916,
+        "spearman_batch_id_mae": 0.0421455938697318,
+        "p_spearman_bh": 0.9977944709271015,
+        "fit_1_22_mean_mae": 7.0503648090021445,
+        "eval_23_28_mean_mae": 7.108726583483651,
+        "eval_minus_fit_mae": 0.058361774481506146
+      },
+      {
+        "target": "tau_b",
+        "n_batches": 28,
+        "mean_batch_mae": 17.00086626755948,
+        "std_batch_mae": 0.19534991763840232,
+        "cv_batch_mae": 0.011490586100966095,
+        "min_batch_mae": 16.47411831208118,
+        "max_batch_mae": 17.438973212438757,
+        "max_min_ratio": 1.0585679234590664,
+        "spearman_batch_id_mae": 0.0005473453749315818,
+        "p_spearman_bh": 0.9977944709271015,
+        "fit_1_22_mean_mae": 17.026920264851572,
+        "eval_23_28_mean_mae": 16.905334944155147,
+        "eval_minus_fit_mae": -0.12158532069642547
+      },
+      {
+        "target": "tau_n",
+        "n_batches": 28,
+        "mean_batch_mae": 4.768963221890661,
+        "std_batch_mae": 0.04805558393723202,
+        "cv_batch_mae": 0.010076736116698407,
+        "min_batch_mae": 4.66881973686286,
+        "max_batch_mae": 4.88119796333298,
+        "max_min_ratio": 1.0454886327679946,
+        "spearman_batch_id_mae": -0.08319649698960044,
+        "p_spearman_bh": 0.9977944709271015,
+        "fit_1_22_mean_mae": 4.772681370839286,
+        "eval_23_28_mean_mae": 4.75533000907904,
+        "eval_minus_fit_mae": -0.01735136176024632
+      },
+      {
+        "target": "tau_inf",
+        "n_batches": 28,
+        "mean_batch_mae": 15.784036886951455,
+        "std_batch_mae": 0.18273816144059468,
+        "cv_batch_mae": 0.011577403344239708,
+        "min_batch_mae": 15.33014374847884,
+        "max_batch_mae": 16.19958022688828,
+        "max_min_ratio": 1.05671417650573,
+        "spearman_batch_id_mae": -0.031198686371100164,
+        "p_spearman_bh": 0.9977944709271015,
+        "fit_1_22_mean_mae": 15.807673010809548,
+        "eval_23_28_mean_mae": 15.697371099471788,
+        "eval_minus_fit_mae": -0.11030191133776057
+      }
+    ],
+    "interpretation": "Variabilité inter-batch faible sur le split interne (CV <= 0.0144, ratio max/min <= 1.063) ; aucune tendance monotone batch/MAE après BH (p_BH >= 0.9978). Cela ne remplace pas une validation indépendante."
+  },
+  "split_limits": {
+    "split_version": "internal_v001",
+    "strategy": "row_random",
+    "seed": 42,
+    "source_batches": "1–28",
+    "train_rows": 1260000,
+    "val_rows": 140000,
+    "hash_file": "f25df013927bc9c9c5ec0b36ffa5da87a68cef980b8a4d00ae9a2e45af7a88b6",
+    "hash_manifest": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+    "limits": [
+      "Split aléatoire par ligne (row_random) : la séparation train/validation ne garantit pas l indépendance entre simulations ou familles de scénarios.",
+      "Aucun identifiant scientifique officiel de famille/bâtiment/scénario n est disponible dans 1–28.",
+      "Batches 29–34 : comparaison historique descriptive uniquement, jamais utilisés pour la sélection.",
+      "Batches 35–40 : non accédés ; toute généralisation finale reste non mesurée.",
+      "La clé opérationnelle (batch_id,row) n équivaut pas à une clé scientifique d indépendance."
+    ],
+    "normalization": {
+      "fit_on": "train_only",
+      "batch_ids": "1–28",
+      "n_rows_fit": 1260000,
+      "hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+      "note": "Le normalizer interne est ajusté uniquement sur les batches 1–28 ; aucun fit sur 29–40."
+    }
+  },
+  "candidate_definition_audit": {
+    "declared_in_release_protocol": {
+      "model": "M4_CNNGru",
+      "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+      "features": "features_30_v002",
+      "input_dim": 30,
+      "outputs": [
+        "HLC",
+        "Hb_ext",
+        "Hb_mit",
+        "tau_b",
+        "tau_n",
+        "tau_inf"
+      ],
+      "architecture": "CNN1D-GRU"
+    },
+    "actual_artifact": {
+      "type": "raw_series",
+      "layout": "NCT",
+      "shape": [
+        2,
+        240
+      ],
+      "channels": [
+        "T_int",
+        "U"
+      ],
+      "normalization": "series_standard_v001"
+    },
+    "actual_output_order": [
+      "HLC",
+      "HLC_mit",
+      "HLC_ext",
+      "tau_b",
+      "tau_n",
+      "tau_inf"
+    ],
+    "conflicts": [
+      {
+        "code": "CANDIDATE_INPUT_MISMATCH",
+        "prompt": "features_30_v002, dimension d'entrée 30",
+        "actual": "séries brutes T_int/U (NCT, 2 x 240), normalisation train-only",
+        "blocking": true,
+        "blocking_in_active_v001": true,
+        "blocking_in_proposed_v002_not_activated": false,
+        "reconciliation_status": "RESOLVED_IN_PROPOSAL_NOT_ACTIVATED",
+        "still_blocks_strict_authorization_via_g05_pass_with_warnings": true
+      },
+      {
+        "code": "CANDIDATE_OUTPUT_ORDER_MISMATCH",
+        "prompt": [
+          "HLC",
+          "Hb_ext",
+          "Hb_mit",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "actual": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "blocking": true,
+        "blocking_in_active_v001": true,
+        "blocking_in_proposed_v002_not_activated": false,
+        "reconciliation_status": "RESOLVED_IN_PROPOSAL_NOT_ACTIVATED",
+        "still_blocks_strict_authorization_via_g05_pass_with_warnings": true
+      }
+    ],
+    "verdict": "PASS_WITH_WARNINGS (G05) — identité historique M4 confirmée avec avertissements : l'artefact M4 réel est un modèle de séries brutes (2,240) avec ordre canonique HLC/HLC_mit/HLC_ext/tau_b/tau_n/tau_inf ; l'écart de libellé historique (features_30_v002, ordre Hb_ext/Hb_mit) est documenté et corrigé uniquement dans une proposition de manifeste NON ACTIVÉE. G05 n'est pas PASS et demeure bloquant pour l'autorisation conditionnelle stricte.",
+    "reconciliation": {
+      "identity_conclusion": "M4_IDENTITY_CONFIRMED_WITH_WARNINGS",
+      "g05_status": "PASS_WITH_WARNINGS",
+      "report": "docs/reports/finalization/m4_identity_reconciliation.json",
+      "proposed_manifest": "configs/releases/coenergy_m4_release_v002_proposed.json",
+      "proposed_manifest_status": "PROPOSED_NOT_ACTIVATED",
+      "note": "Les faits historiques (features_30_v002 demandé vs séries brutes réelles ; Hb_ext/Hb_mit vs HLC_mit/HLC_ext) restent tracés sans substitution silencieuse."
+    }
+  },
+  "eda_gaps": [
+    "Pas de rapport EDA complet des distributions par famille/scénario dans 1–28 au-delà des statistiques de normalisation et des diagnostics Mission 2.",
+    "Pas de métadonnées de famille/bâtiment/scénario pour tester l indépendance.",
+    "Les analyses explicabilité p29 v2 couvrent 24/27 tentatives (3 échecs shap_deep documentés)."
+  ],
+  "status": "PASS_WITH_WARNINGS",
+  "blocking_for_release": [
+    "g05_pass_with_warnings_non_pass_strict: identité M4 confirmée avec avertissements, correction du manifeste non activée",
+    "candidate_definition_mismatch_in_historical_v001_manifest_preserved"
+  ],
+  "schema_contract_audit": {
+    "features_version": "features_30_v002",
+    "feature_count": 30,
+    "feature_families": {
+      "statistical": 16,
+      "temporal": 8,
+      "heating": 4,
+      "physical": 2
+    },
+    "input_labels": [
+      "T_int",
+      "U"
+    ],
+    "target_labels": [
+      "HLC",
+      "HLC_mit",
+      "HLC_ext",
+      "tau_b",
+      "tau_n",
+      "tau_inf"
+    ],
+    "identity": "HLC = HLC_mit + HLC_ext",
+    "positivity_activation": "softplus",
+    "model_contracts_verified": true,
+    "models_parameter_counts": {
+      "M0": 0,
+      "M1": 4229,
+      "M2": 36581,
+      "M3": 13381,
+      "M4": 19557,
+      "M5": 17733
+    }
+  },
+  "acceptance_criteria_report": "docs/reports/finalization/acceptance_criteria_a01_a20.md/.json",
+  "final_verdict": "ASSESSMENT_BLOCKED",
+  "assessment_notebook": {
+    "path": "notebooks/assessment_coenergy_final.ipynb",
+    "sha256": "187b2b3e64af28ed716933004b749b8c2a42ae3f511db7ca8d86f6479dc67983",
+    "n_sections": 16,
+    "real_jupyter_kernel": true,
+    "n_code_cells": 16,
+    "n_executed_ok": 16,
+    "n_errors": 0,
+    "verification_overall_status": "PASS"
+  }
+}

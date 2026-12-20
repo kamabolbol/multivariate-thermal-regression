@@ -1,0 +1,212 @@
+{
+  "schema_version": "coenergy_phase_h5a_ci_failure_diagnosis_v1",
+  "phase": "H5-A",
+  "generated_at": "2026-12-20T13:51:07+00:00",
+  "date": "2026-12-20",
+  "repository": {
+    "root_context": "dépôt local privé",
+    "branch": "experiment/m2-cnn1d-kaggle",
+    "head": "49bc23e16032a81515e3f500a55b706c6e7ef25c",
+    "origin_sha": "49bc23e16032a81515e3f500a55b706c6e7ef25c",
+    "published_commit_preserved": "49bc23e16032a81515e3f500a55b706c6e7ef25c"
+  },
+  "verdict": "PASS_WITH_WARNINGS",
+  "ci_before": {
+    "passed": 497,
+    "skipped": 27,
+    "failed": 6,
+    "warnings": 4,
+    "principal_failure": "FileNotFoundError sur artefacts attendus sous reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45"
+  },
+  "ci_failure_causes": {
+    "root_cause_summary": "Les six tests dépendaient directement ou indirectement d'artefacts M4/M3 bruts présents localement sous reports/kaggle/raw/p16_m4_cnngru_v1/.../381c3194a2ab4888a0fabe1de1938e45/ mais volontairement exclus de Git par .gitignore:109 (/reports/kaggle/raw/), absents du commit publié 49bc23e... et donc absents de GitHub Actions. Ces fichiers ne sont pas dans le dépôt ; ils existent sur disque local / stockage externe Kaggle et ne sont nécessaires qu'à l'intégration réelle.",
+    "raw_artifacts_expected": {
+      "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45",
+      "best_model.pt": {
+        "exists_local": true,
+        "size_bytes": 318014,
+        "tracked": false,
+        "ignored_by": ".gitignore:109 /reports/kaggle/raw/"
+      },
+      "validation_predictions.csv": {
+        "exists_local": true,
+        "size_bytes": 24717155,
+        "tracked": false,
+        "ignored_by": ".gitignore:109 /reports/kaggle/raw/"
+      },
+      "tracked_files_in_reports_kaggle_raw": []
+    },
+    "why_cli_requires_predictions": "build_parser (scripts/run_mission2_m4.py:87-101) utilise par défaut DEFAULT_RUN_DIR/validation_predictions.csv et DEFAULT_FEATURE_SOURCE sous reports/kaggle/raw ; build_campaign (:142-163) vérifie l'existence de prédictions, run-dir, feature-source et split ; build_plan (:180-230) calcule leurs hashes. Le dry-run n'écrit rien mais vérifie les préconditions : il n'est donc pas indépendant des fichiers par défaut, mais peut fonctionner sans les artefacts réels dès que des chemins synthétiques explicites sont fournis.",
+    "artifacts_excluded_by_git": true,
+    "artifacts_present_local_only": true,
+    "tests_failures": [
+      {
+        "test": "tests/test_mission2_models.py::test_cli_dry_run_et_conflit_de_modes",
+        "category": "A_UNIT_TEST_CLI_CONTRACT",
+        "root_cause": "Le test invoquait le CLI sans chemins synthétiques ; les valeurs par défaut pointent vers les artefacts Kaggle bruts exclus de Git (scripts/run_mission2_m4.py:52-65, 87-101 ; build_campaign:142-163 vérifie leur existence ; build_plan:180-230 calcule leurs hashes). En CI, reports/kaggle/raw est absent -> code 2 'prédictions M4 introuvable' au lieu de 0.",
+        "correction": "Test isolé avec répertoire de run, prédictions, checkpoint et feature source synthétiques explicites dans tmp_path, hashes attendus recalculés ; vérifie le contrat dry-run, l'absence d'écriture, le conflit --dry-run/--execute et le code 2 avec erreur explicite si une prédiction manque.",
+        "status_before": "FAIL",
+        "status_after_local": "PASS",
+        "status_after_ci_simulation": "PASS"
+      },
+      {
+        "test": "tests/test_release_m4.py::test_verify_m4_artifacts_recomputes_internal_metrics",
+        "category": "B_INTEGRATION_REAL_ARTIFACTS",
+        "root_cause": "Test d'intégration appelant verify_m4_artifacts(PROJECT_ROOT, recompute_metrics=True) ; release_m4.py:55-57 pointe vers reports/kaggle/raw/.../381c3194... et verify_m4_artifacts:152-193 retourne FAIL si best_model.pt/validation_predictions.csv/manifestes absents. Ces fichiers sont ignorés par .gitignore:109 et absents du commit GitHub.",
+        "correction": "Conservé comme test d'intégration réel, marqué skipif explicite si les artefacts M4 historiques sont absents (jamais remplacé silencieusement). Ajout d'un test unitaire séparé à fixture synthétique complète (140 000 lignes, 28 batches, hashes/constantes patchés explicitement).",
+        "status_before": "FAIL",
+        "status_after_local": "PASS",
+        "status_after_ci_simulation": "BLOCKED (SKIPPED: artefacts M4 historiques absents)"
+      },
+      {
+        "test": "tests/test_release_m4.py::test_smoke_test_is_deterministic_and_never_accesses_test_batches",
+        "category": "B_INTEGRATION_REAL_ARTIFACTS",
+        "root_cause": "Test de smoke réel appelant run_m4_smoke_test(PROJECT_ROOT) ; release_m4.py:631-666 enchaîne verify_m4_artifacts puis load_m4_inference_bundle:453-472 qui exige le checkpoint brut. Sans raw, vérification FAIL et bundle ReleaseM4Error.",
+        "correction": "Test d'intégration réel conservé sous skipif explicite ; ajout d'un test smoke séparé sur fixture synthétique complète, exerçant réellement verify, chargement du checkpoint synthétique, inférence déterministe et garde P14/P13.",
+        "status_before": "FAIL",
+        "status_after_local": "PASS",
+        "status_after_ci_simulation": "BLOCKED (SKIPPED: artefacts M4 historiques absents)"
+      },
+      {
+        "test": "tests/test_release_m4.py::test_inference_bundle_rejects_malformed_series",
+        "category": "A_UNIT_TEST_INPUT_VALIDATION_WITH_REAL_BUNDLE_DEPENDENCY",
+        "root_cause": "Le test chargeait load_m4_inference_bundle(PROJECT_ROOT) avant de tester les entrées malformées ; le chargement exige le checkpoint brut absent (release_m4.py:453-467) et lève 'Artefacts M4 incomplets' avant le scénario testé.",
+        "correction": "Test d'intégration réel conservé sous skipif explicite ; ajout d'un test séparé sur bundle synthétique complet testant rejet de mauvaises dimensions et de NaN ; ajout d'un test explicite des artefacts manquants (verify -> FAIL, load -> ReleaseM4Error compréhensible).",
+        "status_before": "FAIL",
+        "status_after_local": "PASS",
+        "status_after_ci_simulation": "BLOCKED (SKIPPED: artefacts M4 historiques absents)"
+      },
+      {
+        "test": "tests/test_release_m4.py::test_recompute_metrics_rejects_non_internal_batches",
+        "category": "A_UNIT_TEST",
+        "root_cause": "Le test lisait le header du vrai reports/kaggle/raw/.../validation_predictions.csv (release_m4.py:380-400 attend les colonnes M4_PREDICTION_COLUMNS) ; fichier absent en CI -> FileNotFoundError avant d'écrire le CSV invalide.",
+        "correction": "Construction du header attendu et d'une ligne batch 35 dans tmp_path ; le test vérifie toujours que recompute_metrics_from_predictions lève ReleaseM4Error pour des batches hors 1–28.",
+        "status_before": "FAIL",
+        "status_after_local": "PASS",
+        "status_after_ci_simulation": "PASS"
+      },
+      {
+        "test": "tests/test_release_m4.py::test_manifest_hash_helper_is_stable",
+        "category": "A_UNIT_TEST",
+        "root_cause": "Le test calculait sha256_file sur reports/kaggle/raw/.../best_model.pt (release_m4.py:99-107) et le comparait au hash historique ; fichier absent en CI -> FileNotFoundError.",
+        "correction": "Test SHA-256 sur fichiers temporaires à contenu connu (vide et b'abc') avec valeurs SHA-256 attendues ; le contrôle cryptographique est conservé et renforcé sans dépendre d'un checkpoint Kaggle.",
+        "status_before": "FAIL",
+        "status_after_local": "PASS",
+        "status_after_ci_simulation": "PASS"
+      }
+    ]
+  },
+  "strategy_categories": {
+    "A_unit_tests_isolated_with_synthetic_fixtures": [
+      "test_cli_dry_run_et_conflit_de_modes",
+      "test_recompute_metrics_rejects_non_internal_batches",
+      "test_manifest_hash_helper_is_stable",
+      "test_verify_m4_artifacts_recomputes_internal_metrics_synthetic_fixture",
+      "test_smoke_test_synthetic_fixture_is_deterministic_and_locked",
+      "test_inference_bundle_rejects_malformed_series_synthetic_fixture",
+      "test_release_m4_reports_missing_artifacts_explicitly"
+    ],
+    "B_real_integration_tests_explicitly_conditional": [
+      "test_verify_m4_artifacts_recomputes_internal_metrics",
+      "test_smoke_test_is_deterministic_and_never_accesses_test_batches",
+      "test_inference_bundle_rejects_malformed_series"
+    ],
+    "C_release_scientific_controls_preserved": [
+      "verification SHA-256 checkpoint/prédictions/split/normalizer inchangée",
+      "identité candidat et conflits de définition conservés",
+      "contrôles physiques et recalcul de métriques conservés",
+      "garde P13/P14 et refus batches 35–40 conservés",
+      "aucune métrique historique, aucun manifeste, aucun protocole modifié"
+    ]
+  },
+  "files_modified": {
+    "tests/test_release_m4.py": {
+      "sha256": "1c4548abb6b20140974cc82b5f2c08609f34927bcae0401914af3093a549f04f",
+      "size_bytes": 18142,
+      "modifications": [
+        "imports et constantes de fixture synthétique",
+        "skipif explicite pour les 3 tests d’intégration réels",
+        "fixture _build_synthetic_m4_project et _synthetic_predictions_frame explicitement synthétiques",
+        "tests synthétiques séparés verify/smoke/malformed",
+        "test artefacts manquants explicites",
+        "tests unitaires recompute et SHA-256 sans raw"
+      ]
+    },
+    "tests/test_mission2_models.py": {
+      "sha256": "7cce009f153d6c6db47d57c19b42f2da089cd90144f125f3c054ae4a39c14c01",
+      "size_bytes": 16043,
+      "modifications": [
+        "import hashlib",
+        "test CLI dry-run avec entrées synthétiques explicites",
+        "vérification conflit --dry-run/--execute",
+        "vérification erreur explicite code 2 si prédictions absentes"
+      ]
+    },
+    "production_code_modified": false,
+    "historical_artifacts_modified": false,
+    "protocol_or_metrics_modified": false
+  },
+  "validation": {
+    "six_targeted_tests_local_with_real_artifacts": {
+      "command": "uv run --offline --no-sync pytest -q -p no:cacheprovider <6 tests> -rs",
+      "result": "6 passed in 14.10s",
+      "status": "PASS"
+    },
+    "six_targeted_tests_ci_simulation_without_raw": {
+      "command": "pytest -q -p no:cacheprovider <6 tests> -rs (copie HEAD+tests modifiés sans reports/kaggle/raw ni Batchs)",
+      "result": "3 passed, 3 skipped in 12.27s",
+      "pass": 3,
+      "blocked_skipped": 3,
+      "failed": 0,
+      "status": "PASS_WITH_WARNINGS"
+    },
+    "full_cpu_suite_without_dataset_ci_simulation": {
+      "command": "pytest -q -p no:cacheprovider -rs",
+      "result": "505 passed, 29 skipped, 4 warnings in 309.03s",
+      "passed": 505,
+      "skipped": 29,
+      "failed": 0,
+      "warnings": 4,
+      "status": "PASS_WITH_WARNINGS"
+    },
+    "ruff": {
+      "command": "uv run --offline --no-sync ruff check --no-cache src tests scripts",
+      "result": "All checks passed!",
+      "status": "PASS"
+    },
+    "provenance_security_controls": {
+      "protected_files_unchanged": true,
+      "test_final_flags_unchanged": true,
+      "no_batch_35_40_access": true,
+      "no_final_dataset_access": true,
+      "no_commit_or_push": true,
+      "status": "PASS"
+    }
+  },
+  "residual_limits": [
+    "Les 3 tests d’intégration M4 réels restent explicitement ignorés en CI tant que reports/kaggle/raw (exclu de Git) n’est pas disponible ; ils ne sont pas déclarés PASS.",
+    "4 avertissements préexistants non liés à H5-A (SHAP PendingDeprecationWarning ×3, MLflow/SQLAlchemy SADeprecationWarning ×1).",
+    "La validation CI a été simulée dans une copie hors dépôt avec HEAD 49bc23e… et sans Batchs/reports/kaggle/raw ; aucune exécution GitHub Actions distante n’a été vérifiée dans cette session.",
+    "Les corrections sont non commitées et non poussées ; validation humaine requise avant tout commit/push."
+  ],
+  "synthetic_test_hashes": {
+    "sha256_empty_bytes": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "note": "Artefacts M4 synthétiques créés uniquement dans tmp_path par la fixture, explicitement nommés synthetic_m4_project/synthetic_m4_run, avec constantes de hash patchées ; aucun fichier synthétique n’est présenté comme artefact réel et aucun n’est ajouté au dépôt."
+  },
+  "actions_not_executed": [
+    "git add",
+    "git commit",
+    "git push",
+    "git reset",
+    "git restore",
+    "git clean",
+    "git rebase",
+    "git force push",
+    "modification des 5 fichiers sensibles",
+    "modification des métriques historiques ou du protocole split",
+    "accès batches 35–40 / coenergy-final-test",
+    "P13/P14 activation",
+    "campagne finale/entraînement long"
+  ]
+}

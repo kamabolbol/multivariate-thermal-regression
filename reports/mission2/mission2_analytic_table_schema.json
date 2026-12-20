@@ -1,0 +1,249 @@
+{
+  "schema_version": "coenergy_mission2_analytic_table_schema_v1",
+  "generated_from": "reports/kaggle/raw/p23_mission2_v6/output/mission2/mission2_analytic_table.parquet",
+  "parquet_sha256": "82ee3bffd49c9e5256f7b9d3d4d1d4ff49c276f2ede657e36f384dac9b9a7926",
+  "parquet_size_bytes": 49838379,
+  "n_rows": 140000,
+  "n_columns": 44,
+  "join_key": [
+    "batch_id",
+    "row"
+  ],
+  "predictions_row_origin": "validation_sequence",
+  "predictions_sha256": "276ddfd95d49fb2402bef3ce6cf7e4174dbdca8c2d33c52ecb799d0a95450564",
+  "split_manifest_hash": "c3f6d56e56a6097e111efbd448ff3dbf609b809164ed37fc122db706a7d72db5",
+  "test_batches_accessed": false,
+  "historical_29_34_used_for_selection": false,
+  "causal_claim": false,
+  "schema": [
+    {
+      "name": "batch_id",
+      "type": "int64",
+      "nullable": true
+    },
+    {
+      "name": "row",
+      "type": "int64",
+      "nullable": true
+    },
+    {
+      "name": "true_HLC",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "pred_HLC",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "true_HLC_mit",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "pred_HLC_mit",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "true_HLC_ext",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "pred_HLC_ext",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "true_tau_b",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "pred_tau_b",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "true_tau_n",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "pred_tau_n",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "true_tau_inf",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "pred_tau_inf",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "residual_HLC",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "abs_error_HLC",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "residual_HLC_mit",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "abs_error_HLC_mit",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "residual_HLC_ext",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "abs_error_HLC_ext",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "residual_tau_b",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "abs_error_tau_b",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "residual_tau_n",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "abs_error_tau_n",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "residual_tau_inf",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "abs_error_tau_inf",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "T_int_mean",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "T_int_std",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "T_int_min",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "T_int_max",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "T_int_last",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "T_int_range",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "T_int_mean_abs_diff",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "U_mean",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "U_std",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "U_min",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "U_max",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "U_last",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "U_range",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "U_mean_abs_diff",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "max_power_wat",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "prbs_min_duration_hours",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "prbs_max_duration_hours",
+      "type": "double",
+      "nullable": true
+    },
+    {
+      "name": "prbs_probability_on",
+      "type": "double",
+      "nullable": true
+    }
+  ],
+  "source_run_id": "6a1a98273fd647479506680ffdc408e9",
+  "source_checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+  "constraints": [
+    "Analyse limitée au split interne 1–28 (validation row_random) ; aucune généralisation au test.",
+    "Séparation du modèle d'erreur par batches internes (fit <= 22, eval >= 23), sans réentraîner le modèle thermique.",
+    "Corrélations et coefficients sont descriptifs, sans interprétation causale.",
+    "Les batches 29–34 ne sont pas utilisés ; les batches 35–40 ne sont jamais accédés.",
+    "DuckDB non requis : pandas/NumPy/SciPy suffisent à cette échelle (140000 lignes, 18 caractéristiques)."
+  ]
+}

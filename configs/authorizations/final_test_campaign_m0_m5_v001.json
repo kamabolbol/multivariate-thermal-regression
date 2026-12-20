@@ -1,0 +1,381 @@
+{
+  "approved_at_utc": "2026-12-20T14:11:43+00:00",
+  "approver": {
+    "approval_channel": "instruction utilisateur explicite dans la session OpenCode",
+    "approval_text": "Le responsable a donné une autorisation humaine explicite d'accès aux batches 35–40 pour l'évaluation indépendante M0–M5 uniquement, avec audit préalable obligatoire sans aucune lecture des batches.",
+    "cryptographic_signature": null,
+    "identity_label": "responsable humain du projet CoEnergy (session de travail)",
+    "role": "project_owner",
+    "signature_claimed": false,
+    "signature_note": "Aucune signature cryptographique n'est inventée ni revendiquée ; l'autorisation est consignée depuis l'instruction humaine explicite de la session."
+  },
+  "audit_trail": [
+    {
+      "detail": "Autorisation explicite M0–M5 / batches 35–40 reçue pour évaluation indépendante uniquement.",
+      "event": "explicit_human_authorization_received",
+      "timestamp_utc": "2026-12-20T14:11:43+00:00"
+    },
+    {
+      "detail": "Audit read-only du verrou P13, manifestes finaux, gates, artefacts/checkpoints M0–M5 et environnement.",
+      "event": "pre_access_audit_performed_without_batch_read",
+      "timestamp_utc": "2026-12-20T14:11:43+00:00"
+    },
+    {
+      "detail": "Enregistrement hashé créé avant toute lecture des batches 35–40.",
+      "event": "authorization_record_written",
+      "timestamp_utc": "2026-12-20T14:11:43+00:00"
+    }
+  ],
+  "authorization_id": "coenergy_final_test_m0_m5_v001",
+  "authorization_name": "EXPLICIT_HUMAN_AUTHORIZATION_INDEPENDENT_M0_M5_CAMPAIGN",
+  "checksum": "b4c91590e75cac34a2133bc3586b35e9fe516cc0a30c82ad35fb9d5f98b0bb2e",
+  "models": [
+    {
+      "checkpoint_sha256": null,
+      "config_path": "configs/models/m0_mean_baseline_internal_v001.yaml",
+      "config_sha256": "8f7a519ba2dc27300d09aa6086dc503544250c27d97b08f0729724164c3bd3d5",
+      "id": "M0",
+      "input_contract": {
+        "input_shape": "(2, 30)",
+        "layout": "tabular"
+      },
+      "model_key": "mean_baseline",
+      "model_name": "M0_MeanBaseline",
+      "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+      "normalizer_artifact_sha256": "cddb4fe291578a14617bd6740141f542638b4a235fa4c4f23a2c22008be300a5",
+      "normalizer_sha256": "cddb4fe291578a14617bd6740141f542638b4a235fa4c4f23a2c22008be300a5",
+      "output_contract": {
+        "hlc_identity": "HLC = HLC_mit + HLC_ext",
+        "keys": [
+          "HLC",
+          "Hb",
+          "CDT"
+        ],
+        "positivity": "sorties positives (M1–M5 softplus ; M0 buffers positifs sans softplus)",
+        "targets_order": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "units": {
+          "HLC": "W/K",
+          "HLC_ext": "W/K",
+          "HLC_mit": "W/K",
+          "tau_b": "h",
+          "tau_inf": "h",
+          "tau_n": "h"
+        }
+      },
+      "parameters_total": 0,
+      "run_id": "5e5bfd62a8b4432eaba8b047656ee783"
+    },
+    {
+      "checkpoint_sha256": "38a1ce69888b25a18e8eef639f345c83bd14c71323b4770eb78c5e81564d765c",
+      "config_path": "configs/models/m1_mlp_internal_v001.yaml",
+      "config_sha256": "2ba465bcad5954d14556561ebdc0c8ec27ed91cfef85ce9c560f3220d0d76ee1",
+      "id": "M1",
+      "input_contract": {
+        "input_shape": "(2, 30)",
+        "layout": "tabular"
+      },
+      "model_key": "mlp",
+      "model_name": "M1_MLP",
+      "normalization_hash": null,
+      "normalizer_artifact_sha256": "76d01fc0fced977edf379773a8f802ccdc834f1e21152d2c7d89c6202b5ef00d",
+      "normalizer_sha256": "76d01fc0fced977edf379773a8f802ccdc834f1e21152d2c7d89c6202b5ef00d",
+      "output_contract": {
+        "hlc_identity": "HLC = HLC_mit + HLC_ext",
+        "keys": [
+          "HLC",
+          "Hb",
+          "CDT"
+        ],
+        "positivity": "sorties positives (M1–M5 softplus ; M0 buffers positifs sans softplus)",
+        "targets_order": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "units": {
+          "HLC": "W/K",
+          "HLC_ext": "W/K",
+          "HLC_mit": "W/K",
+          "tau_b": "h",
+          "tau_inf": "h",
+          "tau_n": "h"
+        }
+      },
+      "parameters_total": 4229,
+      "run_id": "39d01d12caed4b8f98d56cd0841e1875"
+    },
+    {
+      "checkpoint_sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+      "config_path": "configs/models/m2_cnn1d_internal_v001.yaml",
+      "config_sha256": "829fcbd0adc31b8a75952d25cbe23340f79a9a8a2dfac3f7d502060acbf5962f",
+      "id": "M2",
+      "input_contract": {
+        "input_shape": "(2, 2, 240)",
+        "layout": "NCT"
+      },
+      "model_key": "cnn1d",
+      "model_name": "M2_CNN1D",
+      "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+      "normalizer_artifact_sha256": "f53bd8ccb0403f61257b0cdbd4e6cc64b900181127a249de35aec9365355ece5",
+      "normalizer_sha256": "f53bd8ccb0403f61257b0cdbd4e6cc64b900181127a249de35aec9365355ece5",
+      "output_contract": {
+        "hlc_identity": "HLC = HLC_mit + HLC_ext",
+        "keys": [
+          "HLC",
+          "Hb",
+          "CDT"
+        ],
+        "positivity": "sorties positives (M1–M5 softplus ; M0 buffers positifs sans softplus)",
+        "targets_order": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "units": {
+          "HLC": "W/K",
+          "HLC_ext": "W/K",
+          "HLC_mit": "W/K",
+          "tau_b": "h",
+          "tau_inf": "h",
+          "tau_n": "h"
+        }
+      },
+      "parameters_total": 36581,
+      "run_id": "229e22fcdfa246c2b6e0b52cab2a1cca"
+    },
+    {
+      "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "config_path": "configs/models/m3_gru.yaml",
+      "config_sha256": "070e683e59846bbcb6dbbabee6b201ee42b186f860aced214f9f87a4fe9c0b89",
+      "id": "M3",
+      "input_contract": {
+        "input_shape": "(2, 240, 2)",
+        "layout": "NTC"
+      },
+      "model_key": "gru",
+      "model_name": "M3_GRU",
+      "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+      "normalizer_artifact_sha256": "81d0030b50a04fb491014349f78111ea5358855b59100269932fe5120f37883c",
+      "normalizer_sha256": "81d0030b50a04fb491014349f78111ea5358855b59100269932fe5120f37883c",
+      "output_contract": {
+        "hlc_identity": "HLC = HLC_mit + HLC_ext",
+        "keys": [
+          "HLC",
+          "Hb",
+          "CDT"
+        ],
+        "positivity": "sorties positives (M1–M5 softplus ; M0 buffers positifs sans softplus)",
+        "targets_order": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "units": {
+          "HLC": "W/K",
+          "HLC_ext": "W/K",
+          "HLC_mit": "W/K",
+          "tau_b": "h",
+          "tau_inf": "h",
+          "tau_n": "h"
+        }
+      },
+      "parameters_total": 13381,
+      "run_id": "6a1a98273fd647479506680ffdc408e9"
+    },
+    {
+      "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "config_path": "configs/models/m4_cnn_gru.yaml",
+      "config_sha256": "ba9a52e1df211d4fd077b1d0fe6c754fd0cfddbf0a5a07819c2e1a31dc2e33e6",
+      "id": "M4",
+      "input_contract": {
+        "input_shape": "(2, 2, 240)",
+        "layout": "NCT"
+      },
+      "model_key": "cnn_gru",
+      "model_name": "M4_CNNGru",
+      "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+      "normalizer_artifact_sha256": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029",
+      "normalizer_sha256": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029",
+      "output_contract": {
+        "hlc_identity": "HLC = HLC_mit + HLC_ext",
+        "keys": [
+          "HLC",
+          "Hb",
+          "CDT"
+        ],
+        "positivity": "sorties positives (M1–M5 softplus ; M0 buffers positifs sans softplus)",
+        "targets_order": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "units": {
+          "HLC": "W/K",
+          "HLC_ext": "W/K",
+          "HLC_mit": "W/K",
+          "tau_b": "h",
+          "tau_inf": "h",
+          "tau_n": "h"
+        }
+      },
+      "parameters_total": 19557,
+      "run_id": "381c3194a2ab4888a0fabe1de1938e45"
+    },
+    {
+      "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "config_path": "configs/models/m5_lstm.yaml",
+      "config_sha256": "2b00fb2b239f338fa4ae1ffc16b7f644274439692bddd32c33b645e57d4fcaf6",
+      "id": "M5",
+      "input_contract": {
+        "input_shape": "(2, 240, 2)",
+        "layout": "NTC"
+      },
+      "model_key": "lstm",
+      "model_name": "M5_LSTM",
+      "normalization_hash": "db16ab5c5777e1dc02c403a8a17aa44854d0461c663f9217329c125e8306dd28",
+      "normalizer_artifact_sha256": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029",
+      "normalizer_sha256": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029",
+      "output_contract": {
+        "hlc_identity": "HLC = HLC_mit + HLC_ext",
+        "keys": [
+          "HLC",
+          "Hb",
+          "CDT"
+        ],
+        "positivity": "sorties positives (M1–M5 softplus ; M0 buffers positifs sans softplus)",
+        "targets_order": [
+          "HLC",
+          "HLC_mit",
+          "HLC_ext",
+          "tau_b",
+          "tau_n",
+          "tau_inf"
+        ],
+        "units": {
+          "HLC": "W/K",
+          "HLC_ext": "W/K",
+          "HLC_mit": "W/K",
+          "tau_b": "h",
+          "tau_inf": "h",
+          "tau_n": "h"
+        }
+      },
+      "parameters_total": 17733,
+      "run_id": "d3cb2752452940199829214975909c57"
+    }
+  ],
+  "protocol": {
+    "cohort_manifest_path": "docs/reports/phase_g_preregistration/model_cohort_manifest.json",
+    "cohort_manifest_sha256": "e3994a31f4f1cee6a1f4d2bf94ac9b4858d3e0aeefdf73086f240a815c362f7d",
+    "data_protocol_manifest_path": "docs/reports/phase_g_preregistration/data_protocol_manifest.json",
+    "data_protocol_manifest_sha256": "3c1c50b7d70ecef6d8ec3065d44b6208c7af8926a87af41d17b32201c1406c28",
+    "lock_path": "configs/final_protocol.lock.json",
+    "lock_sha256": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+    "metric_definitions_path": "docs/reports/phase_g_preregistration/metric_definitions.json",
+    "metric_definitions_sha256": "22a9c02aceaf6b64254aab9ec57c1df1aa0d294fc6db89a30f3c66733fbaee88",
+    "preregistration_validation_path": "docs/reports/phase_g_preregistration/preregistration_validation.json",
+    "preregistration_validation_sha256": "341223f11d428b42b432474f1d4f90956c8b1b8c0dade7cca34598fecb0579a0",
+    "protocol_version": "coenergy_final_v001",
+    "release_run_ids": [],
+    "selected_candidate": null,
+    "test_access_authorized_in_p13_lock": false
+  },
+  "protocol_version": "coenergy_final_v001",
+  "recorded_at_utc": "2026-12-20T14:11:43+00:00",
+  "schema_version": "coenergy_final_test_campaign_authorization_v1",
+  "scope": {
+    "batches": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "evaluation_type": "independent_final_test_descriptive_benchmark",
+    "forbidden_operations": [
+      "training",
+      "fine_tuning",
+      "calibration",
+      "hyperparameter_tuning",
+      "model_selection",
+      "post_test_model_selection",
+      "test_data_modification",
+      "test_data_filtering_arbitrary",
+      "test_data_replacement",
+      "data_leakage_internal_to_test"
+    ],
+    "models": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5"
+    ],
+    "no_selection": true,
+    "no_training": true,
+    "no_tuning": true,
+    "no_winner_proclamation": true,
+    "operations_allowed": [
+      "verify_manifest_and_hashes",
+      "load_batches_35_40_once",
+      "forward_inference_only_eval_mode",
+      "compute_metrics_and_physical_checks",
+      "write_predictions_tables_figures_reports_hashes"
+    ],
+    "purpose": "independent_final_test_benchmark_m0_m5_only",
+    "single_pass": true
+  },
+  "single_pass_enforced_by": "access_lease.json + access_journal.jsonl",
+  "state": "RECORDED_ACTIVE_SINGLE_PASS",
+  "test_dataset": {
+    "batch_sha256": {
+      "35": "f05ddb3d5c2008a521d7dee8b677fb0256ddb081b9e28814d96c248a0f69f796",
+      "36": "2ee45fd24e18bfa423aed2db634d9ec78ab99d1f3ec7529cbfc10f009b78ee5c",
+      "37": "75b902fe76fbbc0b735f5f1cf4acee1a1c06083925f138aa559416a6a7912e8c",
+      "38": "a47b5ce5237b234ed6edc4733c773222e1002e780e1aefd455a5e0ad77a9cca0",
+      "39": "66178b45d1a2e5891ed1ca97a6ecb5807a8414733f9951756b5f3684113155fe",
+      "40": "ac82e18f0380cb3428ff550b54c77d5e8015a9fb2dd6e107fcea6ff084110fc8"
+    },
+    "batches": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "dataset_id": "boulbebabouchelliga/coenergy-final-test",
+    "manifest_bundle_sha256": "c822947d6ab6d70e3f9ae5d6421157fccdd4d45e29a83087cdf6e9552985f384",
+    "manifest_files": {
+      "manifests/SHA256SUMS": "96e360acd3433f1688ce0cc7bdd60902fa769a07ed1ac221691ab3af9f1a2262",
+      "manifests/dataset-metadata.json": "80e36feb594eade14bdf350d1a26bdefbeb06d0ebf1149962c0a3384d9cb62a0",
+      "manifests/split.json": "031af325db5082100f663b2e6f4da3dc995a839dd3abce60374c1e07b82ab576"
+    },
+    "manifest_verified_during_recording_without_opening_pt": true,
+    "n_files": 6,
+    "privacy": "private",
+    "pt_content_read_during_recording": false,
+    "total_bytes": 597617772
+  }
+}

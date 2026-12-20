@@ -1,0 +1,160 @@
+{
+  "schema_version": "coenergy_phase_g_checkpoint_audit_v1",
+  "generated_at": "2026-12-20T12:26:58+00:00",
+  "phase": "G1",
+  "date": "2026-12-20",
+  "scope": "Vérification d’identité/provenance par SHA-256 et existence des checkpoints archivés ; aucun chargement destructif, aucune modification.",
+  "models": [
+    {
+      "id": "M0",
+      "run_id": "5e5bfd62a8b4432eaba8b047656ee783",
+      "checkpoint_status": "not_applicable",
+      "reported_sha256": null,
+      "copies": [],
+      "identity_note": "aucun checkpoint (MeanBaseline 0 paramètre)"
+    },
+    {
+      "id": "M1",
+      "run_id": "39d01d12caed4b8f98d56cd0841e1875",
+      "checkpoint_status": "verified",
+      "reported_sha256": "38a1ce69888b25a18e8eef639f345c83bd14c71323b4770eb78c5e81564d765c",
+      "copies": [
+        {
+          "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/mlartifacts/39d01d12caed4b8f98d56cd0841e1875/artifacts/checkpoint/best_model.pt",
+          "size_bytes": 131278,
+          "sha256": "38a1ce69888b25a18e8eef639f345c83bd14c71323b4770eb78c5e81564d765c",
+          "matches_reported_hash": true
+        },
+        {
+          "path": "reports/kaggle/raw/p28_m1_v2/output/coenergy_runs/reports/39d01d12caed4b8f98d56cd0841e1875/best_model.pt",
+          "size_bytes": 131278,
+          "sha256": "38a1ce69888b25a18e8eef639f345c83bd14c71323b4770eb78c5e81564d765c",
+          "matches_reported_hash": true
+        }
+      ],
+      "identity_note": "SHA-256 des copies identique au hash du rapport de validation vérifié ; contenu non rechargé ni modifié"
+    },
+    {
+      "id": "M2",
+      "run_id": "229e22fcdfa246c2b6e0b52cab2a1cca",
+      "checkpoint_status": "verified",
+      "reported_sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+      "copies": [
+        {
+          "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/checkpoints/229e22fcdfa246c2b6e0b52cab2a1cca/best_model.pt",
+          "size_bytes": 523529,
+          "sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+          "matches_reported_hash": true
+        },
+        {
+          "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/mlartifacts/229e22fcdfa246c2b6e0b52cab2a1cca/artifacts/checkpoint/best_model.pt",
+          "size_bytes": 523529,
+          "sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+          "matches_reported_hash": true
+        },
+        {
+          "path": "reports/kaggle/raw/p27_m2_cnn1d_v1/output/coenergy_runs/reports/229e22fcdfa246c2b6e0b52cab2a1cca/best_model.pt",
+          "size_bytes": 523529,
+          "sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+          "matches_reported_hash": true
+        }
+      ],
+      "identity_note": "SHA-256 des copies identique au hash du rapport de validation vérifié ; contenu non rechargé ni modifié"
+    },
+    {
+      "id": "M3",
+      "run_id": "6a1a98273fd647479506680ffdc408e9",
+      "checkpoint_status": "verified",
+      "reported_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+      "copies": [
+        {
+          "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/checkpoints/6a1a98273fd647479506680ffdc408e9/best_model.pt",
+          "size_bytes": 239109,
+          "sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+          "matches_reported_hash": true
+        },
+        {
+          "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/mlartifacts/6a1a98273fd647479506680ffdc408e9/artifacts/checkpoint/best_model.pt",
+          "size_bytes": 239109,
+          "sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+          "matches_reported_hash": true
+        },
+        {
+          "path": "reports/kaggle/raw/p15_m3_v4_complete/output/coenergy_runs/reports/6a1a98273fd647479506680ffdc408e9/best_model.pt",
+          "size_bytes": 239109,
+          "sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+          "matches_reported_hash": true
+        }
+      ],
+      "identity_note": "SHA-256 des copies identique au hash du rapport de validation vérifié ; contenu non rechargé ni modifié"
+    },
+    {
+      "id": "M4",
+      "run_id": "381c3194a2ab4888a0fabe1de1938e45",
+      "checkpoint_status": "verified",
+      "reported_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+      "copies": [
+        {
+          "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/checkpoints/381c3194a2ab4888a0fabe1de1938e45/best_model.pt",
+          "size_bytes": 318014,
+          "sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+          "matches_reported_hash": true
+        },
+        {
+          "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/mlartifacts/381c3194a2ab4888a0fabe1de1938e45/artifacts/checkpoint/best_model.pt",
+          "size_bytes": 318014,
+          "sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+          "matches_reported_hash": true
+        },
+        {
+          "path": "reports/kaggle/raw/p16_m4_cnngru_v1/output/coenergy_runs/reports/381c3194a2ab4888a0fabe1de1938e45/best_model.pt",
+          "size_bytes": 318014,
+          "sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+          "matches_reported_hash": true
+        }
+      ],
+      "identity_note": "SHA-256 des copies identique au hash du rapport de validation vérifié ; contenu non rechargé ni modifié"
+    },
+    {
+      "id": "M5",
+      "run_id": "d3cb2752452940199829214975909c57",
+      "checkpoint_status": "verified",
+      "reported_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+      "copies": [
+        {
+          "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/checkpoints/d3cb2752452940199829214975909c57/best_model.pt",
+          "size_bytes": 291525,
+          "sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+          "matches_reported_hash": true
+        },
+        {
+          "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/mlartifacts/d3cb2752452940199829214975909c57/artifacts/checkpoint/best_model.pt",
+          "size_bytes": 291525,
+          "sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+          "matches_reported_hash": true
+        },
+        {
+          "path": "reports/kaggle/raw/p17_m5_lstm_v1/output/coenergy_runs/reports/d3cb2752452940199829214975909c57/best_model.pt",
+          "size_bytes": 291525,
+          "sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+          "matches_reported_hash": true
+        }
+      ],
+      "identity_note": "SHA-256 des copies identique au hash du rapport de validation vérifié ; contenu non rechargé ni modifié"
+    }
+  ],
+  "summary": {
+    "models_checked": 6,
+    "checkpoints_required": 5,
+    "checkpoints_verified": 5,
+    "not_applicable": 1,
+    "hash_mismatches": 0,
+    "non_finite": false
+  },
+  "protections": {
+    "checkpoints_modified": false,
+    "mlflow_modified": false,
+    "test_batches_accessed": false,
+    "final_dataset_accessed": false
+  }
+}
