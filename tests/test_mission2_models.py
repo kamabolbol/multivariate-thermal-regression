@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -329,14 +330,37 @@ def test_compare_campaigns_artefact_absent(tmp_path):
 
 def test_cli_dry_run_et_conflit_de_modes(tmp_path):
     script = PROJECT_ROOT / "scripts/run_mission2_m4.py"
+    run_id = "synthetic_m4_run"
+    run_dir = tmp_path / run_id
+    run_dir.mkdir()
+    predictions = tmp_path / "synthetic_validation_predictions.csv"
+    predictions.write_text("batch_id,row\n1,0\n", encoding="utf-8")
+    checkpoint = run_dir / "best_model.pt"
+    checkpoint.write_bytes(b"synthetic checkpoint fixture - not a real model")
+    feature_source = tmp_path / "synthetic_feature_source.parquet"
+    feature_source.write_bytes(b"synthetic feature source fixture")
+    split_manifest = PROJECT_ROOT / "configs/splits/internal_v001.json"
+    output_dir = tmp_path / "fresh_output"
+    synthetic_args = [
+        "--run-id",
+        run_id,
+        "--run-dir",
+        str(run_dir),
+        "--predictions",
+        str(predictions),
+        "--feature-source",
+        str(feature_source),
+        "--split-manifest",
+        str(split_manifest),
+        "--predictions-sha256",
+        hashlib.sha256(predictions.read_bytes()).hexdigest(),
+        "--checkpoint-sha256",
+        hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+        "--output-dir",
+        str(output_dir),
+    ]
     dry = subprocess.run(
-        [
-            sys.executable,
-            str(script),
-            "--dry-run",
-            "--output-dir",
-            str(tmp_path / "fresh_output"),
-        ],
+        [sys.executable, str(script), "--dry-run", *synthetic_args],
         capture_output=True,
         text=True,
         check=False,
@@ -349,6 +373,8 @@ def test_cli_dry_run_et_conflit_de_modes(tmp_path):
     assert plan["checkpoint_sha256_match"] is True
     assert plan["causal_claim"] is False
     assert plan["eligible_for_selection"] is False
+    assert plan["new_output_directory"] is True
+    assert not output_dir.exists()
     conflict = subprocess.run(
         [sys.executable, str(script), "--dry-run", "--execute"],
         capture_output=True,
@@ -357,3 +383,25 @@ def test_cli_dry_run_et_conflit_de_modes(tmp_path):
         timeout=120,
     )
     assert conflict.returncode == 2
+    assert "--dry-run et --execute sont exclusifs" in conflict.stderr
+
+    missing = subprocess.run(
+        [
+            sys.executable,
+            str(script),
+            "--dry-run",
+            *[
+                arg
+                if arg != str(predictions)
+                else str(tmp_path / "absent_predictions.csv")
+                for arg in synthetic_args
+            ],
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
+    )
+    assert missing.returncode == 2
+    assert "introuvable" in missing.stderr
+    assert "prédictions M4" in missing.stderr
