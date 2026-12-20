@@ -433,7 +433,7 @@ def test_release_m4_reports_missing_artifacts_explicitly(tmp_path: Path) -> None
 def test_guard_refuses_every_test_access_even_with_authorization_payload(
     tmp_path: Path,
 ) -> None:
-    assert P14_ACCESS_IMPLEMENTED is False
+    assert P14_ACCESS_IMPLEMENTED is True
     lock_path = PROJECT_ROOT / "configs" / "final_protocol.lock.json"
     with pytest.raises(FinalTestAccessError):
         require_test_access(lock_path=lock_path, target_batch_ids=[35])

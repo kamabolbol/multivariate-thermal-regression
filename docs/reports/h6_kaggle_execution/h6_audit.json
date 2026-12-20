@@ -1,0 +1,88 @@
+{
+  "audited_at_utc": "2026-12-20T14:27:46+00:00",
+  "batch_35_40_read_during_audit": false,
+  "findings": {
+    "access_journal": {
+      "all_six_loaded_once": true,
+      "authorization_id": "coenergy_final_test_m0_m5_v001",
+      "batches_loaded": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "consumed_at_utc": "2026-12-20T14:18:50+00:00",
+      "journal_path": "reports/kaggle/final_test_campaign/access_journal.jsonl",
+      "journal_sha256": "b05061bda2332edec8d5a18d78cfefb8d9d2b4131fe0baae6ead603ecc4287b9",
+      "lease_state": "CONSUMED_SINGLE_PASS"
+    },
+    "existing_authorization": {
+      "authorization_id": "coenergy_final_test_m0_m5_v001",
+      "consumed": true,
+      "operations_allowed": [
+        "verify_manifest_and_hashes",
+        "load_batches_35_40_once",
+        "forward_inference_only_eval_mode",
+        "compute_metrics_and_physical_checks",
+        "write_predictions_tables_figures_reports_hashes"
+      ],
+      "record_sha256": "fac99b424956831dccc04ed4e72667b8c2e9ac83838fd02d19f3bd9270c875c6",
+      "reusable_for_remote_second_pass": false,
+      "single_pass": true,
+      "state": "RECORDED_ACTIVE_SINGLE_PASS"
+    },
+    "existing_local_execution": {
+      "campaign_id": "coenergy_final_test_m0_m5_campaign_v001",
+      "kaggle_remote_execution_performed": false,
+      "local_execution_only": true,
+      "report_json_sha256": "f1962119c37b9b531a5fdecc5eed270a3646b18878238ca79489ca6cf743b2b2",
+      "verdicts": {
+        "AUDIT": "AUDIT_COMPLETE",
+        "AUTHORIZATION": "AUTHORIZATION_RECORDED",
+        "CAMPAIGN": "CAMPAIGN_EXECUTED",
+        "DOCUMENTATION": "CAMPAIGN_DOCUMENTED",
+        "RESULTS": "RESULTS_VERIFIED",
+        "TEST_DATA_ACCESS": "TEST_DATA_ACCESS_GRANTED"
+      }
+    },
+    "kaggle_readiness": {
+      "bundle_remote_authorization_included": false,
+      "code_bundle_manifest_sha256": "102971977c33e12947b6936cd0f371e21f1f2eadc49800e421dd0cbc49946e11",
+      "code_bundle_path": "reports/kaggle/h6_kaggle_preparation/code_bundle",
+      "final_test_dataset_id": "boulbebabouchelliga/coenergy-final-test",
+      "final_test_dataset_status": "ready",
+      "kaggle_cli_configured": true,
+      "kaggle_input_mounted_locally": false,
+      "kaggle_username": "boulbebabouchelliga",
+      "remote_authorization_included_in_bundle": true,
+      "remote_execution_performed": false,
+      "remote_notebook_path": "notebooks/release/coenergy_h6_kaggle_final_campaign_m0_m5.ipynb",
+      "remote_notebook_prepared": true,
+      "remote_notebook_sha256": "3dd05c45ee0eb68f9d4bf06e1cb2027eac53b47172c6f32c9500ba9dd4dd9fce",
+      "remote_upload_performed": false
+    },
+    "p14_g07": {
+      "default_refusal": true,
+      "mechanism_implemented": true,
+      "single_pass_lease_enforced": true,
+      "source": "src/coenergy/evaluation/final_test_guard.py"
+    },
+    "protocol_remote_replication": {
+      "provisions_found": [
+        "P14 exige un seul passage sur les six batches 35–40 et une sortie unique horodatée.",
+        "Le lease et le journal d’accès sont à passage unique ; le lease local est CONSUMED_SINGLE_PASS.",
+        "Aucune clause de réplication distante post-consommation n’existe dans le protocole v001.",
+        "Le dataset Kaggle privé boulbebabouchelliga/coenergy-final-test existe et est prêt, mais son accès reste soumis à une nouvelle autorisation."
+      ],
+      "remote_replication_already_authorized": false
+    },
+    "remote_authorization_record": "configs/authorizations/final_test_campaign_m0_m5_kaggle_v001.json",
+    "required_next_step": "Uploader le bundle code privé autorisé, exécuter le notebook privé Kaggle une seule fois, récupérer les sorties/logs et comparer aux références locales."
+  },
+  "objective": "Exécution réelle de la campagne M0–M5 dans l’environnement Kaggle H6.",
+  "remote_execution_attempted": false,
+  "schema_version": "coenergy_h6_audit_v1",
+  "verdict": "AUTHORIZATION_RECORDED_CONTROLS_PASS_PENDING_KAGGLE_UPLOAD_EXECUTION"
+}

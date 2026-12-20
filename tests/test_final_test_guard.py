@@ -20,15 +20,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_p14_preparation_reports_blocked_and_verifies_p13_lock(tmp_path):
-    assert P14_ACCESS_IMPLEMENTED is False
-    assert P14_STATUS.startswith("blocked")
+    assert P14_ACCESS_IMPLEMENTED is True
+    assert P14_STATUS.startswith("authorized_access")
     report = verify_p13_prerequisites(ROOT / "configs" / "final_protocol.lock.json")
     assert report["p13_lock_ok"] is True
     assert report["test_access_authorized"] is False
-    assert report["access_implemented"] is False
+    assert report["access_implemented"] is True
     assert report["test_batches_forbidden"] == list(TEST_BATCHES)
     assert report["authorization_required"] is True
-    assert "préparation" in report["note"].lower() or "P14" in report["note"]
+    assert "P14" in report["note"] or "verrouillé" in report["note"].lower()
 
 
 def test_require_test_access_always_refused_before_any_disk_access(tmp_path):

@@ -1,0 +1,173 @@
+{
+  "action_until_authorization": "STOP — aucune lecture des batches 35–40, aucun upload/déclenchement d’exécution distante sur le test.",
+  "approver_required": {
+    "approval_channel": "conversation ChatGPT",
+    "approval_statement": "oui autoriseeeerrrr",
+    "approved_at_utc": "2026-12-20T14:30:31+00:00",
+    "cryptographic_signature": null,
+    "decision": "APPROVED",
+    "identity": "project_owner — identité légale non fournie",
+    "note": "Champs à compléter par le responsable humain ; aucune signature ni approbation n’est simulée.",
+    "role": "project_owner",
+    "signature_claimed": false
+  },
+  "created_at_utc": "2026-12-20T14:27:46+00:00",
+  "decision_record": "docs/reports/h6_kaggle_execution/h6_human_decision.json",
+  "frozen_references": {
+    "cohort_manifest_sha256": "e3994a31f4f1cee6a1f4d2bf94ac9b4858d3e0aeefdf73086f240a815c362f7d",
+    "local_reference": {
+      "artifact_manifest_sha256": "dbbb7cdbb1075aad51cb7e4e1e2ecb2adc0b834a76519d039251cbe3af9f869e",
+      "campaign_id": "coenergy_final_test_m0_m5_campaign_v001",
+      "note": "Référence à comparer après exécution Kaggle, sans modifier les résultats locaux.",
+      "report_json_sha256": "f1962119c37b9b531a5fdecc5eed270a3646b18878238ca79489ca6cf743b2b2",
+      "report_md_sha256": "714717bb164a99c49b89cf538879f908ea390ca57a2279cd97bb8893c82d1bae"
+    },
+    "lock_sha256": "7c4224b6c452f14a273d7e507e2172276e88de3d4e3a2bf4b3a9b6633971b69d",
+    "model_artifacts": {
+      "M0": {
+        "checkpoint_sha256": null,
+        "config_sha256": "8f7a519ba2dc27300d09aa6086dc503544250c27d97b08f0729724164c3bd3d5",
+        "model_name": "M0_MeanBaseline",
+        "normalizer_sha256": "cddb4fe291578a14617bd6740141f542638b4a235fa4c4f23a2c22008be300a5",
+        "run_id": "5e5bfd62a8b4432eaba8b047656ee783"
+      },
+      "M1": {
+        "checkpoint_sha256": "38a1ce69888b25a18e8eef639f345c83bd14c71323b4770eb78c5e81564d765c",
+        "config_sha256": "2ba465bcad5954d14556561ebdc0c8ec27ed91cfef85ce9c560f3220d0d76ee1",
+        "model_name": "M1_MLP",
+        "normalizer_sha256": "76d01fc0fced977edf379773a8f802ccdc834f1e21152d2c7d89c6202b5ef00d",
+        "run_id": "39d01d12caed4b8f98d56cd0841e1875"
+      },
+      "M2": {
+        "checkpoint_sha256": "921e5a9b2c0b8f83c9bf9cc3cd7f303d10ad65d52151aaac4114a150d64b2549",
+        "config_sha256": "829fcbd0adc31b8a75952d25cbe23340f79a9a8a2dfac3f7d502060acbf5962f",
+        "model_name": "M2_CNN1D",
+        "normalizer_sha256": "f53bd8ccb0403f61257b0cdbd4e6cc64b900181127a249de35aec9365355ece5",
+        "run_id": "229e22fcdfa246c2b6e0b52cab2a1cca"
+      },
+      "M3": {
+        "checkpoint_sha256": "c59f0cead5b6d981ff5ebe5e3659f9ae5424230a8acfedc2f60d7c41d65d47e8",
+        "config_sha256": "070e683e59846bbcb6dbbabee6b201ee42b186f860aced214f9f87a4fe9c0b89",
+        "model_name": "M3_GRU",
+        "normalizer_sha256": "81d0030b50a04fb491014349f78111ea5358855b59100269932fe5120f37883c",
+        "run_id": "6a1a98273fd647479506680ffdc408e9"
+      },
+      "M4": {
+        "checkpoint_sha256": "0b228228e18bed44666a360c9f582486150c0b8d41b6e0b2d320044007e7ca72",
+        "config_sha256": "ba9a52e1df211d4fd077b1d0fe6c754fd0cfddbf0a5a07819c2e1a31dc2e33e6",
+        "model_name": "M4_CNNGru",
+        "normalizer_sha256": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029",
+        "run_id": "381c3194a2ab4888a0fabe1de1938e45"
+      },
+      "M5": {
+        "checkpoint_sha256": "3448c8ca4927c0c84c32d3a915ec7336ce0590a14322aa0156291cc619188370",
+        "config_sha256": "2b00fb2b239f338fa4ae1ffc16b7f644274439692bddd32c33b645e57d4fcaf6",
+        "model_name": "M5_LSTM",
+        "normalizer_sha256": "729465ef750f90573a5350fdc155c6a73f816b9b64441aac7c62144868d2e029",
+        "run_id": "d3cb2752452940199829214975909c57"
+      }
+    },
+    "prepared_code_bundle": {
+      "bundle_id": "coenergy_h6_code_m0_m5_v1",
+      "bundle_manifest_sha256": "102971977c33e12947b6936cd0f371e21f1f2eadc49800e421dd0cbc49946e11",
+      "contains_raw_test_data": false,
+      "contains_remote_authorization_record": false,
+      "dataset_id": "boulbebabouchelliga/coenergy-h6-code-m0-m5-v1",
+      "local_path": "reports/kaggle/h6_kaggle_preparation/code_bundle"
+    },
+    "prepared_notebook": {
+      "blocked_by_default": true,
+      "path": "notebooks/release/coenergy_h6_kaggle_final_campaign_m0_m5.ipynb",
+      "sections": 18,
+      "sha256": "3dd05c45ee0eb68f9d4bf06e1cb2027eac53b47172c6f32c9500ba9dd4dd9fce"
+    },
+    "protocol_version": "coenergy_final_v001",
+    "test_dataset": {
+      "batch_sha256": {
+        "35": "f05ddb3d5c2008a521d7dee8b677fb0256ddb081b9e28814d96c248a0f69f796",
+        "36": "2ee45fd24e18bfa423aed2db634d9ec78ab99d1f3ec7529cbfc10f009b78ee5c",
+        "37": "75b902fe76fbbc0b735f5f1cf4acee1a1c06083925f138aa559416a6a7912e8c",
+        "38": "a47b5ce5237b234ed6edc4733c773222e1002e780e1aefd455a5e0ad77a9cca0",
+        "39": "66178b45d1a2e5891ed1ca97a6ecb5807a8414733f9951756b5f3684113155fe",
+        "40": "ac82e18f0380cb3428ff550b54c77d5e8015a9fb2dd6e107fcea6ff084110fc8"
+      },
+      "dataset_id": "boulbebabouchelliga/coenergy-final-test",
+      "manifest_bundle_sha256": "c822947d6ab6d70e3f9ae5d6421157fccdd4d45e29a83087cdf6e9552985f384",
+      "manifest_files": {
+        "manifests/SHA256SUMS": "96e360acd3433f1688ce0cc7bdd60902fa769a07ed1ac221691ab3af9f1a2262",
+        "manifests/dataset-metadata.json": "80e36feb594eade14bdf350d1a26bdefbeb06d0ebf1149962c0a3384d9cb62a0",
+        "manifests/split.json": "031af325db5082100f663b2e6f4da3dc995a839dd3abce60374c1e07b82ab576"
+      },
+      "n_files": 6,
+      "privacy": "private",
+      "total_bytes": 597617772
+    }
+  },
+  "preconditions_before_remote_test_access": [
+    "Compléter et approuver les champs approver_required.",
+    "Créer l’enregistrement hashé configs/authorizations/final_test_campaign_m0_m5_kaggle_v001.json avec état actif et périmètre exact.",
+    "Ajouter cet enregistrement au bundle code privé et régénérer/mettre à jour le manifeste de bundle (nouvelle version).",
+    "Vérifier que le lease local historique reste inchangé et que le lease distant est absent avant exécution.",
+    "Uploader le bundle code privé (sans données brutes de test) et lancer le notebook privé Kaggle sur le dataset privé coenergy-final-test."
+  ],
+  "protocol_addendum_record": "docs/protocols/h6_kaggle_protocol_addendum.md",
+  "request_id": "coenergy_final_test_m0_m5_kaggle_h6_v001_request",
+  "requested_authorization_id": "coenergy_final_test_m0_m5_kaggle_v001",
+  "requested_authorization_name": "EXPLICIT_HUMAN_AUTHORIZATION_H6_KAGGLE_REMOTE_SINGLE_PASS_REPLICATION",
+  "requested_protocol_addendum": {
+    "description": "Autoriser une seconde passe unique dédiée à l’environnement Kaggle, distincte de la passe locale déjà consommée, sans modifier ni réinitialiser le lease local ni les résultats historiques.",
+    "historical_results_immutable": true,
+    "local_lease_remains_consumed": true,
+    "new_lease_path": "/kaggle/working/coenergy_final_test_campaign_kaggle_h6/access_lease.json",
+    "new_output_dir": "/kaggle/working/coenergy_final_test_campaign_kaggle_h6"
+  },
+  "schema_version": "coenergy_h6_kaggle_authorization_request_v1",
+  "scope_requested": {
+    "allowed_actions_after_approval": [
+      "upload private code-only bundle dataset boulbebabouchelliga/coenergy-h6-code-m0-m5-v1",
+      "create and execute private Kaggle notebook/kernel with dataset_sources coenergy-final-test and code bundle",
+      "single-pass remote verification and inference of batches 35–40 with frozen artifacts",
+      "record Kaggle logs, GPU/environment info, predictions, metrics, tables, figures, manifests and comparison report"
+    ],
+    "batches": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "environment": "Kaggle remote notebook kernel (private dataset attached)",
+    "existing_local_pass_not_repeated": true,
+    "forbidden_actions": [
+      "training",
+      "fine_tuning",
+      "calibration",
+      "hyperparameter_tuning",
+      "model_selection",
+      "post_test_model_selection",
+      "raw_test_data_publication",
+      "reuse_or_reset_local_access_lease",
+      "modification_of_local_historical_results_or_manifests",
+      "fabrication_of_kaggle_logs"
+    ],
+    "models": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5"
+    ],
+    "no_calibration": true,
+    "no_fine_tuning": true,
+    "no_post_test_selection": true,
+    "no_raw_test_publication": true,
+    "no_training": true,
+    "no_tuning": true,
+    "no_winner_proclamation": true,
+    "purpose": "h6_kaggle_remote_replication_of_independent_final_test_benchmark_m0_m5",
+    "single_pass_remote": true
+  },
+  "status": "APPROVED_AND_RECORDED_CONTROLS_PASS_PENDING_KAGGLE_UPLOAD"
+}

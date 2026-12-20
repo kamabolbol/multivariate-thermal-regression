@@ -112,3 +112,8 @@ release/
 # Les rapports agrégés (JSON/MD/PNG de synthèse) ne sont pas concernés.
 reports/**/validation_predictions.csv
 reports/**/validation_residuals.csv
+
+# Sorties de campagne finale locales : prédictions volumineuses et bundles binaires H6
+reports/**/predictions/*_predictions.csv
+reports/kaggle/h6_kaggle_preparation/code_bundle/
+reports/kaggle/h6_kaggle_preparation/kernel_staging/

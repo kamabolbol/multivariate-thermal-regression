@@ -651,8 +651,9 @@ def run_m4_smoke_test(
     prereq = verify_p13_prerequisites(lock_path)
     checks["p14_guard_blocks_test"] = (
         prereq["test_access_authorized"] is False
-        and prereq["access_implemented"] is False
-        and prereq["p14_status"] == "blocked_pending_explicit_human_authorization"
+        and prereq["access_implemented"] is True
+        and prereq["authorization_required"] is True
+        and str(prereq["p14_status"]).startswith("authorized_access")
     )
     guard_blocked = False
     try:

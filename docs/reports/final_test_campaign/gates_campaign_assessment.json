@@ -1,0 +1,56 @@
+{
+  "artifacts": {
+    "artifact_manifest_sha256": "dbbb7cdbb1075aad51cb7e4e1e2ecb2adc0b834a76519d039251cbe3af9f869e",
+    "incident_report_sha256": "354ca2c282ff75c75f08b63f2dc80dc8091c60f315fe84b0a0d28dac4e11f1e2",
+    "notebook_execution_report_sha256": "147bc1f9baa213e2c52749d824b4483fcd44c1083316eff2726121949c652214",
+    "notebook_sha256": "ceadb2d452d6a1817d7ea4605a63d216728d3d29bc87c44ad4e763f7db5007a3",
+    "report_json_sha256": "f1962119c37b9b531a5fdecc5eed270a3646b18878238ca79489ca6cf743b2b2",
+    "report_md_sha256": "714717bb164a99c49b89cf538879f908ea390ca57a2279cd97bb8893c82d1bae"
+  },
+  "authorization_id": "coenergy_final_test_m0_m5_v001",
+  "campaign_gates": {
+    "G05": {
+      "blocking_for_campaign": false,
+      "note": "Non converti en PASS ; campagne M0–M5 fondée sur le contrat vérifié préenregistré.",
+      "scope": "release M4 historique v001",
+      "status": "PASS_WITH_WARNINGS"
+    },
+    "G07": {
+      "evidence": [
+        "src/coenergy/evaluation/final_test_guard.py",
+        "tests/test_final_test_access.py"
+      ],
+      "note": "Mécanisme P14 officiel, refus par défaut, enregistrement hashé, journalisation, lease passage unique.",
+      "status": "PASS"
+    },
+    "G10": {
+      "note": "Autorisation humaine explicite M0–M5 enregistrée ; ancienne autorisation conditionnelle release M4 reste NOT_GRANTED.",
+      "status": "AUTHORIZATION_RECORDED"
+    },
+    "G15": {
+      "note": "Campagne exécutée en passage unique, résultats vérifiés indépendamment et documentés.",
+      "status": "PASS"
+    }
+  },
+  "campaign_id": "coenergy_final_test_m0_m5_campaign_v001",
+  "generated_at_utc": "2026-12-20T14:22:48+00:00",
+  "legacy_release_authorization": "NOT_GRANTED",
+  "legacy_release_counts": {
+    "BLOCKED": 1,
+    "FAIL": 1,
+    "NOT_EXECUTED": 1,
+    "PASS": 11,
+    "PASS_WITH_WARNINGS": 1
+  },
+  "legacy_release_m4_gates_unchanged": true,
+  "legacy_release_status": "BLOCKED",
+  "schema_version": "coenergy_campaign_final_assessment_v1",
+  "verdicts": {
+    "AUDIT": "AUDIT_COMPLETE",
+    "AUTHORIZATION": "AUTHORIZATION_RECORDED",
+    "CAMPAIGN": "CAMPAIGN_EXECUTED",
+    "DOCUMENTATION": "CAMPAIGN_DOCUMENTED",
+    "RESULTS": "RESULTS_VERIFIED",
+    "TEST_DATA_ACCESS": "TEST_DATA_ACCESS_GRANTED"
+  }
+}
